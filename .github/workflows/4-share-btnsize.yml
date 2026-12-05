@@ -1,0 +1,39 @@
+name: share-btn-size
+on:
+  push:
+    paths: ['.github/workflows/*btnsize*']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: square share buttons
+        run: |
+          cat > /tmp/btn.py <<'PYEOF'
+          import glob
+          CSS = ("<style>.share a.s{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;"
+                 "justify-content:center!important;display:inline-flex!important;align-items:center!important}"
+                 ".share a.s.cp{width:auto!important;padding:0 12px!important;gap:6px!important}</style>")
+          changed = []
+          for path in glob.glob("**/*.html", recursive=True):
+              with open(path, encoding="utf-8") as f:
+                  src = f.read()
+              if ".share a.s{width:40px" in src:
+                  continue
+              if '<div class="share">' not in src:
+                  continue
+              src = src.replace("</head>", CSS + "\n</head>", 1)
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(src)
+              changed.append(path)
+          print("changed", len(changed))
+          PYEOF
+          python3 /tmp/btn.py
+          rm -f .github/workflows/*btnsize*
+          git config user.name "medad-bot"
+          git config user.email "medad-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Share buttons: square icon buttons" || true
+          git push
