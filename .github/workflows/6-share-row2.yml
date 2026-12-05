@@ -1,0 +1,40 @@
+name: share-row2
+on:
+  push:
+    paths: ['.github/workflows/*sharerow2*']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tidy share row
+        run: |
+          cat > /tmp/row2.py <<'PYEOF'
+          import glob, re
+          CSS = ("<style>.share button.s{width:auto!important;min-width:0!important;height:40px!important;padding:0 12px!important;"
+                 "display:inline-flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}</style>")
+          changed = []
+          for path in glob.glob("**/*.html", recursive=True):
+              with open(path, encoding="utf-8") as f:
+                  src = f.read()
+              if '<div class="share">' not in src:
+                  continue
+              orig = src
+              src = re.sub(r'(<div class="share"><b>[^<]*</b>)<svg[^>]*>.*?</svg>', r'\1', src, flags=re.S)
+              if "share button.s{width:auto" not in src:
+                  src = src.replace("</head>", CSS + "\n</head>", 1)
+              if src != orig:
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(src)
+                  changed.append(path)
+          print("changed", len(changed))
+          PYEOF
+          python3 /tmp/row2.py
+          rm -f .github/workflows/*sharerow2*
+          git config user.name "medad-bot"
+          git config user.email "medad-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Share row: remove orphan icon, size copy button" || true
+          git push
