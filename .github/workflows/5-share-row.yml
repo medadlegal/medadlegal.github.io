@@ -1,0 +1,49 @@
+name: share-row
+on:
+  push:
+    paths: ['.github/workflows/*sharerow*']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: even share row
+        run: |
+          cat > /tmp/row.py <<'PYEOF'
+          import glob, re
+          CSS = ("<style>.share{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important}"
+                 ".share>b{flex:0 0 100%!important;margin:0 0 4px 0!important}"
+                 ".share a.s{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;margin:0!important;"
+                 "display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}"
+                 ".share a.s.cp{width:auto!important;min-width:0!important;padding:0 12px!important;gap:6px!important;height:40px!important}"
+                 "</style>")
+          changed = []
+          for path in glob.glob("**/*.html", recursive=True):
+              with open(path, encoding="utf-8") as f:
+                  src = f.read()
+              if '<div class="share">' not in src:
+                  continue
+              orig = src
+              def clean(m):
+                  block = m.group(0)
+                  # drop share anchors that have no svg icon (empty slots)
+                  block = re.sub(r'<a class="s" [^>]*>(?:(?!<svg).)*?</a>', '', block, flags=re.S)
+                  return block
+              src = re.sub(r'<div class="share">.*?</div>', clean, src, flags=re.S)
+              if "gap:8px!important" not in src:
+                  src = src.replace("</head>", CSS + "\n</head>", 1)
+              if src != orig:
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(src)
+                  changed.append(path)
+          print("changed", len(changed))
+          PYEOF
+          python3 /tmp/row.py
+          rm -f .github/workflows/*sharerow*
+          git config user.name "medad-bot"
+          git config user.email "medad-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Share row: even single row of brand icons" || true
+          git push
