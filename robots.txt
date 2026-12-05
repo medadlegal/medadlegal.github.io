@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://medadlegal.github.io/sitemap.xml
