@@ -18,7 +18,76 @@
 <style id="article-cards">.acards{display:grid;grid-template-columns:1fr;gap:20px;margin:30px 0 0}@media(min-width:720px){.acards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1080px){.acards{grid-template-columns:repeat(3,1fr)}}.acard{display:flex;flex-direction:column;background:#FBF6EC;border:1px solid #E3D8C6;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}.acard:hover{border-color:#B18A55}.acard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #E3D8C6}.acard-b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.acard-b h3{margin:0;font-size:1.02rem;color:#321923;line-height:1.6;font-weight:700}.acard-b p{margin:8px 0 0;font-size:.9rem;color:#5F564E;line-height:1.85}.acard-l{margin-top:auto;padding-top:12px;font-size:.85rem;color:#B18A55;font-weight:700}</style>
 <style id="medad-dark">html[data-theme="dark"]{background:#321923}html[data-theme="dark"] body{background:#321923;color:#F2E9DC}html[data-theme="dark"] h1{color:#FBF6EC;border-bottom-color:#B18A55}html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#F5E7CE}html[data-theme="dark"] a{color:#E3C08C}html[data-theme="dark"] .b{background:#FBF6EC;color:#321923;border:1px solid #FBF6EC}html[data-theme="dark"] .n{color:#C9BCA9}html[data-theme="dark"] small{color:#C9BCA9}html[data-theme="dark"] p[style]{color:#D8CCBB!important}html[data-theme="dark"] p[style] a{color:#E3C08C!important}html[data-theme="dark"] .share .s{background:#3E2130;border-color:#B18A55;color:#FBF6EC}html[data-theme="dark"] .share .s:hover,html[data-theme="dark"] .share .s:active{background:#FBF6EC;color:#321923}html[data-theme="dark"] .share b{color:#C9BCA9}html[data-theme="dark"] .author strong{color:#FBF6EC}html[data-theme="dark"] .author span{color:#C9BCA9}html[data-theme="dark"] .acard{background:#3E2130;border-color:#4A2A38}html[data-theme="dark"] .acard:hover{border-color:#B18A55}html[data-theme="dark"] .acard img{border-bottom-color:#4A2A38}html[data-theme="dark"] .acard-b h3{color:#FBF6EC}html[data-theme="dark"] .acard-b p{color:#CFC3B2}html[data-theme="dark"] .acard-l{color:#D9B98A}.theme-row{display:flex;justify-content:flex-start;margin:0 0 12px}.theme-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:1px solid #B18A55;border-radius:999px;background:transparent;color:#321923;font-family:inherit;font-size:.78rem;line-height:1;cursor:pointer}html[data-theme="dark"] .theme-btn{color:#E3C08C}.theme-btn svg{width:14px;height:14px;flex:none;fill:currentColor}</style>
 </head>
-<body><div class="theme-row"><button id="themeBtn" class="theme-btn" type="button" aria-pressed="true" aria-label="التبديل إلى الوضع الصباحي" onclick="medadTheme()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span>الوضع الصباحي</span></button></div><main><p><a href="https://medadlegal.github.io/">مِداد للمحاماة</a> · <a href="https://medadlegal.github.io/legal/">كل مجالات العمل</a> · <a href="https://medadlegal.github.io/founder/">المؤسس</a></p>
+<body><style id="site-header-css">
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+
+.brand{display:flex;align-items:baseline;gap:10px;font-size:1.35rem;font-weight:700;color:var(--burgundy);letter-spacing:.02em}
+
+.brand:hover{text-decoration:none}
+
+.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
+
+.brand small{font-size:.62rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
+
+.nav-links{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+
+.nav-links a{color:var(--ink-soft);font-size:.9rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+
+.nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
+
+.icon-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:.95rem;
+  display:inline-grid;place-items:center;transition:.2s;
+}
+
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.lang-btn{width:auto;padding:0 12px;font-size:.8rem;font-weight:600;font-family:"Inter",sans-serif}
+
+
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.92rem;border:0;cursor:pointer;font-family:inherit}
+
+.wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
+
+.wa-head{padding:7px 14px;font-size:.8rem}
+.nav{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px}
+.nav-links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:4px;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.wa-head{margin-inline-start:auto}
+.container{padding-inline:20px}
+
+.lg{border-radius:9px;display:inline-block;vertical-align:middle}
+
+.wa-head{white-space:nowrap}
+.nav-links{flex-wrap:nowrap;gap:0}
+.nav-links a{padding-inline:7px;font-size:.88rem}
+
+.nav{gap:12px}
+
+.brand{align-items:center}
+
+.brand .lg{width:40px;height:40px}
+
+.nav{backdrop-filter:blur(10px)}
+
+.wa-btn{border-radius:2px}
+
+.nav-links a{padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+
+.nav-links .icon-btn{position:static;order:-1;flex:none;min-width:44px;height:44px;background:var(--surface);box-shadow:none}
+
+.nav-links{gap:6px}
+
+header{padding-top:env(safe-area-inset-top,0px)}
+
+.container{padding-inline-start:max(20px,env(safe-area-inset-left,0px));padding-inline-end:max(20px,env(safe-area-inset-right,0px))}
+.nav-links{gap:2px}
+.nav-links a{padding:10px 8px;font-size:.82rem}
+.nav-links .icon-btn{min-width:40px;height:40px;padding:0}
+.wa-head:hover{background:#B18A55!important;color:#2A1B12!important}.wa-head{background:#B18A55!important;color:#2A1B12!important;border:0!important;opacity:1!important}</style><header><div class="container nav"><a class="brand" href="../" aria-label="MEDAD home"><img class="lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsNSkiPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTA4LDQwIDEzMCw0MCAxMzAsMTUwIDEwOCwxNTAiLz48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjE1Miw0MCAxNzQsNDAgMTc0LDE1MCAxNTIsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0VERTVEOSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHBvaW50cz0iMzAsMTUwIDMwLDQwIDUyLDQwIDc0LDc4IDk2LDQwIDExOCw0MCAxMTgsMTUwIDk2LDE1MCA5Niw4NiA4MCwxMTIgNjgsMTEyIDUyLDg2IDUyLDE1MCIvPjxyZWN0IGZpbGw9IiNCMThBNTUiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiB4PSIxMDgiIHk9IjkwIiB3aWR0aD0iNjYiIGhlaWdodD0iMjAiLz48L2c+PC9zdmc+Cg==" alt="MEDAD" width="38" height="38"><span><span>مِداد</span><br><small>MEDAD</small></span></a><nav class="nav-links" id="navLinks"><a href="../">الرئيسية</a><a href="../#areas">المجالات</a><a href="../articles/">المقالات</a><a href="../founder/">المؤسس</a><a class="icon-btn lang-btn" href="../app.html" onclick="try{localStorage.setItem('medad-lang','en')}catch(e){}">EN</a><button class="icon-btn" onclick="toggleTheme()" aria-label="theme">&#9789;</button></nav><a class="wa-btn wa-head" href="https://medadlegal.github.io/#consult">احجز استشارة</a></div></header><div class="theme-row"><button id="themeBtn" class="theme-btn" type="button" aria-pressed="true" aria-label="التبديل إلى الوضع الصباحي" onclick="medadTheme()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span>الوضع الصباحي</span></button></div><main><p><a href="https://medadlegal.github.io/">مِداد للمحاماة</a> · <a href="https://medadlegal.github.io/legal/">كل مجالات العمل</a> · <a href="https://medadlegal.github.io/founder/">المؤسس</a></p>
 <h1>المقالات القانونية</h1>
 <p style="font-size:.9rem;color:#5B5459">مكتب مِداد للمحاماة، بإدارة الأستاذ محمود هشام · آخر تحديث: ٥ ديسمبر ٢٠٢٦</p>
 <p>مقالات مبسطة بلغة واضحة، مبنية على نصوص القانون المصري، وكل مقال فيه المصادر اللي اتكلمنا عليها.</p>
@@ -28,4 +97,16 @@
 <p><a class="b" href="https://medadlegal.github.io/#consult">احجز استشارة</a></p>
 <p><em>ملاحظة: المعلومات في المقالات عامة للتوعية وليست استشارة لحالة بعينها.</em></p>
 </main><script>(function(){var K="medad-theme";function lab(){var b=document.getElementById("themeBtn");if(!b)return;var d=document.documentElement.getAttribute("data-theme")==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.querySelector("span").textContent=d?"الوضع الصباحي":"الوضع الليلي";b.setAttribute("aria-label",d?"التبديل إلى الوضع الصباحي":"التبديل إلى الوضع الليلي");}window.medadTheme=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var n=d?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem(K,n)}catch(e){}lab();};lab();})();</script>
-</body></html>
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../app.html#/"><img class="lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsNSkiPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTA4LDQwIDEzMCw0MCAxMzAsMTUwIDEwOCwxNTAiLz48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjE1Miw0MCAxNzQsNDAgMTc0LDE1MCAxNTIsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0VERTVEOSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHBvaW50cz0iMzAsMTUwIDMwLDQwIDUyLDQwIDc0LDc4IDk2LDQwIDExOCw0MCAxMTgsMTUwIDk2LDE1MCA5Niw4NiA4MCwxMTIgNjgsMTEyIDUyLDg2IDUyLDE1MCIvPjxyZWN0IGZpbGw9IiNCMThBNTUiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiB4PSIxMDgiIHk9IjkwIiB3aWR0aD0iNjYiIGhlaWdodD0iMjAiLz48L2c+PC9zdmc+Cg==" alt="MEDAD" width="38" height="38"> <span data-i18n="brand">مِداد</span></a>
+        <small data-i18n="footTag">مِداد القانون.</small>
+      </div>
+      <div class="foot-links" id="footLinks"><a href="../app.html#/about">عن مِداد</a><a href="../legal/">مِداد للقانون</a><a href="../app.html#/knowledge">مِداد للمعرفة</a><a href="../articles/">المقالات</a><a href="../app.html#/library">المكتبة</a><a href="../app.html#/academy">الأكاديمية</a><a href="../app.html#/projects">مِداد للابتكار</a><a href="../app.html#/market">السوق</a><a href="../founder/">المؤسس</a><a href="../app.html#/partnership">التعاون</a><a href="../app.html#/contact">تواصل</a><a href="../app.html#/mahmoud-hesham">الملف المهني</a><a href="../app.html#/videos">الفيديوهات</a><a href="https://wa.me/201035718878" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.4.5-.2.2-.3.4-.1.6.2.3.8 1.3 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .8-.2 1.4z"></path></svg>واتساب</a><a href="mailto:mahmoud2014hesham@gmail.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm8 6.5L3.7 6.2v11.6h16.6V6.2L12 10.5z"></path></svg>البريد الإلكتروني</a><a href="https://www.youtube.com/@medadlegal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2C18.7 3.9 12 3.9 12 3.9s-6.7 0-8.4.5c-1 .3-1.8 1-2.1 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2 1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.6.5-5.6zM9.8 15.6V8.4l6.1 3.6-6.1 3.6z"></path></svg>يوتيوب</a><a href="../app.html#/notice">إشعار قانوني</a><a href="../app.html#/privacy">سياسة الخصوصية</a><a href="../app.html#/admin" style="opacity:.5">دخول</a></div>
+    </div>
+    <div class="foot-wa">للاستشارات القانونية: <a data-wa="generic" id="footWaNum" target="_blank" rel="noopener" dir="ltr" href="https://wa.me/201035718878?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF.">01035718878</a></div>
+    <div class="credit" data-i18n="credit">مِداد للمحاماة © 2026 — جميع الحقوق محفوظة. صُنع بإتقان في مصر</div>
+  </div>
+</footer></body></html>
