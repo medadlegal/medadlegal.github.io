@@ -58,7 +58,7 @@ html[data-theme="dark"] .brand{color:var(--gold)}
 .brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
 html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy-deep)}
 .brand small{font-size:.75rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
-.nav-links{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
 .nav-links a{color:var(--ink-soft);font-size:.875rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
 .icon-btn{
@@ -195,6 +195,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
 .wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
 .wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .wa-head{padding:7px 14px;font-size:.875rem}
+.wa-head{margin-inline-start:auto;flex:none}
 .wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .wa-float{transition:opacity .22s ease,transform .22s ease}
 .wa-float.wf-hide{opacity:0;transform:translateY(10px);pointer-events:none}
@@ -379,7 +380,7 @@ html,body{min-height:100%}
 html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html[data-theme="dark"] .article-body .cat{color:var(--gold)}
 .section.art{padding-top:44px}
 @media(max-width:640px){.section.art{padding-top:32px}}
-@media(min-width:861px){.wa-float{display:none}}
+@media(min-width:861px){.wa-float{display:none}}@media(max-width:860px){.wa-float{display:none!important}}
 .list{display:grid;gap:10px;padding-inline-start:22px;list-style:disc;line-height:1.9;color:var(--ink)}.card .badge{display:inline-block;margin-bottom:10px}</style>
 <style>.pay-num{display:none}.pay-num.on{display:inline-block}
 body,p,li,a,span,div,small,strong,em,button,input,textarea,td,th,.lead,.role,.eyebrow{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
@@ -442,8 +443,10 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
    <select class="search-box" name="a" aria-label="المجال"><option value="">المجال (اختياري)</option><option>القانون المدني</option><option>القانون الجنائي</option><option>قانون الأسرة والأحوال الشخصية</option><option>قانون الشركات والتجارة</option><option>الخدمات القانونية للأعمال والاستثمار</option><option>القانون العقاري</option><option>قانون التأمين</option><option>التأمينات الاجتماعية والمعاشات</option><option>قانون العمل</option><option>القانون الإداري</option><option>القانون الضريبي</option><option>الملكية الفكرية</option><option>الجرائم الإلكترونية والهواتف المسروقة</option><option>المواريث والتركات</option><option>القانون المصرفي والمالي</option><option>التحكيم وتسوية المنازعات</option><option>التقاضي وقضايا التنفيذ</option></select>
    <textarea class="search-box" name="d" rows="3" placeholder="الرسالة باختصار" aria-label="الرسالة" required=""></textarea>
    <select class="search-box" name="c" aria-label="طريقة التواصل المفضلة"><option value="">طريقة التواصل المفضلة</option><option>رسالة واتساب</option><option>مكالمة هاتفية</option></select>
+   <p class="form-consent" style="margin:10px 0 0;font-size:.875rem;line-height:1.9">بياناتك بتوصلنا على واتساب وبتتحفظ عندنا للمتابعة</p>
+   <button class="btn btn-primary" type="submit" style="margin-top:14px">أرسل الطلب عبر واتساب</button>
    <p style="margin:10px 0 0;font-size:.875rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:10px">بنفتح واتساب ومش بنحجز موعد لحد ما نأكدلك. الرسوم ونطاق العمل بيتم الاتفاق عليهم قبل البدء.</p><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><h3>طرق الدفع</h3><p style="margin:10px 0 0;font-size:.875rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:10px">تُحدّد قيمة الاستشارة بالاتفاق معك على واتساب قبل أي تحويل. لا تُرسل أي مبلغ قبل الاتفاق على القيمة.</p>
-  <p style="margin:14px 0 0;font-size:.875rem;font-weight:600">الرسوم ونطاق العمل بيتم الاتفاق عليهم قبل البدء.</p><p style="font-size:.875rem;margin-top:10px;font-weight:600">من فضلك لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على التعامل.</p><p style="font-size:.875rem;margin-top:10px">إشعار الخصوصية: لا يرسل هذا النموذج بياناتك إلى خوادم الموقع؛ تُفتح الرسالة في واتساب لتراجعها قبل الإرسال ولا تُرسل إلا بضغطك. التفاصيل في سياسة الخصوصية.</p></div><div><p class="lead">اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.</p><p class="scope">التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.</p></div></div></div></section>
+  <p style="margin:14px 0 0;font-size:.875rem;font-weight:600">الرسوم ونطاق العمل بيتم الاتفاق عليهم قبل البدء.</p><p style="font-size:.875rem;margin-top:10px;font-weight:600">من فضلك لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على التعامل.</p><p style="font-size:.875rem;margin-top:10px">إشعار الخصوصية: تُفتح الرسالة في واتساب لتراجعها قبل الإرسال. التفاصيل في سياسة الخصوصية.</p></div><div><p class="lead">اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.</p><p class="scope">التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.</p></div></div></div></section>
 
   <section class="band"><div class="section container">
     <div class="section-head"><div><span class="eyebrow">LEGAL INSIGHTS</span><h2>أحدث المقالات القانونية</h2></div><a class="more" href="./articles/">كل المقالات ←</a></div>
@@ -521,5 +524,35 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 
 
 
-<script id="a11y-js">(function(){function sync(){var d=document.documentElement.getAttribute('data-theme');document.querySelectorAll('button[aria-label="theme"]').forEach(function(b){b.setAttribute('aria-pressed', d==='light'?'true':'false');});}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button[aria-label="theme"]'))setTimeout(sync,60);});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();}})();</script></body>
+<script id="a11y-js">(function(){function sync(){var d=document.documentElement.getAttribute('data-theme');document.querySelectorAll('button[aria-label="theme"]').forEach(function(b){b.setAttribute('aria-pressed', d==='light'?'true':'false');});}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button[aria-label="theme"]'))setTimeout(sync,60);});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();}})();</script><script id="medad-consult-record">
+/* Approved: record the request, then hand off to WhatsApp. The insert starts first
+   and the WhatsApp tab opens in the same click so no popup blocker stops it. */
+(function(){
+  var SB="https://xwkyiuuxccdrnipveoto.supabase.co";
+  var KEY="sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR";
+  function val(f,n){var el=f.querySelector('[name="'+n+'"]');return el?String(el.value||"").trim():"";}
+  function save(f){
+    try{
+      var body={name:val(f,"n")||"غير مذكور",subject:val(f,"k")||val(f,"t")||null,
+        area_slug:val(f,"a")||null,message:val(f,"d")||null,consent:true,status:"new"};
+      return fetch(SB+"/rest/v1/consultation_requests",{method:"POST",keepalive:true,
+        headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+        body:JSON.stringify(body)}).catch(function(){});
+    }catch(e){return null;}
+  }
+  function wrap(name){
+    var orig=window[name];
+    if(!orig||orig.__records)return;
+    var fn=function(ev){
+      try{if(ev&&ev.target&&ev.target.querySelector)save(ev.target);}catch(e){}
+      return orig.apply(this,arguments);
+    };
+    fn.__records=true;
+    window[name]=fn;
+  }
+  function go(){wrap("contactSend");wrap("consultSend");}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
+</body>
 </html>
