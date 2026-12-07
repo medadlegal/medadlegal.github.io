@@ -49,7 +49,7 @@ html[data-theme="dark"] .brand{color:var(--gold)}
 .brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
 html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy-deep)}
 .brand small{font-size:.75rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
-.nav-links{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
 .nav-links a{color:var(--ink-soft);font-size:.875rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
 .icon-btn{
@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
 .wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
 .wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .wa-head{padding:7px 14px;font-size:.875rem}
+.wa-head{margin-inline-start:auto;flex:none}
 .wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .wa-float{transition:opacity .22s ease,transform .22s ease}
 .wa-float.wf-hide{opacity:0;transform:translateY(10px);pointer-events:none}
@@ -370,7 +371,7 @@ html,body{min-height:100%}
 html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html[data-theme="dark"] .article-body .cat{color:var(--gold)}
 .section.art{padding-top:44px}
 @media(max-width:640px){.section.art{padding-top:32px}}
-@media(min-width:861px){.wa-float{display:none}}
+@media(min-width:861px){.wa-float{display:none}}@media(max-width:860px){.wa-float{display:none!important}}
 
 .mh .in{padding:88px 0 76px}.mh h1{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:clamp(1.95rem,5.2vw,3.2rem);line-height:1.3;font-weight:600}.mh .ar{font-size:clamp(1.08rem,2.4vw,1.45rem);font-weight:600;max-width:780px;line-height:1.7}.mh .hsub{font-size:1rem;line-height:1.95;max-width:780px;color:#cbbfae}.mh .kick{letter-spacing:.34em}.cta-box .btn-g{background:#B18A55;color:#241019;border-color:#B18A55}.fband .two{display:grid;gap:28px;align-items:center}@media(min-width:860px){.fband .two{grid-template-columns:1.12fr .88fr;gap:52px}}.fband .portrait{width:100%;max-width:300px;border-radius:18px;border:1px solid #B18A55;box-shadow:0 18px 40px rgba(0,0,0,.16);margin:0 auto;display:block}@media(max-width:640px){.mh h1{font-size:1.85rem}.mh .in{padding:64px 0 60px}}
 body,p,li,a,span,div,small,strong,em,button,input,textarea,td,th,.lead,.role,.eyebrow{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
@@ -448,7 +449,7 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 <p>يمكن الرابط قديم أو فيه غلطة مطبعية. تقدر ترجع للصفحة الرئيسية أو تتفرج على المقالات ومجالات العمل.</p>
 <div class="btns"><a class="btn btn-g" href="./">الصفحة الرئيسية</a><a class="btn btn-o" href="articles/">كل المقالات</a><a class="btn btn-o" href="legal/">مجالات العمل</a></div>
 </div></div></section>
-<footer>
+</main><footer>
   <div class="container">
     <div class="foot">
       <div>
