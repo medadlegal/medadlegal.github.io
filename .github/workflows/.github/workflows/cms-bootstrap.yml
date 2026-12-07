@@ -1,0 +1,38 @@
+name: cms-bootstrap
+
+# One-time: unpacks the CMS source archive that was uploaded to the repository root,
+# commits it, and removes itself and the stray directory an earlier attempt created.
+# Nothing the site serves is touched.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack the CMS source tree
+        run: |
+          set -e
+          archive=$(ls *medad-cms-src.tar.gz | head -1)
+          echo "unpacking $archive"
+          tar -xzf "$archive" -C .
+          rm -f "$archive"
+
+      - name: Commit the tree
+        run: |
+          set -e
+          rm -rf .github/workflows/.github
+          git rm -q --cached .github/workflows/.github/workflows/.github/workflows/cms-bootstrap.yml 2>/dev/null || true
+          git rm -q .github/workflows/cms-bootstrap.yml
+          git config user.name "medad-cms"
+          git config user.email "medad-cms@users.noreply.github.com"
+          git add -A
+          git status --short | head -40
+          git commit -m "Add the CMS build tree and its build workflow"
+          git push
