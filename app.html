@@ -1524,7 +1524,7 @@ async function cmsLoadVersions(id){
     if(box)box.innerHTML=rows.map(function(r){
       return '<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)"><span style="flex:1">'+esc(new Date(r.created_at).toLocaleString("ar-EG"))+' — '+esc(r.note||"")+'</span><button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:.8rem" onclick="cmsRestore(\''+r.id+'\',\''+id+'\')">استرجاع</button></div>';
     }).join("");
-  }catch(e){if(box)box.textContent="فشل تحميل النسخ: "+e.message;}
+  }catch(e){const m=String(e.message||e);if(box)box.textContent=(m.indexOf("42501")>=0||m.indexOf("permission denied")>=0)?"سجل النسخ غير مفعّل بعد: لا توجد صلاحية قراءة على جدول article_revisions.":"فشل تحميل النسخ: "+m;}
 }
 async function cmsRestore(revId,articleId){
   if(!confirm("استرجاع هذه النسخة؟ ستُحفظ الحالة الحالية كنسخة قبل الاسترجاع."))return;
@@ -1538,7 +1538,7 @@ async function cmsRestore(revId,articleId){
     var patch={};keys.forEach(function(k){if(snap[k]!==undefined&&snap[k]!==null)patch[k]=snap[k];});
     await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(articleId),{method:"PATCH",body:JSON.stringify(patch)});
     DBA=null;await adminLoad();alert("تم الاسترجاع");
-  }catch(e){alert("فشل الاسترجاع: "+e.message);}
+  }catch(e){const m=String(e.message||e);alert("فشل الاسترجاع: "+((m.indexOf("42501")>=0||m.indexOf("permission denied")>=0)?"لا توجد صلاحية على جدول article_revisions.":m));}
 }
 function cmsPreview(){
   var f=document.querySelector("#admRoot form");
@@ -1567,13 +1567,15 @@ function cmsPreview(){
     try{body.toc_ar=jn("toc_ar");body.faq_ar=jn("faq_ar");body.sources_ar=jn("sources_ar");body.related=jn("related");}catch(e){alert(e.message);return;}
     btn.disabled=true;
     try{
+      var snapWarn="";
       if(id){
-        try{var cur=await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id)+"&select=*");if(cur&&cur[0]){await sbFetch("/rest/v1/article_revisions",{method:"POST",body:JSON.stringify([{article_id:id,snapshot:cur[0],note:"نسخة قبل الحفظ"}])});}}catch(e){}
+        try{var cur=await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id)+"&select=*");if(cur&&cur[0]){await sbFetch("/rest/v1/article_revisions",{method:"POST",body:JSON.stringify([{article_id:id,snapshot:cur[0],note:"نسخة قبل الحفظ"}])});}}catch(e){snapWarn=String(e.message||e);}
         await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(body)});
       }else{
         await sbFetch("/rest/v1/articles",{method:"POST",body:JSON.stringify(body)});
       }
       ADM_STATE.edit=null;DBA=null;await adminLoad();
+      if(snapWarn)alert("تم الحفظ. تعذّر تسجيل نسخة سابقة: "+((snapWarn.indexOf("42501")>=0||snapWarn.indexOf("permission denied")>=0)?"لا توجد صلاحية على جدول article_revisions.":snapWarn));
     }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
   };
 })();
