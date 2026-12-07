@@ -1501,7 +1501,7 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 function cmsJsonText(v){try{if(v===null||v===undefined)return "";if(typeof v==="string")return v;return JSON.stringify(v);}catch(e){return "";}}
 function cmsExtraHTML(a){
   a=a||{};
-  var f=[["image_path","مسار الصورة (assets/articles/…)"],["kicker_ar","العنوان الصغير (kicker)"],["read_minutes_ar","دقائق القراءة (نص عربي)"],["seo_title_ar","عنوان SEO"],["share_title_ar","عنوان المشاركة"],["video_id","معرّف فيديو يوتيوب"]];
+  var f=[["kicker_ar","العنوان الصغير (kicker)"],["read_minutes_ar","دقائق القراءة (نص عربي)"],["seo_title_ar","عنوان SEO"],["share_title_ar","عنوان المشاركة"],["video_id","معرّف فيديو يوتيوب"]];
   var h='<div style="margin-top:8px"><span class="eyebrow">CMS</span><h3 style="margin:4px 0 8px">بيانات النشر والظهور</h3><div style="display:grid;gap:10px">';
   f.forEach(function(x){h+='<label>'+x[1]+'<input class="search-box" name="'+x[0]+'" value="'+esc(cmsJsonText(a[x[0]]))+'"></label>';});
   h+='<label>وصف SEO<textarea class="search-box" name="seo_desc_ar" rows="2">'+esc(cmsJsonText(a.seo_desc_ar))+'</textarea></label>';
@@ -1510,7 +1510,36 @@ function cmsExtraHTML(a){
   h+='<label>المصادر (JSON)<textarea class="search-box" name="sources_ar" rows="3" dir="ltr">'+esc(cmsJsonText(a.sources_ar))+'</textarea></label>';
   h+='<label>مقالات ذات صلة (JSON)<textarea class="search-box" name="related" rows="2" dir="ltr">'+esc(cmsJsonText(a.related))+'</textarea></label>';
   h+='</div></div>';
+  return cmsImageField(a)+h;
+}
+function cmsImageOptions(cur){
+  var out=[];
+  (ADM_STATE.articles||[]).forEach(function(x){var p=x.image_path;if(p&&out.indexOf(p)<0)out.push(p);});
+  (ADM_STATE.files||[]).forEach(function(f){var p=f.path||f.url;if(p&&out.indexOf(p)<0)out.push(p);});
+  if(cur&&out.indexOf(cur)<0)out.unshift(cur);
+  return out;
+}
+function cmsImageField(a){
+  var cur=cmsJsonText(a&&a.image_path);
+  var opts=cmsImageOptions(cur);
+  var h='<div style="margin-top:8px"><span class="eyebrow">CMS</span><h3 style="margin:4px 0 8px">الصورة</h3>';
+  h+='<label>مسار الصورة<input class="search-box" name="image_path" value="'+esc(cur)+'" dir="ltr" placeholder="assets/articles/example.jpg" oninput="cmsImageCheck(this.value)"></label>';
+  h+='<select class="search-box" style="margin-top:8px" onchange="var fm=this.form;if(fm&&fm.image_path){fm.image_path.value=this.value;cmsImageCheck(this.value);}"><option value="">— اختر صورة مستخدمة في مقال آخر —</option>'+opts.map(function(p){return '<option value="'+esc(p)+'"'+(p===cur?' selected':'')+'>'+esc(p)+'</option>';}).join("")+'</select>';
+  h+='<div id="cmsImageStatus" style="font-size:.8rem;opacity:.85;margin-top:6px;min-height:1.2em"></div></div>';
   return h;
+}
+async function cmsImageCheck(p){
+  var box=document.getElementById("cmsImageStatus");
+  if(!box)return;
+  p=(p||"").trim();
+  if(!p){box.textContent="";box.style.color="";return;}
+  box.textContent="جارٍ التحقق…";box.style.color="";
+  try{
+    var u=/^https?:/.test(p)?p:("./"+p.replace(/^\/+/,""));
+    var r=await fetch(u,{method:"HEAD",cache:"no-store"});
+    if(r.ok){box.textContent="✔ الصورة موجودة";box.style.color="#2e7d32";}
+    else{box.textContent="✘ لا توجد صورة في هذا المسار ("+r.status+")";box.style.color="#b3261e";}
+  }catch(e){box.textContent="✘ تعذّر التحقق من المسار";box.style.color="#b3261e";}
 }
 function cmsVersionsHTML(id){
   return '<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">النسخ السابقة</h3><button type="button" class="btn btn-ghost" onclick="cmsLoadVersions(\''+id+'\')">عرض النسخ</button></div><div id="cmsVersionsList" style="margin-top:10px;font-size:.9rem">اضغط «عرض النسخ».</div></div>';
@@ -1556,6 +1585,7 @@ function cmsPreview(){
     var h=__e(a);
     h=h.replace('<button class="btn btn-primary" type="su', cmsExtraHTML(a)+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><button type="button" class="btn btn-ghost" onclick="cmsPreview()">معاينة</button></div><button class="btn btn-primary" type="su');
     if(a&&a.id){h+=cmsVersionsHTML(a.id);}
+    setTimeout(function(){cmsImageCheck((a&&a.image_path)||"");},30);
     return h;
   };
   admSave=async function(ev,id){
