@@ -1,8 +1,9 @@
 name: cms-bootstrap
 
 # One-time: unpacks the CMS source archive uploaded to the repository root, commits
-# the tree, then removes the archive, the stray directories an earlier attempt
-# created, and itself. Nothing the site serves is touched.
+# the tree, and removes the archive. It deliberately does not touch anything under
+# .github, because a workflow token cannot create or delete workflow files; those are
+# handled from the web UI.
 
 on:
   workflow_dispatch:
@@ -24,15 +25,13 @@ jobs:
           tar -xzf "$archive" -C .
           rm -f "$archive"
 
-      - name: Commit the tree and clean up
+      - name: Commit the tree
         run: |
           set -e
-          rm -rf .github/workflows/.github
-          git rm -q .github/workflows/*cms-bootstrap.yml || true
           git config user.name "medad-cms"
           git config user.email "medad-cms@users.noreply.github.com"
           git add -A
           echo "--- staged:"
           git status --short | head -40
-          git commit -m "Add the CMS build tree and its build workflow"
+          git commit -m "Add the CMS build tree"
           git push
