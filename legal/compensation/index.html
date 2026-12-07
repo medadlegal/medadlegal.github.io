@@ -57,7 +57,7 @@ html[data-theme="dark"] .brand{color:var(--gold)}
 .brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
 html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy-deep)}
 .brand small{font-size:.75rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
-.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
+.nav-links{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
 .nav-links a{color:var(--ink-soft);font-size:.875rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
 .icon-btn{
@@ -378,7 +378,7 @@ html,body{min-height:100%}
 html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html[data-theme="dark"] .article-body .cat{color:var(--gold)}
 .section.art{padding-top:44px}
 @media(max-width:640px){.section.art{padding-top:32px}}
-@media(min-width:861px){.wa-float{display:none}}@media(max-width:860px){.wa-float{display:none!important}}
+@media(min-width:861px){.wa-float{display:none}}
 .list{display:grid;gap:10px;padding-inline-start:22px;list-style:disc;line-height:1.9;color:var(--ink)}.card .badge{display:inline-block;margin-bottom:10px}</style>
 <style>.mh .in{padding:88px 0 76px}.mh h1{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:clamp(1.95rem,5.2vw,3.2rem);line-height:1.3;font-weight:600}.mh .ar{font-size:clamp(1.08rem,2.4vw,1.45rem);font-weight:600;max-width:780px;line-height:1.7}.mh .hsub{font-size:1rem;line-height:1.95;max-width:780px;color:#cbbfae}.mh .kick{letter-spacing:.34em}.cta-box .btn-g{background:#B18A55;color:#241019;border-color:#B18A55}.fband .two{display:grid;gap:28px;align-items:center}@media(min-width:860px){.fband .two{grid-template-columns:1.12fr .88fr;gap:52px}}.fband .portrait{width:100%;max-width:300px;border-radius:18px;border:1px solid #B18A55;box-shadow:0 18px 40px rgba(0,0,0,.16);margin:0 auto;display:block}@media(max-width:640px){.mh h1{font-size:1.85rem}.mh .in{padding:64px 0 60px}}
 body,p,li,a,span,div,small,strong,em,button,input,textarea,td,th,.lead,.role,.eyebrow{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
@@ -390,49 +390,108 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 <style id="gold-head-css">.wa-head{background:#B18A55!important;color:#2A1B12!important;border-color:#B18A55!important}.wa-head:hover{background:#B18A55!important;color:#2A1B12!important}</style><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-400.woff2" crossorigin><link rel="stylesheet" href="/assets/site-fonts.33b655f5.css"><style id="trust-css">body{font-size:1.0625rem}.trust-note{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:.875rem;line-height:1.9;color:var(--ink-soft)}</style><style id="polish-css">body,h1,h2,h3,h4,h5,h6,.brand{--x:0}.mh{border-bottom:1px solid rgba(177,138,85,.28)}.mh:after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(177,138,85,.65),transparent)}.section{padding-block:64px}@media(max-width:720px){.section{padding-block:44px}}.section+.section{border-top:1px solid var(--line)}html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .ameta,html[data-theme="dark"] .badge{color:#D3B98F}html[data-theme="light"] .mh .kick,html[data-theme="light"] .mh .en,html[data-theme="light"] .hp span,html[data-theme="light"] .topbar a,html[data-theme="light"] .hero-link{color:#D3B98F}</style><style id="list-css">.list{display:grid;gap:10px;padding-inline-start:22px;list-style:disc;line-height:1.9;color:var(--ink)}.card .badge{display:inline-block;margin-bottom:10px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "فاتني ميعاد الاعتراض؟", "acceptedAnswer": {"@type": "Answer", "text": "لكل قرار ميعاد اعتراض محدد، وفواته بيسقط الاعتراض. مراجعة تاريخ الإخطار هي أول خطوة."}}, {"@type": "Question", "name": "الفحص جاي، أجهز إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "السجلات والمستندات المؤيدة للمصروفات والإيرادات. التجهيز المبكر بيقلل الخلاف."}}, {"@type": "Question", "name": "ينفع أسدد على أقساط؟", "acceptedAnswer": {"@type": "Answer", "text": "التقسيط والتسوية متاحين في حالات، وبيتوقفوا على الموقف والمصلحة. بنراجع البدائل قبل الالتزام."}}, {"@type": "Question", "name": "صفحات مرتبطة", "acceptedAnswer": {"@type": "Answer", "text": "قانون الشركات والتجارة · القانون الإداري · خدمات الأعمال"}}, {"@type": "Question", "name": "مقالات مفيدة", "acceptedAnswer": {"@type": "Answer", "text": "المواعيد والإسقاط"}}]}</script><style id="hero-band-css">.mh{border-top:2px solid #B18A55;border-bottom:2px solid #B18A55}.mh:after{content:none}</style><style id="more-types-css">details.more-types{margin-top:12px}details.more-types summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--accent)}details.more-types summary::marker{color:var(--gold)}details.more-types ul{margin-top:10px}</style><style id="seam-css">.mh{border-top:2px solid #B18A55!important;border-bottom:2px solid #B18A55!important;border-left:0!important;border-right:0!important}.mh:after{content:none!important;background:none!important}body a.wa-float{border:1px solid #7E5C2F!important;box-shadow:0 4px 14px rgba(36,16,25,.35)!important}</style><style id="float-authority-css">body a.wa-float{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;background:#B18A55!important;color:#2A1B12!important;font-weight:700!important;font-size:.82rem!important;line-height:1.15!important;border-radius:999px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;left:auto!important;right:12px!important;width:auto!important;max-width:calc(100% - 24px)!important;padding:7px 14px!important;z-index:60!important;border:1px solid #7E5C2F!important;box-shadow:0 4px 14px rgba(36,16,25,.35)!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}html[dir="ltr"] body a.wa-float{right:auto!important;left:12px!important}@media(min-width:861px){body a.wa-float{display:none!important}body{padding-bottom:0!important}}</style></head>
 <body><style id="a11y-css">.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:#B18A55;color:#2A1B12;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;font-weight:700}.skip-link:focus{inset-inline-start:0}</style><a class="skip-link" href="#main-content">تخطّي إلى المحتوى</a>
 <header><div class="container nav"><a class="brand" href="../../" aria-label="MEDAD home"><img class="lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsNSkiPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTA4LDQwIDEzMCw0MCAxMzAsMTUwIDEwOCwxNTAiLz48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjE1Miw0MCAxNzQsNDAgMTc0LDE1MCAxNTIsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0VERTVEOSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHBvaW50cz0iMzAsMTUwIDMwLDQwIDUyLDQwIDc0LDc4IDk2LDQwIDExOCw0MCAxMTgsMTUwIDk2LDE1MCA5Niw4NiA4MCwxMTIgNjgsMTEyIDUyLDg2IDUyLDE1MCIvPjxyZWN0IGZpbGw9IiNCMThBNTUiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiB4PSIxMDgiIHk9IjkwIiB3aWR0aD0iNjYiIGhlaWdodD0iMjAiLz48L2c+PC9zdmc+Cg==" alt="MEDAD" width="38" height="38"><span><span>مِداد</span><br><small>MEDAD</small></span></a><nav class="nav-links" id="navLinks"><a href="../../">الرئيسية</a><a href="../../#areas">المجالات</a><a href="../../articles/">المقالات</a><a href="../../founder/">المؤسس</a><button class="icon-btn" onclick="toggleTheme()" aria-label="theme" aria-pressed="false">&#9789;</button></nav><a class="wa-btn wa-head" href="https://medadlegal.github.io/#consult">اطلب استشارة</a></div></header>
-<main id="main-content"><section class="mh"><div class="container"><div class="in"><div class="kick">ROAD ACCIDENTS &amp; COMPENSATION</div><h1>التعويضات وحوادث الطرق</h1><div class="ar">حقك في التعويض بيبدأ من إثبات الواقعة، مش من المفاوضة.</div><p class="hsub">حوادث الطرق والإصابات والأضرار المادية. بنرتّب المحضر والتقرير الطبي والمستندات، وبنحدد مسار المطالبة: التأمين، أو المسؤول عن الضرر، أو المحكمة.</p><div class="rule"></div><div class="btns"><a class="btn btn-g" href="https://medadlegal.github.io/#consult">اطلب استشارة</a><a class="btn btn-o" href="../../#areas">كل مجالات العمل</a></div></div></div></section><section class="section container" id="scope"><div class="section-head"><div><span class="eyebrow">SCOPE</span><h2>إيه اللي بنشتغل عليه</h2></div></div>
+<main id="main-content">
+<section class="mh">
+<div class="container"><div class="in">
+<div class="kick">ROAD ACCIDENTS &amp; COMPENSATION</div>
+<h1>التعويضات وحوادث الطرق</h1>
+<div class="ar">حقك في التعويض بيبدأ من إثبات الواقعة، مش من المفاوضة.</div>
+<p class="hsub">حوادث الطرق والإصابات والأضرار المادية. بنرتّب المحضر والتقرير الطبي والمستندات، وبنحدد مسار المطالبة: التأمين، أو المسؤول عن الضرر، أو المحكمة.</p>
+<div class="rule"></div>
+<div class="btns">
+<a class="btn btn-g" href="https://medadlegal.github.io/#consult">اطلب استشارة</a>
+<a class="btn btn-o" href="../../#areas">كل مجالات العمل</a>
+</div>
+</div></div>
+</section>
+<section class="section container" id="scope">
+<div class="section-head"><div><span class="eyebrow">SCOPE</span><h2>إيه اللي بنشتغل عليه</h2></div></div>
 <div class="grid grid-3">
 <div class="card"><h3>إصابات حوادث الطرق</h3><p>إصابات السائق والركاب والمشاة، وتقدير نسبة الخطأ ومدى الإصابة.</p></div>
 <div class="card"><h3>الأضرار المادية</h3><p>تلف المركبة والممتلكات، ومصاريف العلاج، وفوات الأجر.</p></div>
 <div class="card"><h3>الأضرار الأدبية</h3><p>الضرر المعنوي الناتج عن الإصابة وأثره على حياة المصاب.</p></div>
 <div class="card"><h3>المطالبة التأمينية</h3><p>المطالبة من خلال التأمين الإجباري على المركبات وحدود تغطيته.</p></div>
 <div class="card"><h3>دعوى التعويض</h3><p>رفع الدعوى وتقدير الأضرار والخبرة والمتابعة لحد الحكم.</p></div>
-<div class="card"><h3>التسوية والصلح</h3><p>تقييم عرض التسوية قبل قبوله، ومقارنته بالمسار القضائي.</p></div></div></section><section class="section container" id="docs"><div class=""><div class="section-head"><div><span class="eyebrow">WHAT TO BRING</span><h2>المستندات اللي تجهزها من الأول</h2></div></div>
+<div class="card"><h3>التسوية والصلح</h3><p>تقييم عرض التسوية قبل قبوله، ومقارنته بالمسار القضائي.</p></div>
+</div>
+</section>
+<section class="section container" id="docs">
+<div class="section-head"><div><span class="eyebrow">WHAT TO BRING</span><h2>المستندات اللي تجهزها من الأول</h2></div></div>
 <ul class="list">
 <li>محضر الشرطة أو تقرير الحادث</li>
 <li>التقرير الطبي والمستندات العلاجية</li>
 <li>رخصة المركبة ووثيقة التأمين</li>
 <li>فواتير الإصلاح أو تقدير التلف</li>
 <li>ما يثبت الدخل لو فيه مطالبة عن فوات أجر</li>
-</ul></div></section><section class="band" id="venue"><div class="section container"><div class="section-head"><div><span class="eyebrow">WHERE IT GOES</span><h2>الجهة المختصة</h2></div></div><p>المطالبة بتبدأ غالبًا بمخاطبة شركة التأمين، وبعدها المحكمة المدنية المختصة. ولو فيه جنحة مرورية، الإجراء الجنائي بيمشي في مساره المستقل عن المطالبة بالتعويض.</p></div></section><section class="section container" id="factors"><div class=""><div class="section-head"><div><span class="eyebrow">WHAT AFFECTS IT</span><h2>إيه اللي بيأثر على المدة والتكلفة</h2></div></div><p style="margin-bottom:14px">مفيش مدة أو رقم ثابت ينفع لكل ملف؛ العوامل دي هي اللي بتحدد الفرق:</p>
+</ul>
+</section>
+<section class="band" id="venue">
+<div class="section container">
+<div class="section-head"><div><span class="eyebrow">WHERE IT GOES</span><h2>الجهة المختصة</h2></div></div>
+<p>المطالبة بتبدأ غالبًا بمخاطبة شركة التأمين، وبعدها المحكمة المدنية المختصة. ولو فيه جنحة مرورية، الإجراء الجنائي بيمشي في مساره المستقل عن المطالبة بالتعويض.</p>
+</div>
+</section>
+<section class="section container" id="factors">
+<div class="section-head"><div><span class="eyebrow">WHAT AFFECTS IT</span><h2>إيه اللي بيأثر على المدة والتكلفة</h2></div></div>
+<p style="margin-bottom:14px">مفيش مدة أو رقم ثابت ينفع لكل ملف؛ العوامل دي هي اللي بتحدد الفرق:</p>
 <ul class="list">
 <li>نسبة الخطأ في الحادث</li>
 <li>نوع الإصابة ومدة العلاج</li>
 <li>وجود المحضر والتقرير الطبي من الأول</li>
 <li>وجود تأمين وحدود تغطيته</li>
 <li>قبول التسوية أو الاستمرار في الدعوى</li>
-</ul></div></section><section class="band" id="how"><div class="section container"><div class="section-head"><div><span class="eyebrow">HOW WE WORK</span><h2>إزاي بنشتغل على الملف</h2></div></div>
+</ul>
+</section>
+<section class="band" id="how">
+<div class="section container">
+<div class="section-head"><div><span class="eyebrow">HOW WE WORK</span><h2>إزاي بنشتغل على الملف</h2></div></div>
 <div class="grid grid-2">
 <div class="card"><h3>مراجعة الواقعة</h3><p>المحضر والتقرير الطبي والمستندات، وبنطلع منها على مسار المطالبة.</p></div>
 <div class="card"><h3>تقدير الأضرار</h3><p>بنحدد اللي بيتحسب: العلاج، والتلف، وفوات الأجر، والضرر الأدبي.</p></div>
 <div class="card"><h3>المطالبة والتسوية</h3><p>مخاطبة التأمين أو المسؤول، وتقييم أي عرض تسوية قبل القرار.</p></div>
-<div class="card"><h3>الدعوى والخبرة</h3><p>رفع الدعوى في الميعاد، ومتابعة الخبرة والجلسات لحد الحكم.</p></div></div></div></section><section class="section container" id="examples"><div class=""><div class="section-head"><div><span class="eyebrow">ILLUSTRATIVE EXAMPLES</span><h2>حالات توضيحية</h2></div></div><p style="margin-bottom:18px">الحالات دي <b>أمثلة توضيحية</b> للشكل اللي بيتعامل بيه المكتب، مش قضايا عملاء حقيقية ولا وعود بنتيجة.</p>
+<div class="card"><h3>الدعوى والخبرة</h3><p>رفع الدعوى في الميعاد، ومتابعة الخبرة والجلسات لحد الحكم.</p></div>
+</div>
+</div>
+</section>
+<section class="section container" id="examples">
+<div class="section-head"><div><span class="eyebrow">ILLUSTRATIVE EXAMPLES</span><h2>حالات توضيحية</h2></div></div>
+<p style="margin-bottom:18px">الحالات دي <b>أمثلة توضيحية</b> للشكل اللي بيتعامل بيه المكتب، مش قضايا عملاء حقيقية ولا وعود بنتيجة.</p>
 <div class="grid grid-3">
 <div class="card"><span class="badge">مثال توضيحي</span><h3>حادث ومركبة تالفة</h3><p>راجعنا المحضر وتقدير التلف، وحددنا المطالبة ومسارها.</p></div>
 <div class="card"><span class="badge">مثال توضيحي</span><h3>إصابة محتاجة علاج طويل</h3><p>رتّبنا التقرير الطبي والمستندات، ووضحنا اللي بيتحسب في التعويض.</p></div>
-<div class="card"><span class="badge">مثال توضيحي</span><h3>عرض تسوية من التأمين</h3><p>قارنّا العرض بالمسار القضائي قبل ما يتاخد قرار.</p></div></div></div></section><section class="section container" id="faq"><div class="section-head"><div><span class="eyebrow">FAQ</span><h2>أسئلة متكررة</h2></div></div>
+<div class="card"><span class="badge">مثال توضيحي</span><h3>عرض تسوية من التأمين</h3><p>قارنّا العرض بالمسار القضائي قبل ما يتاخد قرار.</p></div>
+</div>
+</section>
+<section class="section container" id="faq">
+<div class="section-head"><div><span class="eyebrow">FAQ</span><h2>أسئلة متكررة</h2></div></div>
 <div class="grid grid-3">
 <div class="card"><h3>لازم يكون فيه محضر؟</h3><p>المحضر بيوثّق الواقعة وتوقيتها، وغيابه بيصعّب الإثبات بعد كده. لو لسه ممكن، اعمل المحضر في أقرب وقت.</p></div>
 <div class="card"><h3>التأمين بيعوّض كل حاجة؟</h3><p>التأمين الإجباري على المركبات ليه حدود تغطية، والباقي بيرجع لمسؤولية الطرف المتسبب في الضرر. بنحدد الفرق ده قبل ما تبدأ المطالبة.</p></div>
-<div class="card"><h3>التعويض بياخد وقت قد إيه؟</h3><p>مفيش مدة ثابتة؛ بتتوقف على نوع الإصابة ومدة العلاج، وعلى موقف الخصم وشركة التأمين، وبتطول لو الملف احتاج خبرة قضائية.</p></div></div>
+<div class="card"><h3>التعويض بياخد وقت قد إيه؟</h3><p>مفيش مدة ثابتة؛ بتتوقف على نوع الإصابة ومدة العلاج، وعلى موقف الخصم وشركة التأمين، وبتطول لو الملف احتاج خبرة قضائية.</p></div>
+</div>
 <div class="grid grid-3" style="margin-top:8px">
 <div class="card"><h3>صفحات مرتبطة</h3><p><a href="../civil/">القانون المدني</a> · <a href="../insurance/">قانون التأمين</a> · <a href="../litigation/">التقاضي وقضايا التنفيذ</a></p></div>
-<div class="card"><h3>مقالات مفيدة</h3><p><a href="../../articles/">كل المقالات</a></p></div></div>
-<p class="scope">المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.</p></section><section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">MORE</span><h2>مجالات تانية</h2></div><a class="more" href="../../#areas">كل المجالات ←</a></div><div class="grid grid-2"><a class="card" href="../../legal/civil/"><h3>القانون المدني</h3><p>العقود والالتزامات والتعويض والملكية والإيجار.</p></a><a class="card" href="../../legal/insurance/"><h3>قانون التأمين</h3><p>التغطية والمطالبات ومنازعات شركات التأمين.</p></a><a class="card" href="../../legal/litigation/"><h3>التقاضي وقضايا التنفيذ</h3><p>من أول إعلان الدعوى لحد استيفاء الحق.</p></a><a class="card" href="../../legal/criminal/"><h3>القانون الجنائي</h3><p>الدفاع بيبدأ من أول إجراء، مش من أول جلسة.</p></a></div></div></section><section class="band fband"><div class="section container"><div class="two"><div><span class="eyebrow">FOUNDER</span><h2 style="font-size:1.8rem;margin:8px 0 6px">محمود هشام محمود أبو الفضل</h2><span class="role" style="color:var(--gold);font-weight:600;font-size:1rem">محامٍ مصري ومؤسس مِداد</span><p class="lead" style="margin-top:16px;font-size:1.05rem;line-height:2">محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي، وبيبني مِداد على أساس إن المعرفة القانونية لازم تبقى عملية.</p><p class="lead" style="margin-top:12px;font-size:.98rem">وبيشتغل على ملفات العملاء بالتعاون حاليًا مع الأستاذ أحمد خلاف، المحامي بالنقض.</p><p style="margin-top:18px"><a class="btn btn-ghost" href="../../founder/">الملف المهني</a></p></div><img class="portrait" src="../../founder/mahmoud-hesham.jpg" alt="محمود هشام، مؤسس مِداد" width="420" height="525" loading="lazy" style="max-width:300px"></div></div></section><section class="band"><div class="section container"><div class="cta-box" style="margin-top:26px">
+<div class="card"><h3>مقالات مفيدة</h3><p><a href="../../articles/">كل المقالات</a></p></div>
+</div>
+<p class="scope">المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.</p>
+</section>
+<section class="band">
+<div class="section container">
+<div class="section-head"><div><span class="eyebrow">MORE</span><h2>مجالات تانية</h2></div><a class="more" href="../../#areas">كل المجالات ←</a></div>
+<div class="grid grid-2">
+<a class="card" href="../../legal/civil/"><h3>القانون المدني</h3><p>العقود والالتزامات والتعويض والملكية والإيجار.</p></a>
+<a class="card" href="../../legal/insurance/"><h3>قانون التأمين</h3><p>التغطية والمطالبات ومنازعات شركات التأمين.</p></a>
+<a class="card" href="../../legal/litigation/"><h3>التقاضي وقضايا التنفيذ</h3><p>من أول إعلان الدعوى لحد استيفاء الحق.</p></a>
+<a class="card" href="../../legal/criminal/"><h3>القانون الجنائي</h3><p>الدفاع بيبدأ من أول إجراء، مش من أول جلسة.</p></a>
+</div>
+
+</div>
+</section><section class="band fband"><div class="section container"><div class="two"><div><span class="eyebrow">FOUNDER</span><h2 style="font-size:1.8rem;margin:8px 0 6px">محمود هشام محمود أبو الفضل</h2><span class="role" style="color:var(--gold);font-weight:600;font-size:1rem">محامٍ مصري ومؤسس مِداد</span><p class="lead" style="margin-top:16px;font-size:1.05rem;line-height:2">محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي، وبيبني مِداد على أساس إن المعرفة القانونية لازم تبقى عملية.</p><p class="lead" style="margin-top:12px;font-size:.98rem">وبيشتغل على ملفات العملاء بالتعاون حاليًا مع الأستاذ أحمد خلاف، المحامي بالنقض.</p><p style="margin-top:18px"><a class="btn btn-ghost" href="../../founder/">الملف المهني</a></p></div><img class="portrait" src="../../founder/mahmoud-hesham.jpg" alt="محمود هشام، مؤسس مِداد" width="420" height="525" loading="lazy" style="max-width:300px"></div></div></section><section class="band"><div class="section container"><div class="cta-box" style="margin-top:26px">
 <h3>محتاج رأي قانوني في حالتك؟</h3>
 <p>ابعت تفاصيل موقفك، وهنرجعلك بتقييم واضح وخطوة أولى محددة.</p>
 <div class="btns" style="margin-top:16px"><a class="btn btn-g" href="https://medadlegal.github.io/#consult">اطلب استشارة</a></div>
-</div></div></section></main>
+</div></div></section>
+</main>
 <footer>
   <div class="container">
     <div class="foot">
