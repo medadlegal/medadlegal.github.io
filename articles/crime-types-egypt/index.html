@@ -523,8 +523,10 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done).catch(fb);}else fb();
   };
   var el=function(){return document.querySelector('.wa-float')};
-  function ov(){return [].slice.call(document.querySelectorAll('main .btns')).some(function(b){var r=b.getBoundingClientRect();return r.bottom>innerHeight-76&&r.top<innerHeight})}
-  function ck(){var e=el();if(e)e.classList.toggle('wf-hide',ov())}
+  )}
+  function nearEnd(){var d=document.documentElement;return (innerHeight+scrollY)>=d.scrollHeight-140}
+  function overCta(){return [].slice.call(document.querySelectorAll("main .btns, main .cta-box")).some(function(b){var r=b.getBoundingClientRect();return r.bottom>innerHeight-90&&r.top<innerHeight})}
+  function ck(){var e=el();if(e)e.classList.toggle("wf-hide",!(nearEnd()&&!overCta()))}
   addEventListener('scroll',function(){var e=el();if(!e)return;e.classList.add('wf-hide');clearTimeout(window.__t);window.__t=setTimeout(ck,500)},{passive:true});
   addEventListener('resize',ck);setInterval(ck,600);ck();
 })();
