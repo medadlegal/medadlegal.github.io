@@ -25,7 +25,7 @@
     ".avideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}",
     ".avideo .avmeta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:10px 0 0;font-size:.875rem;color:var(--ink-soft)}",
     ".avideo .avlabel{color:#B18A55;font-weight:600}",
-    "@media(max-width:560px){.avideo .avplay{width:60px;height:60px;font-size:22px}}"
+    "@media(max-width:560px){.avideo .avplay{top:auto;left:14px;bottom:14%;transform:none;width:52px;height:52px;font-size:20px;padding-inline-start:3px}}"
   ].join("");
 
   var styled = false;
