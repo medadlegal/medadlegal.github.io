@@ -1524,9 +1524,26 @@ function cmsImageField(a){
   var opts=cmsImageOptions(cur);
   var h='<div style="margin-top:8px"><span class="eyebrow">CMS</span><h3 style="margin:4px 0 8px">الصورة</h3>';
   h+='<label>مسار الصورة<input class="search-box" name="image_path" value="'+esc(cur)+'" dir="ltr" placeholder="assets/articles/example.jpg" oninput="cmsImageCheck(this.value)"></label>';
-  h+='<select class="search-box" style="margin-top:8px" onchange="var fm=this.form;if(fm&&fm.image_path){fm.image_path.value=this.value;cmsImageCheck(this.value);}"><option value="">— اختر صورة مستخدمة في مقال آخر —</option>'+opts.map(function(p){return '<option value="'+esc(p)+'"'+(p===cur?' selected':'')+'>'+esc(p)+'</option>';}).join("")+'</select>';
+  h+='<select class="search-box" id="cmsImagePick" data-cur="'+esc(cur)+'" style="margin-top:8px" onchange="var fm=this.form;if(fm&&fm.image_path){fm.image_path.value=this.value;cmsImageCheck(this.value);}"><option value="">— اختر صورة من صور الموقع —</option>'+opts.map(function(p){return '<option value="'+esc(p)+'"'+(p===cur?' selected':'')+'>'+esc(p)+'</option>';}).join("")+'</select>';
   h+='<div id="cmsImageStatus" style="font-size:.8rem;opacity:.85;margin-top:6px;min-height:1.2em"></div></div>';
   return h;
+}
+async function cmsImageFill(){
+  var sel=document.getElementById("cmsImagePick");
+  if(!sel)return;
+  var cur=sel.getAttribute("data-cur")||"";
+  var have={};Array.from(sel.options).forEach(function(o){if(o.value)have[o.value]=1;});
+  try{
+    var r=await fetch("https://api.github.com/repos/medadlegal/medadlegal.github.io/contents/assets/articles",{cache:"no-store"});
+    if(!r.ok)return;
+    var list=await r.json();
+    if(!Array.isArray(list))return;
+    list.filter(function(f){return f.type==="file"&&/\.(jpe?g|png|webp|gif|svg)$/i.test(f.name);}).forEach(function(f){
+      var p="assets/articles/"+f.name;
+      if(have[p])return;have[p]=1;
+      var o=document.createElement("option");o.value=p;o.textContent=p;if(p===cur)o.selected=true;sel.appendChild(o);
+    });
+  }catch(e){}
 }
 async function cmsImageCheck(p){
   var box=document.getElementById("cmsImageStatus");
@@ -1585,7 +1602,7 @@ function cmsPreview(){
     var h=__e(a);
     h=h.replace('<button class="btn btn-primary" type="su', cmsExtraHTML(a)+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><button type="button" class="btn btn-ghost" onclick="cmsPreview()">معاينة</button></div><button class="btn btn-primary" type="su');
     if(a&&a.id){h+=cmsVersionsHTML(a.id);}
-    setTimeout(function(){cmsImageCheck((a&&a.image_path)||"");},30);
+    setTimeout(function(){cmsImageCheck((a&&a.image_path)||"");cmsImageFill();},30);
     return h;
   };
   admSave=async function(ev,id){
