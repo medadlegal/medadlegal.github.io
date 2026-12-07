@@ -1497,6 +1497,87 @@ function render(keepFocus){
 function setLang(l){lang=l;localStorage.setItem("medad-lang",l);const u=new URL(location.href);if(l==="en"){u.searchParams.set("lang","en")}else{u.searchParams.delete("lang")}history.replaceState(null,"",u);applyPrefs();render();}
 function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();render();}
 window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
+/* ===== CMS: articles fields, versions, preview ===== */
+function cmsJsonText(v){try{if(v===null||v===undefined)return "";if(typeof v==="string")return v;return JSON.stringify(v);}catch(e){return "";}}
+function cmsExtraHTML(a){
+  a=a||{};
+  var f=[["image_path","مسار الصورة (assets/articles/…)"],["kicker_ar","العنوان الصغير (kicker)"],["read_minutes_ar","دقائق القراءة (نص عربي)"],["seo_title_ar","عنوان SEO"],["share_title_ar","عنوان المشاركة"],["video_id","معرّف فيديو يوتيوب"]];
+  var h='<div style="margin-top:8px"><span class="eyebrow">CMS</span><h3 style="margin:4px 0 8px">بيانات النشر والظهور</h3><div style="display:grid;gap:10px">';
+  f.forEach(function(x){h+='<label>'+x[1]+'<input class="search-box" name="'+x[0]+'" value="'+esc(cmsJsonText(a[x[0]]))+'"></label>';});
+  h+='<label>وصف SEO<textarea class="search-box" name="seo_desc_ar" rows="2">'+esc(cmsJsonText(a.seo_desc_ar))+'</textarea></label>';
+  h+='<label>الفهرس (JSON: ["عنوان"])<textarea class="search-box" name="toc_ar" rows="2" dir="ltr">'+esc(cmsJsonText(a.toc_ar))+'</textarea></label>';
+  h+='<label>الأسئلة الشائعة (JSON: [{"q":"","a":""}])<textarea class="search-box" name="faq_ar" rows="4" dir="ltr">'+esc(cmsJsonText(a.faq_ar))+'</textarea></label>';
+  h+='<label>المصادر (JSON)<textarea class="search-box" name="sources_ar" rows="3" dir="ltr">'+esc(cmsJsonText(a.sources_ar))+'</textarea></label>';
+  h+='<label>مقالات ذات صلة (JSON)<textarea class="search-box" name="related" rows="2" dir="ltr">'+esc(cmsJsonText(a.related))+'</textarea></label>';
+  h+='</div></div>';
+  return h;
+}
+function cmsVersionsHTML(id){
+  return '<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">النسخ السابقة</h3><button type="button" class="btn btn-ghost" onclick="cmsLoadVersions(\''+id+'\')">عرض النسخ</button></div><div id="cmsVersionsList" style="margin-top:10px;font-size:.9rem">اضغط «عرض النسخ».</div></div>';
+}
+async function cmsLoadVersions(id){
+  var box=document.getElementById("cmsVersionsList");
+  if(box)box.textContent="جارٍ التحميل…";
+  try{
+    var rows=await sbFetch("/rest/v1/article_revisions?article_id=eq."+encodeURIComponent(id)+"&order=created_at.desc&limit=20&select=id,created_at,note");
+    if(!rows||!rows.length){if(box)box.textContent="لا توجد نسخ سابقة بعد.";return;}
+    if(box)box.innerHTML=rows.map(function(r){
+      return '<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)"><span style="flex:1">'+esc(new Date(r.created_at).toLocaleString("ar-EG"))+' — '+esc(r.note||"")+'</span><button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:.8rem" onclick="cmsRestore(\''+r.id+'\',\''+id+'\')">استرجاع</button></div>';
+    }).join("");
+  }catch(e){if(box)box.textContent="فشل تحميل النسخ: "+e.message;}
+}
+async function cmsRestore(revId,articleId){
+  if(!confirm("استرجاع هذه النسخة؟ ستُحفظ الحالة الحالية كنسخة قبل الاسترجاع."))return;
+  try{
+    var rev=await sbFetch("/rest/v1/article_revisions?id=eq."+encodeURIComponent(revId)+"&select=snapshot");
+    if(!rev||!rev[0])throw new Error("النسخة غير موجودة");
+    var snap=rev[0].snapshot||{};
+    var cur=await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(articleId)+"&select=*");
+    if(cur&&cur[0]){try{await sbFetch("/rest/v1/article_revisions",{method:"POST",body:JSON.stringify([{article_id:articleId,snapshot:cur[0],note:"نسخة قبل الاسترجاع"}])});}catch(e){}}
+    var keys=["slug","title_ar","title_en","excerpt_ar","excerpt_en","body_ar","body_en","category","mins","published","image_path","kicker_ar","read_minutes_ar","seo_title_ar","seo_desc_ar","share_title_ar","video_id","toc_ar","faq_ar","sources_ar","related","status"];
+    var patch={};keys.forEach(function(k){if(snap[k]!==undefined&&snap[k]!==null)patch[k]=snap[k];});
+    await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(articleId),{method:"PATCH",body:JSON.stringify(patch)});
+    DBA=null;await adminLoad();alert("تم الاسترجاع");
+  }catch(e){alert("فشل الاسترجاع: "+e.message);}
+}
+function cmsPreview(){
+  var f=document.querySelector("#admRoot form");
+  if(!f){alert("افتح مقالًا أولًا");return;}
+  var title=(f.title_ar&&f.title_ar.value||"").trim();
+  var body=(f.body_ar&&f.body_ar.value||"");
+  var w=window.open("","_blank");
+  if(!w){alert("المتصفح منع فتح نافذة المعاينة");return;}
+  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(title||"معاينة")+'</title><style>body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;background:#F2EBDF;color:#171719}h1{font-size:1.6rem;line-height:1.5}img{max-width:100%;height:auto}</style></head><body><div style="font-size:.8rem;opacity:.6;margin-bottom:12px">معاينة — لا تُنشر تلقائيًا</div><h1>'+(title||"")+'</h1>'+body+'</body></html>');
+  w.document.close();
+}
+(function(){
+  var __e=admEditorHTML;
+  admEditorHTML=function(a){
+    var h=__e(a);
+    h=h.replace('<button class="btn btn-primary" type="su', cmsExtraHTML(a)+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><button type="button" class="btn btn-ghost" onclick="cmsPreview()">معاينة</button></div><button class="btn btn-primary" type="su');
+    if(a&&a.id){h+=cmsVersionsHTML(a.id);}
+    return h;
+  };
+  admSave=async function(ev,id){
+    ev.preventDefault();
+    var f=ev.target,btn=f.querySelector('button[type=submit]');
+    function jn(n){var v=(f[n]?f[n].value:"").trim();if(!v)return [];try{return JSON.parse(v);}catch(e){throw new Error("صيغة JSON غير صحيحة في: "+n);}}
+    var body={slug:f.slug.value.trim(),title_ar:f.title_ar.value.trim(),title_en:f.title_en.value.trim(),excerpt_ar:f.excerpt_ar.value.trim(),excerpt_en:f.excerpt_en.value.trim(),body_ar:f.body_ar.value,body_en:f.body_en.value,category:f.category.value,mins:parseInt(f.mins.value,10)||5,published:f.published.checked};
+    ["image_path","kicker_ar","read_minutes_ar","seo_title_ar","seo_desc_ar","share_title_ar","video_id"].forEach(function(k){if(f[k])body[k]=f[k].value.trim();});
+    try{body.toc_ar=jn("toc_ar");body.faq_ar=jn("faq_ar");body.sources_ar=jn("sources_ar");body.related=jn("related");}catch(e){alert(e.message);return;}
+    btn.disabled=true;
+    try{
+      if(id){
+        try{var cur=await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id)+"&select=*");if(cur&&cur[0]){await sbFetch("/rest/v1/article_revisions",{method:"POST",body:JSON.stringify([{article_id:id,snapshot:cur[0],note:"نسخة قبل الحفظ"}])});}}catch(e){}
+        await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(body)});
+      }else{
+        await sbFetch("/rest/v1/articles",{method:"POST",body:JSON.stringify(body)});
+      }
+      ADM_STATE.edit=null;DBA=null;await adminLoad();
+    }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
+  };
+})();
+
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 
