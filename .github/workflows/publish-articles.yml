@@ -1,0 +1,53 @@
+name: publish-articles
+
+# Regenerates the article pages in /articles from the Supabase articles table.
+# The database is the source of truth for article content; this job only copies
+# it into the static pages. It never creates a page that does not exist, never
+# writes a row with an empty body, and commits only when a page really changed.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate article pages from Supabase
+        # The key is the public anon key that the site already ships in app.html.
+        # It can only read rows with published = true; it cannot write anything.
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/build_articles.py
+
+      - name: Commit changed pages
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- articles; then
+            echo "No article page changed. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add articles
+          git commit -m "articles: regenerate from the database"
+          git push
+          echo "Committed:"
+          git --no-pager show --stat --oneline HEAD
