@@ -3,14 +3,14 @@
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#241019}
 html[data-theme="dark"]{--typo-body:#DCCFBE;--typo-head:#FBF6EC}
-html body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
-html main,html ul{text-align:start}
-html h1,html h2,html h3,html h4,html h5,html h6{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
-html h1{font-size:clamp(1.9rem,4.6vw,2.45rem);line-height:1.35}
-html h2{font-size:1.5rem;line-height:1.45}
-html p,html li{font-size:1.0625rem;line-height:1.95;text-align:start}
-html strong,html b{font-weight:600}
-html .abody p,html .article-body p,html .post p{font-size:1.0625rem;line-height:1.95;color:var(--typo-body)}
-html .abody h2,html .article-body h2{font-size:1.5rem;line-height:1.45;color:var(--typo-head)}
-html .abody h3,html .article-body h3{font-size:1.25rem;line-height:1.45;color:var(--typo-head)}
-html .abody li,html .article-body li{font-size:1.0625rem;line-height:1.95;color:var(--typo-body)}
+html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
+html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
+html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
+html:not([data-typo="legacy"]) h1{font-size:clamp(1.9rem,4.6vw,2.45rem);line-height:1.35}
+html:not([data-typo="legacy"]) h2{font-size:1.5rem;line-height:1.45}
+html:not([data-typo="legacy"]) p,html:not([data-typo="legacy"]) li{font-size:1.0625rem;line-height:1.95;text-align:start}
+html:not([data-typo="legacy"]) strong,html:not([data-typo="legacy"]) b{font-weight:600}
+html:not([data-typo="legacy"]) .abody p,html:not([data-typo="legacy"]) .article-body p,html:not([data-typo="legacy"]) .post p{font-size:1.0625rem;line-height:1.95;color:var(--typo-body)}
+html:not([data-typo="legacy"]) .abody h2,html:not([data-typo="legacy"]) .article-body h2{font-size:1.5rem;line-height:1.45;color:var(--typo-head)}
+html:not([data-typo="legacy"]) .abody h3,html:not([data-typo="legacy"]) .article-body h3{font-size:1.25rem;line-height:1.45;color:var(--typo-head)}
+html:not([data-typo="legacy"]) .abody li,html:not([data-typo="legacy"]) .article-body li{font-size:1.0625rem;line-height:1.95;color:var(--typo-body)}
