@@ -50,3 +50,11 @@ html[data-theme="light"] .md-switch{background:rgba(120,90,40,.16)}
 .md-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none;margin-inline-start:auto;padding:0}
 html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
 @media(max-width:860px){.md-burger{display:inline-flex}}
+
+/* short screens (e.g. 360x640): trim so the whole menu fits without scrolling */
+@media(max-height:700px){
+  .md-head{padding:8px 12px}
+  .md-row{min-height:48px}
+  .md-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));gap:7px}
+  .md-hours{font-size:.7rem}
+}
