@@ -185,7 +185,7 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 .foot-brand img{width:34px;height:34px;border-radius:9px}
 .foot-brand small{display:block;font-size:.72rem;font-weight:500;color:var(--ink-soft);letter-spacing:.04em}
 .foot-contact{margin:10px 0 0}
-.foot-contact a{font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;min-height:var(--tap)}
+.foot-contact a{font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;line-height:1.5;padding:9px 0;white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none}
 .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
 .foot-links a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:var(--tap);min-width:var(--tap);color:var(--ink-soft)}
 .foot-links a:hover{color:var(--gold-text)}
