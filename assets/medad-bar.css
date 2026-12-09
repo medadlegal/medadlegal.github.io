@@ -1,7 +1,17 @@
-/* شريط تواصل ثابت أسفل الشاشة: واتساب (flex:2) + اتصال (flex:1)، ارتفاع 48px */
-.md-bar{position:fixed;inset-inline:0;bottom:0;z-index:90;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#241019;border-top:1px solid rgba(177,138,85,.35)}
-.md-bar a{display:flex;align-items:center;justify-content:center;height:48px;min-width:44px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;font-family:inherit}
-.md-bar .md-bar-wa{flex:2;background:#B18A55;color:#2A1B12}
-.md-bar .md-bar-call{flex:1;background:transparent;color:#E3C08C;border:1px solid rgba(177,138,85,.6)}
+/* شريط تواصل ثابت أسفل الشاشة: واتساب بعرض الشريط + أيقونة اتصال 44x44 على اليسار.
+   مخفي في أول شاشة، ويظهر بالنزول (transform/opacity فقط، بدون layout shift). */
+.md-bar{position:fixed;inset-inline:0;bottom:0;z-index:90;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#241019;border-top:1px solid rgba(177,138,85,.35);transform:translateY(100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s ease,opacity .28s ease,visibility 0s linear .28s}
+.md-bar.is-on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .28s ease,opacity .28s ease,visibility 0s}
+.md-bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.6;transition:background-color .15s ease,transform .1s ease}
+.md-bar .md-bar-wa{flex:1;height:48px;border-radius:12px;background:#B18A55;color:#2A1B12}
+.md-bar .md-bar-wa:hover{background:#C29A62}
+.md-bar .md-bar-wa:active{background:#9C7746;transform:scale(.98)}
+.md-bar .md-bar-div{width:1px;height:28px;background:rgba(177,138,85,.45);flex:none}
+.md-bar .md-bar-call{flex:none;width:44px;height:44px;border-radius:12px;color:#E3C08C;background:transparent}
+.md-bar .md-bar-call svg{width:22px;height:22px;fill:currentColor}
+.md-bar .md-bar-call:hover{background:rgba(177,138,85,.16)}
+.md-bar .md-bar-call:active{background:rgba(177,138,85,.28);transform:scale(.96)}
+.md-bar a:focus-visible{outline:2px solid #E3C08C;outline-offset:2px}
 body.has-md-bar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.md-bar,.md-bar.is-on,.md-bar a{transition:none!important}}
 @media print{.md-bar{display:none}}
