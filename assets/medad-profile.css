@@ -193,7 +193,6 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
 .foot-links a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:var(--tap);min-width:var(--tap);color:var(--ink-soft)}
 .foot-links a:hover{color:var(--gold-text)}
-.foot-links .admin{opacity:.55}
 .disclaimer{font-size:.8rem;line-height:1.75;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 
 /* ---------- مكوّنات الصفحات الداخلية (فيديوهات/مكتبة/تعاون/عن/تواصل) ---------- */

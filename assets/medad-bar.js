@@ -23,25 +23,4 @@
   bar.appendChild(div);
   bar.appendChild(call);
   document.body.appendChild(bar);
-  document.body.classList.add('has-md-bar');
-
-  // يظهر بعد نزول ~65% من الشاشة الأولى، أو بعد أول قسم في المقالات الطويلة. يختفي لو رجع لفوق.
-  var isArticle = /^\/articles\/[^/]+\/?/.test(location.pathname);
-  var ticking = false;
-  function threshold() {
-    if (isArticle) {
-      var h = document.querySelector('article h2, main h2, h2');
-      if (h) return h.getBoundingClientRect().top + window.pageYOffset;
-    }
-    return window.innerHeight * 0.65;
-  }
-  function update() {
-    ticking = false;
-    var on = window.pageYOffset > threshold();
-    bar.classList.toggle('is-on', on);
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
 })();

@@ -1,7 +1,5 @@
-/* شريط تواصل ثابت أسفل الشاشة: واتساب بعرض الشريط + أيقونة اتصال 44x44 على اليسار.
-   مخفي في أول شاشة، ويظهر بالنزول (transform/opacity فقط، بدون layout shift). */
-.md-bar{position:fixed;inset-inline:0;bottom:0;z-index:90;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#241019;border-top:1px solid rgba(177,138,85,.35);transform:translateY(100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s ease,opacity .28s ease,visibility 0s linear .28s}
-.md-bar.is-on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .28s ease,opacity .28s ease,visibility 0s}
+/* شريط تواصل في آخر الصفحة (بعد الفوتر، مش ثابت): واتساب بعرض الشريط + أيقونة اتصال 44x44 على اليسار. */
+.md-bar{position:static;display:flex;align-items:center;gap:8px;padding:12px max(12px,calc((100% - 560px)/2)) calc(12px + env(safe-area-inset-bottom,0px));background:#241019;border-top:1px solid rgba(177,138,85,.35)}
 .md-bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.6;transition:background-color .15s ease,transform .1s ease}
 .md-bar .md-bar-wa{flex:1;height:48px;border-radius:12px;background:#B18A55;color:#2A1B12}
 .md-bar .md-bar-wa:hover{background:#C29A62}
@@ -12,9 +10,12 @@
 .md-bar .md-bar-call:hover{background:rgba(177,138,85,.16)}
 .md-bar .md-bar-call:active{background:rgba(177,138,85,.28);transform:scale(.96)}
 .md-bar a:focus-visible{outline:2px solid #E3C08C;outline-offset:2px}
-body.has-md-bar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-@media(prefers-reduced-motion:reduce){.md-bar,.md-bar.is-on,.md-bar a{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.md-bar a{transition:none!important}}
 @media print{.md-bar{display:none}}
+
+/* wide screens: brand and links share one row instead of an empty line above */
+@media(min-width:820px){footer .foot{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:24px 40px}}
+
 
 /* أهداف لمس 44px (بدون تكبير الخط) */
 a.more,.watch,.s,.cp,summary,.foot-links a,footer a,header nav a,.topbar a,.brand,a[href^="tel:"],a[href^="mailto:"],.contact a,.md-btn{min-height:44px}
