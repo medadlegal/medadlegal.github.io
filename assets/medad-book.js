@@ -1,0 +1,103 @@
+(function () {
+  var SB = { url: 'https://xwkyiuuxccdrnipveoto.supabase.co', key: 'sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR' };
+  var WA = '201035718878';
+  var f = document.getElementById('bk');
+  if (!f) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var dayEl = $('bk-d'), slotEl = $('bk-t'), err = $('bk-err'), go = $('bk-go');
+  var busy = false;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var today = new Date(), max = new Date(); max.setDate(max.getDate() + 60);
+  dayEl.min = iso(today); dayEl.max = iso(max);
+
+  // ساعات العمل المنشورة في صفحة التواصل: السبت-الخميس 10-18، الجمعة 17-22 (TODO: يؤكدها المكتب)
+  function slotsFor(dateStr) {
+    var d = new Date(dateStr + 'T12:00:00');
+    if (isNaN(d)) return [];
+    var from = d.getDay() === 5 ? 17 : 10, to = d.getDay() === 5 ? 22 : 18, out = [];
+    for (var h = from; h < to; h++) out.push(pad(h) + ':00');
+    return out;
+  }
+  function label(t) {
+    var h = parseInt(t, 10), s = h >= 12 ? 'م' : 'ص', h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':00 ' + s;
+  }
+  dayEl.addEventListener('change', function () {
+    var s = slotsFor(dayEl.value);
+    slotEl.innerHTML = '';
+    var o = document.createElement('option'); o.value = ''; o.textContent = s.length ? 'اختر الساعة' : 'اختر اليوم أولًا'; slotEl.appendChild(o);
+    s.forEach(function (t) { var x = document.createElement('option'); x.value = t; x.textContent = label(t); slotEl.appendChild(x); });
+    slotEl.disabled = !s.length;
+  });
+
+  function latin(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; })
+                    .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; });
+  }
+  function show(msg) { err.textContent = msg; err.style.display = msg ? 'block' : 'none'; }
+  var MSG = {
+    phone: 'رقم الموبايل غير صحيح. اكتب رقمًا مصريًا مثل 01012345678.',
+    name: 'اكتب الاسم (حرفان على الأقل).',
+    service: 'اختر نوع الخدمة.',
+    day: 'اختر يومًا من اليوم وحتى 60 يومًا قادمة.',
+    slot: 'اختر الساعة.',
+    notes: 'الملاحظات طويلة (الحد الأقصى 500 حرف).',
+    duplicate: 'استلمنا طلبًا بنفس الرقم منذ دقائق. انتظر 10 دقائق أو تواصل معنا على واتساب.'
+  };
+  function waLink(v) {
+    var t = 'السلام عليكم، أرغب في حجز استشارة عبر مِداد للمحاماة:\n' +
+      'الاسم: ' + v.n + '\nالموبايل: ' + v.p + '\nالخدمة: ' + v.s + '\nاليوم: ' + v.d + '\nالساعة: ' + label(v.t) +
+      (v.m ? '\nملاحظات: ' + v.m : '');
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = {
+      n: f.n.value.trim(), p: latin(f.p.value).replace(/[^0-9+]/g, ''), s: f.s.value,
+      d: f.d.value, t: f.t.value, m: f.m.value.trim(), w: f.website.value
+    };
+    var digits = v.p.replace(/^\+?(0020|20)/, '0').replace(/\D/g, '');
+    if (v.n.length < 2) return show(MSG.name);
+    if (!/^01[0125][0-9]{8}$/.test(digits)) return show(MSG.phone);
+    if (!v.s) return show(MSG.service);
+    if (!v.d) return show(MSG.day);
+    if (!v.t) return show(MSG.slot);
+    if (v.m.length > 500) return show(MSG.notes);
+    v.p = digits;
+    show('');
+    busy = true; go.disabled = true; go.textContent = 'جارٍ الإرسال...';
+    var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 15000);
+    fetch(SB.url + '/rest/v1/rpc/submit_booking', {
+      method: 'POST', signal: ctl.signal,
+      headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_name: v.n, p_phone: v.p, p_service: v.s, p_day: v.d, p_slot: v.t, p_notes: v.m || null, p_hp: v.w })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.ok) {
+          f.style.display = 'none';
+          $('bk-sum').textContent = v.s + ' يوم ' + v.d + ' الساعة ' + label(v.t) + '. سنتواصل معك على ' + v.p + ' لتأكيد الموعد.';
+          $('bk-wa').href = waLink(v);
+          var ok = $('bk-ok'); ok.style.display = 'block'; ok.focus();
+        } else if (res.j && res.j.error && MSG[res.j.error]) {
+          show(MSG[res.j.error]);
+        } else {
+          throw new Error('x');
+        }
+      })
+      .catch(function () {
+        show('تعذّر إرسال الطلب الآن. يمكنك إرسال التفاصيل مباشرة على واتساب.');
+        var a = $('bk-fallback');
+        if (!a) {
+          a = document.createElement('a'); a.id = 'bk-fallback'; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'أرسل التفاصيل على واتساب'; a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:var(--gold-text)';
+          err.parentNode.insertBefore(a, go);
+        }
+        a.href = waLink(v);
+      })
+      .then(function () { clearTimeout(to); busy = false; go.disabled = false; go.textContent = 'أرسل طلب الحجز'; });
+  });
+})();
