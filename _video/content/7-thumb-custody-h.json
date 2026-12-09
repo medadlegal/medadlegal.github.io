@@ -1,0 +1,36 @@
+{
+ "theme": "spec",
+ "meta": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "name": "thumb-custody-h"
+ },
+ "brand": {
+  "logo": "../assets/medad-logo.svg",
+  "wordmark": {
+   "ar": "مِداد",
+   "en": "MEDAD"
+  }
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "duration": 3.0,
+   "card": {
+    "tone": "dark",
+    "hero": true,
+    "icon": "scale",
+    "title": "[[مشروع]] قانون الأسرة.. مين أحق بالحضانة؟",
+    "y": 120
+   }
+  }
+ ],
+ "end": {
+  "duration": 3.0,
+  "tagline": "حقك بسنده",
+  "button": "استشر الآن",
+  "name": "x",
+  "lines": []
+ }
+}

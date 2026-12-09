@@ -1,0 +1,267 @@
+{
+ "theme": "spec",
+ "meta": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "name": "custody-bill-vertical"
+ },
+ "brand": {
+  "logo": "../assets/medad-logo.svg",
+  "wordmark": {
+   "ar": "مِداد",
+   "en": "MEDAD"
+  }
+ },
+ "audio": {
+  "music": "assets/music-bed-long.m4a",
+  "narration": [
+   {
+    "at": 0,
+    "file": "voice-cb/v01.wav",
+    "tail": 0.3
+   },
+   {
+    "at": 1,
+    "file": "voice-cb/v02.wav"
+   },
+   {
+    "at": 2,
+    "file": "voice-cb/v03.wav"
+   },
+   {
+    "at": 3,
+    "file": "voice-cb/v04.wav"
+   },
+   {
+    "at": 4,
+    "file": "voice-cb/v05.wav"
+   },
+   {
+    "at": 5,
+    "file": "voice-cb/v06.wav"
+   },
+   {
+    "at": 6,
+    "file": "voice-cb/v07.wav"
+   },
+   {
+    "at": 7,
+    "file": "voice-cb/v08.wav"
+   },
+   {
+    "at": 8,
+    "file": "voice-cb/v09.wav"
+   },
+   {
+    "at": 9,
+    "file": "voice-cb/v10.wav"
+   },
+   {
+    "at": 10,
+    "file": "voice-cb/v11.wav"
+   },
+   {
+    "at": 11,
+    "file": "voice-cb/v12.wav"
+   },
+   {
+    "at": 12,
+    "file": "voice-cb/v13.wav"
+   },
+   {
+    "at": 13,
+    "file": "voice-cb/v14.wav"
+   },
+   {
+    "at": "end",
+    "file": "voice-cb/v15.wav",
+    "tail": 0.5
+   }
+  ],
+  "tail": 0.6,
+  "underVoiceDb": 8,
+  "targetLufs": -14,
+  "truePeak": -1,
+  "duckDb": 20,
+  "levelLines": true
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "duration": 3.98,
+   "audience": "مشروع قانون الأسرة",
+   "sentence": "ده [[مشروع قانون]]. الأب التاني في الحضانة؟",
+   "card": {
+    "tone": "fact",
+    "hero": true,
+    "title": "[[مشروع]] قانون الأسرة.. الأب بقى في الترتيب التاني للحضانة؟"
+   }
+  },
+  {
+   "type": "card",
+   "duration": 5.42,
+   "sentence": "الناس فاكرة إن الأم بتاخد [[الحضانة]] وخلاص، والأب مالوش دور.",
+   "card": {
+    "tone": "grey",
+    "title": "الناس بتقول: الأم بتاخد الحضانة وخلاص، والأب مالوش دور.",
+    "strike": true,
+    "stamp": "شائعة"
+   }
+  },
+  {
+   "type": "card",
+   "duration": 4.44,
+   "sentence": "[[المادة مية وخمستاشر]] من مشروع قانون الأسرة",
+   "card": {
+    "tone": "fact",
+    "icon": "document",
+    "keepUntil": 3,
+    "title": "مشروع قانون الأسرة، المادة ١١٥",
+    "lines": [
+     "«وتثبت الحضانة [[[للأم]]] [[[ثم للأب]]] [[[ثم للمحارم من النساء]]] … وللمحكمة ووفقاً لمصلحة المحضون عدم الالتزام بهذا الترتيب»"
+    ],
+    "hlTimes": [
+     4.640000000000001,
+     5.540000000000001,
+     6.74
+    ]
+   }
+  },
+  {
+   "type": "card",
+   "duration": 5.54,
+   "sentence": "[[الأم]] الأول، وبعدها [[الأب]]، وبعدها المحارم من النساء"
+  },
+  {
+   "type": "card",
+   "duration": 7.0,
+   "sentence": "يعني [[الأب]] بقى قبل الجدة والخالة، والمحكمة تقدر تغيّر الترتيب لمصلحة الطفل.",
+   "card": {
+    "tone": "grey",
+    "title": "الناس بتقول: الأم بتاخد الحضانة وخلاص، والأب مالوش دور.",
+    "strike": true,
+    "strikeAt": 0,
+    "stamp": "شائعة",
+    "stampAt": 0,
+    "flip": {
+     "at": 0.8,
+     "back": {
+      "tone": "fact",
+      "icon": "scale",
+      "iconAt": 1.2,
+      "rowAt": 1.4,
+      "checks": [
+       "الحقيقة: الحضانة للأم، ثم الأب، ثم المحارم من النساء. وللمحكمة تغيّر الترتيب لمصلحة الطفل."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "type": "card",
+   "duration": 4.16,
+   "sentence": "الحضانة بتنتهي لما الطفل يتم [[خمستاشر سنة]]",
+   "card": {
+    "tone": "fact",
+    "icon": "clock",
+    "title": "الحضانة بتنتهي ببلوغ [[١٥ سنة]] — المادة ١١٨"
+   }
+  },
+  {
+   "type": "card",
+   "duration": 3.93,
+   "sentence": "وبعدها هو اللي [[يختار]] يعيش مع مين من والديه",
+   "card": {
+    "tone": "fact",
+    "icon": "child",
+    "title": "بعد ١٥ سنة الطفل [[يختار]] يقيم مع مين من والديه — المادة ١١٩"
+   }
+  },
+  {
+   "type": "card",
+   "duration": 4.02,
+   "sentence": "وزواج الأم في الأصل بيسقط [[الحضانة]]",
+   "card": {
+    "tone": "fact",
+    "icon": "scale",
+    "keepUntil": 8,
+    "title": "زواج الأم: الأصل سقوط الحضانة، إلا لو الطفل أقل من ٧ سنين أو عنده إعاقة — المادة ١٢٢"
+   }
+  },
+  {
+   "type": "card",
+   "duration": 6.41,
+   "sentence": "إلا لو الطفل لسه ما عداش [[سبع سنين]]، أو عنده علة تمنع حد تاني يرعاه"
+  },
+  {
+   "type": "card",
+   "duration": 5.4,
+   "sentence": "بس خلي بالك: ده لسه [[مشروع قانون]] في مجلس النواب، والنص ممكن يتغير",
+   "card": {
+    "tone": "alert",
+    "slide": true,
+    "icon": "warn",
+    "title": "ده لسه [[مشروع]] قانون، والنص ممكن يتغير."
+   }
+  },
+  {
+   "type": "card",
+   "duration": 5.9,
+   "sentence": "لو عندك نزاع حضانة دلوقتي، [[القانون الساري]] هو اللي بيتطبق، مش المشروع",
+   "card": {
+    "tone": "fact step",
+    "badge": "١",
+    "title": "لو عندك نزاع حضانة دلوقتي، القانون الساري هو اللي بيتطبق",
+    "y": -330,
+    "keepUntil": 12
+   }
+  },
+  {
+   "type": "card",
+   "duration": 3.62,
+   "sentence": "تابع [[النص النهائي]] بعد صدور القانون",
+   "card": {
+    "tone": "fact step",
+    "badge": "٢",
+    "title": "تابع النص النهائي بعد صدور القانون",
+    "y": 0,
+    "keepUntil": 12
+   }
+  },
+  {
+   "type": "card",
+   "duration": 3.99,
+   "sentence": "واستشر [[محامي أحوال شخصية]] قبل أي قرار",
+   "card": {
+    "tone": "fact step",
+    "badge": "٣",
+    "title": "استشر محامي أحوال شخصية قبل أي قرار",
+    "y": 330,
+    "keepUntil": 12
+   }
+  },
+  {
+   "type": "card",
+   "duration": 3.39,
+   "card": {
+    "tone": "dark",
+    "icon": "pen",
+    "hero": true,
+    "title": "احفظ الفيديو، واكتب سؤالك في التعليقات"
+   }
+  }
+ ],
+ "end": {
+  "duration": 3.97,
+  "staticHold": 1.0,
+  "tagline": "حقك بسنده",
+  "button": "استشر الآن",
+  "name": "الأستاذ محمود هشام، المحامي",
+  "lines": [
+   "واتساب: 01035718878",
+   "medadlegal.github.io"
+  ],
+  "disclaimer": "المحتوى للتوعية القانونية ولا يغني عن استشارة محامٍ"
+ }
+}
