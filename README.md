@@ -1,15 +1,26 @@
-# مِداد | MEDAD
+# مِداد للمحاماة | MEDAD
 
-**المعرفة تترك أثرًا.** — Knowledge leaves a mark.
+موقع عربي RTL ثابت (HTML/CSS/JS) على GitHub Pages: https://medadlegal.github.io/
+لوحة التحكم `app.html` على Supabase (قاعدة بيانات + Auth + Storage + Edge Function `record-visit`).
 
-An independent Arabic-first knowledge platform covering law, business, technology, entrepreneurship and professional development.
+## هيكل الملفات
+- `index.html` الرئيسية، `founder/` المؤسس، `legal/<مجال>/` صفحات مجالات العمل، `articles/<slug>/` المقالات
+- `videos/ library/ partnership/ about/ contact/` صفحات مستقلة، `privacy.html`، `404.html`
+- `assets/` ستايل وسكربتات مشتركة (`medad-bar.*` شريط التواصل الثابت، `medad-drawer.*` القائمة)
+- `_cms/` توليد صفحات المقالات من Supabase (`build_articles.py` + قالب `article.html` + `seo_post.py`)
+- `_cms/thumb/template.html` قالب الصورة المصغرة 1280x720
+- `scripts/check-site.py` فحص الروابط المكسورة والصور من غير alt
+- `sql/` ملفات Supabase (تتنفذ يدويًا، شوف `sql/README.md`)
+- `.github/workflows/publish-articles.yml` بيحدّث صفحات المقالات كل 15 دقيقة (وبيبقي مشروع Supabase صاحي)
 
-Live: https://medadlegal.github.io/
+## إزاي أضيف مقال
+أضفه من لوحة التحكم (منشور). الـ workflow يولّد الصفحة. صفحة جديدة محتاجة مجلد `articles/<slug>/index.html` موجود الأول (الـ workflow ما بيعملش مجلدات جديدة)، وبعدها تتحدّث لوحدها.
 
-## Stack
-Single-file static app (`index.html`): bilingual AR/EN with full RTL/LTR, light/dark themes, client-side journal search. No build step, no backend — free hosting on GitHub Pages.
+## إزاي أنشر
+GitHub Pages بينشر من `main`. اشتغل على branch، افتح PR، وادمج بعد المراجعة. تأكد بعدها إن الصفحة الرئيسية و`/founder/` بتفتح.
 
-## Roadmap
-Journal (live) → Library → Academy → Market → payments & accounts. See the project brief for the full phased plan.
+## إزاي أرجّع نسخة
+من GitHub: افتح الـ commit السابق واعمل `Revert`. لبيانات Supabase: استورد ملف JSON الاحتياطي من لوحة التحكم (بعد ما نضيف التصدير في المرحلة 3).
 
-Founder: Mahmoud Hesham Mahmoud Abou El-Fadl
+## فحص قبل الدمج
+`python3 scripts/check-site.py` يطبع الروابط المكسورة والصور من غير alt.

@@ -25,6 +25,9 @@ SITE_NAME = "مِداد للمحاماة"
 AUTHOR = "محمود هشام محمود أبو الفضل"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo_post import digits, add_breadcrumb
+
 TPL_PATH = os.path.join(ROOT, "_cms", "article.html")
 FROZEN_PATH = os.path.join(ROOT, "_cms", "frozen.txt")
 
@@ -223,7 +226,7 @@ def main():
         if slug in frozen:
             skipped.append((slug, "frozen: %s" % frozen[slug]))
             continue
-        out = render(record(row), tpl)
+        out = add_breadcrumb(digits(render(record(row), tpl)), "articles/%s" % slug)
         old = open(path, encoding="utf-8").read()
         if out == old:
             same.append(slug)
