@@ -17,7 +17,6 @@
   --wa:#1F9D55;
   --radius:16px;
   --tap:44px;
-  --sticky-h:72px;   /* ارتفاع الشريط السفلي، بيستخدم في padding الصفحة */
   --maxw:900px;
   --shadow:0 10px 28px rgba(36,16,25,.10);
   --font:var(--font-ar,"Cairo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif);
@@ -40,8 +39,6 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
   font-size:1rem;line-height:1.7;text-align:start;
-  /* مساحة تحت الصفحة = ارتفاع الشريط + مسافة أمان + مساحة الهاتف */
-  padding-bottom:calc(var(--sticky-h) + 18px + env(safe-area-inset-bottom,0px));
 }
 img{max-width:100%;height:auto}
 a{color:var(--gold-text);text-decoration:none}
@@ -179,25 +176,6 @@ ul.plain b{color:var(--heading)}
 a.card-link{color:var(--ink);text-decoration:none}
 a.card-link:hover{text-decoration:none;border-color:var(--gold)}
 a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;color:var(--gold-text)}
-
-/* ---------- الشريط الثابت ---------- */
-.mh-sticky{
-  position:fixed;inset-inline:0;bottom:0;z-index:70;display:grid;grid-template-columns:2fr 1fr;gap:10px;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  background:color-mix(in srgb,var(--bg) 93%,transparent);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);
-}
-.mh-sticky a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;border-radius:12px;font-weight:700;font-size:.95rem}
-.mh-sticky a:hover{text-decoration:none;filter:brightness(1.05)}
-.mh-sticky .s-wa{background:var(--wa);color:#fff}
-.mh-sticky .s-call{background:var(--gold);color:#2A1B12}
-.mh-sticky svg{width:19px;height:19px;fill:currentColor;flex:none}
-/* على الشاشات الكبيرة الهيدر فيه زر الاستشارة، فالشريط الثابت بيتشال عشان مفيش حاجة تغطي المحتوى */
-@media(min-width:760px){
-  .mh-sticky{display:none}
-  body{padding-bottom:0}
-}
 
 /* ---------- الفوتر ---------- */
 .site-foot{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 6px;font-size:.875rem;color:var(--ink-soft)}
