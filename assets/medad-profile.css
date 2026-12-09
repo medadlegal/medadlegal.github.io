@@ -254,3 +254,6 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 .breadcrumb{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;font-size:.82rem;color:var(--ink-soft);margin:10px 0 0}
 .breadcrumb a{color:var(--ink-soft)}
 .breadcrumb span{opacity:.6}
+
+/* هيدر من غير زرار الاستشارة: القائمة تتزق للطرف التاني */
+.mh-bar.no-cta .mh-burger,.mh-bar.no-cta .mh-nav{margin-inline-start:auto}
