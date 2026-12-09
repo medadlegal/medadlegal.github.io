@@ -5,8 +5,7 @@ import re, json, html
 
 SRC = 'legal/arbitration/index.html'
 BASE = 'https://medadlegal.github.io'
-PRICE = 'الاستشارة تبدأ من 150 جنيهًا، وفي المكتب من 250 جنيهًا. ويُتفق على القيمة النهائية حسب الموضوع قبل أي تحويل.'
-FEE = 'أتعاب هذه الخدمة <b>حسب الحالة</b>. لا نذكر رقمًا ثابتًا لأن العمل يختلف بحسب التفاصيل. بعد أن نعرف التفاصيل نحدد لك الأتعاب ونطاق العمل قبل البدء.'
+FEE = 'الأتعاب <b>حسب نوع الاستشارة</b>، ويُتفق عليها قبل البدء.'
 
 def cards(items): return ''.join('<div class="card"><h3>%s</h3><p>%s</p></div>' % i for i in items)
 def lis(items): return ''.join('<li>%s</li>' % i for i in items)
@@ -71,13 +70,13 @@ def page_main(slug, p, tail):
     h=('<main id="main-content"><section class="mh"><div class="container"><div class="in"><div class="kick">%s</div><h1>%s</h1><div class="ar">%s</div><p class="hsub">%s</p><div class="rule"></div><div class="btns"><a class="btn btn-g" href="/book/">احجز استشارة أونلاين</a><a class="btn btn-o" href="../../#areas">كل مجالات العمل</a></div></div></div></section>'
       '<section class="section container" id="scope"><div class="section-head"><div><span class="eyebrow">SCOPE</span><h2>الحالات التي نغطيها</h2></div></div><div class="grid grid-3">%s</div></section>'
       '<section class="band" id="how"><div class="section container"><div class="section-head"><div><span class="eyebrow">HOW WE WORK</span><h2>خطوات العمل</h2></div></div><div class="grid grid-3">%s</div></div></section>'
-      '<section class="section container" id="price"><div class="section-head"><div><span class="eyebrow">FEES</span><h2>الأتعاب</h2></div></div><div class="card"><p>%s</p><p style="margin-top:10px">%s</p></div></section>'
+      '<section class="section container" id="price"><div class="section-head"><div><span class="eyebrow">FEES</span><h2>الأتعاب</h2></div></div><div class="card"><p>%s</p></div></section>'
       '<section class="band" id="docs"><div class="section container"><div class="section-head"><div><span class="eyebrow">WHAT TO BRING</span><h2>المستندات التي تجهزها منذ البداية</h2></div></div><ul class="list">%s</ul></div></section>'
       '<section class="section container" id="factors"><div class="section-head"><div><span class="eyebrow">WHAT AFFECTS IT</span><h2>ما الذي يؤثر في المدة والتكلفة</h2></div></div><p style="margin-bottom:14px">لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:</p><ul class="list">%s</ul></section>'
       '<section class="band" id="faq"><div class="section container"><div class="section-head"><div><span class="eyebrow">FAQ</span><h2>أسئلة متكررة</h2></div></div><div class="grid grid-3">%s</div>'
       '<div class="grid grid-3" style="margin-top:8px"><div class="card"><h3>صفحات مرتبطة</h3><p>%s</p></div></div>'
       '<p class="scope">المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.</p></div></section>'
-     ) % (p['kick'],p['title'],p['ar'],p['hsub'],cards(p['scope']),cards(p['steps']),FEE,PRICE,lis(p['docs']),lis(p['factors']),faq,rel)
+     ) % (p['kick'],p['title'],p['ar'],p['hsub'],cards(p['scope']),cards(p['steps']),FEE,lis(p['docs']),lis(p['factors']),faq,rel)
     return h+tail
 
 def build():
