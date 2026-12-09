@@ -37,3 +37,17 @@ html[data-theme="light"] :is(article b,article strong,.card b,.card strong,main 
 .card.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;position:relative}
 .feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#2A1B12}
 .dr-sub{padding-inline-start:28px;font-size:.92rem}
+
+/* العناوين جوه الخلفيات الغامقة (هيرو الصفحة والتوب بار) تاخد لون الخلفية نفسها،
+   مش لون الوضع الصباحي، عشان العنوان يفضل مقروء في الوضعين */
+html:not([data-typo="legacy"]) :is(.mh,.topbar) :is(h1,h2,h3,h4,h5,h6){color:inherit}
+html[data-theme="light"] :is(.mh,.topbar) .cta-box :is(h1,h2,h3,h4,h5,h6){color:var(--typo-head,#241019)}
+
+/* رسالة خطأ الفورم: عربي واضح، مقروء في الوضعين */
+.form-err{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(192,57,43,.45);background:rgba(192,57,43,.10);color:#A3251A;font-size:.95rem;line-height:1.9;font-weight:600}
+html[data-theme="dark"] .form-err{color:#F2B8B0;border-color:rgba(242,184,176,.45);background:rgba(192,57,43,.18)}
+.form-err[data-show="true"]{display:block}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C0392B!important;box-shadow:0 0 0 1px #C0392B inset}
+
+/* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
+body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}

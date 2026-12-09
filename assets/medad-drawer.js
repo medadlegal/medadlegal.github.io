@@ -147,6 +147,7 @@
     trigger.setAttribute("aria-expanded", open ? "true" : "false");
     trigger.setAttribute("aria-label", open ? "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
     document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("md-open", !!open);
     if (open) closeBtn.focus();
     else trigger.focus();
   }

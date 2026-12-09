@@ -145,8 +145,7 @@ def cta(r):
     else:
         s = pre + '\n'
     s += ('<div class="btns"><a class="btn btn-g" href="https://medadlegal.github.io/#consult">اطلب استشارة</a>'
-          '<a class="btn btn-o" href="https://medadlegal.github.io/app.html#/article/' + r["slug"] +
-          '">فتح المقال في الموقع</a></div></div></div>')
+          '</div></div></div>')
     if has_src:
         s += ('\n<div class="asrc"><h2>المصادر</h2><ul class="bullets">\n' + r["sources_html"] +
               "\n</ul>")
