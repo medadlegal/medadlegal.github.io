@@ -99,7 +99,8 @@ BLOCKS = [
 
     ('home.partnership.eyebrow', 'home', 'section[data-section="partnership"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.partnership.title', 'home', 'section[data-section="partnership"] h2', 'text', 'عنوان الشراكة', ''),
-    ('home.partnership.name', 'home', 'section[data-section="partnership"] .tm div', 'text', 'اسم الشريك', ''),
+    ('home.partnership.name', 'home', 'section[data-section="partnership"] .tm h3', 'text', 'اسم الشريك', ''),
+    ('home.partnership.role', 'home', 'section[data-section="partnership"] .tm p', 'text', 'صفة الشريك', ''),
     ('home.partnership.photo', 'home', 'section[data-section="partnership"] .tm img', 'image', 'صورة الشريك', ''),
     ('home.partnership.quote', 'home', 'section[data-section="partnership"] p.tj', 'longtext', 'جملة عن الشراكة', ''),
     ('home.partnership.btn1', 'home', 'section[data-section="partnership"] a.btn-ghost:nth-of-type(1)', 'link', 'زر أول', ''),
@@ -171,7 +172,7 @@ def read(page):
 
 
 def soup_of(page):
-    return BeautifulSoup(read(page), 'lxml')
+    return BeautifulSoup(read(page), 'html.parser')
 
 
 def save(page, soup):
@@ -229,8 +230,37 @@ def patch():
 
 
 # ---------------------------------------------------------------- extract
+BR = '\u00a7BR\u00a7'
+
+
 def text_of(el):
     return el.get_text(' ', strip=True)
+
+
+def block_text(el):
+    """Text of a block, with <br> kept as a line break and <p> children as
+    separate paragraphs."""
+    clone = BeautifulSoup(str(el), 'lxml')
+    root = clone.find()
+    for br in root.find_all('br'):
+        br.replace_with(NavigableString(BR))
+    parts = []
+    inner = root.find_all('p', recursive=False)
+    if inner:
+        for sub in inner:
+            parts.append(_clean(sub.get_text('', strip=False)))
+    else:
+        parts.append(_clean(root.get_text('', strip=False)))
+    return '\n\n'.join(x for x in parts if x)
+
+
+def _clean(raw):
+    lines = []
+    for line in raw.split(BR):
+        line = re.sub(r'\s+', ' ', line).strip()
+        if line:
+            lines.append(line)
+    return '\n'.join(lines)
 
 
 def extract():
@@ -250,12 +280,10 @@ def extract():
         elif kind == 'image':
             row['ar'] = el.get('src', '')
             row['text_ar'] = el.get('alt', '')
-        elif key in ('founder.interests', 'founder.quals', 'founder.method'):
+        elif key == 'founder.interests':
             row['ar'] = items_to_lines(el)
-        elif kind == 'longtext' and el.find(['p', 'div', 'li']):
-            row['ar'] = lines_to_text(el)
         else:
-            row['ar'] = text_of(el)
+            row['ar'] = block_text(el)
         data['blocks'][key] = row
     # sections
     soup = soup_of('home')
@@ -294,7 +322,7 @@ def extract_home_items():
     ]
     for group, sel in specs:
         for i, el in enumerate(soup.select(sel)):
-            icon = el.select_one('.ico path')
+            icon = el.select_one('.ico svg')
             tag = el.select_one('.feat-tag')
             h3 = el.find('h3')
             title = h3.get_text(' ', strip=True)
@@ -305,10 +333,10 @@ def extract_home_items():
                 'seed_key': '%s-%d' % (group, i + 1),
                 'title_ar': title,
                 'desc_ar': el.find('p').get_text(' ', strip=True) if el.find('p') else '',
-                'icon': icon.get('d', '') if icon else '',
+                'icon': str(icon) if icon else '',
                 'link': el.get('href', ''),
                 'tag_ar': tag.get_text(' ', strip=True) if tag else '',
-                'highlight': bool(el.select_one('.feat')),
+                'highlight': 'feat' in (el.get('class') or []),
                 'order': (i + 1) * 10,
                 'visible': True,
             })
@@ -329,9 +357,22 @@ def extract_faqs():
 # ---------------------------------------------------------------- render
 def set_text(el, value):
     for child in list(el.children):
-        if isinstance(child, NavigableString):
-            child.extract()
-    el.append(NavigableString(value))
+        child.extract()
+    render_text(el, value)
+
+
+def render_text(el, value):
+    """Write plain text into an element: blank line -> paragraph break,
+    single newline -> <br>."""
+    for child in list(el.children):
+        child.extract()
+    for i, para in enumerate(value.split('\n\n')):
+        if i:
+            el.append(BeautifulSoup('<br/><br/>', 'html.parser'))
+        for j, line in enumerate(para.split('\n')):
+            if j:
+                el.append(BeautifulSoup('<br/>', 'html.parser'))
+            el.append(NavigableString(line))
 
 
 def set_link(el, href, label):
@@ -349,10 +390,8 @@ def render_block(el, kind, row):
             el['alt'] = row['text_ar']
     elif row['page'] == 'founder' and row['label'] == 'الاهتمامات':
         render_line_items(el, row['ar'])
-    elif kind == 'longtext':
-        render_paragraphs(el, row['ar'])
     else:
-        set_text(el, row['ar'])
+        render_text(el, row['ar'])
 
 
 def render_line_items(el, value):
@@ -411,8 +450,7 @@ def render_home_items(container, group, items):
         if group == 'services':
             icon = ''
             if it.get('icon'):
-                icon = ('<span class="ico"><svg aria-hidden="true" viewbox="0 0 24 24">'
-                        '<path d="%s"></path></svg></span>' % it['icon'])
+                icon = '<span class="ico">%s</span>' % it['icon']
             tag = (' <span class="feat-tag">%s</span>' % it['tag_ar']) if it.get('tag_ar') else ''
             html.append('<a class="card%s" href="%s">%s<h3>%s%s</h3><p>%s</p></a>' % (
                 ' feat' if it.get('highlight') else '', it.get('link', ''), icon,
@@ -439,6 +477,8 @@ def render_faqs(container, faqs):
 
 def render(data, write=True):
     for page in PAGES:
+        before = soup_of(page)
+        before_text = before.get_text('\n', strip=True)
         soup = soup_of(page)
         changed = False
         for key, pg, sel, kind, label, hint in BLOCKS:
@@ -463,7 +503,7 @@ def render(data, write=True):
                     render_home_items(els[0], attr.split(':')[1], data.get('home_items', []))
                 elif kind == 'faqs':
                     render_faqs(els[0], data.get('faqs', []))
-        if write and changed:
+        if write and changed and soup.get_text('\n', strip=True) != before_text:
             save(page, soup)
     return True
 
