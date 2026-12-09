@@ -6,6 +6,19 @@
   var $ = function (id) { return document.getElementById(id); };
   var dayEl = $('bk-d'), slotEl = $('bk-t'), err = $('bk-err'), go = $('bk-go');
   var busy = false;
+  var CONS = 'استشارة قانونية';
+  var TYPES = { phone: { label: 'بالتليفون أو واتساب', price: 200 }, office: { label: 'في المكتب', price: 300 } };
+  var cw = $('bk-cw'), cEl = $('bk-c'), priceEl = $('bk-price');
+  function refreshPrice() {
+    var isCons = f.s.value === CONS;
+    cw.hidden = !isCons;
+    var txt = '';
+    if (isCons && TYPES[cEl.value]) txt = 'سعر الاستشارة ' + TYPES[cEl.value].label + ': ' + TYPES[cEl.value].price + ' جنيهًا';
+    else if (f.s.value && !isCons) txt = 'الأتعاب حسب الحالة';
+    priceEl.textContent = txt; priceEl.hidden = !txt;
+  }
+  f.s.addEventListener('change', refreshPrice);
+  cEl.addEventListener('change', refreshPrice);
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -46,9 +59,9 @@
     notes: 'الملاحظات طويلة (الحد الأقصى 500 حرف).',
     duplicate: 'استلمنا طلبًا بنفس الرقم منذ دقائق. انتظر 10 دقائق أو تواصل معنا على واتساب.'
   };
-  function waLink(v) {
+  function waLink(v, svc) {
     var t = 'السلام عليكم، أرغب في حجز استشارة عبر مِداد للمحاماة:\n' +
-      'الاسم: ' + v.n + '\nالموبايل: ' + v.p + '\nالخدمة: ' + v.s + '\nاليوم: ' + v.d + '\nالساعة: ' + label(v.t) +
+      'الاسم: ' + v.n + '\nالموبايل: ' + v.p + '\nالخدمة: ' + svc + (TYPES[f.c.value] && v.s === CONS ? ' (' + TYPES[f.c.value].price + ' جنيهًا)' : '') + '\nاليوم: ' + v.d + '\nالساعة: ' + label(v.t) +
       (v.m ? '\nملاحظات: ' + v.m : '');
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
@@ -64,6 +77,9 @@
     if (v.n.length < 2) return show(MSG.name);
     if (!/^01[0125][0-9]{8}$/.test(digits)) return show(MSG.phone);
     if (!v.s) return show(MSG.service);
+    var ct = f.c.value;
+    if (v.s === CONS && !TYPES[ct]) return show('اختر نوع الاستشارة: بالتليفون أو في المكتب.');
+    var svcFull = v.s === CONS ? CONS + ' - ' + TYPES[ct].label : v.s;
     if (!v.d) return show(MSG.day);
     if (!v.t) return show(MSG.slot);
     if (v.m.length > 500) return show(MSG.notes);
@@ -74,13 +90,13 @@
     fetch(SB.url + '/rest/v1/rpc/submit_booking', {
       method: 'POST', signal: ctl.signal,
       headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_name: v.n, p_phone: v.p, p_service: v.s, p_day: v.d, p_slot: v.t, p_notes: v.m || null, p_hp: v.w })
+      body: JSON.stringify({ p_name: v.n, p_phone: v.p, p_service: svcFull, p_day: v.d, p_slot: v.t, p_notes: v.m || null, p_hp: v.w })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j && res.j.ok) {
           f.style.display = 'none';
-          $('bk-sum').textContent = v.s + ' يوم ' + v.d + ' الساعة ' + label(v.t) + '. سنتواصل معك على ' + v.p + ' لتأكيد الموعد.';
-          $('bk-wa').href = waLink(v);
+          $('bk-sum').textContent = svcFull + ' يوم ' + v.d + ' الساعة ' + label(v.t) + '. سنتواصل معك على ' + v.p + ' لتأكيد الموعد.';
+          $('bk-wa').href = waLink(v, svcFull);
           var ok = $('bk-ok'); ok.style.display = 'block'; ok.focus();
         } else if (res.j && res.j.error && MSG[res.j.error]) {
           show(MSG[res.j.error]);
@@ -96,7 +112,7 @@
           a.textContent = 'أرسل التفاصيل على واتساب'; a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:var(--gold-text)';
           err.parentNode.insertBefore(a, go);
         }
-        a.href = waLink(v);
+        a.href = waLink(v, svcFull);
       })
       .then(function () { clearTimeout(to); busy = false; go.disabled = false; go.textContent = 'أرسل طلب الحجز'; });
   });

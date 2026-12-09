@@ -46,6 +46,8 @@
         <div><label for="bk-n">الاسم</label><input id="bk-n" name="n" autocomplete="name" maxlength="80" required></div>
         <div><label for="bk-p">رقم الموبايل</label><input id="bk-p" name="p" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="01XXXXXXXXX" required dir="ltr" style="text-align:right"></div>
         <div><label for="bk-s">نوع الخدمة</label><select id="bk-s" name="s" required><option value="">اختر الخدمة</option><option>استشارة قانونية</option><option>التقاضي والتمثيل أمام المحاكم</option><option>مراجعة أو صياغة عقد</option><option>التوكيلات والإجراءات</option><option>تأسيس الشركات</option><option>شؤون الأجانب</option><option>خدمات الأعمال والاستثمار</option><option>الجرائم الإلكترونية والهواتف المسروقة</option><option>التحكيم وتسوية المنازعات</option><option>استفسار عام</option></select></div>
+        <div id="bk-cw" hidden><label for="bk-c">نوع الاستشارة</label><select id="bk-c" name="c"><option value="">اختر نوع الاستشارة</option><option value="phone">بالتليفون أو واتساب</option><option value="office">في المكتب</option></select></div>
+        <p class="note" id="bk-price" aria-live="polite" style="font-weight:700;color:var(--gold-text);min-height:1.7em" hidden></p>
         <div><label for="bk-d">اليوم</label><input id="bk-d" name="d" type="date" required></div>
         <div><label for="bk-t">الساعة</label><select id="bk-t" name="t" required disabled><option value="">اختر اليوم أولًا</option></select></div>
         <div><label for="bk-m">ملاحظات (اختياري)</label><textarea id="bk-m" name="m" rows="3" maxlength="500"></textarea></div>
@@ -85,4 +87,4 @@
 </main>
 <script src="/assets/medad-track.js" defer></script>
 <script src="/assets/medad-drawer.js?v=4" defer></script>
-<script src="/assets/medad-bar.js?v=2" defer></script><script src="/assets/medad-book.js?v=1" defer></script></body></html>
+<script src="/assets/medad-bar.js?v=2" defer></script><script src="/assets/medad-book.js?v=2" defer></script></body></html>
