@@ -34,4 +34,5 @@ a[href="/"],nav a,.crumb a{min-width:44px;justify-content:center}
 html[data-theme="light"] :is(article b,article strong,.card b,.card strong,main b){color:#6B4E24}
 .bk-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .card.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;position:relative}
-.feat-tag{display:inline-block;font-size:.8rem;font-weight:700;line-height:1.6;padding:0 10px;border-radius:999px;background:var(--gold);color:#2A1B12;margin-bottom:8px}
+.feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#2A1B12}
+.dr-sub{padding-inline-start:28px;font-size:.92rem}
