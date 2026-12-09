@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""MEDAD CMS engine.
+
+Turns the hand-written pages into a data-driven site:
+
+  patch    add data-section / data-cms / data-cms-list attributes to the HTML
+           (idempotent, safe to run again)
+  extract  read the patched pages and write _cms/seed/site_content.json
+  render   render the pages from a content JSON (verification + static sync)
+  sql      generate sql/04-cms.sql from the seed JSON
+
+The same keys are used by assets/medad-cms.js, which renders the same values
+in the browser from Supabase. Keep the two in step.
+"""
+import json
+import os
+import re
+import sys
+
+from bs4 import BeautifulSoup, NavigableString
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEED = os.path.join(ROOT, '_cms', 'seed', 'site_content.json')
+
+# eyebrow text -> section key (order in the file does not matter)
+SECTIONS = {
+    'SERVICES': 'services',
+    'PRACTICE AREAS': 'areas',
+    'HOW IT WORKS': 'how',
+    'YOUTUBE': 'youtube',
+    'FOUNDER': 'founder',
+    'PARTNERSHIP': 'partnership',
+    'FAQ': 'faq',
+    'CONSULTATION': 'consult',
+    'LEGAL INSIGHTS': 'articles',
+    'KNOWLEDGE RESOURCES': 'knowledge',
+    'ABOUT': 'about',
+    'CONTACT': 'contact',
+}
+
+SECTION_LABELS = {
+    'hero': 'الهيرو (أول الشاشة)',
+    'services': 'الخدمات القانونية',
+    'areas': 'مجالات العمل',
+    'how': 'كيف نبدأ',
+    'youtube': 'فيديوهات يوتيوب',
+    'founder': 'المؤسس (مختصر الرئيسية)',
+    'partnership': 'الشراكة',
+    'faq': 'الأسئلة الشائعة',
+    'consult': 'اطلب استشارة',
+    'articles': 'أحدث المقالات',
+    'knowledge': 'مصادر المعرفة',
+    'about': 'عن مِداد',
+    'contact': 'تواصل',
+}
+
+PAGES = {
+    'home': 'index.html',
+    'founder': 'founder/index.html',
+    'book': 'book/index.html',
+}
+
+# (key, page, selector, kind, label, hint)
+BLOCKS = [
+    # ---------------- الرئيسية ----------------
+    ('home.hero.badge', 'home', 'section[data-section="hero"] .hp span', 'text', 'سطر التعريف فوق الاسم', ''),
+    ('home.hero.photo', 'home', 'section[data-section="hero"] .hp img', 'image', 'صورة الهيرو', ''),
+    ('home.hero.kick', 'home', 'section[data-section="hero"] .kick', 'text', 'الكلمة الصغيرة فوق العنوان', ''),
+    ('home.hero.title', 'home', 'section[data-section="hero"] h1', 'text', 'العنوان الرئيسي', ''),
+    ('home.hero.sub', 'home', 'section[data-section="hero"] .ar', 'text', 'الجملة تحت العنوان', ''),
+    ('home.hero.desc', 'home', 'section[data-section="hero"] .hsub', 'longtext', 'الوصف تحت الجملة', ''),
+    ('home.hero.btn1', 'home', 'section[data-section="hero"] a.hero-primary', 'link', 'زر «اطلب استشارة»', ''),
+    ('home.hero.btn2', 'home', 'section[data-section="hero"] a.hero-link', 'link', 'زر «تعرّف على المؤسس»', ''),
+
+    ('home.services.eyebrow', 'home', 'section[data-section="services"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.services.title', 'home', 'section[data-section="services"] h2', 'text', 'عنوان القسم', ''),
+    ('home.services.cta', 'home', 'section[data-section="services"] a.btn-primary', 'link', 'زر أسفل الخدمات', ''),
+    ('home.services.more', 'home', 'section[data-section="services"] a.more', 'link', 'رابط «المجالات التفصيلية»', ''),
+
+    ('home.areas.eyebrow', 'home', 'section[data-section="areas"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.areas.title', 'home', 'section[data-section="areas"] h2', 'text', 'عنوان القسم', ''),
+    ('home.areas.more', 'home', 'section[data-section="areas"] a.more', 'link', 'رابط «كل المجالات»', ''),
+    ('home.areas.scope', 'home', 'section[data-section="areas"] p.scope', 'longtext', 'سطر النطاق الجغرافي', ''),
+
+    ('home.how.eyebrow', 'home', 'section[data-section="how"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.how.title', 'home', 'section[data-section="how"] h2', 'text', 'عنوان القسم', ''),
+
+    ('home.youtube.eyebrow', 'home', 'section[data-section="youtube"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.youtube.title', 'home', 'section[data-section="youtube"] h2', 'text', 'عنوان القسم', ''),
+    ('home.youtube.lead', 'home', 'section[data-section="youtube"] p.lead', 'text', 'الجملة التعريفية', ''),
+    ('home.youtube.btn1', 'home', 'section[data-section="youtube"] a.btn-g', 'link', 'زر القناة', ''),
+    ('home.youtube.btn2', 'home', 'section[data-section="youtube"] a.btn-ghost', 'link', 'زر صفحة الفيديوهات', ''),
+
+    ('home.founder.eyebrow', 'home', 'section[data-section="founder"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.founder.title', 'home', 'section[data-section="founder"] h2', 'text', 'اسم المؤسس', ''),
+    ('home.founder.lead', 'home', 'section[data-section="founder"] p.lead', 'longtext', 'نبذة المؤسس', ''),
+    ('home.founder.photo', 'home', 'section[data-section="founder"] img.portrait', 'image', 'صورة المؤسس', ''),
+    ('home.founder.btn', 'home', 'section[data-section="founder"] a.btn-ghost', 'link', 'زر صفحة المؤسس', ''),
+
+    ('home.partnership.eyebrow', 'home', 'section[data-section="partnership"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.partnership.title', 'home', 'section[data-section="partnership"] h2', 'text', 'عنوان الشراكة', ''),
+    ('home.partnership.name', 'home', 'section[data-section="partnership"] .tm div', 'text', 'اسم الشريك', ''),
+    ('home.partnership.photo', 'home', 'section[data-section="partnership"] .tm img', 'image', 'صورة الشريك', ''),
+    ('home.partnership.quote', 'home', 'section[data-section="partnership"] p.tj', 'longtext', 'جملة عن الشراكة', ''),
+    ('home.partnership.btn1', 'home', 'section[data-section="partnership"] a.btn-ghost:nth-of-type(1)', 'link', 'زر أول', ''),
+    ('home.partnership.btn2', 'home', 'section[data-section="partnership"] a.btn-ghost:nth-of-type(2)', 'link', 'زر ثاني', ''),
+
+    ('home.faq.eyebrow', 'home', 'section[data-section="faq"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.faq.title', 'home', 'section[data-section="faq"] h2', 'text', 'عنوان القسم', ''),
+
+    ('home.consult.eyebrow', 'home', 'section[data-section="consult"] > .section > .section-head .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.consult.title', 'home', 'section[data-section="consult"] > .section > .section-head h2', 'text', 'عنوان القسم', ''),
+    ('home.consult.box_title', 'home', 'section[data-section="consult"] .cta-box > h3', 'text', 'عنوان الصندوق', ''),
+    ('home.consult.box_text', 'home', 'section[data-section="consult"] .cta-box > p', 'longtext', 'نص الصندوق', ''),
+
+    ('home.articles.eyebrow', 'home', 'section[data-section="articles"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.articles.title', 'home', 'section[data-section="articles"] h2', 'text', 'عنوان القسم', ''),
+
+    ('home.knowledge.eyebrow', 'home', 'section[data-section="knowledge"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.knowledge.title', 'home', 'section[data-section="knowledge"] h2', 'text', 'عنوان القسم', ''),
+    ('home.knowledge.lead', 'home', 'section[data-section="knowledge"] p.lead', 'text', 'الجملة التعريفية', ''),
+
+    ('home.about.title', 'home', 'section[data-section="about"] h2', 'text', 'عنوان القسم', ''),
+    ('home.about.lead', 'home', 'section[data-section="about"] p.lead', 'longtext', 'نص «عن مِداد»', ''),
+    ('home.about.more', 'home', 'section[data-section="about"] a', 'link', 'رابط «اقرأ المزيد»', ''),
+
+    ('home.contact.eyebrow', 'home', 'section[data-section="contact"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
+    ('home.contact.title', 'home', 'section[data-section="contact"] h2', 'text', 'عنوان القسم', ''),
+
+    ('footer.tagline', 'home', 'footer small', 'text', 'سطر تحت الشعار في الفوتر', ''),
+    ('footer.trust', 'home', 'footer .trust-note', 'longtext', 'سطر الثقة أسفل الفوتر', ''),
+
+    # ---------------- صفحة المؤسس ----------------
+    ('founder.name', 'founder', 'main h1#name', 'text', 'الاسم الظاهر', ''),
+    ('founder.role', 'founder', 'main p.role', 'text', 'الصفة', ''),
+    ('founder.photo', 'founder', 'main img.avatar', 'image', 'الصورة الشخصية', ''),
+    ('founder.bio1', 'founder', 'main .wrap > section.section:nth-of-type(2) > p:nth-of-type(1)', 'longtext', 'النبذة — الفقرة الأولى', ''),
+    ('founder.bio2', 'founder', 'main .wrap > section.section:nth-of-type(2) > p:nth-of-type(2)', 'longtext', 'النبذة — الفقرة الثانية', ''),
+    ('founder.bio3', 'founder', 'main .wrap > section.section:nth-of-type(2) > p:nth-of-type(3)', 'longtext', 'النبذة — الفقرة الثالثة', ''),
+    ('founder.interests', 'founder', 'main ul.tags', 'longtext', 'الاهتمامات', 'كل اهتمام في سطر'),
+    ('founder.cta_btn', 'founder', 'main .cta-end-btn a', 'link', 'زر دعوة التواصل', ''),
+    ('founder.cta_text', 'founder', 'main .cta-end > p:not(.cta-end-btn)', 'longtext', 'نص دعوة التواصل', ''),
+    ('founder.foot_contact', 'founder', 'main p.foot-contact', 'longtext', 'بيانات الاتصال أسفل الصفحة', ''),
+    ('founder.disclaimer', 'founder', 'main p.disclaimer', 'longtext', 'تنويه أسفل الصفحة', ''),
+
+    # ---------------- صفحة الحجز ----------------
+    ('book.title', 'book', 'main h1', 'text', 'عنوان الصفحة', ''),
+    ('book.intro', 'book', 'main .page-head p', 'longtext', 'الجملة تحت العنوان', ''),
+    ('book.note', 'book', 'main form p.note:-soup-contains("هذا طلب حجز")', 'longtext', 'ملاحظة أسفل النموذج', ''),
+    ('book.disclaimer', 'book', 'main footer p.disclaimer', 'longtext', 'تنويه أسفل الصفحة', ''),
+]
+
+LIST_ATTRS = [
+    # (attr value, page, selector, kind)
+    ('home_items:services', 'home', 'section[data-section="services"] .svc', 'home_items'),
+    ('home_items:areas', 'home', 'section[data-section="areas"] .grid', 'home_items'),
+    ('home_items:how', 'home', 'section[data-section="how"] .grid', 'home_items'),
+    ('faqs', 'home', 'section[data-section="faq"] .faq', 'faqs'),
+]
+
+SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js"></script>'
+
+
+def page_path(page):
+    return os.path.join(ROOT, PAGES[page])
+
+
+def read(page):
+    with open(page_path(page), encoding='utf-8') as fh:
+        return fh.read()
+
+
+def soup_of(page):
+    return BeautifulSoup(read(page), 'lxml')
+
+
+def save(page, soup):
+    html = str(soup)
+    with open(page_path(page), 'w', encoding='utf-8') as fh:
+        fh.write(html)
+
+
+# ---------------------------------------------------------------- patch
+def patch():
+    report = []
+    for page in PAGES:
+        soup = soup_of(page)
+        main = soup.find('main')
+        # hero
+        hero = main.find('section', class_='mh')
+        if hero and not hero.get('data-section'):
+            hero['data-section'] = 'hero'
+        for sec in main.find_all('section'):
+            if sec.get('data-section'):
+                continue
+            eyebrow = sec.find('span', class_='eyebrow')
+            if not eyebrow:
+                continue
+            key = SECTIONS.get(eyebrow.get_text(strip=True).upper())
+            if key:
+                sec['data-section'] = key
+        for key, pg, sel, kind, label, hint in BLOCKS:
+            if pg != page:
+                continue
+            els = soup.select(sel)
+            if len(els) != 1:
+                report.append('BLOCK %s -> %d matches (%s)' % (key, len(els), sel))
+                continue
+            el = els[0]
+            if el.get('data-cms') != key:
+                el['data-cms'] = key
+        for attr, pg, sel, kind in LIST_ATTRS:
+            if pg != page:
+                continue
+            els = soup.select(sel)
+            if len(els) != 1:
+                report.append('LIST %s -> %d matches (%s)' % (attr, len(els), sel))
+                continue
+            els[0]['data-cms-list'] = attr
+        # script tag, page-relative
+        depth = PAGES[page].count('/')
+        prefix = '../' * depth if depth else './'
+        tag = SCRIPT_TAG.format(p=prefix)
+        if 'assets/medad-cms.js' not in str(soup):
+            body = soup.find('body')
+            body.append(BeautifulSoup(tag, 'html.parser'))
+        save(page, soup)
+    return report
+
+
+# ---------------------------------------------------------------- extract
+def text_of(el):
+    return el.get_text(' ', strip=True)
+
+
+def extract():
+    data = {'blocks': {}, 'sections': [], 'home_items': [], 'faqs': []}
+    for order, (key, pg, sel, kind, label, hint) in enumerate(BLOCKS):
+        soup = soup_of(pg)
+        els = soup.select(sel)
+        if len(els) != 1:
+            raise SystemExit('extract: %s matched %d' % (key, len(els)))
+        el = els[0]
+        row = {'page': pg, 'label': label, 'hint': hint, 'kind': kind, 'order': order,
+               'ar': '', 'en': '', 'text_ar': ''}
+        if kind == 'link':
+            row['ar'] = el.get('href', '')
+            row['text_ar'] = text_of(el)
+            row['en'] = ''
+        elif kind == 'image':
+            row['ar'] = el.get('src', '')
+            row['text_ar'] = el.get('alt', '')
+        elif key in ('founder.interests', 'founder.quals', 'founder.method'):
+            row['ar'] = items_to_lines(el)
+        elif kind == 'longtext' and el.find(['p', 'div', 'li']):
+            row['ar'] = lines_to_text(el)
+        else:
+            row['ar'] = text_of(el)
+        data['blocks'][key] = row
+    # sections
+    soup = soup_of('home')
+    for sec in soup.find_all('section', attrs={'data-section': True}):
+        key = sec['data-section']
+        if any(s['key'] == key for s in data['sections']):
+            continue
+        data['sections'].append({'key': key, 'label': SECTION_LABELS.get(key, key),
+                                 'order': len(data['sections']) * 10, 'visible': True})
+    # lists
+    data['home_items'] = extract_home_items()
+    data['faqs'] = extract_faqs()
+    os.makedirs(os.path.dirname(SEED), exist_ok=True)
+    with open(SEED, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+    return data
+
+
+def items_to_lines(el):
+    return '\n'.join(li.get_text(' ', strip=True) for li in el.find_all('li'))
+
+
+def lines_to_text(el):
+    """Flatten a block that holds several <p> into blank-line separated text."""
+    ps = el.find_all('p', recursive=False) or [el]
+    return '\n\n'.join(p.get_text(' ', strip=True) for p in ps)
+
+
+def extract_home_items():
+    out = []
+    soup = soup_of('home')
+    specs = [
+        ('services', 'section[data-section="services"] .svc a.card'),
+        ('areas', 'section[data-section="areas"] .grid a.card'),
+        ('how', 'section[data-section="how"] .grid .card'),
+    ]
+    for group, sel in specs:
+        for i, el in enumerate(soup.select(sel)):
+            icon = el.select_one('.ico path')
+            tag = el.select_one('.feat-tag')
+            h3 = el.find('h3')
+            title = h3.get_text(' ', strip=True)
+            if tag:
+                title = title.replace(tag.get_text(' ', strip=True), '').strip()
+            out.append({
+                'group': group,
+                'seed_key': '%s-%d' % (group, i + 1),
+                'title_ar': title,
+                'desc_ar': el.find('p').get_text(' ', strip=True) if el.find('p') else '',
+                'icon': icon.get('d', '') if icon else '',
+                'link': el.get('href', ''),
+                'tag_ar': tag.get_text(' ', strip=True) if tag else '',
+                'highlight': bool(el.select_one('.feat')),
+                'order': (i + 1) * 10,
+                'visible': True,
+            })
+    return out
+
+
+def extract_faqs():
+    soup = soup_of('home')
+    out = []
+    for i, el in enumerate(soup.select('section[data-section="faq"] .faq details')):
+        out.append({'seed_key': 'faq-%d' % (i + 1),
+                    'question_ar': el.find('summary').get_text(' ', strip=True),
+                    'answer_ar': el.find('p').get_text(' ', strip=True),
+                    'order': (i + 1) * 10, 'visible': True})
+    return out
+
+
+# ---------------------------------------------------------------- render
+def set_text(el, value):
+    for child in list(el.children):
+        if isinstance(child, NavigableString):
+            child.extract()
+    el.append(NavigableString(value))
+
+
+def set_link(el, href, label):
+    el['href'] = href
+    if label:
+        set_text(el, label)
+
+
+def render_block(el, kind, row):
+    if kind == 'link':
+        set_link(el, row['ar'], row.get('text_ar', ''))
+    elif kind == 'image':
+        el['src'] = row['ar']
+        if row.get('text_ar'):
+            el['alt'] = row['text_ar']
+    elif row['page'] == 'founder' and row['label'] == 'الاهتمامات':
+        render_line_items(el, row['ar'])
+    elif kind == 'longtext':
+        render_paragraphs(el, row['ar'])
+    else:
+        set_text(el, row['ar'])
+
+
+def render_line_items(el, value):
+    lines = [x.strip() for x in value.split('\n') if x.strip()]
+    if el.name == 'ul':
+        for li in el.find_all('li'):
+            li.decompose()
+        for line in lines:
+            li = BeautifulSoup('<li></li>', 'html.parser').li
+            li.string = line
+            el.append(li)
+    else:
+        # "عنوان — وصف" per line, rendered as a list of small cards
+        rows = el.select('[data-item]')
+        for r in rows:
+            r.decompose()
+        for line in lines:
+            if '—' in line:
+                title, desc = [x.strip() for x in line.split('—', 1)]
+            elif ' - ' in line:
+                title, desc = [x.strip() for x in line.split(' - ', 1)]
+            else:
+                title, desc = line, ''
+            node = BeautifulSoup(
+                '<div data-item><strong>%s</strong>%s</div>' % (
+                    title, ('<span>%s</span>' % desc) if desc else ''), 'html.parser')
+            el.append(node)
+
+
+def render_paragraphs(el, value):
+    parts = [x.strip() for x in value.split('\n\n') if x.strip()]
+    ps = el.find_all('p', recursive=False)
+    if len(ps) == len(parts) and ps:
+        for p, part in zip(ps, parts):
+            set_text(p, part)
+        return
+    if el.name == 'p':
+        set_text(el, ' '.join(parts))
+        return
+    for p in ps:
+        p.decompose()
+    for part in parts:
+        p = BeautifulSoup('<p></p>', 'html.parser').p
+        p.string = part
+        el.append(p)
+
+
+def render_home_items(container, group, items):
+    items = [i for i in items if i['group'] == group and i.get('visible', True)]
+    items.sort(key=lambda i: i.get('order', 0))
+    for child in list(container.children):
+        if getattr(child, 'name', None):
+            child.extract()
+    html = []
+    for it in items:
+        if group == 'services':
+            icon = ''
+            if it.get('icon'):
+                icon = ('<span class="ico"><svg aria-hidden="true" viewbox="0 0 24 24">'
+                        '<path d="%s"></path></svg></span>' % it['icon'])
+            tag = (' <span class="feat-tag">%s</span>' % it['tag_ar']) if it.get('tag_ar') else ''
+            html.append('<a class="card%s" href="%s">%s<h3>%s%s</h3><p>%s</p></a>' % (
+                ' feat' if it.get('highlight') else '', it.get('link', ''), icon,
+                it['title_ar'], tag, it['desc_ar']))
+        elif group == 'areas':
+            html.append('<a class="card" href="%s"><h3>%s</h3><p>%s</p></a>' % (
+                it.get('link', ''), it['title_ar'], it['desc_ar']))
+        else:
+            html.append('<div class="card"><span class="stepn">%d</span><h3>%s</h3><p>%s</p></div>' % (
+                it.get('order', 0) // 10, it['title_ar'], it['desc_ar']))
+    container.append(BeautifulSoup(''.join(html), 'html.parser'))
+
+
+def render_faqs(container, faqs):
+    faqs = [f for f in faqs if f.get('visible', True)]
+    faqs.sort(key=lambda f: f.get('order', 0))
+    for child in list(container.children):
+        if getattr(child, 'name', None):
+            child.extract()
+    html = ''.join('<details class="faq-item"><summary>%s</summary><p>%s</p></details>' % (
+        f['question_ar'], f['answer_ar']) for f in faqs)
+    container.append(BeautifulSoup(html, 'html.parser'))
+
+
+def render(data, write=True):
+    for page in PAGES:
+        soup = soup_of(page)
+        changed = False
+        for key, pg, sel, kind, label, hint in BLOCKS:
+            if pg != page:
+                continue
+            row = data['blocks'].get(key)
+            if not row:
+                continue
+            els = soup.select(sel)
+            if len(els) != 1:
+                continue
+            if not (row.get('ar') or row.get('text_ar')):
+                continue  # empty value -> keep the default in the page
+            render_block(els[0], kind, row)
+            changed = True
+        if page == 'home':
+            for attr, pg, sel, kind in LIST_ATTRS:
+                els = soup.select(sel)
+                if len(els) != 1:
+                    continue
+                if kind == 'home_items':
+                    render_home_items(els[0], attr.split(':')[1], data.get('home_items', []))
+                elif kind == 'faqs':
+                    render_faqs(els[0], data.get('faqs', []))
+        if write and changed:
+            save(page, soup)
+    return True
+
+
+# ---------------------------------------------------------------- sql
+def q(value):
+    tag = '$md$'
+    text = '' if value is None else str(value)
+    if tag in text:
+        tag = '$md2$'
+    return '%s%s%s' % (tag, text, tag)
+
+
+def gen_sql(seed_path=SEED):
+    with open(seed_path, encoding='utf-8') as fh:
+        data = json.load(fh)
+    out = []
+    for key, row in data['blocks'].items():
+        out.append(
+            "insert into public.site_blocks(page,key,label_ar,hint_ar,kind,value_ar,text_ar,value_en,sort_order)\n"
+            "values (%s,%s,%s,%s,%s,%s,%s,%s,%d)\n"
+            "on conflict (page,key) do nothing;" % (
+                q(row['page']), q(key), q(row['label']), q(row.get('hint', '')),
+                q(row['kind']), q(row['ar']), q(row.get('text_ar', '')),
+                q(row.get('en', '')), row['order']))
+    for sec in data['sections']:
+        out.append(
+            "insert into public.home_sections(key,label_ar,sort_order,visible)\n"
+            "values (%s,%s,%d,%s)\non conflict (key) do nothing;" % (
+                q(sec['key']), q(sec['label']), sec['order'], 'true' if sec['visible'] else 'false'))
+    for it in data['home_items']:
+        out.append(
+            "insert into public.home_items(seed_key,grp,title_ar,desc_ar,icon,link,tag_ar,highlight,sort_order,visible)\n"
+            "values (%s,%s,%s,%s,%s,%s,%s,%s,%d,true)\non conflict (seed_key) do nothing;" % (
+                q(it['seed_key']), q(it['group']), q(it['title_ar']), q(it['desc_ar']),
+                q(it.get('icon', '')), q(it.get('link', '')), q(it.get('tag_ar', '')),
+                'true' if it.get('highlight') else 'false', it['order']))
+    for f in data['faqs']:
+        out.append(
+            "insert into public.faqs(seed_key,question_ar,answer_ar,sort_order,visible)\n"
+            "values (%s,%s,%s,%d,true)\non conflict (seed_key) do nothing;" % (
+                q(f['seed_key']), q(f['question_ar']), q(f['answer_ar']), f['order']))
+    return '\n'.join(out)
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else ''
+    if cmd == 'patch':
+        for line in patch():
+            print(line)
+        print('patched')
+    elif cmd == 'extract':
+        d = extract()
+        print('blocks=%d sections=%d items=%d faqs=%d' % (
+            len(d['blocks']), len(d['sections']), len(d['home_items']), len(d['faqs'])))
+    elif cmd == 'render':
+        path = argv[2] if len(argv) > 2 else SEED
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        render(data)
+        print('rendered from', path)
+    elif cmd == 'sql':
+        path = argv[2] if len(argv) > 2 else SEED
+        print(gen_sql(path))
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv)
