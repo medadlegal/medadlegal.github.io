@@ -15,3 +15,20 @@
 body.has-md-bar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.md-bar,.md-bar.is-on,.md-bar a{transition:none!important}}
 @media print{.md-bar{display:none}}
+
+/* أهداف لمس 44px (بدون تكبير الخط) */
+a.more,.watch,.s,.cp,summary,.foot-links a,footer a,header nav a,.topbar a,.brand,a[href^="tel:"],a[href^="mailto:"],.contact a,.md-btn{min-height:44px}
+a.more,.watch,.s,.cp,header nav a,.topbar a,footer a,.foot-links a,.brand,.contact a,a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center}
+.watch{justify-content:center}
+header nav a,.topbar a,footer a,.foot-links a{padding-inline:6px}
+.s{min-width:44px;justify-content:center}
+summary{display:flex;align-items:center}
+.skip-link,.skip-link:focus{color:#241019!important}
+/* تباين النص الذهبي على الخلفية الفاتحة */
+html[data-theme="light"] :is(.stepn,.role,.eyebrow,small,.md-btn,.more){color:#6B4E24}
+.s,.cp{height:auto;min-height:44px}
+a[href*="youtube.com"],a[href*="google.com/maps"],a[href*="maps.app"],a[href*="wa.me"],a[href="/"],a[href$="medadlegal.github.io/"],nav a,.crumb a,.crumbs a,.bc a,.tags a,.chips a,.pill{min-height:44px;display:inline-flex;align-items:center}
+.s,.cp{height:auto!important;min-height:44px!important}
+.tags a,.chips a,.kgrid a,a.chip,a.tag,a[href*="/legal/"]:not(.btn):not(.more):not(.card){min-height:44px;display:inline-flex;align-items:center}
+a[href="/"],nav a,.crumb a{min-width:44px;justify-content:center}
+html[data-theme="light"] :is(article b,article strong,.card b,.card strong,main b){color:#6B4E24}
