@@ -78,8 +78,11 @@
       });
     }
     if (wa) {
+      var waNum = digits(wa).replace(/^0/, '');
       $$('a[href*="wa.me"]').forEach(function (a) {
-        a.setAttribute('href', 'https://wa.me/' + digits(wa).replace(/^0/, ''));
+        // بنغيّر الرقم بس، ونحافظ على نص الرسالة اللي في الرابط
+        var href = a.getAttribute('href') || '';
+        a.setAttribute('href', href.replace(/^(https?:\/\/wa\.me\/)\d+/, '$1' + waNum));
       });
     }
     if (mail) {
