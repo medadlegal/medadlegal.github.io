@@ -8,6 +8,32 @@
   var busy = false;
   var CONS = 'استشارة قانونية';
   var TYPES = { phone: { label: 'بالتليفون أو واتساب', price: 200 }, office: { label: 'في المكتب', price: 300 } };
+  /* المواعيد وأنواع الاستشارات بقت من لوحة التحكم؛ دي قيم احتياطية لو الداتابيز مش متاحة */
+  var HOURS = null, BLOCKED = {};
+  function loadSchedule() {
+    try {
+      fetch(SB.url + '/rest/v1/rpc/public_content', {
+        method: 'POST',
+        headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+        body: '{}'
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d) return;
+        if (d.consult_types && d.consult_types.length) {
+          TYPES = {};
+          var opts = '<option value="">اختر نوع الاستشارة</option>';
+          d.consult_types.forEach(function (t) {
+            TYPES[t.id] = { label: t.label, price: t.price };
+            opts += '<option value="' + t.id + '">' + t.label + '</option>';
+          });
+          cEl.innerHTML = opts;
+          refreshPrice();
+        }
+        if (d.hours && d.hours.length) HOURS = d.hours;
+        if (d.blocked_days) d.blocked_days.forEach(function (x) { BLOCKED[String(x).slice(0, 10)] = 1; });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  loadSchedule();
   var cw = $('bk-cw'), cEl = $('bk-c'), priceEl = $('bk-price');
   function refreshPrice() {
     var isCons = f.s.value === CONS;
@@ -29,7 +55,19 @@
   function slotsFor(dateStr) {
     var d = new Date(dateStr + 'T12:00:00');
     if (isNaN(d)) return [];
-    var from = d.getDay() === 5 ? 17 : 10, to = d.getDay() === 5 ? 22 : 18, out = [];
+    if (BLOCKED[dateStr]) return [];
+    var from, to;
+    if (HOURS) {
+      var day = HOURS.filter(function (h) { return Number(h.weekday) === d.getDay(); })
+        .sort(function (a, b) { return String(a.from).localeCompare(String(b.from)); });
+      if (!day.length) return [];
+      from = parseInt(String(day[0].from).slice(0, 2), 10);
+      to = parseInt(String(day[0].to).slice(0, 2), 10);
+    } else {
+      from = d.getDay() === 5 ? 17 : 10;
+      to = d.getDay() === 5 ? 22 : 18;
+    }
+    var out = [];
     for (var h = from; h < to; h++) out.push(pad(h) + ':00');
     return out;
   }

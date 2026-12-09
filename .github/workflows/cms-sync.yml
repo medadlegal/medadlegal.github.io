@@ -1,0 +1,53 @@
+name: cms-sync
+
+# ينسخ محتوى لوحة التحكم (Supabase) إلى صفحات HTML الثابتة.
+# المتصفح بيقرأ نفس القيم بنفسه على طول (assets/medad-cms.js)، والـ workflow
+# ده بيكتبها في الـ HTML كمان عشان محركات البحث والزوار من غير JavaScript
+# يشوفوا نفس النص. ما بيكتبش أي حاجة في الداتابيز: بيقرأ بمفتاح anon العام بس.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cms-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the HTML parser
+        run: pip install --quiet beautifulsoup4 lxml
+
+      - name: Render the dashboard content into the pages
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/build_site.py
+
+      - name: Commit changed pages
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html founder/index.html book/index.html; then
+            echo "Nothing changed. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add index.html founder/index.html book/index.html
+          git commit -m "cms: sync the static pages from the dashboard"
+          git push
+          git --no-pager show --stat --oneline HEAD

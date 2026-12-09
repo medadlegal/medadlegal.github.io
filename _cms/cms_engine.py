@@ -546,6 +546,50 @@ def gen_sql(seed_path=SEED):
             "insert into public.faqs(seed_key,question_ar,answer_ar,sort_order,visible)\n"
             "values (%s,%s,%s,%d,true)\non conflict (seed_key) do nothing;" % (
                 q(f['seed_key']), q(f['question_ar']), q(f['answer_ar']), f['order']))
+
+    for key, row in data.get('settings', {}).items():
+        out.append(
+            "insert into public.site_settings(key,value_ar,value_en,is_public)\n"
+            "values (%s,%s,%s,true)\non conflict (key) do nothing;" % (
+                q(key), q(row.get('ar', '')), q(row.get('en', ''))))
+    for i, m in enumerate(data.get('menus', [])):
+        out.append(
+            "insert into public.menus(seed_key,location,label_ar,url,sort_order,visible)\n"
+            "values (%s,%s,%s,%s,%d,true)\non conflict (seed_key) do nothing;" % (
+                q(m['seed_key']), q(m['location']), q(m['label_ar']), q(m['url']), m['order']))
+    for c in data.get('consult_types', []):
+        out.append(
+            "insert into public.consult_types(seed_key,label_ar,price_egp,note_ar,sort_order,visible)\n"
+            "values (%s,%s,%s,%s,%d,true)\non conflict (seed_key) do nothing;" % (
+                q(c['seed_key']), q(c['label_ar']),
+                ('%d' % c['price_egp']) if c.get('price_egp') is not None else 'null',
+                q(c.get('note_ar', '')), c['order']))
+    for h in data.get('hours', []):
+        out.append(
+            "insert into public.availability_hours(seed_key,weekday,start_time,end_time,visible)\n"
+            "values (%s,%d,%s,%s,true)\non conflict (seed_key) do nothing;" % (
+                q(h['seed_key']), h['weekday'], q(h['from']), q(h['to'])))
+    lw = data.get('lawyer')
+    if lw:
+        out.append(
+            "update public.lawyer set name_ar = coalesce(nullif(name_ar, ''), %s),\n"
+            "  title_ar = coalesce(nullif(title_ar, ''), %s),\n"
+            "  bio_ar = coalesce(nullif(bio_ar, ''), %s),\n"
+            "  photo_url = coalesce(nullif(photo_url, ''), %s),\n"
+            "  quals = case when quals = '{}' then %s::text[] else quals end,\n"
+            "  experience = case when experience = '{}' then %s::text[] else experience end\n"
+            "where id = 1;" % (
+                q(lw['name_ar']), q(lw['title_ar']), q(lw['bio_ar']), q(lw['photo_url']),
+                q('{' + ','.join('"%s"' % x for x in lw['quals']) + '}'),
+                q('{' + ','.join('"%s"' % x for x in lw['experience']) + '}')))
+    rl = data.get('reels')
+    if rl:
+        out.append(
+            "update public.reels_config set brand_ar = coalesce(nullif(brand_ar, ''), %s),\n"
+            "  whatsapp = coalesce(nullif(whatsapp, ''), %s),\n"
+            "  site_url = coalesce(nullif(site_url, ''), %s),\n"
+            "  logo_url = coalesce(nullif(logo_url, ''), %s)\nwhere id = 1;" % (
+                q(rl['brand_ar']), q(rl['whatsapp']), q(rl['site_url']), q(rl['logo_url'])))
     return '\n'.join(out)
 
 

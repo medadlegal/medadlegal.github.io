@@ -1008,5 +1008,286 @@
    "order": 60,
    "visible": true
   }
- ]
+ ],
+ "settings": {
+  "site_name": {
+   "ar": "مِداد للمحاماة",
+   "en": "MEDAD Legal"
+  },
+  "brand_short": {
+   "ar": "مِداد",
+   "en": "MEDAD"
+  },
+  "logo_url": {
+   "ar": "/assets/medad-mark.svg",
+   "en": "/assets/medad-mark.svg"
+  },
+  "color_primary": {
+   "ar": "#241019",
+   "en": "#241019"
+  },
+  "color_accent": {
+   "ar": "#B18A55",
+   "en": "#B18A55"
+  },
+  "hours_note": {
+   "ar": "السبت–الخميس 10 ص–6 م · الجمعة 5–10 م",
+   "en": "Sat–Thu 10am–6pm · Fri 5–10pm"
+  },
+  "seo_title": {
+   "ar": "مِداد للمحاماة | استشارات قانونية وتقاضٍ في مصر",
+   "en": "مِداد للمحاماة | استشارات قانونية وتقاضٍ في مصر"
+  },
+  "seo_description": {
+   "ar": "مكتب مِداد للمحاماة: استشارات قانونية، وصياغة ومراجعة العقود، وتجهيز الملفات والترافع أمام المحاكم المصرية، بلغة واضحة وخطوات محددة، من أول ورقة حتى الجلسة.",
+   "en": "مكتب مِداد للمحاماة: استشارات قانونية، وصياغة ومراجعة العقود، وتجهيز الملفات والترافع أمام المحاكم المصرية، بلغة واضحة وخطوات محددة، من أول ورقة حتى الجلسة."
+  },
+  "whatsapp_greeting": {
+   "ar": "السلام عليكم، أرغب في حجز استشارة عبر مِداد للمحاماة.",
+   "en": ""
+  }
+ },
+ "menus": [
+  {
+   "seed_key": "top-1",
+   "location": "top",
+   "label_ar": "الرئيسية",
+   "url": "/",
+   "order": 10,
+   "visible": true
+  },
+  {
+   "seed_key": "top-2",
+   "location": "top",
+   "label_ar": "مجالات العمل",
+   "url": "/legal/",
+   "order": 20,
+   "visible": true
+  },
+  {
+   "seed_key": "top-3",
+   "location": "top",
+   "label_ar": "المقالات",
+   "url": "/articles/",
+   "order": 30,
+   "visible": true
+  },
+  {
+   "seed_key": "top-4",
+   "location": "top",
+   "label_ar": "الفيديوهات",
+   "url": "/videos/",
+   "order": 40,
+   "visible": true
+  },
+  {
+   "seed_key": "top-5",
+   "location": "top",
+   "label_ar": "عن مِداد",
+   "url": "/about/",
+   "order": 50,
+   "visible": true
+  },
+  {
+   "seed_key": "top-6",
+   "location": "top",
+   "label_ar": "المؤسس",
+   "url": "/founder/",
+   "order": 60,
+   "visible": true
+  },
+  {
+   "seed_key": "top-7",
+   "location": "top",
+   "label_ar": "تواصل",
+   "url": "/contact/",
+   "order": 70,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-1",
+   "location": "footer",
+   "label_ar": "الرئيسية",
+   "url": "./",
+   "order": 10,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-2",
+   "location": "footer",
+   "label_ar": "مجالات العمل",
+   "url": "./legal/",
+   "order": 20,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-3",
+   "location": "footer",
+   "label_ar": "المقالات",
+   "url": "./articles/",
+   "order": 30,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-4",
+   "location": "footer",
+   "label_ar": "المؤسس",
+   "url": "./founder/",
+   "order": 40,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-5",
+   "location": "footer",
+   "label_ar": "الفيديوهات",
+   "url": "./videos/",
+   "order": 50,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-6",
+   "location": "footer",
+   "label_ar": "المكتبة",
+   "url": "./library/",
+   "order": 60,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-7",
+   "location": "footer",
+   "label_ar": "عن مِداد",
+   "url": "./about/",
+   "order": 70,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-8",
+   "location": "footer",
+   "label_ar": "تواصل",
+   "url": "./contact/",
+   "order": 80,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-9",
+   "location": "footer",
+   "label_ar": "الشراكة",
+   "url": "./partnership/",
+   "order": 90,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-10",
+   "location": "footer",
+   "label_ar": "الابتكار والمشروعات",
+   "url": "./about/#projects",
+   "order": 100,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-11",
+   "location": "footer",
+   "label_ar": "إشعار قانوني",
+   "url": "./privacy.html",
+   "order": 110,
+   "visible": true
+  },
+  {
+   "seed_key": "footer-12",
+   "location": "footer",
+   "label_ar": "سياسة الخصوصية",
+   "url": "./privacy.html",
+   "order": 120,
+   "visible": true
+  }
+ ],
+ "consult_types": [
+  {
+   "seed_key": "consult-phone",
+   "label_ar": "بالتليفون أو واتساب",
+   "price_egp": 200,
+   "note_ar": "",
+   "order": 10,
+   "visible": true
+  },
+  {
+   "seed_key": "consult-office",
+   "label_ar": "في المكتب",
+   "price_egp": 300,
+   "note_ar": "",
+   "order": 20,
+   "visible": true
+  }
+ ],
+ "hours": [
+  {
+   "seed_key": "hours-fri",
+   "weekday": 5,
+   "from": "17:00",
+   "to": "22:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-6",
+   "weekday": 6,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-0",
+   "weekday": 0,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-1",
+   "weekday": 1,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-2",
+   "weekday": 2,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-3",
+   "weekday": 3,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  },
+  {
+   "seed_key": "hours-4",
+   "weekday": 4,
+   "from": "10:00",
+   "to": "18:00",
+   "visible": true
+  }
+ ],
+ "lawyer": {
+  "name_ar": "محمود هشام محمود أبو الفضل",
+  "title_ar": "محامٍ مصري · مؤسس مِداد للمحاماة",
+  "bio_ar": "محمود هشام محامٍ مصري، ومؤسس مِداد للمحاماة. ليسانس الحقوق، جامعة سوهاج. بدأ من دراسة القانون، ثم عمل على ملفات القانون المدني والتجاري والعقود.\n\nيعمل حاليًا مع مكتب الأستاذ أحمد خلاف، المحامي بالنقض، على ملفات العملاء من قراءة الأوراق إلى الجلسات.",
+  "photo_url": "/assets/mahmoud-hesham-300.webp",
+  "quals": [
+   "ليسانس الحقوق، جامعة سوهاج"
+  ],
+  "experience": [
+   "محامٍ يعمل مع مكتب الأستاذ أحمد خلاف"
+  ],
+  "stats": []
+ },
+ "reels": {
+  "brand_ar": "مِداد للمحاماة",
+  "whatsapp": "201035718878",
+  "site_url": "https://medadlegal.github.io",
+  "logo_url": "/assets/medad-mark.svg",
+  "enabled": true
+ }
 }
