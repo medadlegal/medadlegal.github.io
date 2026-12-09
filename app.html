@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://medadlegal.github.io/">
 <link rel="alternate" hreflang="ar" href="https://medadlegal.github.io/">
 <link rel="alternate" hreflang="en" href="https://medadlegal.github.io/?lang=en">
@@ -395,6 +395,21 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
 .section.art{padding-top:44px}
 @media(max-width:640px){.section.art{padding-top:32px}}
 @media(min-width:861px){.wa-float{display:none}}@media(max-width:860px){.wa-float{display:none!important}}
+<style id="adm-mobile-css">
+/* لوحة التحكم على الموبايل: جداول بتسحب أفقيًا، والحجوزات كروت */
+#admRoot .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){#admRoot .tblwrap>table{min-width:680px}}
+.bk-list{display:grid;gap:10px}
+.bk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--surface) 94%,transparent)}
+.bk-main{display:grid;gap:2px;min-width:0}
+.bk-main strong{font-size:1rem;line-height:1.6}
+.bk-main a{font-size:.85rem;opacity:.9;text-decoration:none}
+.bk-main small{font-size:.85rem;line-height:1.7;opacity:.82;word-break:break-word}
+.bk-when{opacity:.6!important;font-size:.78rem!important}
+.bk-act{display:flex;gap:8px;align-items:center;flex:none}
+.bk-act .btn{min-height:44px;display:inline-flex;align-items:center}
+.bk-st{min-height:44px;border-radius:10px;padding:0 10px;font-family:inherit;font-size:.85rem;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.bk-row{grid-template-columns:1fr}.bk-act{justify-content:space-between;flex-wrap:wrap}}
 </style>
 <style>.share a.s{display:inline-flex;align-items:center;gap:6px}.share a.s svg{width:18px!important;height:18px!important;display:block;fill:currentColor}.share a.s.cp svg{width:16px!important;height:16px!important}</style>
 <style id="gold-head-css">.wa-head{background:#B18A55!important;color:#2A1B12!important;border-color:#B18A55!important}.wa-head:hover{background:#B18A55!important;color:#2A1B12!important}</style><style id="seam-css">.mh{border-top:2px solid #B18A55!important;border-bottom:2px solid #B18A55!important;border-left:0!important;border-right:0!important}.mh:after{content:none!important;background:none!important}body a.wa-float{border:1px solid #7E5C2F!important;box-shadow:0 4px 14px rgba(36,16,25,.35)!important}</style><style id="float-authority-css">body a.wa-float{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;background:#B18A55!important;color:#2A1B12!important;font-weight:700!important;font-size:.82rem!important;line-height:1.15!important;border-radius:999px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;left:auto!important;right:12px!important;width:auto!important;max-width:calc(100% - 24px)!important;padding:7px 14px!important;z-index:60!important;border:1px solid #7E5C2F!important;box-shadow:0 4px 14px rgba(36,16,25,.35)!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}html[dir="ltr"] body a.wa-float{right:auto!important;left:12px!important}@media(min-width:861px){body a.wa-float{display:none!important}body{padding-bottom:0!important}}</style></head>
@@ -690,10 +705,35 @@ async function adminLoad(){
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
-  }catch(e){root.innerHTML='<div class="empty"><p>خطأ: '+esc(e.message)+'</p><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>';return;}
+  }catch(e){root.innerHTML='<div class="empty"><p>خطأ: '+esc(e.message)+'</p><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>';return;}
   paintAdmin();
 }
 
+/* ===== نسخة احتياطية JSON لكل بيانات اللوحة ===== */
+async function admBackup(){
+  const btn=document.getElementById('bkupBtn');
+  if(btn){btn.disabled=true;btn.textContent='جارٍ التحضير…';}
+  try{
+    const TABLES=[['articles','/rest/v1/articles?order=created_at.asc&select=*'],
+      ['library_files','/rest/v1/library_files?order=created_at.asc&select=*'],
+      ['site_settings','/rest/v1/site_settings?select=*'],
+      ['contact_links','/rest/v1/contact_links?order=sort_order.asc&select=*'],
+      ['bookings','/rest/v1/bookings?order=created_at.asc&select=*'],
+      ['article_revisions','/rest/v1/article_revisions?order=created_at.asc&select=*']];
+    const out={exported_at:new Date().toISOString(),site:'medadlegal.github.io',tables:{}};
+    for(const t of TABLES){
+      try{out.tables[t[0]]=await sbFetch(t[1]);}
+      catch(e){out.tables[t[0]]={error:String((e&&e.message)||e)};}
+    }
+    const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='medad-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},5000);
+  }catch(e){alert('تعذّر إنشاء النسخة الاحتياطية: '+(e&&e.message||e));}
+  if(btn){btn.disabled=false;btn.textContent='نسخة احتياطية JSON';}
+}
 /* ===== الحجوزات (تبويب) ===== */
 const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
 function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
@@ -711,15 +751,22 @@ function bkWaUrl(b){
 function admBookingsHTML(){
   const rows=ADM_STATE.bookings;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الحجوزات. تأكد من تنفيذ ملف SQL الخاص بالحجوزات وأنك مسجّل بحساب الأدمن.</p></div>';
-  const body=rows.map(b=>`<tr>
-    <td style="text-align:right"><strong>${esc(b.name)}</strong><br><small dir="ltr">${esc(b.phone)}</small></td>
-    <td style="text-align:right">${esc(b.service)}<br><small>${esc(b.day)} · ${esc(b.slot)}</small>${b.notes?'<br><small style="opacity:.75">'+esc(b.notes)+'</small>':''}</td>
-    <td><small>${esc(new Date(b.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small></td>
-    <td><select aria-label="الحالة" data-bk-id="${esc(b.id)}" class="bk-st">${Object.keys(BK_ST).map(k=>`<option value="${k}"${b.status===k?" selected":""}>${BK_ST[k]}</option>`).join("")}</select></td>
-    <td><a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="${esc(bkWaUrl(b))}" target="_blank" rel="noopener">واتساب</a></td></tr>`).join("");
+  const cards=rows.map(b=>`<div class="bk-row">
+    <div class="bk-main">
+      <strong>${esc(b.name)}</strong>
+      <a dir="ltr" href="tel:${esc(String(b.phone||"").replace(/[^0-9+]/g,""))}">${esc(b.phone)}</a>
+      <small>${esc(b.service)}</small>
+      <small>${esc(b.day)} · ${esc(b.slot)}</small>
+      ${b.notes?`<small>${esc(b.notes)}</small>`:''}
+      <small class="bk-when">${esc(new Date(b.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small>
+    </div>
+    <div class="bk-act">
+      <select aria-label="الحالة" data-bk-id="${esc(b.id)}" class="bk-st">${Object.keys(BK_ST).map(k=>`<option value="${k}"${b.status===k?" selected":""}>${BK_ST[k]}</option>`).join("")}</select>
+      <a class="btn btn-ghost" href="${esc(bkWaUrl(b))}" target="_blank" rel="noopener">واتساب</a>
+    </div></div>`).join("");
   const nNew=rows.filter(b=>b.status==="new").length;
   return `<div class="card" style="margin-bottom:26px"><h3 style="margin-top:0">الحجوزات (${rows.length}) — جديد: ${nNew}</h3>
-    ${rows.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${body}</table></div>`:'<p style="opacity:.7">لا توجد حجوزات بعد.</p>'}</div>`;
+    ${rows.length?`<div class="bk-list">${cards}</div>`:'<p style="opacity:.7">لا توجد حجوزات بعد.</p>'}</div>`;
 }
 document.addEventListener("change",function(e){const t=e.target;if(t&&t.classList&&t.classList.contains("bk-st"))admBkStatus(t.getAttribute("data-bk-id"),t.value);});
 function paintAdmin(){const r=document.getElementById("admRoot");if(r)r.innerHTML=adminPanelHTML();}
@@ -740,7 +787,7 @@ function admStatsHTML(){
   const recent=ev.slice(0,15).map(e=>`<tr><td style="white-space:nowrap;font-size:.78rem">${esc((e.created_at||"").replace("T"," ").slice(0,16))}</td><td>${esc([e.country,e.city].filter(Boolean).join(" / ")||"—")}</td><td>${esc(e.device||"—")}</td><td>${esc(e.browser||"—")}</td><td>${esc(pageName(e.page))}</td><td>${esc(e.referrer||"—")}</td><td dir="ltr" style="font-size:.78rem">${esc(e.ip||"—")}</td><td dir="ltr" style="font-size:.7rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.user_agent||"")}">${esc((e.user_agent||"—").slice(0,40))}</td></tr>`).join("");
   return `<div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">إحصاءات الزيارات</h3><strong style="font-size:1.05rem">الإجمالي: ${total}</strong></div>
-    <p style="font-size:.8rem;opacity:.7;margin-top:0">تظهر لك وحدك هنا — الزائر لا يراها. تُحفظ تفاصيل كل زيارة 90 يومًا ثم تُحذف تلقائيًا.</p>
+    <p style="font-size:.8rem;opacity:.7;margin-top:0">تظهر لك وحدك هنا — الزائر لا يراها. تُحفظ تفاصيل كل زيارة 400 يوم ثم تُحذف تلقائيًا، والأرقام المجمّعة الشهرية تفضل محفوظة.</p>
     ${ev.length?`
     <strong style="font-size:.9rem">آخر 14 يومًا (${ev.length} زيارة مسجلة)</strong>${chart}
     <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:18px">
@@ -752,7 +799,7 @@ function admStatsHTML(){
       ${tbl("المصادر",by("referrer"))}
     </div>
     <strong style="font-size:.9rem;display:block;margin-top:20px">آخر الزيارات</strong>
-    <div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="text-align:right;opacity:.65"><th style="padding:4px">الوقت</th><th>الدولة/المدينة</th><th>الجهاز</th><th>المتصفح</th><th>الصفحة</th><th>المصدر</th><th>IP</th><th>توقيع المتصفح</th></tr>${recent}</table></div>`
+    <div class="tblwrap" style="margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="text-align:right;opacity:.65"><th style="padding:4px">الوقت</th><th>الدولة/المدينة</th><th>الجهاز</th><th>المتصفح</th><th>الصفحة</th><th>المصدر</th><th>IP</th><th>توقيع المتصفح</th></tr>${recent}</table></div>`
     :'<p style="opacity:.7">لا توجد زيارات مسجلة بعد.</p>'}
   </div>`;
 }
@@ -780,14 +827,14 @@ function adminPanelHTML(){
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button></div>`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
-    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
-    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>
   ${tabs}${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
       <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>
-    ${rows.length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem">${artRows}</table>`:'<p style="opacity:.7">لا توجد مقالات بعد.</p>'}
+    ${rows.length?`<div class="tblwrap"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${artRows}</table></div>`:'<p style="opacity:.7">لا توجد مقالات بعد.</p>'}
   </div>
   <div class="card" style="margin-bottom:26px">
     <h3 style="margin-top:0">إعدادات الموقع</h3>
