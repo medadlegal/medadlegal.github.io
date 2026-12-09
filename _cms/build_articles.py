@@ -92,7 +92,7 @@ def record(row):
         "seo_title": row.get("seo_title_ar") or "",
         "seo_desc": row.get("seo_desc_ar") or "",
         "canonical": SITE + "/articles/" + slug + "/",
-        "og_image": SITE + "/assets/articles/og-" + slug + ".jpg",
+        "og_image": SITE + "/assets/img/thumbs/" + slug + ".jpg",
         "hero_src": row.get("image_path") or "",
         "hero_alt": plain(h1),
         "kicker": row.get("kicker_ar") or "",

@@ -1,0 +1,7 @@
+# Pages the generator must never rewrite.
+# These three were authored by hand before their rows existed in the articles
+# table, and their live files carry layout and image choices the template
+# render does not reproduce yet.
+khul-egypt: hand-authored page, richer than the template render
+sab-qazf-facebook-egypt: hand-authored page, richer than the template render
+fasl-taasofi: hand-authored page, richer than the template render
