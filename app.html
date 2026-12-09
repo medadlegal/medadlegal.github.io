@@ -671,7 +671,7 @@ async function handleRecoveryLink(){
     }
   }catch(e){}
 }
-function adminLogout(){localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null};render();}
+function adminLogout(){localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null};render();}
 async function sbFetch(path,opt){
   opt=opt||{};
   const t=await sbToken();if(!t)throw new Error("انتهت الجلسة، سجّل الدخول من جديد");
@@ -679,7 +679,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -687,11 +687,41 @@ async function adminLoad(){
     ADM_STATE.files=await sbFetch("/rest/v1/library_files?order=created_at.desc&select=*");
     ADM_STATE.settings=await sbFetch("/rest/v1/site_settings?select=*");
     ADM_STATE.links=await sbFetch("/rest/v1/contact_links?order=sort_order.asc&select=*");
+    ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
   }catch(e){root.innerHTML='<div class="empty"><p>خطأ: '+esc(e.message)+'</p><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>';return;}
   paintAdmin();
 }
+
+/* ===== الحجوزات (تبويب) ===== */
+const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
+function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
+async function admBkStatus(id,st){
+  if(!BK_ST[st])return;
+  try{await sbFetch("/rest/v1/bookings?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:st})});
+    const b=(ADM_STATE.bookings||[]).find(x=>x.id===id);if(b)b.status=st;paintAdmin();
+  }catch(e){alert("تعذّر تحديث الحالة: "+e.message);}
+}
+function bkWaUrl(b){
+  const t="السلام عليكم أستاذ/ة "+b.name+"، معاك مِداد للمحاماة بخصوص طلب حجزك ("+b.service+") يوم "+b.day+" الساعة "+b.slot+". نؤكد معك الموعد؟";
+  let p=String(b.phone||"").replace(/\D/g,"").replace(/^0/,"20");
+  return "https://wa.me/"+p+"?text="+encodeURIComponent(t);
+}
+function admBookingsHTML(){
+  const rows=ADM_STATE.bookings;
+  if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الحجوزات. تأكد من تنفيذ ملف SQL الخاص بالحجوزات وأنك مسجّل بحساب الأدمن.</p></div>';
+  const body=rows.map(b=>`<tr>
+    <td style="text-align:right"><strong>${esc(b.name)}</strong><br><small dir="ltr">${esc(b.phone)}</small></td>
+    <td style="text-align:right">${esc(b.service)}<br><small>${esc(b.day)} · ${esc(b.slot)}</small>${b.notes?'<br><small style="opacity:.75">'+esc(b.notes)+'</small>':''}</td>
+    <td><small>${esc(new Date(b.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small></td>
+    <td><select aria-label="الحالة" data-bk-id="${esc(b.id)}" class="bk-st">${Object.keys(BK_ST).map(k=>`<option value="${k}"${b.status===k?" selected":""}>${BK_ST[k]}</option>`).join("")}</select></td>
+    <td><a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="${esc(bkWaUrl(b))}" target="_blank" rel="noopener">واتساب</a></td></tr>`).join("");
+  const nNew=rows.filter(b=>b.status==="new").length;
+  return `<div class="card" style="margin-bottom:26px"><h3 style="margin-top:0">الحجوزات (${rows.length}) — جديد: ${nNew}</h3>
+    ${rows.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${body}</table></div>`:'<p style="opacity:.7">لا توجد حجوزات بعد.</p>'}</div>`;
+}
+document.addEventListener("change",function(e){const t=e.target;if(t&&t.classList&&t.classList.contains("bk-st"))admBkStatus(t.getAttribute("data-bk-id"),t.value);});
 function paintAdmin(){const r=document.getElementById("admRoot");if(r)r.innerHTML=adminPanelHTML();}
 const PAGE_NAMES={home:"الرئيسية",about:"عن مداد",legal:"مداد للقانون",knowledge:"المعرفة القانونية",journal:"المقالات",library:"المكتبة",academy:"الأكاديمية",innovation:"مداد للابتكار",market:"السوق",founder:"المؤسس",contact:"تواصل",videos:"الفيديوهات",notice:"إشعار قانوني",privacy:"سياسة الخصوصية",admin:"لوحة التحكم"};
 function pageName(p){const parts=(p||"").split("/");const base=parts[0];if(PAGE_NAMES[base])return PAGE_NAMES[base];if(base==="article"){const sl=parts[1]||"";return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(sl)?"مقال":("مقال: "+sl);}return p||"الرئيسية";}
@@ -747,9 +777,13 @@ function adminPanelHTML(){
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admToggleFile('${x.id}',${!x.published})">${x.published?"إخفاء":"نشر"}</button>
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelFile('${x.id}','${esc(x.storage_path)}')">حذف</button>
     </td></tr>`).join("");
+  const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button></div>`;
+  if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>
-  ${admStatsHTML()}
+  ${tabs}${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
       <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>
