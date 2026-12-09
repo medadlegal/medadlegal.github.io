@@ -1,0 +1,14 @@
+/* شريط التواصل السفلي الثابت — لصفحات الموقع اللي ليها تنسيقها الخاص */
+:root{--sticky-h:72px}
+body{padding-bottom:calc(var(--sticky-h) + 18px + env(safe-area-inset-bottom,0px))!important}
+.mh-sticky{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;display:grid;grid-template-columns:2fr 1fr;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:#241019;border-top:1px solid #3A2231;font-family:var(--font-ar,"Cairo",system-ui,sans-serif);
+}
+.mh-sticky a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none}
+.mh-sticky a:hover{text-decoration:none;filter:brightness(1.06)}
+.mh-sticky .s-wa{background:#1F9D55;color:#fff}
+.mh-sticky .s-call{background:#B18A55;color:#2A1B12}
+.mh-sticky svg{width:19px;height:19px;fill:currentColor;flex:none}
+@media(min-width:760px){.mh-sticky{display:none}body{padding-bottom:0!important}}
