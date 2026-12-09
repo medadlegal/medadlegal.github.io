@@ -19,7 +19,7 @@ body{padding-bottom:calc(var(--sticky-h) + 18px + env(safe-area-inset-bottom,0px
 @media(max-width:860px){
   .mh-navtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
   .container.nav #navLinks{display:none!important}
-  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#241019;border-inline-end:1px solid #3A2231;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
+  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#241019;border-inline-end:1px solid #3A2231;justify-content:flex-start!important;align-content:flex-start;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
   .container.nav #navLinks.open a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#FBF6EC;background:transparent;border:1px solid rgba(177,138,85,.35);white-space:normal}
   .container.nav #navLinks.open a:hover{background:rgba(177,138,85,.14)}
   .container.nav #navLinks.open .icon-btn{margin-top:10px;align-self:flex-start}
