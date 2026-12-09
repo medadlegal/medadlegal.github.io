@@ -257,3 +257,7 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 
 /* هيدر من غير زرار الاستشارة: القائمة تتزق للطرف التاني */
 .mh-bar.no-cta .mh-burger,.mh-bar.no-cta .mh-nav{margin-inline-start:auto}
+
+/* دعوة الاستشارة في آخر صفحة المؤسس — قسم عادي، مش عايم */
+.cta-end{padding-top:30px;padding-bottom:34px}
+.cta-end-btn{margin:16px 0 0}
