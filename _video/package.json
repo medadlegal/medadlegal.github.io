@@ -1,0 +1,15 @@
+{
+  "name": "medad-motion",
+  "private": true,
+  "type": "module",
+  "description": "Reusable motion-graphics template for the مِداد law channel",
+  "scripts": {
+    "music": "python3 tools/make-music.py",
+    "vertical": "node render.mjs content/custody-bill-vertical.json out/custody-bill-vertical-1080x1920.mp4",
+    "horizontal": "node render.mjs content/custody-bill-horizontal.json out/custody-bill-horizontal-1920x1080.mp4",
+    "thumb-v": "node render.mjs content/thumb-custody-v.json out/thumb-custody-v.png --frames 30-30 --frame-dir /tmp/thumbv"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}
