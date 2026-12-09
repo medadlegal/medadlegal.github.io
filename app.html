@@ -694,11 +694,12 @@ async function adminLoad(){
 }
 function paintAdmin(){const r=document.getElementById("admRoot");if(r)r.innerHTML=adminPanelHTML();}
 const PAGE_NAMES={home:"الرئيسية",about:"عن مداد",legal:"مداد للقانون",knowledge:"المعرفة القانونية",journal:"المقالات",library:"المكتبة",academy:"الأكاديمية",innovation:"مداد للابتكار",market:"السوق",founder:"المؤسس",contact:"تواصل",videos:"الفيديوهات",notice:"إشعار قانوني",privacy:"سياسة الخصوصية",admin:"لوحة التحكم"};
-function pageName(p){const base=(p||"").split("/")[0];return PAGE_NAMES[base]||(base==="article"?"مقال: "+(p||"").split("/")[1]:(p||"الرئيسية"));}
+function pageName(p){const parts=(p||"").split("/");const base=parts[0];if(PAGE_NAMES[base])return PAGE_NAMES[base];if(base==="article"){const sl=parts[1]||"";return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(sl)?"مقال":("مقال: "+sl);}return p||"الرئيسية";}
 function admStatsHTML(){
-  const total=ADM_STATE.visits&&ADM_STATE.visits[0]?ADM_STATE.visits[0].count:"—";
+  const evAll=ADM_STATE.events||[];
+  const ev=evAll.filter(e=>e.page!=="__test__" && !/^article\/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(e.page||""));
+  const total=ADM_STATE.events?ev.length:"—";
   if(!ADM_STATE.events)return `<div class="card" style="margin-bottom:26px"><strong>عدد الزيارات: ${total}</strong></div>`;
-  const ev=ADM_STATE.events||[];
   const by=k=>{const m={};ev.forEach(e=>{const v=e[k]||"غير معروف";m[v]=(m[v]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
   const tbl=(title,pairs)=>pairs.length?`<div style="flex:1;min-width:190px"><strong style="font-size:.9rem">${title}</strong><table style="width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px">${pairs.slice(0,7).map(pr=>{const v=pr[0],c=pr[1],mx=pairs[0][1]||1;return `<tr><td style="padding:3px 0">${esc(String(v))}</td><td style="width:44px;text-align:center">${c}</td><td style="width:64px"><div style="height:6px;border-radius:3px;background:var(--accent);opacity:.55;width:${Math.max(8,Math.round(c/mx*100))}%"></div></td></tr>`;}).join("")}</table></div>`:"";
   const days=[];const nowD=new Date();
