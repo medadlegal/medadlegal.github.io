@@ -60,3 +60,14 @@ html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,
   .md-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));gap:7px}
   .md-hours{font-size:.7rem}
 }
+
+/* theme toggle in the mobile header (next to the burger); desktop keeps its own button */
+.md-themehead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.15rem;line-height:1;cursor:pointer;flex:none;padding:0}
+html[data-theme="light"] .md-themehead{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
+.md-themehead:hover,.md-themehead:focus-visible{background:rgba(177,138,85,.18)}
+@media(max-width:860px){
+  .md-themehead{display:inline-flex;margin-inline-start:auto}
+  .container.nav .md-themehead+.md-burger,
+  .mh-bar .md-themehead+.mh-burger,
+  .mh-bar.no-cta .md-themehead+.mh-burger{margin-inline-start:6px}
+}

@@ -87,10 +87,10 @@
 
   /* trigger: the new pages already have #mhBurger; the old pages get one built here */
   var trigger = document.getElementById("mhBurger");
+  var bar = document.querySelector(".container.nav") || document.querySelector(".mh-bar");
   if (trigger) {
     trigger.setAttribute("aria-controls", "medadDrawer");
   } else {
-    var bar = document.querySelector(".container.nav") || document.querySelector(".mh-bar");
     if (!bar) return;
     trigger = document.createElement("button");
     trigger.type = "button";
@@ -102,6 +102,17 @@
     bar.appendChild(trigger);
   }
 
+  /* theme toggle in the mobile header, next to the burger (hidden on desktop) */
+  var headTheme = document.createElement("button");
+  headTheme.type = "button";
+  headTheme.className = "md-themehead";
+  headTheme.setAttribute("aria-label", "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0635\u0628\u0627\u062d\u064a");
+  if (bar && trigger.parentNode === bar) {
+    bar.insertBefore(headTheme, trigger);
+  } else if (bar) {
+    bar.appendChild(headTheme);
+  }
+
   var closeBtn = head.querySelector(".md-close");
   var isOpen = false;
 
@@ -109,6 +120,23 @@
     var dark = document.documentElement.getAttribute("data-theme") !== "light";
     sw.setAttribute("data-on", dark ? "true" : "false");
     themeRow.setAttribute("aria-pressed", dark ? "true" : "false");
+    headTheme.setAttribute("aria-label", dark ? "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0635\u0628\u0627\u062d\u064a" : "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a");
+    headTheme.innerHTML = dark ? "&#9789;" : "&#9728;";
+  }
+
+  function toggleThemeNow() {
+    if (typeof window.toggleTheme === "function") {
+      window.toggleTheme();
+    } else {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("medad-theme", next); } catch (e) {}
+    }
+    var t = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    document.querySelectorAll('button[aria-label="theme"],button[aria-label="\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a \u0648\u0627\u0644\u0635\u0628\u0627\u062d\u064a"]').forEach(function (b) {
+      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    });
+    syncTheme();
   }
 
   function setOpen(open) {
@@ -133,20 +161,8 @@
     if (e.target.closest && e.target.closest("a.md-row")) setOpen(false);
   });
 
-  themeRow.addEventListener("click", function () {
-    if (typeof window.toggleTheme === "function") {
-      window.toggleTheme();
-    } else {
-      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("medad-theme", next); } catch (e) {}
-    }
-    var t = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-    document.querySelectorAll('button[aria-label="theme"],button[aria-label="\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a \u0648\u0627\u0644\u0635\u0628\u0627\u062d\u064a"]').forEach(function (b) {
-      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-    });
-    syncTheme();
-  });
+  themeRow.addEventListener("click", toggleThemeNow);
+  headTheme.addEventListener("click", toggleThemeNow);
 
   syncTheme();
 })();
