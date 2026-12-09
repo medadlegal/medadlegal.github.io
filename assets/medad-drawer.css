@@ -45,7 +45,9 @@ html[data-theme="light"] .md-switch{background:rgba(120,90,40,.16)}
 .md-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(177,138,85,.45);background:rgba(177,138,85,.10);color:#B18A55;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
 .md-btn:hover,.md-btn:focus-visible{background:rgba(177,138,85,.2);text-decoration:none}
 .md-btn svg{width:16px;height:16px;flex:none}
-.md-hours{font-size:.75rem;line-height:1.5;margin:0;opacity:.7}
+.md-hours{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.75rem;line-height:1.5;margin:0;opacity:.7}
+.md-hours span{white-space:nowrap}
+.md-hours span+span::before{content:"\00b7";margin-inline-end:6px;opacity:.6}
 
 .md-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none;margin-inline-start:auto;padding:0}
 html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
