@@ -1,0 +1,423 @@
+/* مِداد motion template - scene styles
+   All sizes are multiplied by --s so the same layout works at 1080x1920 and 1920x1080.
+   --s = height / 1920.  Vertical: 1.  Horizontal (1920x1080): 0.5625. */
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('../assets/Cairo[slnt,wght].ttf') format('truetype-variations');
+  font-weight: 200 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'PlexAr';
+  src: url('../assets/plex-ar-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'PlexAr';
+  src: url('../assets/plex-ar-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: block;
+}
+
+:root {
+  --s: 1;
+  --bg: #F7F8F5;
+  --green: #1F7A4D;
+  --green-soft: #E8F1EB;
+  --navy: #1B2430;
+  --red: #C0392B;
+  --yellow: #FAF0C0;
+  --grey: #C4C9C2;
+  --mark: #AEB5AC;
+  --cardw: calc(var(--s) * 880px);
+  --tw: calc(var(--s) * 900px);
+  --font: 'Cairo', 'PlexAr', sans-serif;
+  --brandfont: 'PlexAr', 'Cairo', sans-serif;
+  --brandink: #321923;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+body {
+  font-family: var(--font);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+
+/* ---------- background ---------- */
+#bg { position: absolute; inset: 0; }
+.glow { position: absolute; border-radius: 50%; filter: blur(calc(var(--s) * 40px)); }
+.g1 {
+  width: calc(var(--s) * 1400px); height: calc(var(--s) * 1400px);
+  left: 50%; top: calc(var(--s) * 300px); margin-left: calc(var(--s) * -700px); margin-top: calc(var(--s) * -700px);
+  background: radial-gradient(circle, rgba(31,122,77,0.19) 0%, rgba(31,122,77,0.085) 40%, rgba(31,122,77,0) 68%);
+}
+.g2 {
+  width: calc(var(--s) * 1000px); height: calc(var(--s) * 1000px);
+  left: calc(var(--s) * -120px); bottom: calc(var(--s) * -160px);
+  background: radial-gradient(circle, rgba(31,122,77,0.13) 0%, rgba(31,122,77,0) 66%);
+}
+/* very faint ruled sheet */
+.rules {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(27,36,48,0.040) 0 1px,
+    rgba(27,36,48,0) 1px calc(var(--s) * 62px)
+  );
+}
+
+/* ---------- frame furniture ---------- */
+.frame { position: absolute; inset: 0; }
+.topdash {
+  position: absolute; top: calc(var(--s) * 112px); left: calc(var(--s) * 58px);
+  width: calc(var(--s) * 296px); height: calc(var(--s) * 3px);
+  background: var(--green); border-radius: 2px;
+}
+.topdash::after {
+  content: ''; position: absolute; right: 0; top: 50%;
+  width: calc(var(--s) * 7px); height: calc(var(--s) * 7px);
+  margin-top: calc(var(--s) * -3.5px); margin-right: calc(var(--s) * -2px);
+  border-radius: 50%; background: var(--green);
+}
+.logo-top {
+  position: absolute; top: calc(var(--s) * 96px); right: calc(var(--s) * 70px);
+  display: flex; align-items: center; gap: calc(var(--s) * 11px);
+  opacity: 0.62;
+}
+.logo-top .badge { display: block; width: calc(var(--s) * 46px); height: calc(var(--s) * 46px); }
+.logo-top .wm {
+  font-family: var(--brandfont); font-weight: 600;
+  font-size: calc(var(--s) * 36px); line-height: 1; color: var(--brandink);
+}
+.crop { position: absolute; width: calc(var(--s) * 42px); height: calc(var(--s) * 42px); border: 0 solid var(--mark); }
+.c-tl { top: calc(var(--s) * 56px); left: calc(var(--s) * 56px); border-top-width: calc(var(--s) * 2px); border-left-width: calc(var(--s) * 2px); }
+.c-tr { top: calc(var(--s) * 56px); right: calc(var(--s) * 56px); border-top-width: calc(var(--s) * 2px); border-right-width: calc(var(--s) * 2px); }
+.c-bl { bottom: calc(var(--s) * 56px); left: calc(var(--s) * 56px); border-bottom-width: calc(var(--s) * 2px); border-left-width: calc(var(--s) * 2px); }
+.c-br { bottom: calc(var(--s) * 56px); right: calc(var(--s) * 56px); border-bottom-width: calc(var(--s) * 2px); border-right-width: calc(var(--s) * 2px); }
+
+/* ---------- audience pill ---------- */
+.audience-pill {
+  position: absolute; top: calc(var(--s) * 262px); left: 50%;
+  display: none; align-items: center; gap: calc(var(--s) * 14px);
+  background: var(--navy); color: #fff;
+  font-weight: 700; font-size: calc(var(--s) * 34px); line-height: 1;
+  padding: calc(var(--s) * 21px) calc(var(--s) * 34px);
+  border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 calc(var(--s) * 12px) calc(var(--s) * 26px) rgba(27,36,48,0.16);
+}
+.audience-pill .dot { width: calc(var(--s) * 11px); height: calc(var(--s) * 11px); border-radius: 50%; background: #8FD3AE; }
+
+/* ---------- cards ---------- */
+#cardZone { position: absolute; left: 0; right: 0; top: calc(var(--s) * 452px); height: calc(var(--s) * 740px); }
+body.has-chrome .card .stamp { top: auto; bottom: calc(var(--s) * 42px); }
+.card {
+  position: absolute; left: 50%; top: 50%; width: var(--cardw);
+  min-height: calc(var(--s) * 420px);
+  background: #fff; border-radius: calc(var(--s) * 46px);
+  padding: calc(var(--s) * 44px) calc(var(--s) * 46px);
+  display: none; opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow:
+    0 calc(var(--s) * 36px) calc(var(--s) * 76px) rgba(27,36,48,0.10),
+    0 calc(var(--s) * 6px) calc(var(--s) * 18px) rgba(27,36,48,0.05);
+  will-change: transform, opacity;
+}
+.card .chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: calc(var(--s) * 16px);
+  border-bottom: 1px solid rgba(27,36,48,0.09);
+  padding-bottom: calc(var(--s) * 18px); margin-bottom: calc(var(--s) * 30px);
+}
+.card .chrome .who { display: flex; align-items: center; gap: calc(var(--s) * 12px); }
+.card .chrome .name { font-size: calc(var(--s) * 25px); font-weight: 700; color: var(--navy); }
+.card .chrome .url { font-size: calc(var(--s) * 23px); color: #77808C; direction: ltr; unicode-bidi: isolate; }
+.card .chrome .dots { display: flex; gap: calc(var(--s) * 8px); }
+.card .chrome .dots i { display: block; width: calc(var(--s) * 12px); height: calc(var(--s) * 12px); border-radius: 50%; background: #DADED8; }
+.card .stat { display: flex; align-items: baseline; gap: calc(var(--s) * 14px); margin-bottom: calc(var(--s) * 18px); }
+.card .stat-num {
+  font-size: calc(var(--s) * 146px); font-weight: 800; line-height: 1;
+  color: var(--navy); font-feature-settings: "tnum";
+}
+.card .stat-suf { font-size: calc(var(--s) * 34px); font-weight: 700; color: var(--green); }
+.card .ctitle { font-size: calc(var(--s) * 40px); font-weight: 700; line-height: 1.4; margin-bottom: calc(var(--s) * 14px); }
+.card .cline { font-size: calc(var(--s) * 30px); font-weight: 400; line-height: 1.65; color: #3C4652; }
+.card .em { color: var(--green); font-weight: 700; }
+.card .pill {
+  display: inline-flex; align-items: center; gap: calc(var(--s) * 10px);
+  margin-top: calc(var(--s) * 24px);
+  background: var(--green-soft); color: var(--green);
+  font-size: calc(var(--s) * 26px); font-weight: 700; line-height: 1;
+  padding: calc(var(--s) * 13px) calc(var(--s) * 22px); border-radius: 999px;
+}
+.card .warn {
+  margin-top: calc(var(--s) * 22px);
+  background: var(--yellow); color: #6B5A16;
+  border-radius: calc(var(--s) * 20px);
+  padding: calc(var(--s) * 20px) calc(var(--s) * 24px);
+  font-size: calc(var(--s) * 27px); font-weight: 700; line-height: 1.5;
+}
+.card .stamp {
+  position: absolute; left: calc(var(--s) * 46px); top: calc(var(--s) * 40px);
+  border: calc(var(--s) * 4px) solid var(--red); color: var(--red);
+  border-radius: calc(var(--s) * 12px);
+  padding: calc(var(--s) * 12px) calc(var(--s) * 26px);
+  font-size: calc(var(--s) * 34px); font-weight: 800; letter-spacing: calc(var(--s) * 1px);
+  opacity: 0; transform: rotate(-9deg) scale(1.3);
+  transform-origin: 50% 50%;
+}
+
+/* ---------- lower third ---------- */
+#lower { position: absolute; left: 0; right: 0; bottom: calc(var(--s) * 214px); height: 0; }
+.sentence {
+  position: absolute; bottom: 0; left: 50%;
+  width: var(--tw); display: none; opacity: 0;
+  text-align: center;
+  font-size: calc(var(--s) * 58px); font-weight: 700; line-height: 1.5;
+  color: var(--navy);
+  transform: translate(-50%, 0) scale(1);
+  will-change: transform, opacity;
+}
+.sentence .w { display: inline-block; will-change: transform, opacity; }
+.sentence .w.em { color: var(--green); }
+.sentence.prev { color: var(--grey); }
+.sentence.prev .w.em { color: var(--grey); }
+
+/* ---------- end card ---------- */
+#endcard {
+  position: absolute; inset: 0; display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: calc(var(--s) * 0px);
+}
+#endcard .brandmark { display: flex; flex-direction: column; align-items: center; opacity: 0; }
+#endcard .brandmark .badge { display: block; width: calc(var(--s) * 168px); height: calc(var(--s) * 168px); }
+#endcard .brandmark .ar {
+  margin-top: calc(var(--s) * 26px);
+  font-family: var(--brandfont); font-weight: 600;
+  font-size: calc(var(--s) * 96px); line-height: 1.1; color: var(--brandink);
+}
+#endcard .brandmark .en {
+  margin-top: calc(var(--s) * 6px);
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  font-size: calc(var(--s) * 25px); line-height: 1; letter-spacing: calc(var(--s) * 9px);
+  color: #6E5C48; text-indent: calc(var(--s) * 9px);
+}
+#endcard .tagline {
+  margin-top: calc(var(--s) * 52px);
+  font-size: calc(var(--s) * 62px); font-weight: 700; line-height: 1.45; color: var(--navy);
+  opacity: 0;
+}
+#endcard .tagline .u { color: var(--navy); border-bottom: calc(var(--s) * 6px) solid var(--green); padding-bottom: calc(var(--s) * 2px); }
+#endcard .btn {
+  margin-top: calc(var(--s) * 54px);
+  display: inline-flex; align-items: center; gap: calc(var(--s) * 16px);
+  background: var(--green); color: #fff;
+  font-size: calc(var(--s) * 40px); font-weight: 700; line-height: 1;
+  padding: calc(var(--s) * 26px) calc(var(--s) * 52px);
+  border-radius: 999px; opacity: 0;
+  box-shadow: 0 calc(var(--s) * 18px) calc(var(--s) * 36px) rgba(31,122,77,0.24);
+}
+#endcard .btn .arrow { font-size: calc(var(--s) * 38px); font-weight: 700; }
+#endcard .who { margin-top: calc(var(--s) * 62px); opacity: 0; }
+#endcard .who .name { font-size: calc(var(--s) * 60px); font-weight: 700; color: var(--navy); }
+#endcard .who .meta { margin-top: calc(var(--s) * 14px); font-size: calc(var(--s) * 32px); font-weight: 400; color: #5A6470; }
+#endcard .who .meta .num { direction: ltr; unicode-bidi: isolate; }
+#endcard .who .meta .site { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- horizontal (16:9) adjustments ---------- */
+body.h { --cardw: calc(var(--s) * 2240px); --tw: calc(var(--s) * 2760px); }
+body.h .audience-pill { top: calc(var(--s) * 190px); }
+body.h #cardZone { top: calc(var(--s) * 270px); height: calc(var(--s) * 700px); }
+body.h #lower { bottom: calc(var(--s) * 96px); }
+body.h .card { min-height: calc(var(--s) * 380px); }
+body.h .card .stat-num { font-size: calc(var(--s) * 128px); }
+body.h .sentence { font-size: calc(var(--s) * 54px); }
+body.h .topdash { top: calc(var(--s) * 86px); }
+body.h .logo-top { top: calc(var(--s) * 78px); }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 140px); height: calc(var(--s) * 140px); }
+body.h #endcard .brandmark .ar { font-size: calc(var(--s) * 78px); margin-top: calc(var(--s) * 18px); }
+body.h #endcard .brandmark .en { font-size: calc(var(--s) * 21px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 38px); font-size: calc(var(--s) * 56px); }
+body.h #endcard .btn { margin-top: calc(var(--s) * 40px); font-size: calc(var(--s) * 36px); padding: calc(var(--s) * 22px) calc(var(--s) * 46px); }
+body.h #endcard .who { margin-top: calc(var(--s) * 44px); }
+
+/* ---------- card variants: tone, hero, badge, checks, highlight ---------- */
+.card.grey { background: #EDEFEA; box-shadow: 0 calc(var(--s) * 22px) calc(var(--s) * 48px) rgba(27,36,48,0.07); }
+.card.grey .ctitle, .card.grey .cline, .card.grey .hero { color: #6E7783; }
+.card.green { background: var(--green); box-shadow: 0 calc(var(--s) * 34px) calc(var(--s) * 70px) rgba(31,122,77,0.26); }
+.card.green .ctitle, .card.green .cline, .card.green .hero { color: #fff; }
+.card .hero { font-size: calc(var(--s) * 150px); font-weight: 800; line-height: 1.2; text-align: center; }
+.card .badge-num {
+  width: calc(var(--s) * 78px); height: calc(var(--s) * 78px); border-radius: 50%;
+  background: var(--navy); color: #fff; display: grid; place-items: center;
+  font-size: calc(var(--s) * 40px); font-weight: 800; margin-bottom: calc(var(--s) * 26px);
+}
+.card .checks { display: flex; flex-direction: column; gap: calc(var(--s) * 24px); }
+.card .check { display: flex; align-items: center; gap: calc(var(--s) * 20px); font-size: calc(var(--s) * 40px); font-weight: 700; color: #fff; }
+.card .check .tick {
+  flex: none; width: calc(var(--s) * 52px); height: calc(var(--s) * 52px); border-radius: 50%;
+  background: rgba(255,255,255,0.20); display: grid; place-items: center;
+  font-size: calc(var(--s) * 30px); color: #fff; font-weight: 800;
+}
+.card .hl { background: rgba(31,122,77,0.16); color: var(--navy); font-weight: 700; border-radius: calc(var(--s) * 7px); padding: 0 calc(var(--s) * 7px); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.card .warn.big { font-size: calc(var(--s) * 42px); line-height: 1.5; padding: calc(var(--s) * 34px) calc(var(--s) * 28px); text-align: center; }
+.card.has-stamp { padding-bottom: calc(var(--s) * 168px); }
+.card .stamp { top: auto; bottom: calc(var(--s) * 44px); }
+#endcard .disclaimer { margin-top: calc(var(--s) * 30px); font-size: calc(var(--s) * 25px); font-weight: 400; color: #8B939C; opacity: 0; }
+body.h #endcard .disclaimer { font-size: calc(var(--s) * 22px); margin-top: calc(var(--s) * 22px); }
+
+/* ---------- real-content tuning ---------- */
+#cardZone { top: calc(var(--s) * 430px); height: calc(var(--s) * 700px); }
+.sentence { font-size: calc(var(--s) * 54px); line-height: 1.45; }
+.card .hero { padding: calc(var(--s) * 70px) 0; }
+body.h #cardZone { top: calc(var(--s) * 240px); height: calc(var(--s) * 620px); }
+body.h .sentence { font-size: calc(var(--s) * 50px); }
+.card.big-body .cline { font-size: calc(var(--s) * 38px); line-height: 1.62; color: #2C3540; }
+.card.big-body .ctitle { font-size: calc(var(--s) * 36px); color: var(--green); margin-bottom: calc(var(--s) * 20px); }
+
+/* ---------- SITE PALETTE (tokens copied from medadlegal.github.io :root) ----------
+   --burgundy #241019  --burgundy-deep #1E0F16  --gold #B18A55  --gold-soft #D3B98F
+   --ivory #FBF6EC  --bg #F2EBDF  --surface #FBF6EC  --ink #2A2521  --ink-soft #5F564E
+   --line #E3D8C6
+   Green is gone. Emphasis on light paper = darkened gold #7C5A2E (5.28:1 on #F2EBDF,
+   5.80:1 on #FBF6EC); pure gold #B18A55 stays on dark only (5.71:1 on burgundy) or as
+   lines, borders and buttons. Every text/background pair below is >= 4.5:1. */
+:root{
+  --bg:#F2EBDF; --surface:#FBF6EC; --ink:#2A2521; --ink-soft:#5F564E; --line:#E3D8C6;
+  --burgundy:#241019; --burgundy-deep:#1E0F16; --gold:#B18A55; --gold-soft:#D3B98F;
+  --ivory:#FBF6EC; --emph:#7C5A2E; --red:#A8322A;
+  --green:var(--emph); --green-soft:#EFE3CC; --navy:var(--ink); --grey:#C6BAA8; --mark:#CBB894;
+  --brandink:#241019;
+}
+html,body,#stage{background:var(--bg)}
+.g1{background:radial-gradient(circle, rgba(177,138,85,0.15) 0%, rgba(177,138,85,0.065) 40%, rgba(177,138,85,0) 68%)}
+.g2{background:radial-gradient(circle, rgba(177,138,85,0.11) 0%, rgba(177,138,85,0) 66%)}
+.rules{background-image:repeating-linear-gradient(to bottom, rgba(36,16,25,0.045) 0 1px, rgba(36,16,25,0) 1px calc(var(--s) * 62px))}
+.topdash,.topdash::after{background:var(--gold)}
+.audience-pill{background:var(--burgundy);color:var(--ivory)}
+.audience-pill .dot{background:var(--gold-soft)}
+.card{background:var(--surface)}
+.card.grey{background:#E9E0D0}
+.card.grey .ctitle,.card.grey .cline,.card.grey .hero{color:var(--ink-soft)}
+.card.green{background:var(--burgundy);box-shadow:0 calc(var(--s) * 34px) calc(var(--s) * 70px) rgba(36,16,25,0.28)}
+.card.green .ctitle,.card.green .cline,.card.green .hero{color:var(--ivory)}
+.card .check{color:var(--ivory)}
+.card .check .tick{background:rgba(211,185,143,0.22);color:var(--gold-soft)}
+.card .badge-num{background:var(--burgundy);color:var(--ivory)}
+.card .hl{background:rgba(177,138,85,0.26);color:var(--burgundy)}
+.card .pill{background:#EFE3CC;color:var(--burgundy)}
+.card .warn{background:#F7E9BE;color:var(--burgundy)}
+.card .stamp{border-color:var(--red);color:var(--red)}
+.card .ctitle{color:var(--burgundy)}
+.card.big-body .ctitle{color:var(--emph)}
+.card .cline{color:var(--ink)}
+.sentence{color:var(--burgundy)}
+.sentence .w.em{color:var(--emph)}
+.sentence.prev,.sentence.prev .w.em{color:var(--grey)}
+#endcard .btn{background:var(--burgundy);color:var(--ivory);box-shadow:0 calc(var(--s) * 18px) calc(var(--s) * 36px) rgba(36,16,25,0.24)}
+#endcard .tagline{color:var(--burgundy)}
+#endcard .tagline .u{border-bottom-color:var(--gold)}
+#endcard .who .name{color:var(--burgundy)}
+#endcard .who .meta{color:var(--ink-soft)}
+#endcard .brandmark .en{color:var(--gold)}
+
+/* ---------- review round 2 ---------- */
+/* 1. cards hug their content */
+.card { min-height: 0; }
+.card.has-stamp { padding-bottom: calc(var(--s) * 150px); }
+/* 4. background ruled lines: off unless the content file asks for them */
+.rules { display: none; }
+body.rules-on .rules { display: block; }
+/* 2 + 3. horizontal: type large enough to read on a phone, lower third inside the safe area */
+body.h .sentence { font-size: calc(var(--s) * 66px); line-height: 1.45; }
+body.h #lower { bottom: calc(var(--s) * 240px); }
+body.h .card .ctitle { font-size: calc(var(--s) * 52px); }
+body.h .card .cline { font-size: calc(var(--s) * 44px); line-height: 1.6; }
+body.h .card.big-body .cline { font-size: calc(var(--s) * 52px); line-height: 1.55; }
+body.h .card.big-body .ctitle { font-size: calc(var(--s) * 46px); }
+body.h .card .check { font-size: calc(var(--s) * 52px); }
+body.h .card .warn { font-size: calc(var(--s) * 40px); }
+body.h .card .warn.big { font-size: calc(var(--s) * 56px); }
+body.h .card .hero { font-size: calc(var(--s) * 210px); }
+body.h .card .badge-num { width: calc(var(--s) * 96px); height: calc(var(--s) * 96px); font-size: calc(var(--s) * 50px); }
+body.h .card .stat-num { font-size: calc(var(--s) * 150px); }
+body.h .audience-pill { font-size: calc(var(--s) * 44px); padding: calc(var(--s) * 26px) calc(var(--s) * 42px); }
+body.h #cardZone { top: calc(var(--s) * 250px); height: calc(var(--s) * 640px); }
+body.h #endcard .disclaimer { font-size: calc(var(--s) * 26px); }
+
+/* scene 2 (the "شائعة" card): the claim has to be readable, so the type is site ink
+   on the muted card, not ink-soft on a muted card. Card stays quieter than the rest
+   because of its grey surface, not because of pale type. */
+.card.grey .ctitle, .card.grey .hero { color: #2A2521; }
+.card.grey .cline { color: #3F382F; }
+
+/* long-form additions: source line, note, wrong/right rows, taller card zone */
+.card .csrc { font-size: calc(var(--s) * 30px); font-weight: 600; color: var(--ink-soft); margin-top: calc(var(--s) * 22px); padding-top: calc(var(--s) * 14px); border-top: 1px solid var(--line); }
+.card .cnote { font-size: calc(var(--s) * 36px); font-weight: 700; color: var(--emph); margin-top: calc(var(--s) * 18px); }
+.card .mis { font-size: calc(var(--s) * 44px); font-weight: 700; color: #A8322A; line-height: 1.5; margin-bottom: calc(var(--s) * 8px); }
+.card .rit { font-size: calc(var(--s) * 44px); font-weight: 700; color: #1F6B43; line-height: 1.5; margin-bottom: calc(var(--s) * 8px); }
+.card.green .csrc { color: var(--gold-soft); border-top-color: rgba(211,185,143,0.35); }
+.card.green .cnote { color: var(--gold-soft); }
+body.h .card .csrc { font-size: calc(var(--s) * 38px); }
+body.h .card .cnote { font-size: calc(var(--s) * 46px); }
+body.h .card .mis, body.h .card .rit { font-size: calc(var(--s) * 54px); }
+body.h.long #cardZone { top: calc(var(--s) * 230px); height: calc(var(--s) * 1340px); }
+body.h.long .card .check { font-size: calc(var(--s) * 48px); }
+body.h.long { --cardw: calc(var(--s) * 2900px); }
+body.h.long .card .ctitle { font-size: calc(var(--s) * 72px); }
+body.h.long .card .cline { font-size: calc(var(--s) * 62px); line-height: 1.6; }
+body.h.long .card .csrc { font-size: calc(var(--s) * 42px); }
+body.h.long .card .cnote { font-size: calc(var(--s) * 56px); }
+body.h.long .card .mis, body.h.long .card .rit { font-size: calc(var(--s) * 70px); }
+body.h.long .card .check { font-size: calc(var(--s) * 58px); }
+body.h.long .card .hero { font-size: calc(var(--s) * 250px); }
+body.h #endcard .who .name { font-size: calc(var(--s) * 84px); line-height: 1.15; }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 210px); height: calc(var(--s) * 210px); }
+body.h #endcard .brandmark .ar { font-size: calc(var(--s) * 116px); margin-top: calc(var(--s) * 24px); }
+body.h #endcard .brandmark .en { font-size: calc(var(--s) * 32px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 50px); font-size: calc(var(--s) * 84px); }
+body.h #endcard .btn { margin-top: calc(var(--s) * 52px); font-size: calc(var(--s) * 54px); padding: calc(var(--s) * 30px) calc(var(--s) * 68px); }
+body.h #endcard .who { margin-top: calc(var(--s) * 56px); }
+body.h #endcard .who .name { font-size: calc(var(--s) * 124px); }
+body.h #endcard .who .meta { margin-top: calc(var(--s) * 20px); font-size: calc(var(--s) * 48px); }
+body.h #endcard .disclaimer { font-size: calc(var(--s) * 36px); margin-top: calc(var(--s) * 30px); }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 240px); height: calc(var(--s) * 240px); }
+body.h #endcard .brandmark .ar { font-size: calc(var(--s) * 130px); margin-top: calc(var(--s) * 8px); line-height: 1.15; }
+body.h #endcard .brandmark .en { font-size: calc(var(--s) * 36px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 26px); font-size: calc(var(--s) * 112px); white-space: nowrap; line-height: 1.15; }
+body.h #endcard .btn { margin-top: calc(var(--s) * 30px); font-size: calc(var(--s) * 70px); padding: calc(var(--s) * 20px) calc(var(--s) * 80px); white-space: nowrap; line-height: 1.15; }
+body.h #endcard .who { margin-top: calc(var(--s) * 30px); }
+body.h #endcard .who .name { font-size: calc(var(--s) * 150px); white-space: nowrap; line-height: 1.1; }
+body.h #endcard .who .meta { margin-top: calc(var(--s) * 8px); font-size: calc(var(--s) * 64px); white-space: nowrap; line-height: 1.15; }
+body.h #endcard .disclaimer { font-size: calc(var(--s) * 50px); margin-top: calc(var(--s) * 16px); white-space: nowrap; line-height: 1.15; }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 290px); height: calc(var(--s) * 290px); }
+body.h #endcard .brandmark .ar { font-size: calc(var(--s) * 150px); }
+body.h #endcard .brandmark .en { font-size: calc(var(--s) * 42px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 30px); font-size: calc(var(--s) * 136px); }
+body.h #endcard .btn { margin-top: calc(var(--s) * 52px); font-size: calc(var(--s) * 84px); padding: calc(var(--s) * 22px) calc(var(--s) * 90px); }
+body.h #endcard .who { margin-top: calc(var(--s) * 34px); }
+body.h #endcard .who .name { font-size: calc(var(--s) * 176px); }
+body.h #endcard .who .meta { font-size: calc(var(--s) * 74px); }
+body.h #endcard .disclaimer { font-size: calc(var(--s) * 58px); }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 320px); height: calc(var(--s) * 320px); }
+body.h #endcard .brandmark .ar { margin-top: calc(var(--s) * 14px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 42px); font-size: calc(var(--s) * 144px); }
+body.h #endcard .btn { margin-top: calc(var(--s) * 86px); font-size: calc(var(--s) * 88px); }
+body.h #endcard .who { margin-top: calc(var(--s) * 50px); }
+body.h #endcard .who .meta { margin-top: calc(var(--s) * 14px); font-size: calc(var(--s) * 78px); }
+body.h #endcard .disclaimer { margin-top: calc(var(--s) * 28px); font-size: calc(var(--s) * 62px); color: #646B75; }
+body.h #endcard .brandmark .badge { width: calc(var(--s) * 350px); height: calc(var(--s) * 350px); }
+body.h #endcard .tagline { margin-top: calc(var(--s) * 52px); }
+body.h #endcard .btn { margin-top: calc(var(--s) * 98px); }
+body.h #endcard .who { margin-top: calc(var(--s) * 66px); }
+body.h #endcard .disclaimer { margin-top: calc(var(--s) * 38px); }
