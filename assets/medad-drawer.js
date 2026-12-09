@@ -1,0 +1,152 @@
+/* MEDAD mobile drawer — builds one drawer on every page (old pages, new pages, articles).
+   Replaces the old #navLinks panel and the older #mhDrawer block. */
+(function () {
+  var ITEMS = [
+    ["/", "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"],
+    ["/legal/", "\u0645\u062c\u0627\u0644\u0627\u062a \u0627\u0644\u0639\u0645\u0644"],
+    ["/articles/", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a"],
+    ["/videos/", "\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a"],
+    ["/library/", "\u0627\u0644\u0645\u0643\u062a\u0628\u0629"],
+    ["/partnership/", "\u0627\u0644\u062a\u0639\u0627\u0648\u0646"],
+    ["/about/", "\u0639\u0646 \u0645\u0650\u062f\u0627\u062f"],
+    ["/founder/", "\u0627\u0644\u0645\u0624\u0633\u0633"],
+    ["/contact/", "\u062a\u0648\u0627\u0635\u0644"]
+  ];
+  var WA = "https://wa.me/201035718878?text=" + encodeURIComponent("\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0623\u0631\u063a\u0628 \u0641\u064a \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u0642\u0627\u0646\u0648\u0646\u064a\u0629 \u0639\u0628\u0631 \u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629.");
+  var TEL = "tel:+201035718878";
+
+  /* remove the previous drawer implementations so only one exists */
+  ["mhDrawer", "mhOverlay"].forEach(function (id) {
+    var n = document.getElementById(id);
+    if (n && n.parentNode) n.parentNode.removeChild(n);
+  });
+
+  var isCurrent = function (href) {
+    var p = location.pathname;
+    if (href === "/") return p === "/" || p === "/index.html";
+    return p.indexOf(href) === 0;
+  };
+
+  var rows = ITEMS.map(function (it) {
+    var a = document.createElement("a");
+    a.className = "md-row";
+    a.href = it[0];
+    a.textContent = it[1];
+    if (isCurrent(it[0])) a.setAttribute("aria-current", "page");
+    return a;
+  });
+
+  var themeRow = document.createElement("button");
+  themeRow.type = "button";
+  themeRow.className = "md-row md-theme";
+  themeRow.setAttribute("aria-label", "\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a \u0648\u0627\u0644\u0635\u0628\u0627\u062d\u064a");
+  var themeLabel = document.createElement("span");
+  themeLabel.textContent = "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a";
+  var sw = document.createElement("span");
+  sw.className = "md-switch";
+  sw.setAttribute("aria-hidden", "true");
+  themeRow.appendChild(themeLabel);
+  themeRow.appendChild(sw);
+
+  var list = document.createElement("nav");
+  list.className = "md-list";
+  list.setAttribute("aria-label", "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a");
+  rows.forEach(function (r) { list.appendChild(r); });
+  list.appendChild(themeRow);
+
+  var head = document.createElement("div");
+  head.className = "md-head";
+  head.innerHTML =
+    '<a class="md-brand" href="/" aria-label="\u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629 \u2014 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"><img src="/assets/medad-mark.svg" alt="" width="30" height="30"><b>\u0645\u0650\u062f\u0627\u062f<small>MEDAD</small></b></a>' +
+    '<button class="md-close" type="button" aria-label="\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629">&times;</button>';
+
+  var foot = document.createElement("div");
+  foot.className = "md-foot";
+  foot.innerHTML =
+    '<div class="md-actions">' +
+    '<a class="md-btn" href="' + WA + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.6.6 1.9 2.9 4.2 4.8 4.8 1 .3 1.9.1 2.6-.6.2-.2.3-.5.3-.7v-.5c0-.2 0-.4-.3-.5z"/></svg>\u0648\u0627\u062a\u0633\u0627\u0628</a>' +
+    '<a class="md-btn" href="' + TEL + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>\u0644\u0644\u0627\u062a\u0635\u0627\u0644</a>' +
+    '</div><p class="md-hours">\u0627\u0644\u0633\u0628\u062a \u2013 \u0627\u0644\u062e\u0645\u064a\u0633 10 \u0635 \u2013 6 \u0645 \u00b7 \u0627\u0644\u062c\u0645\u0639\u0629 5 \u2013 10 \u0645</p>';
+
+  var drawer = document.createElement("aside");
+  drawer.className = "md-drawer";
+  drawer.id = "medadDrawer";
+  drawer.setAttribute("data-open", "false");
+  drawer.setAttribute("aria-hidden", "true");
+  drawer.setAttribute("aria-label", "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u0646\u0642\u0644");
+  drawer.appendChild(head);
+  drawer.appendChild(list);
+  drawer.appendChild(foot);
+
+  var scrim = document.createElement("div");
+  scrim.className = "md-scrim";
+  scrim.setAttribute("data-open", "false");
+
+  document.body.appendChild(scrim);
+  document.body.appendChild(drawer);
+
+  /* trigger: the new pages already have #mhBurger; the old pages get one built here */
+  var trigger = document.getElementById("mhBurger");
+  if (trigger) {
+    trigger.setAttribute("aria-controls", "medadDrawer");
+  } else {
+    var bar = document.querySelector(".container.nav") || document.querySelector(".mh-bar");
+    if (!bar) return;
+    trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "md-burger";
+    trigger.setAttribute("aria-label", "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", "medadDrawer");
+    trigger.innerHTML = "&#9776;";
+    bar.appendChild(trigger);
+  }
+
+  var closeBtn = head.querySelector(".md-close");
+  var isOpen = false;
+
+  function syncTheme() {
+    var dark = document.documentElement.getAttribute("data-theme") !== "light";
+    sw.setAttribute("data-on", dark ? "true" : "false");
+    themeRow.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+
+  function setOpen(open) {
+    isOpen = open;
+    drawer.setAttribute("data-open", open ? "true" : "false");
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    scrim.setAttribute("data-open", open ? "true" : "false");
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    trigger.setAttribute("aria-label", open ? "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeBtn.focus();
+    else trigger.focus();
+  }
+
+  trigger.addEventListener("click", function () { setOpen(!isOpen); });
+  closeBtn.addEventListener("click", function () { setOpen(false); });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen) setOpen(false);
+  });
+  drawer.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a.md-row")) setOpen(false);
+  });
+
+  themeRow.addEventListener("click", function () {
+    if (typeof window.toggleTheme === "function") {
+      window.toggleTheme();
+    } else {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("medad-theme", next); } catch (e) {}
+    }
+    var t = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    document.querySelectorAll('button[aria-label="theme"],button[aria-label="\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a \u0648\u0627\u0644\u0635\u0628\u0627\u062d\u064a"]').forEach(function (b) {
+      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    });
+    syncTheme();
+  });
+
+  syncTheme();
+})();

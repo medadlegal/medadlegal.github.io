@@ -1,0 +1,50 @@
+/* MEDAD mobile drawer: one component for every page (old pages, new pages, articles).
+   Solid panel, 86vw / max 360px, scrim behind it, thin-divided rows, theme switch, contact block. */
+.md-scrim{position:fixed;inset:0;z-index:129;background:rgba(12,6,10,.62);opacity:0;pointer-events:none;transition:opacity .24s ease}
+.md-scrim[data-open="true"]{opacity:1;pointer-events:auto}
+.md-drawer{
+  position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:130;
+  width:86vw;max-width:360px;height:100dvh;
+  display:flex;flex-direction:column;
+  background:#241019;color:#FBF6EC;
+  border-inline-end:1px solid rgba(177,138,85,.28);
+  box-shadow:0 0 44px rgba(0,0,0,.5);
+  transform:translateX(100%);
+  transition:transform .26s cubic-bezier(.22,.61,.36,1);
+  overflow:hidden;padding:0;margin:0;
+  font-family:"IBM Plex Sans Arabic",Cairo,system-ui,sans-serif;
+}
+.md-drawer[data-open="true"]{transform:translateX(0)}
+html[data-theme="light"] .md-drawer{background:#FDF8EF;color:#2A1A22;border-inline-end-color:rgba(120,90,40,.28)}
+html[data-theme="light"] .md-scrim{background:rgba(30,18,24,.45)}
+
+.md-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(177,138,85,.22);flex:none}
+.md-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-height:44px}
+.md-brand img{width:30px;height:30px;display:block}
+.md-brand b{display:flex;flex-direction:column;line-height:1.05;font-size:1rem;font-weight:700}
+.md-brand small{font-size:.58rem;letter-spacing:.14em;color:#B18A55;font-weight:600}
+.md-close{width:44px;height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(177,138,85,.4);background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;padding:0}
+.md-close:hover,.md-close:focus-visible{background:rgba(177,138,85,.16)}
+
+.md-list{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0;margin:0;list-style:none}
+.md-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 18px;font-size:1rem;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid rgba(177,138,85,.16);background:none;text-align:start;font-family:inherit;cursor:pointer;box-sizing:border-box}
+.md-row:last-child{border-bottom:0}
+.md-row:hover,.md-row:focus-visible{background:rgba(177,138,85,.10);text-decoration:none}
+.md-row[aria-current="page"]{color:#C9A063}
+html[data-theme="light"] .md-row[aria-current="page"]{color:#8A5A1E}
+.md-switch{position:relative;width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(177,138,85,.45);flex:none;transition:background .2s ease}
+html[data-theme="light"] .md-switch{background:rgba(120,90,40,.16)}
+.md-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:#FBF6EC;transition:transform .2s ease}
+.md-switch[data-on="true"]{background:#B18A55}
+.md-switch[data-on="true"]::after{transform:translateX(-18px)}
+
+.md-foot{flex:none;border-top:1px solid rgba(177,138,85,.22);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:9px}
+.md-actions{display:flex;gap:10px;flex-wrap:wrap}
+.md-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(177,138,85,.45);background:rgba(177,138,85,.10);color:#B18A55;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+.md-btn:hover,.md-btn:focus-visible{background:rgba(177,138,85,.2);text-decoration:none}
+.md-btn svg{width:16px;height:16px;flex:none}
+.md-hours{font-size:.75rem;line-height:1.5;margin:0;opacity:.7}
+
+.md-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none;margin-inline-start:auto;padding:0}
+html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
+@media(max-width:860px){.md-burger{display:inline-flex}}
