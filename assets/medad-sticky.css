@@ -25,3 +25,8 @@
 
 /* الهيدر من غير زرار «اطلب استشارة» (اتشال من كل الصفحات ما عدا المؤسس) */
 @media(min-width:430px){.container.nav #navLinks{margin-inline-start:auto}}
+
+/* أيقونة الاتصال في فوتر الصفحات القديمة والمقالات */
+.foot-tel-ic{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line,rgba(177,138,85,.35));background:rgba(177,138,85,.10);color:#B18A55;text-decoration:none;vertical-align:middle}
+.foot-tel-ic svg{width:20px;height:20px;fill:currentColor}
+.foot-tel-ic:hover{border-color:#B18A55;text-decoration:none}
