@@ -1,0 +1,22 @@
+(function () {
+  if (document.querySelector('.md-bar')) return;
+  var msg = 'السلام عليكم، أرغب في استشارة قانونية عبر مِداد للمحاماة.';
+  var bar = document.createElement('div');
+  bar.className = 'md-bar';
+  bar.setAttribute('role', 'navigation');
+  bar.setAttribute('aria-label', 'تواصل سريع');
+  var wa = document.createElement('a');
+  wa.className = 'md-bar-wa';
+  wa.href = 'https://wa.me/201035718878?text=' + encodeURIComponent(msg);
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  wa.textContent = 'واتساب';
+  var call = document.createElement('a');
+  call.className = 'md-bar-call';
+  call.href = 'tel:+201035718878';
+  call.textContent = 'اتصال';
+  bar.appendChild(wa);
+  bar.appendChild(call);
+  document.body.appendChild(bar);
+  document.body.classList.add('has-md-bar');
+})();

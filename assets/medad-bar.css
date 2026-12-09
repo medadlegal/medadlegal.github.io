@@ -1,0 +1,7 @@
+/* شريط تواصل ثابت أسفل الشاشة: واتساب (flex:2) + اتصال (flex:1)، ارتفاع 48px */
+.md-bar{position:fixed;inset-inline:0;bottom:0;z-index:90;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#241019;border-top:1px solid rgba(177,138,85,.35)}
+.md-bar a{display:flex;align-items:center;justify-content:center;height:48px;min-width:44px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;font-family:inherit}
+.md-bar .md-bar-wa{flex:2;background:#B18A55;color:#2A1B12}
+.md-bar .md-bar-call{flex:1;background:transparent;color:#E3C08C;border:1px solid rgba(177,138,85,.6)}
+body.has-md-bar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media print{.md-bar{display:none}}
