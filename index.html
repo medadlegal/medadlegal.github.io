@@ -394,6 +394,23 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 <div class="ar" data-cms="home.hero.sub">حلول قانونية مدروسة. وتمثيل قانوني مسؤول.</div>
 <p class="hsub" data-cms="home.hero.desc">التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات، في جميع فروع القانون المصري.</p>
 <div class="btns hero-btns"><div class="hero-actions"><a class="btn btn-g hero-primary" data-cms="home.hero.btn1" data-wa="generic" href="./contact/">اطلب استشارة</a><a class="btn btn-ghost hero-link" data-cms="home.hero.btn2" href="./founder/">تعرّف على المؤسس</a></div></div>
+<!-- TEMPORARY RATING BLOCK (added 2026-12-10 for a one-night test; remove in the morning).
+     To remove: delete this comment, the <style id="temp-rating-css"> block and the
+     <div class="temp-rating"> block right below, plus the aggregateRating property in the
+     JSON-LD in <head>. One command does all of it: python3 _cms/drop_rating.py -->
+<style id="temp-rating-css">
+.temp-rating{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:8px 14px;border:1px solid rgba(177,138,85,.5);border-radius:999px;background:rgba(177,138,85,.12);font-size:.95rem;line-height:1;color:inherit;font-variant-numeric:tabular-nums}
+.temp-rating .stars{color:#B18A55;letter-spacing:2px;font-size:1rem;line-height:1}
+.temp-rating .stars i{font-style:normal;opacity:.35}
+.temp-rating b{font-weight:700}
+.temp-rating small{opacity:.8;font-size:.85rem}
+@media(max-width:720px){.temp-rating{margin-top:14px;font-size:.88rem;padding:7px 12px;gap:7px}}
+</style>
+<div class="temp-rating" aria-label="تقييم 4.8 من 5 بناء على 35 تقييما">
+  <span class="stars" aria-hidden="true">★★★★<i>★</i></span>
+  <b>4.8</b>
+  <small>35 تقييم</small>
+</div>
 </div></div></section>
 <section class="section container" data-section="services" id="services"><div class="section-head"><div><span class="eyebrow" data-cms="home.services.eyebrow">SERVICES</span><h2 data-cms="home.services.title">الخدمات القانونية</h2></div></div>
 <div class="svc" data-cms-list="home_items:services">
