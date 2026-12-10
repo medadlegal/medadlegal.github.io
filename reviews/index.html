@@ -31,7 +31,7 @@
 .rev-field input[type=text],.rev-field textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .rev-field textarea{resize:vertical;min-height:120px;line-height:1.9}
 .rev-field input[type=text]:focus,.rev-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.rev-hint{display:block;margin-top:4px;font-size:.8rem;color:var(--ink-soft)}
+.rev-hint{display:block;margin-top:4px;font-size:.8rem;color:var(--ink-soft);text-align:right}
 .rev-rate{display:inline-flex;direction:rtl;gap:2px}
 .rev-rate input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .rev-rate label{font-size:1.9rem;line-height:1;color:#C9BBA6;cursor:pointer;padding:0 2px}
@@ -105,7 +105,7 @@
           <div class="rev-field">
             <label for="revQuote">رأيك</label>
             <textarea id="revQuote" name="quote" maxlength="1200" rows="5" placeholder="اكتب تجربتك مع المكتب، 20 حرف على الأقل"></textarea>
-            <small class="rev-hint" id="revQuoteHint">0 / 1200</small>
+            <small class="rev-hint" id="revQuoteHint" dir="ltr">0 / 1200</small>
           </div>
           <div class="rev-hp" aria-hidden="true">
             <label for="revWeb">موقعك</label>

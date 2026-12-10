@@ -1165,6 +1165,7 @@ async function cmsMoveFaq(id,dir){
 }
 
 /* ---------- آراء العملاء ---------- */
+function tstWhen(v){if(!v)return "";var d=new Date(v);if(isNaN(d.getTime()))return String(v).slice(0,16).replace("T"," ");try{return d.toLocaleString("ar-EG",{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return String(v).slice(0,16).replace("T"," ");}}
 function tstStars(n){const v=Math.max(0,Math.min(5,Number(n)||0));let o="";for(let i=1;i<=5;i++)o+=i<=v?"★":'<i style="opacity:.3;font-style:normal">★</i>';return o;}
 function admReviewsHTML(){
   if(!cmsReady())return cmsMissing();
@@ -1178,7 +1179,7 @@ function admReviewsHTML(){
       <div class="bk-main">
         <strong>${esc(r.name_ar||"بدون اسم")}</strong> <span style="color:var(--accent);letter-spacing:1px">${tstStars(r.rating)}</span>
         <small style="white-space:pre-wrap;line-height:1.8">${esc(r.quote_ar||"")}</small>
-        <small style="opacity:.6">${r.role_ar?esc(r.role_ar)+" · ":""}${esc((r.created_at||"").slice(0,16).replace("T"," "))}</small>
+        <small style="opacity:.6">${r.role_ar?esc(r.role_ar)+" · ":""}${esc(tstWhen(r.created_at))}</small>
       </div>
       <div class="bk-act" style="flex-direction:column;align-items:stretch;gap:6px">
         <button class="btn btn-primary" style="padding:6px 12px;font-size:.8rem" onclick="cmsApproveTst('${r.id}')">اعتماد ونشر</button>
