@@ -51,6 +51,5 @@
     var body = JSON.stringify({ country: country, city: city, device: device, browser: browser, page: key, referrer: ref });
     var opts = { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: body, keepalive: true };
     fetch(URL_BASE + "/functions/v1/record-visit", opts).catch(function () {});
-    fetch(URL_BASE + "/rpc/increment_visits", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY }, keepalive: true }).catch(function () {});
   } catch (e) {}
 })();
