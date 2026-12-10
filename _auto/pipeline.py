@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""خط إنتاج مِداد اليومي: برومبت ورا برومبت، وبوابات تحقق في النص، ونشر وسجل.
+
+المراحل:
+  1) اختيار الموضوع      prompts/01-topic.md
+  2) كتابة المقال         prompts/02-article.md
+  3) المراجعة             prompts/03-review.md  +  gates.check_article
+  4) النشر على الموقع     publish.py (صفحة + صورة + كارت + sitemap + CHANGES)
+  5) سكريبت الريل         prompts/04-video-script.md  +  gates.check_video
+  6) التعليق والرندر      video.py (Charon TTS + قالب _video)
+  7) بيانات يوتيوب        prompts/05-metadata.md
+  8) الرفع                youtube.py
+  9) تقرير                _auto/runs/<date>.md + ملخص التشغيل
+
+أمثلة:
+  python3 _auto/pipeline.py                     # تشغيل كامل
+  python3 _auto/pipeline.py --no-upload         # من غير رفع على يوتيوب
+  python3 _auto/pipeline.py --offline _auto/fixtures/first-article.json   # تجربة من غير موديل
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import gates  # noqa: E402
+import llm  # noqa: E402
+import publish  # noqa: E402
+import video  # noqa: E402
+
+
+def load_cfg():
+    return json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+
+
+def load_facts():
+    return json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))["facts"]
+
+
+def prompt(name):
+    return open(os.path.join(HERE, "prompts", name), encoding="utf-8").read()
+
+
+def fill(tpl, **kw):
+    for k, v in kw.items():
+        tpl = tpl.replace("{{%s}}" % k, v)
+    left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+    if left:
+        raise SystemExit("متغيرات مش متعوضة في البرومبت: %s" % sorted(set(left)))
+    return tpl
+
+
+def facts_block(facts):
+    out = []
+    for f in facts:
+        out.append(
+            "- id: %s\n  القانون: %s\n  المادة: %s\n  الموضوع: %s\n  النص الحرفي: «%s»\n  المصدر: %s"
+            % (f["id"], f["law"], f["article"], f.get("topic", ""), f["text"], f["source_url"]))
+    return "\n".join(out) if out else "(مفيش وقائع متحققة في المجال ده — ممنوع أي رقم في المقال)"
+
+
+def existing_articles():
+    out = []
+    base = os.path.join(ROOT, "articles")
+    for slug in sorted(os.listdir(base)):
+        p = os.path.join(base, slug, "index.html")
+        if not os.path.isfile(p):
+            continue
+        html = open(p, encoding="utf-8").read()
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else slug
+        out.append("- %s — %s" % (slug, title))
+    return "\n".join(out)
+
+
+def topic_for_area(cfg, area):
+    return [t for t in cfg["topics"] if t.get("area") == area] or cfg["topics"]
+
+
+def stage_topic(cfg):
+    topics = [t for t in cfg["topics"]
+              if not os.path.exists(os.path.join(ROOT, "articles", t["slug"], "index.html"))]
+    if not topics:
+        raise SystemExit("كل المواضيع في القائمة اتكتبت — ضيف مواضيع جديدة في config.json")
+    p = fill(prompt("01-topic.md"),
+             TOPICS="\n".join("- %s | %s | %s" % (t["slug"], t["area"], t["angle"]) for t in topics),
+             EXISTING=existing_articles())
+    chosen = llm.generate_json(p, cfg["models"]["text"], temperature=0.4)
+    slug = (chosen.get("slug") or "").strip()
+    if not slug:
+        raise SystemExit("الموديل مرجّعش موضوع — وقفنا.")
+    topic = next((t for t in topics if t["slug"] == slug), None)
+    if not topic:
+        raise SystemExit("الموديل اختار موضوع مش في القائمة: %s" % slug)
+    topic = dict(topic)
+    topic["angle"] = chosen.get("angle") or topic["angle"]
+    return topic
+
+
+def stage_article(cfg, topic, facts):
+    area_facts = [f for f in facts if f.get("area") == topic.get("area")] or facts
+    p = fill(prompt("02-article.md"),
+             TOPIC="%s — %s" % (topic["slug"], topic["angle"]),
+             FACTS=facts_block(area_facts))
+    art = llm.generate_json(p, cfg["models"]["text"], cfg["article"].get("temperature", 0.75))
+    art.setdefault("slug", topic["slug"])
+    return art, area_facts
+
+
+def stage_review(cfg, art, facts):
+    p = fill(prompt("03-review.md"), FACTS=facts_block(facts),
+             ARTICLE=json.dumps(art, ensure_ascii=False, indent=1))
+    rev = llm.generate_json(p, cfg["models"]["text"], temperature=0.2)
+    if rev.get("verdict") == "fix" and isinstance(rev.get("fixed_article"), dict):
+        fixed = rev["fixed_article"]
+        fixed.setdefault("slug", art["slug"])
+        return fixed, rev.get("issues") or []
+    return art, rev.get("issues") or []
+
+
+def stage_video(cfg, art, facts):
+    p = fill(prompt("04-video-script.md"), FACTS=facts_block(facts),
+             ARTICLE=json.dumps(art, ensure_ascii=False, indent=1)[:12000])
+    return llm.generate_json(p, cfg["models"]["text"], temperature=0.7)
+
+
+def stage_metadata(cfg, art, script):
+    p = fill(prompt("05-metadata.md"),
+             VIDEO=json.dumps({k: script.get(k) for k in ("beats", "thumb")}, ensure_ascii=False)[:8000],
+             ARTICLE=json.dumps({k: art.get(k) for k in ("title", "seo_desc", "kicker")},
+                                ensure_ascii=False))
+    return llm.generate_json(p, cfg["models"]["text"], temperature=0.6)
+
+
+def report(today, cfg, art, facts_used, gate_article, gate_video, video_out, yt, extra=""):
+    lines = []
+    lines.append("# تشغيل %s" % today)
+    lines.append("")
+    lines.append("## المقال")
+    lines.append("- العنوان: %s" % art["title"])
+    lines.append("- الرابط: %s/articles/%s/" % (cfg["site"]["base_url"], art["slug"]))
+    lines.append("- عدد الكلمات: %s" % gate_article.get("words", "?"))
+    lines.append("- الوقائع المستخدمة: %s" % (", ".join(f["id"] for f in facts_used) or "مفيش"))
+    lines.append("- بوابة التحقق: %s" % ("نجحت" if gate_article["ok"] else "فشلت"))
+    if gate_article["warnings"]:
+        lines.append("- ملاحظات: " + " / ".join(gate_article["warnings"]))
+    if video_out:
+        lines.append("")
+        lines.append("## الريل")
+        lines.append("- المدة: %.1f ثانية" % video_out["duration"])
+        lines.append("- الملف: %s" % os.path.relpath(video_out["mp4"], ROOT))
+        lines.append("- بوابة التحقق: %s" % ("نجحت" if gate_video["ok"] else "فشلت"))
+    if yt:
+        lines.append("")
+        lines.append("## يوتيوب")
+        lines.append("- الرابط: %s" % yt.get("url"))
+        lines.append("- معاد النشر: %s" % (yt.get("publish_local") or "فورًا"))
+        lines.append("- الصورة المصغرة: %s" % yt.get("thumb", "?"))
+        lines.append("- التعليق: %s" % yt.get("comment", "?"))
+        lines.append("- ملاحظة: تثبيت التعليق يدوي من تطبيق يوتيوب (الـ API مش بيسمح بالتثبيت).")
+    if extra:
+        lines.append("")
+        lines.append(extra)
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", help="ملف فيه article + script + metadata جاهزين (تجربة)")
+    ap.add_argument("--no-video", action="store_true")
+    ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="كل حاجة ما عدا الكتابة على الموقع")
+    ap.add_argument("--no-audio", action="store_true",
+                    help="يولّد ويحكم ويسجّل طلب التعليق الصوتي وينتظر WAVs — من غير TTS ولا رندر")
+    args = ap.parse_args()
+
+    cfg = load_cfg()
+    facts = load_facts()
+    today = datetime.date.today().isoformat()
+
+    if args.offline:
+        fx = json.load(open(args.offline, encoding="utf-8"))
+        art, script, meta = fx["article"], fx["script"], fx.get("metadata") or {}
+        used_ids = set(art.get("used_facts") or [])
+        facts = [f for f in facts if f["id"] in used_ids] or facts
+        print("[offline] بنستخدم محتوى جاهز من %s" % args.offline)
+    else:
+        topic = stage_topic(cfg)
+        print("[1/8] الموضوع: %s" % topic["slug"])
+        art, facts = stage_article(cfg, topic, facts)
+        print("[2/8] المقال اتكتب: %s" % art.get("title"))
+        art, issues = stage_review(cfg, art, facts)
+        print("[3/8] المراجعة: %d ملاحظة" % len(issues))
+        script = stage_video(cfg, art, facts)
+        print("[4/8] سكريبت الريل: %d مشهد" % len(script.get("beats") or []))
+
+    if not publish.slugify_ok(art.get("slug")):
+        raise SystemExit("slug مش صالح: %r" % art.get("slug"))
+
+    # بوابة المقال
+    ga = gates.check_article(art, facts, cfg["article"])
+    for e in ga["errors"]:
+        print("  ✗ %s" % e)
+    for w in ga["warnings"]:
+        print("  ! %s" % w)
+    if not ga["ok"]:
+        raise SystemExit("المقال اتوقف عند بوابة التحقق — مفيش نشر. (%d مشكلة)" % len(ga["errors"]))
+    print("[5/8] بوابة المقال نجحت (%d كلمة)" % ga["words"])
+
+    used = [f for f in facts if f["id"] in set(ga["used_facts"])]
+
+    # بوابة الريل
+    gv = gates.check_video(script, facts, cfg)
+    for e in gv["errors"]:
+        print("  ✗ %s" % e)
+    if not gv["ok"]:
+        raise SystemExit("الريل اتوقف عند بوابة التحقق — المقال كمان مش هينشر.")
+    print("[6/8] بوابة الريل نجحت (%.1f ثانية)" % gv["seconds"])
+
+    if args.no_audio:
+        req_dir = os.path.join(ROOT, "_video", "content", "auto", today)
+        os.makedirs(req_dir, exist_ok=True)
+        lines = [video.spoken(b.get("sentence", "")) for b in (script.get("beats") or [])]
+        req = {"date": today, "slug": art.get("slug"), "title": art.get("title"),
+               "lines": [{"n": i + 1, "text": t} for i, t in enumerate(lines) if t]}
+        json.dump(req, open(os.path.join(req_dir, "narration-request.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        json.dump({"article": art, "script": script, "gate": ga, "gate_video": gv},
+                  open(os.path.join(req_dir, "content.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        print("[no-audio] طلب تعليق صوتي: %d سطر. مفيش TTS ولا رندر في التشغيل ده." % len(req["lines"]))
+        for l in req["lines"]:
+            print("  %d. %s" % (l["n"], l["text"]))
+        print("[no-audio] الملف: %s" % os.path.relpath(os.path.join(req_dir, "narration-request.json"), ROOT))
+        return 0
+
+    if args.dry_run:
+        print("[dry-run] مش هنكتب على الموقع ولا نرفع حاجة.")
+        return 0
+
+    # النشر على الموقع
+    page = publish.write_page(art, used, today)
+    thumbs = publish.render_thumb(art["slug"], art.get("thumb_title") or art["title"],
+                                  art.get("thumb_sub") or (art.get("kicker") or ""))
+    has_webp = any(t.endswith(".webp") for t in thumbs)
+    publish.insert_card(art, has_webp)
+    publish.touch_articles_index_date(today)
+    publish.update_sitemap(art, today)
+    print("[7/8] الموقع: %s" % os.path.relpath(page, ROOT))
+
+    # الريل
+    vout = None
+    if not args.no_video:
+        vout = video.produce(script, art, cfg, art["slug"])
+        print("[7/8] الريل: %s (%.1f ثانية)" % (os.path.relpath(vout["mp4"], ROOT), vout["duration"]))
+    else:
+        print("[7/8] الريل: اتخطى (--no-video)")
+
+    # يوتيوب
+    yt = None
+    if not args.no_upload and vout:
+        import youtube
+        meta = meta if args.offline else stage_metadata(cfg, art, script)
+        if not (meta.get("description") or "").startswith("http"):
+            meta["description"] = cfg["site"]["base_url"] + "\n\n" + (meta.get("description") or "")
+        up = youtube.upload(vout["mp4"], meta, cfg)
+        thumb_res = youtube.set_thumbnail(up["id"], vout["thumb_wide"])
+        comment_res = "skipped"
+        if cfg["video"].get("post_comment") and meta.get("comment"):
+            comment_res = youtube.post_comment(up["id"], meta["comment"])
+        yt = {"url": up["url"], "publish_local": up.get("publish_local"),
+              "thumb": thumb_res, "comment": comment_res}
+        print("[8/8] يوتيوب: %s" % up["url"])
+    else:
+        print("[8/8] يوتيوب: اتخطى")
+
+    # السجل والتقرير
+    entry = ["## %s — مقال تلقائي" % publish.ar_date(today),
+             "- مقال جديد: [%s](%s/articles/%s/) (%d كلمة)" % (art["title"], cfg["site"]["base_url"],
+                                                              art["slug"], ga["words"])]
+    if vout:
+        entry.append("- ريل: %.1f ثانية، مرفوع على يوتيوب%s" %
+                     (vout["duration"], (": " + yt["url"]) if yt else " (من غير رفع)"))
+    publish.append_changes("\n".join(entry))
+    body = report(today, cfg, art, used, ga, gv, vout, yt)
+    log = publish.write_run_log(today, body)
+    print("\n" + body)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(body)
+    print("سجل التشغيل: %s" % os.path.relpath(log, ROOT))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

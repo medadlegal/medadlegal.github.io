@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url("file:///tmp/medad/assets/fonts/cairo-arabic.woff2") format("woff2");font-weight:200 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#160b10;overflow:hidden;font-family:Cairo,sans-serif}
+.stage{position:absolute;inset:0;overflow:hidden}
+.beat{position:absolute;inset:0;opacity:0;z-index:1}
+.art{position:absolute;inset:-40px;background-size:cover;background-position:center 45%;will-change:transform,opacity}
+.tint{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.55}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,14,.95) 0%,rgba(20,10,14,.80) 15%,rgba(20,10,14,.22) 36%,rgba(20,10,14,.08) 52%,rgba(20,10,14,.72) 76%,rgba(20,10,14,.97) 100%)}
+.frame{position:absolute;z-index:6;inset:26px;border:2px solid rgba(177,138,85,.5);border-radius:12px;pointer-events:none}
+.brand{position:absolute;z-index:7;top:52px;right:56px;display:flex;align-items:center;gap:12px;opacity:.92}
+.brand img{height:44px}
+.brand span{color:#EDE5D9;font-weight:700;font-size:28px}
+.kicker{position:absolute;top:150px;right:56px;font-size:29px;font-weight:700}
+.title{position:absolute;top:196px;right:56px;left:56px;color:#fff;font-size:82px;font-weight:800;line-height:1.26}
+.title .w{display:inline-block;opacity:0}
+.rule{position:absolute;top:196px;right:56px;height:3px;width:0}
+.capscrim{position:absolute;left:0;right:0;bottom:150px;height:560px;background:linear-gradient(180deg,rgba(20,10,14,0) 0%,rgba(20,10,14,.62) 32%,rgba(20,10,14,.86) 100%)}
+.caption{position:absolute;right:56px;left:56px;bottom:330px;text-shadow:0 3px 16px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.75);text-align:right;font-size:62px;font-weight:700;line-height:1.5;color:#F4EDE2}
+.caption .w{display:inline-block;opacity:0}
+.chip{position:absolute;right:56px;bottom:236px;text-shadow:0 2px 10px rgba(0,0,0,.8);display:inline-flex;align-items:center;gap:10px;background:rgba(122,31,61,.94);
+      border:1px solid rgba(177,138,85,.7);border-radius:999px;padding:12px 28px;color:#FBF6EC;font-size:28px;font-weight:700;opacity:0}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:#B18A55}
+/* خاتمة */
+.end{position:absolute;z-index:8;inset:0;background:radial-gradient(120% 90% at 50% 18%,#FDF7EC 0%,#F0E2CC 62%,#E4D2B8 100%);display:flex;flex-direction:column;
+     align-items:center;justify-content:center;text-align:center;padding:0 80px;opacity:0}
+.end .logo{height:120px;margin-bottom:34px;opacity:0}
+.end .tag{color:#4A0F20;font-size:96px;font-weight:800;line-height:1.3;opacity:0}
+.end .name{color:#4A0F20;font-size:44px;font-weight:700;margin-top:34px;opacity:0}
+.end .lines{color:#5A2A38;font-size:40px;line-height:1.7;margin-top:22px;opacity:0;direction:ltr}
+.end .disc{position:absolute;bottom:120px;right:56px;left:56px;color:#6B4A55;opacity:.8;font-size:24px}
+</style></head>
+<body>
+<div class="stage" id="stage">
+  <div class="frame"></div>
+  <div class="brand"><img src="file:///tmp/medad/_video/assets/medad-logo.svg"><span>مِداد | MEDAD</span></div>
+</div>
+<script>
+let REEL = null, BEATS = [], END = null, TOTAL = 0;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function words(sentence, marks){
+  // sentence فيه [[كلمة]] ذهبي و [[[جملة]]] تظليل — بنحوّلهم لكلمات مع علم
+  let s = sentence || '';
+  const out = [];
+  const re = /\[\[\[(.+?)\]\]\]|\[\[(.+?)\]\]/g;
+  let last = 0, m;
+  const pushPlain = txt => txt.split(/\s+/).filter(Boolean).forEach(w => out.push({t:w, hot:false, box:false}));
+  while ((m = re.exec(s))) {
+    pushPlain(s.slice(last, m.index));
+    const boxed = m[1], gold = m[2];
+    (boxed || gold).split(/\s+/).filter(Boolean).forEach(w => out.push({t:w, hot:true, box:!!boxed}));
+    last = m.index + m[0].length;
+  }
+  pushPlain(s.slice(last));
+  return out;
+}
+
+window.setReel = function(json){
+  REEL = json;
+  const stage = document.getElementById('stage');
+  BEATS = [];
+  let t0 = 0;
+  (json.beats || []).forEach((b, i) => {
+    const el = document.createElement('div');
+    el.className = 'beat';
+    const cap = words(b.sentence || [], true);
+    el.innerHTML = `
+      <div class="art" style="background-image:url('${b.image}')"></div>
+      <div class="tint" style="background:${b.accent||'#B18A55'}"></div>
+      <div class="veil"></div>
+      <div class="capscrim"></div>
+      <div class="kicker" style="color:${b.accent||'#B18A55'}">${json.kicker || ''}</div>
+      <div class="title"></div>
+      <div class="rule"></div>
+      <div class="caption"></div>
+      ${b.chip ? `<div class="chip" style="background:${b.accent||'#7A1F3D'}"><span class="dot"></span><span>${b.chip}</span></div>` : ''}`;
+    stage.appendChild(el);
+    const titleEl = el.querySelector('.title');
+    const ac = b.accent || '#B18A55';
+    el.querySelector('.rule').style.background = `linear-gradient(90deg,${ac},rgba(255,255,255,0))`;
+    const tw = (b.title || '').split(/\s+/).filter(Boolean);
+    titleEl.innerHTML = tw.map(w => `<span class="w">${w}</span>`).join(' ');
+    const capEl = el.querySelector('.caption');
+    capEl.innerHTML = cap.map(w => `<span class="w"${w.hot ? ' style="color:#D9B36A"' : ''}>${w.t}</span>`).join(' ');
+    const d = b.duration || 4;
+    BEATS.push({el, t0, dur: d, tw: [...titleEl.querySelectorAll('.w')], cw: [...capEl.querySelectorAll('.w')],
+                cap, rule: el.querySelector('.rule'), art: el.querySelector('.art'),
+                chip: el.querySelector('.chip'), dir: i % 2 ? -1 : 1});
+    t0 += d;
+  });
+  const e = document.createElement('div');
+  e.className = 'end';
+  const en = json.end || {};
+  e.innerHTML = `<img class="logo" src="file:///tmp/medad/_video/assets/medad-logo.svg">
+    <div class="tag">${en.tagline || 'اسأل قبل ما تقرر'}</div>
+    <div class="name">${en.name || ''}</div>
+    <div class="lines">${(en.lines || []).join('<br>')}</div>
+    <div class="disc">${en.disclaimer || ''}</div>`;
+  stage.appendChild(e);
+  END = {el: e, t0, dur: en.duration || 4,
+         logo: e.querySelector('.logo'), tag: e.querySelector('.tag'),
+         name: e.querySelector('.name'), lines: e.querySelector('.lines')};
+  TOTAL = t0 + END.dur;
+};
+
+window.total = () => TOTAL;
+
+window.render = function(t){
+  if (!REEL) return;
+  BEATS.forEach(b => {
+    const lt = t - b.t0;
+    const on = lt > -0.35 && lt < b.dur + 0.35;
+    b.el.style.display = on ? 'block' : 'none';
+    if (!on) return;
+    // دخول/خروج المشهد
+    const fadeIn = clamp01((lt + 0.35) / 0.35), fadeOut = clamp01((b.dur + 0.35 - lt) / 0.35);
+    b.el.style.opacity = Math.min(fadeIn, fadeOut);
+    const p = clamp01(lt / b.dur);
+    // الصورة: زووم + بان
+    const scale = 1.09 - 0.03 * easeOut(clamp01(lt / 1.0)) + 0.06 * p;
+    b.art.style.transform = `scale(${scale.toFixed(4)}) translateX(${(b.dir * 16 * p).toFixed(2)}px)`;
+    // العنوان: كلمة ورا كلمة
+    b.tw.forEach((el, i) => {
+      const s = 0.15 + i * 0.10, q = clamp01((lt - s) / 0.4);
+      el.style.opacity = q; el.style.transform = `translateY(${(24 * (1 - easeOut(q))).toFixed(2)}px)`;
+    });
+    // الخط الذهبي تحت العنوان
+    b.rule.style.width = `${(280 * easeOut(clamp01((lt - 0.55) / 0.6))).toFixed(1)}px`;
+    b.rule.style.top = `${(196 + Math.max(1, Math.ceil((b.title || '').length / 24)) * 104) + 14}px`;
+    // الكابشن: كلمة ورا كلمة
+    const n = b.cw.length || 1;
+    const start = 0.55, span = Math.max(1.2, b.dur - 1.2);
+    const step = span / n;
+    b.cw.forEach((el, i) => {
+      const s = start + i * step, q = clamp01((lt - s) / 0.28);
+      el.style.opacity = q; el.style.transform = `translateY(${(16 * (1 - easeOut(q))).toFixed(2)}px)`;
+      if (b.cap[i].hot) {
+        el.style.color = '#E8C075';
+        el.style.textShadow = '0 3px 16px rgba(0,0,0,.9)';
+      }
+    });
+    if (b.chip) {
+      const c = clamp01((lt - (b.dur - 1.3)) / 0.45);
+      b.chip.style.opacity = c; b.chip.style.transform = `translateY(${(18 * (1 - easeOut(c))).toFixed(2)}px)`;
+    }
+  });
+  const et = t - END.t0;
+  const on = et > -0.4 && et <= END.dur + 0.1;
+  END.el.style.display = on ? 'flex' : 'none';
+  if (on) {
+    END.el.style.opacity = clamp01((et + 0.4) / 0.4);
+    const s = (delay, el) => { const q = clamp01((et - delay) / 0.5); el.style.opacity = q; el.style.transform = `translateY(${(18 * (1 - easeOut(q))).toFixed(2)}px)`; };
+    s(0.15, END.logo); s(0.45, END.tag); s(0.95, END.name); s(1.25, END.lines);
+  }
+};
+window.render(0);
+</script>
+</body></html>

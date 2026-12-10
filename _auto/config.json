@@ -1,0 +1,98 @@
+{
+ "_comment": "إعدادات خط الإنتاج اليومي. عدّل من هنا، من غير ما تلمس الكود.",
+ "mode": "auto",
+ "_mode_note": "auto = ينشر لوحده. review = يجهّز كل حاجة ويفتح Pull Request بس ومينشرش.",
+ "models": {
+  "text": "gemini-3.5-flash",
+  "_voice_note": "Charon هو الصوت الرسمي المعتمد للقناة. غيّره بس لو المستشار طلب صوت تاني.",
+  "_note": "اتأكدت 10 ديسمبر 2026: gemini-2.5-flash اتقفل للحسابات الجديدة. النص = gemini-3.5-flash، الصوت = gemini-3.8-flash-tts بصوت Charon."
+ },
+ "article": {
+  "min_words": 850,
+  "max_words": 1900,
+  "temperature": 0.75
+ },
+ "video": {
+  "max_seconds": 80,
+  "fps": 30,
+  "publish_local_time": "18:00",
+  "privacy": "private",
+  "_privacy_note": "private + publishAt = يوتيوب بينشر الفيديو لوحده في المعاد المحدد. public = ينشر فورًا وقت التشغيل.",
+  "category_id": "27",
+  "language": "ar",
+  "post_comment": true,
+  "min_seconds": 40,
+  "target_seconds": 45
+ },
+ "site": {
+  "base_url": "https://medadlegal.github.io",
+  "name": "مِداد للمحاماة",
+  "author": "محمود هشام محمود أبو الفضل"
+ },
+ "topics": [
+  {
+   "slug": "alimony-enforcement-egypt",
+   "area": "family",
+   "angle": "الحكم بالنفقة طلع وبعدين: الصيغة التنفيذية، وبنك ناصر، والخصم من المرتب، والحبس"
+  },
+  {
+   "slug": "darrar-divorce-egypt",
+   "area": "family",
+   "angle": "الطلاق للضرر: إيه اللي لازم يتثبت وإزاي"
+  },
+  {
+   "slug": "rent-contract-before-signing-egypt",
+   "area": "realestate",
+   "angle": "عقد الإيجار قبل ما تمضي: البنود اللي بتحمي المستأجر والمالك"
+  },
+  {
+   "slug": "how-to-file-lawsuit-egypt",
+   "area": "civil",
+   "angle": "عايز ترفع دعوى: من الإنذار لحد أول جلسة"
+  },
+  {
+   "slug": "inheritance-basics-egypt",
+   "area": "family",
+   "angle": "الإرث في مصر: إعلان الوراثة، وقائمة الجرد، وإيه اللي بيتقسم"
+  },
+  {
+   "slug": "power-of-attorney-egypt",
+   "area": "civil",
+   "angle": "التوكيل العام والخاص: إيه اللي بيفتحه وإيه اللي بيقفله"
+  },
+  {
+   "slug": "fraud-complaint-egypt",
+   "area": "criminal",
+   "angle": "النصب: إمتى يبقى جريمة وإمتى يبقى دين مدني"
+  },
+  {
+   "slug": "labor-contract-fixed-term-egypt",
+   "area": "labour",
+   "angle": "عقد العمل محدد المدة: الحقوق لما ينتهي أو يتجدد"
+  },
+  {
+   "slug": "commercial-register-egypt",
+   "area": "business",
+   "angle": "السجل التجاري والبطاقة الضريبية: أول خطوة لأي شركة"
+  },
+  {
+   "slug": "cheque-criminal-vs-civil-egypt",
+   "area": "commercial",
+   "angle": "الشيك في القانون الجديد: الفرق بين الجنائي والمدني بعد التعديلات"
+  }
+ ],
+ "voice": {
+  "provider": "gemini",
+  "name": "Charon",
+  "speed": 1.0,
+  "atempo": false,
+  "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
+  "max_beats": 8,
+  "_note": "مقفول بموافقة المستشار 10 ديسمبر. الحصة المجانية 10 طلبات TTS في اليوم، فالريل 8 مشاهد بالكتير. مفيش أي تسريع أو معالجة إضافية.",
+  "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals"
+ },
+ "thumbnail": {
+  "template": "_cms/thumb/template-image.html",
+  "with_scene": true
+ }
+}
