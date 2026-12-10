@@ -690,8 +690,8 @@ async function adminLoad(){
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
-    ADM_STATE.topics=await sbFetch("/rest/v1/auto_topics?order=created_at.desc&limit=200&select=*").catch(()=>null);
-    ADM_STATE.jobs=await sbFetch("/rest/v1/auto_jobs?order=created_at.desc&limit=200&select=*").catch(()=>null);
+    ADM_STATE.topics=await sbFetch("/rest/v1/auto_topics?order=created_at.desc&limit=200&select=*").catch(e=>{ADM_STATE.autoErr=String((e&&e.message)||e);return null;});
+    ADM_STATE.jobs=await sbFetch("/rest/v1/auto_jobs?order=created_at.desc&limit=200&select=*").catch(e=>{ADM_STATE.autoErr=String((e&&e.message)||e);return null;});
   }catch(e){root.innerHTML='<div class="empty"><p>خطأ: '+esc(e.message)+'</p><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>';return;}
   paintAdmin();
 }
@@ -798,7 +798,7 @@ function admAutoDetailHTML(){
 function admAutoHTML(){
   if(ADM_STATE.topics===null||ADM_STATE.jobs===null){
     return `<div class="card"><h3 style="margin-top:0">الأتمتة لسه مش متظبطة</h3>
-      <p style="font-size:.9rem;opacity:.8">جداول الأتمتة مش موجودة على قاعدة البيانات بعد. شغّل ملف SQL مرة واحدة من الصفحة دي، وبعدها ارجع هنا وحدّث.</p>
+      <p style="font-size:.9rem;opacity:.8">جداول الأتمتة مش موجودة على قاعدة البيانات بعد. شغّل ملف SQL مرة واحدة من الصفحة دي، وبعدها ارجع هنا وحدّث.</p>${ADM_STATE.autoErr?`<p style="font-size:.78rem;opacity:.75;direction:ltr;text-align:left;background:#2a1119;border:1px solid #7a1f3d;border-radius:8px;padding:8px 12px;word-break:break-word">${esc(ADM_STATE.autoErr)}</p>`:""}
       <p><a class="btn btn-primary" style="padding:8px 20px;font-size:.85rem" href="/run-sql.html" target="_blank" rel="noopener">افتح صفحة تشغيل الجداول</a>
       <button class="btn btn-ghost" style="padding:8px 20px;font-size:.85rem;margin-inline-start:8px" onclick="adminLoad()">حدّث</button></p></div>`;
   }
