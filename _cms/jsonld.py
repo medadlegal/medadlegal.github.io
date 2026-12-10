@@ -317,6 +317,15 @@ def with_visible_trail(rel, html, items):
     return html[:m.end()] + nav + html[m.end():]
 
 
+CSS_HREF = "/assets/medad-sticky.css"
+CSS_VERSIONED = "/assets/medad-sticky.css?v=20261210"
+
+
+def with_css_version(html):
+    """Bust the cached stylesheet so the trail's rules actually reach the visitor."""
+    return html.replace('href="%s"' % CSS_HREF, 'href="%s"' % CSS_VERSIONED)
+
+
 def prepare(rel, html, dates):
     """Everything the markup and the screen must agree on, in one step."""
     kind = kind_of(rel)
@@ -326,6 +335,7 @@ def prepare(rel, html, dates):
     if kind in ("article", "legal-area"):
         title = h1_text(html) or page_title(html)
         html = with_visible_trail(rel, html, trail(rel, kind, title))
+        html = with_css_version(html)
     return html
 
 
