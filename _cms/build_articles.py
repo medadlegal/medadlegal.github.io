@@ -242,6 +242,14 @@ def main():
     print("skipped: %d" % len(skipped))
     for s, why in skipped:
         print("   - %s: %s" % (s, why))
+    if not check:
+        # Same run, same schedule: refresh the page blocks from the dashboard
+        # content so crawlers get the current text in the HTML itself.
+        try:
+            import sync_pages as site_sync
+            site_sync.main([])
+        except Exception as exc:
+            print("site sync skipped: %s" % exc)
     if check and changed:
         return 1
     return 0
