@@ -42,11 +42,25 @@ for f in pages:
             continue
         broken.append((rel, u))
 
+# قوالب مش متعوّضة: أي {s} أو {{ }} فاضلة في صفحة منشورة معناها إن الرابط أو الصورة
+# هتتطلب 404 من غير ما حد ياخد باله. الكشف هنا بيمنع تكرار مشكلة صور المقالات.
+placeholder = []
+for r in pages:
+    try:
+        t = open(os.path.join(ROOT, r), encoding="utf-8").read()
+    except OSError:
+        continue
+    if "{s}" in t:
+        placeholder.append((r, "{s}"))
+
 print("pages scanned:", len(pages))
+print("unresolved placeholders:", len(placeholder))
+for r, t in sorted(set(placeholder)):
+    print("  ", r, t)
 print("broken internal links/assets:", len(broken))
 for r, u in sorted(set(broken)):
     print("  ", r, "->", u)
 print("images without alt:", len(noalt))
 for r, t in noalt[:50]:
     print("  ", r, t)
-sys.exit(1 if broken else 0)
+sys.exit(1 if (broken or placeholder) else 0)
