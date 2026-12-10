@@ -34,11 +34,11 @@
 
 /* مسار التنقل الظاهر على صفحات المجالات والمقالات.
    بيتولد من _cms/jsonld.py بنفس أسماء BreadcrumbList، فالاتنين ما يختلفوش. */
-.bc{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:.82rem;line-height:1.9;color:#C9BCA9;padding-top:12px;padding-bottom:2px}
+.bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.7;color:#C9BCA9;padding-top:12px;padding-bottom:14px}
 html[data-theme="light"] .bc{color:#5F564E}
 .bc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
 .bc a:hover,.bc a:focus-visible{color:#B18A55;border-bottom-color:#B18A55}
 .bc span[aria-hidden]{opacity:.55}
 .bc [aria-current]{color:#FBF6EC}
 html[data-theme="light"] .bc [aria-current]{color:#2A2521}
-@media(max-width:560px){.bc{font-size:.78rem;padding-top:10px}}
+@media(max-width:560px){.bc{font-size:.78rem;padding-top:10px;padding-bottom:14px;max-width:100%}}
