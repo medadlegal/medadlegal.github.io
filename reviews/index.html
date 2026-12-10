@@ -38,11 +38,12 @@
 .rev-check input{width:18px;height:18px;accent-color:var(--gold);margin:0}
 .rev-err{margin:6px 0 0;font-size:.85rem;color:#A3271F;line-height:1.7}
 .rev-err[hidden]{display:none}
-.rev-rate{display:inline-flex;direction:rtl;gap:2px}
+.rev-rate{display:inline-flex;direction:rtl;gap:2px;align-items:center;padding-inline-end:28px}
 .rev-rate input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.rev-rate label{font-size:2rem;line-height:1;color:#C9BBA6;cursor:pointer;padding:0 3px}
-.rev-rate input:checked + label{color:var(--gold)}
+.rev-rate label{font-size:2rem;line-height:1;color:#C9BBA6;cursor:pointer;padding:0 3px;transition:color .12s ease}
+.rev-rate label.on,.rev-rate input:checked + label{color:var(--gold)}
 .rev-rate input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.rev-rate input:focus-visible + label,.rev-rate input:focus + label{color:var(--gold)}
 .rev-hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .rev-msg{margin:12px 0 0;font-size:.92rem;line-height:1.9}
 .rev-msg.ok{color:#1F7A4D;font-weight:600}
@@ -387,6 +388,7 @@
         lsSet('medadRevDay', JSON.stringify({ d: dayKey, n: todayCount + 1 }));
         if (write) write.classList.add('sent');
         form.reset();
+        if (window.revPaintStars) window.revPaintStars(0);
         if (hintEl) hintEl.textContent = '0 / 500';
         if (nameEl) nameEl.disabled = false;
         var published = out.body && out.body.status === 'published';
@@ -419,6 +421,41 @@
       }
     });
   });
+
+  // النجوم: كل نجمة تنوّر هي واللي قبلها، والمساحة بعد آخر نجمة تنوّر الخمسة،
+  // وكذلك اللمس على الموبايل والتنقل بالكيبورد. الاختيار المحفوظ هو اللي يفضل ظاهر
+  // لما المؤشر يبعد.
+  (function stars() {
+    var box = document.querySelector('.rev-rate');
+    if (!box) return;
+    var labels = [].slice.call(box.querySelectorAll('label'));
+    var inputs = [].slice.call(box.querySelectorAll('input'));
+    function paint(n) {
+      labels.forEach(function (l, i) { l.classList.toggle('on', i < n); });
+    }
+    function selected() {
+      var p = box.querySelector('input[name="rating"]:checked');
+      return p ? Number(p.value) : 0;
+    }
+    function hoverAt(e) {
+      var l = e.target && e.target.closest ? e.target.closest('label') : null;
+      if (!l || labels.indexOf(l) < 0) { paint(5); return; }
+      paint(labels.indexOf(l) + 1);
+    }
+    box.addEventListener('pointermove', hoverAt);
+    box.addEventListener('pointerdown', hoverAt);
+    box.addEventListener('pointerleave', function () { paint(selected()); });
+    labels.forEach(function (l, i) {
+      l.addEventListener('mouseenter', function () { paint(i + 1); });
+    });
+    inputs.forEach(function (inp, i) {
+      inp.addEventListener('focus', function () { paint(i + 1); });
+      inp.addEventListener('blur', function () { paint(selected()); });
+    });
+    box.addEventListener('change', function () { paint(selected()); });
+    window.revPaintStars = paint;
+    paint(selected());
+  })();
 
   var wa = document.getElementById('revWa');
   if (wa) wa.href = 'https://wa.me/201035718878?text=' + encodeURIComponent('السلام عليكم، عندي رأي في تعامل المكتب وحابب أنشره على صفحة آراء العملاء.');
