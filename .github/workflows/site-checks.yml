@@ -1,6 +1,8 @@
 name: site-checks
 
 # فحص الموقع: روابط داخلية مكسورة، ملفات ناقصة، صور من غير alt، وروابط خارجية ميتة.
+# المستثنى هو المضيفات اللي بتمنع CI أو بترفض الطلبات الآلية: مشاركة السوشيال،
+# بروكسي لينكدإن، روابط preconnect لخطوط جوجل، والمواقع الحكومية اللي بتحجب خارج مصر.
 # بيشتغل مع كل دفعة على main، ومع أي pull request، ومرة كل أسبوع.
 
 on:
@@ -41,7 +43,7 @@ jobs:
           args: >-
             --no-progress
             --base-url https://medadlegal.github.io
-            --accept 200,206,301,302,403,429
+            --accept 200,206,301,302,403,429,999
             --max-retries 2
             --max-concurrency 4
             --timeout 20
@@ -53,6 +55,13 @@ jobs:
             --exclude 'wa\.me'
             --exclude 'whatsapp\.com'
             --exclude 'mailto:'
+            --exclude 'facebook\.com/sharer'
+            --exclude 'twitter\.com/intent'
+            --exclude 't\.me/share'
+            --exclude 'linkedin\.com/sharing'
+            --exclude '^https://fonts\.googleapis\.com/?$'
+            --exclude '^https://fonts\.gstatic\.com/?$'
+            --exclude 'ncw\.gov\.eg'
             './**/*.html'
           fail: true
           jobSummary: true
