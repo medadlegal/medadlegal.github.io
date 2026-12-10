@@ -15,6 +15,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "_cms"))
 import build_articles  # noqa: E402
+import jsonld  # noqa: E402
 from seo_post import add_breadcrumb, digits  # noqa: E402
 
 SITE = "https://medadlegal.github.io"
@@ -73,7 +74,8 @@ def render_page(article, used_facts, today, video_id=""):
     row = db_row(article, used_facts, today, video_id)
     html = add_breadcrumb(digits(build_articles.render(build_articles.record(row), tpl)),
                           "articles/%s" % article["slug"])
-    return html
+    # نفس خطوة build_articles: مسار التنقل المرئي + الرسم الكامل للـ JSON-LD
+    return jsonld.apply_html("articles/%s/index.html" % article["slug"], html)
 
 
 def write_page(article, used_facts, today, video_id=""):
