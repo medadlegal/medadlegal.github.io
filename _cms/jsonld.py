@@ -366,7 +366,10 @@ def website():
 
 def founder(html):
     node = {
-        "@type": "Attorney",
+        # Person, not Attorney: schema.org types Attorney as a subtype of both
+        # Person and LegalService, so Google's test reads it as a second local
+        # business and asks it for an address, a phone and a price range.
+        "@type": "Person",
         "@id": FOUNDER_ID,
         "name": "محمود هشام",
         "alternateName": "Mahmoud Hesham",
