@@ -33,9 +33,6 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 PAGES = ('index.html', 'founder/index.html', 'book/index.html')
-# Generated helpers that are rebuilt from a file on disk rather than from the
-# dashboard content, so they stay current even when Supabase is unreachable.
-HELPERS = ('run-sql.html',)
 
 
 def ensure_deps():
@@ -105,12 +102,6 @@ def commit_pages(files=PAGES, message='site: refresh the pages from the dashboar
 def main(argv):
     check = '--check' in argv
     commit = '--commit' in argv or os.environ.get('GITHUB_ACTIONS') == 'true'
-
-    # The SQL helper page is rebuilt from the file itself, with no network call,
-    # so it is refreshed before anything can return early.
-    import build_run_sql
-    if build_run_sql.build(check=check) and commit:
-        commit_pages(HELPERS, 'site: refresh the SQL helper page')
 
     ensure_deps()
     import build_site  # noqa: E402  (needs bs4 first)
