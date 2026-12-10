@@ -1,0 +1,64 @@
+name: search-index
+
+# يبني فهرس البحث الداخلي (Pagefind) في مجلد /pagefind بعد أي تغيير في الصفحات.
+# الفهرس بيتحفظ في المستودع نفسه عشان GitHub Pages يقدّمه من غير خطوة بناء.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "assets/**"
+      - ".github/workflows/search-index.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # الكوميت اللي بيكتبه الشغل ده نفسه بيحمل [skip-index]، فمفيش لوب لا نهائي
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip-index]') }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build the index from the public pages only
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          # نفس الصفحات اللي بتتنشر فعليًا: من غير مجلدات المصدر ولا لوحة التحكم ولا صفحة 404
+          rsync -a \
+            --exclude '.git' --exclude '_cms' --exclude '_video' --exclude '_auto' \
+            --exclude 'pagefind' --exclude 'search' --exclude 'sql' --exclude 'scripts' \
+            --exclude 'app.html' --exclude '404.html' --exclude 'google*.html' \
+            ./ /tmp/site/
+          rm -rf pagefind
+          npx -y pagefind@1.6.0 --site /tmp/site --output-path pagefind \
+            --force-language ar \
+            --exclude-selectors "nav,header,footer,.md-drawer,.srch-results,.srch-empty"
+          echo "pages indexed: $(grep -c '"url"' pagefind/pagefind-entry.json 2>/dev/null || echo '?')"
+          du -sh pagefind
+
+      - name: Commit the index when it changed
+        run: |
+          set -euo pipefail
+          git add pagefind
+          if git diff --cached --quiet; then
+            echo "The index did not change. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git commit -m "search: rebuild the index [skip-index]"
+          git push
