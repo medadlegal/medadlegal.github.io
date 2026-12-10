@@ -48,6 +48,7 @@ jobs:
             --max-retries 2
             --max-concurrency 4
             --timeout 20
+            --base-url https://medadlegal.github.io
             --exclude '^file://'
             --exclude 'medadlegal\.github\.io'
             --exclude 'youtube\.com'
