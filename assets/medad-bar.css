@@ -51,3 +51,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 
 /* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
+
+/* شريط عائم: يظهر بعد 300px سكرول، وبياخد مساحة تحت عشان ميتغطّاش آخر المحتوى */
+.md-bar.md-bar-float{position:fixed;inset-inline:0;bottom:0;z-index:90;transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s ease;box-shadow:0 -8px 22px rgba(0,0,0,.28)}
+.md-bar.md-bar-float.is-on{transform:none;opacity:1;pointer-events:auto}
+body.fb-on{padding-bottom:84px}
+@media(prefers-reduced-motion:reduce){.md-bar.md-bar-float{transition:none}}

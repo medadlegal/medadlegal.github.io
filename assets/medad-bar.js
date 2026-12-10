@@ -23,4 +23,20 @@
   bar.appendChild(div);
   bar.appendChild(call);
   document.body.appendChild(bar);
+  /* الوضع العائم: بس في الصفحات اللي بتطلبه (الرئيسية) — يظهر بعد 300px سكرول */
+  if (document.body.hasAttribute('data-floatbar')) {
+    bar.classList.add('md-bar-float');
+    var shown = false;
+    function sync() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var next = y > 300;
+      if (next === shown) return;
+      shown = next;
+      bar.classList.toggle('is-on', next);
+      document.body.classList.toggle('fb-on', next);
+    }
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  }
 })();

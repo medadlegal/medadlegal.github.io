@@ -167,6 +167,12 @@
         var p = document.createElement('p');
         p.textContent = it.desc || '';
         card.appendChild(p);
+      } else if (group === 'areas' && container.hasAttribute('data-cms-chips')) {
+        /* الرئيسية بقت تعرض المجالات كـ chips: الاسم والرابط بس، بدون الفقرة الطويلة */
+        card = document.createElement('a');
+        card.className = 'chip';
+        card.setAttribute('href', it.link || '#');
+        card.textContent = it.title || '';
       } else if (group === 'areas') {
         card = document.createElement('a');
         card.className = 'card';
