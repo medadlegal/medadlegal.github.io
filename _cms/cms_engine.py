@@ -163,7 +163,7 @@ LIST_ATTRS = [
     ('testimonials', 'home', 'section[data-section="reviews"] .grid', 'reviews'),
 ]
 
-SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js"></script>'
+SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js?v=4"></script>'
 
 
 def page_path(page):
