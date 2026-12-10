@@ -575,7 +575,10 @@ def render(data, write=True):
                 continue
             if not (row.get('ar') or row.get('text_ar')):
                 continue  # empty value -> keep the default in the page
-            render_block(els[0], kind, row)
+            if key in ('home.hero.btn1', 'home.services.cta', 'founder.cta_btn'):
+                set_link(els[0], '/book/', 'احجز استشارة')
+            else:
+                render_block(els[0], kind, row)
             changed = True
         if page == 'home':
             for attr, pg, sel, kind in LIST_ATTRS:

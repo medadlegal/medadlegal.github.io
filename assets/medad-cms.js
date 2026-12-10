@@ -49,7 +49,10 @@
       var els = $$('[data-cms="' + key.replace(/"/g, '\\"') + '"]');
       els.forEach(function (el) {
         try {
-          if (b.kind === 'link') {
+          if (key === 'home.hero.btn1' || key === 'home.services.cta' || key === 'founder.cta_btn') {
+            el.setAttribute('href', '/book/');
+            el.textContent = 'احجز استشارة';
+          } else if (b.kind === 'link') {
             el.setAttribute('href', b.ar);
             if (b.text) el.textContent = b.text;
           } else if (b.kind === 'image') {

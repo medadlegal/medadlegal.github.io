@@ -406,11 +406,11 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
       <span><span data-i18n="brand">مِداد</span><br><small>MEDAD</small></span>
     </a>
     <nav class="nav-links" id="navLinks"></nav>
-    <a class="wa-btn wa-head" data-consult="1">اطلب استشارة</a>
+    <a class="wa-btn wa-head" href="/book/">احجز استشارة</a>
   </div>
 </header>
 <main id="app"></main>
-<a class="wa-btn wa-float" data-consult="1" aria-label="اطلب استشارة">اطلب استشارة</a>
+<a class="wa-btn wa-float" aria-label="احجز استشارة" href="/book/">احجز استشارة</a>
 <footer>
   <div class="container">
     <div class="foot">
@@ -1368,7 +1368,7 @@ const V={
     <div class="ar">${sVal("hero_title",ar,ar?"حلول قانونية مدروسة. وتمثيل قانوني مسؤول.":"Considered legal solutions. Responsible legal representation.")}</div>
     <p class="hsub">${ar?"التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات، في جميع فروع القانون المصري.":"Litigation and court representation, cybercrime and stolen phones, contracts and consultation, across all branches of Egyptian law."}</p>
     <div class="rule"></div>
-    <div class="btns"><a class="btn btn-g" data-consult="1">${ar?"اطلب استشارة":"Book a consultation"}</a><a class="btn btn-o" href="#/legal">${ar?"مجالات العمل":"Practice areas"}</a><a class="btn btn-o" href="#/founder">${ar?"تعرّف على المؤسس":"Meet the Founder"}</a></div>
+    <div class="btns"><a class="btn btn-g" href="/book/">${ar?"احجز استشارة":"Book a consultation"}</a><a class="btn btn-o" href="#/legal">${ar?"مجالات العمل":"Practice areas"}</a><a class="btn btn-o" href="#/founder">${ar?"تعرّف على المؤسس":"Meet the Founder"}</a></div>
   </div></div></section>
 
   <section class="section container"><div class="section-head"><div><span class="eyebrow">SERVICES</span><h2>${ar?"الخدمات القانونية":"Legal Services"}</h2></div></div>
@@ -1404,7 +1404,7 @@ const V={
    <div class="tm"><img src="${AHMED_IMG}" alt="${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}" width="96" height="96" loading="lazy"><div><h3>${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}</h3><p>${ar?"محامٍ بالنقض، أكثر من ٢٠ سنة خبرة في المحاماة":"Cassation lawyer, with more than 20 years of experience in legal practice"}</p></div></div><p class="tj">${ar?"كل ملف بيتشتغل عليه محمود هشام والأستاذ أحمد خلاف مع بعض، من قراءة الأوراق لحد الجلسات":"Every client file is worked on by Mahmoud Hesham and Mr. Ahmed Khalaf together, from reading the papers to the hearings."}</p>
    <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/partnership">${ar?"التعاون":"Cooperation"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
 
-  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"اطلب استشارة":"Book a consultation"}</h2></div></div>
+  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"احجز استشارة":"Book a consultation"}</h2></div></div>
    <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
 
   <section class="band"><div class="section container">
@@ -1436,7 +1436,7 @@ const V={
     <p class="lead" style="max-width:820px">${ar?x.dAr:x.dEn}</p>
     <h3 style="margin:22px 0 10px;color:var(--accent)">${ar?"الموضوعات التي يتناولها هذا المجال":"Topics within this field"}</h3><ul style="padding-inline-start:22px;line-height:2">${TOPICS[x.id][lang].map(i=>`<li>${i}</li>`).join("")}</ul>
     <p class="scope">${t.scope}</p>${legalNotice()}
-    <div class="cta-row" style="justify-content:flex-start;margin-top:22px"><a class="wa-btn" data-consult="1">${ar?"اطلب استشارة":"Book a consultation"}</a><a class="btn btn-ghost" href="#/legal">${ar?"كل المجالات":"All areas"}</a></div>
+    <div class="cta-row" style="justify-content:flex-start;margin-top:22px"><a class="wa-btn" href="/book/">${ar?"احجز استشارة":"Book a consultation"}</a><a class="btn btn-ghost" href="#/legal">${ar?"كل المجالات":"All areas"}</a></div>
     <p style="margin-top:18px"><a href="#/contact">${t.nav2.contact} →</a></p></section>`;
   }
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD LEGAL</span><h2>${t.nav2.legal}</h2></div></div>
@@ -1639,7 +1639,7 @@ function render(keepFocus){
   {const rm=document.querySelector('meta[name="robots"]');if(rm)rm.content=(location.hash||"").replace(/^#\/?/,"").split("/")[0]==="admin"?"noindex,nofollow":"index,follow";}
   if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
   else window.scrollTo(0,0);
-  {const ar=lang==="ar";const hb=document.querySelector(".wa-head");if(hb)hb.textContent=ar?"اطلب استشارة":"Book a consultation";const fw=document.querySelector(".wa-float");if(fw)fw.textContent=ar?"اطلب استشارة":"Book a consultation";
+  {const ar=lang==="ar";const hb=document.querySelector(".wa-head");if(hb)hb.textContent=ar?"احجز استشارة":"Book a consultation";const fw=document.querySelector(".wa-float");if(fw)fw.textContent=ar?"احجز استشارة":"Book a consultation";
    const fo=document.querySelector(".foot-wa");if(fo&&fo.firstChild)fo.firstChild.textContent=ar?"للاستشارات القانونية: ":"Legal consultations: ";
    const tb=document.getElementById("tb");if(tb&&tb.firstChild)tb.firstChild.textContent=ar?"للاستشارات: ":"Consultations: ";}
   applyWA();

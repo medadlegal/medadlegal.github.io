@@ -67,7 +67,7 @@ PAGES = {
 def page_main(slug, p, tail):
     rel=' · '.join('<a href="../%s/">%s</a>'%r for r in p['related'])
     faq=''.join('<div class="card"><h3>%s</h3><p>%s</p></div>'%f for f in p['faq'])
-    h=('<main id="main-content"><section class="mh"><div class="container"><div class="in"><div class="kick">%s</div><h1>%s</h1><div class="ar">%s</div><p class="hsub">%s</p><div class="rule"></div><div class="btns"><a class="btn btn-g" href="/book/">اطلب استشارة أونلاين</a><a class="btn btn-o" href="../../#areas">كل مجالات العمل</a></div></div></div></section>'
+    h=('<main id="main-content"><section class="mh"><div class="container"><div class="in"><div class="kick">%s</div><h1>%s</h1><div class="ar">%s</div><p class="hsub">%s</p><div class="rule"></div><div class="btns"><a class="btn btn-g" href="/book/">احجز استشارة</a><a class="btn btn-o" href="../../#areas">كل مجالات العمل</a></div></div></div></section>'
       '<section class="section container" id="scope"><div class="section-head"><div><span class="eyebrow">SCOPE</span><h2>الحالات التي نغطيها</h2></div></div><div class="grid grid-3">%s</div></section>'
       '<section class="band" id="how"><div class="section container"><div class="section-head"><div><span class="eyebrow">HOW WE WORK</span><h2>خطوات العمل</h2></div></div><div class="grid grid-3">%s</div></div></section>'
       '<section class="section container" id="price"><div class="section-head"><div><span class="eyebrow">FEES</span><h2>الأتعاب</h2></div></div><div class="card"><p>%s</p></div></section>'
