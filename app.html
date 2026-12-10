@@ -1181,6 +1181,14 @@ function admReviewsHTML(){
       <input class="search-box" name="name_ar" placeholder="الاسم *" required>
       <input class="search-box" name="role_ar" placeholder="الصفة (اختياري، مثال: صاحب شركة)">
       <textarea class="search-box" name="quote_ar" rows="3" placeholder="نص الرأي *" required></textarea>
+      <select class="search-box" name="rating" aria-label="التقييم من 5">
+        <option value="">التقييم: بدون رقم (نص الرأي بس)</option>
+        <option value="5">5 من 5</option>
+        <option value="4">4 من 5</option>
+        <option value="3">3 من 5</option>
+        <option value="2">2 من 5</option>
+        <option value="1">1 من 5</option>
+      </select>
       <button class="btn btn-primary" type="submit" style="justify-self:start">إضافة</button>
     </form></div>`;
 }
@@ -1188,8 +1196,21 @@ async function cmsToggleTst(id,val){try{await cmsPatch("testimonials",id,{visibl
 async function cmsSaveTst(ev){
   ev.preventDefault();const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
   try{
-    await cmsInsert("testimonials",{name_ar:f.name_ar.value.trim(),role_ar:f.role_ar.value.trim(),quote_ar:f.quote_ar.value.trim(),
-      sort_order:((ADM_STATE.tst||[]).length+1)*10,visible:true});
+    const row={name_ar:f.name_ar.value.trim(),role_ar:f.role_ar.value.trim(),quote_ar:f.quote_ar.value.trim(),
+      sort_order:((ADM_STATE.tst||[]).length+1)*10,visible:true};
+    /* التقييم الرقمي بيتبعت بس لو موجود في الجدول (sql/05-reviews.sql).
+       لو العمود لسه مش متضاف، بنحفظ الرأي من غيره بدل ما الحفظ يفشل. */
+    const stars=f.rating&&f.rating.value?Number(f.rating.value):null;
+    if(stars){
+      try{ await cmsInsert("testimonials",Object.assign({rating:stars},row)); }
+      catch(e){
+        if(!/rating/i.test(String(e&&e.message||e))) throw e;
+        await cmsInsert("testimonials",row);
+        cmsErr({message:"اتحفظ الرأي بدون تقييم رقمي: عمود rating لسه مش متضاف في قاعدة البيانات (نفّذ sql/05-reviews.sql)."});
+      }
+    } else {
+      await cmsInsert("testimonials",row);
+    }
     await cmsReload("تمت الإضافة");
   }catch(e){cmsErr(e,btn);}
 }
