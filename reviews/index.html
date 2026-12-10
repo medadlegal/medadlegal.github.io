@@ -228,7 +228,7 @@
     }).join('');
   }
 
-  fetch(SB_URL + '/rest/v1/testimonials?select=*&visible=eq.true&order=sort_order.asc,created_at.desc', { headers: HDR })
+  fetch(SB_URL + '/rest/v1/testimonials?select=id,name_ar,role_ar,quote_ar,image_url,sort_order,rating,source_ar,service_ar,featured,visible,created_at&visible=eq.true&order=sort_order.asc,created_at.desc', { headers: HDR })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) { if (Array.isArray(rows) && rows.length) render(rows); })
     .catch(function () { });
