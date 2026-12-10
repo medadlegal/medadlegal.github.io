@@ -3,32 +3,6 @@
   var WA = 'https://wa.me/201035718878?text=' + encodeURIComponent(msg);
   var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.6 2.6.6 1.9 2.9 4.2 4.8 4.8 1 .3 1.9.1 2.6-.6.2-.2.3-.5.3-.7v-.5c0-.2 0-.4-.3-.5z"/></svg>';
 
-  /* ---------- شريط آخر الصفحة (زي ما هو) ---------- */
-  if (!document.querySelector('.md-bar')) {
-    var bar = document.createElement('div');
-    bar.className = 'md-bar';
-    bar.setAttribute('role', 'navigation');
-    bar.setAttribute('aria-label', 'تواصل سريع');
-    var wa = document.createElement('a');
-    wa.className = 'md-bar-wa';
-    wa.href = WA;
-    wa.target = '_blank';
-    wa.rel = 'noopener';
-    wa.textContent = 'تواصل عبر واتساب';
-    var div = document.createElement('span');
-    div.className = 'md-bar-div';
-    div.setAttribute('aria-hidden', 'true');
-    var call = document.createElement('a');
-    call.className = 'md-bar-call';
-    call.href = 'tel:+201035718878';
-    call.setAttribute('aria-label', 'اتصال هاتفي');
-    call.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
-    bar.appendChild(wa);
-    bar.appendChild(div);
-    bar.appendChild(call);
-    document.body.appendChild(bar);
-  }
-
   /* ---------- بانر «احجز استشارة» فوق الفوتر ---------- */
   var isBookPage = /^\/book\/?$/.test(location.pathname);
   if (!isBookPage && !document.querySelector('.md-ctaband')) {
@@ -56,7 +30,7 @@
   document.body.appendChild(fab);
 
   /* أقسام لما تبان في الشاشة الزرار يختفي: النموذج، التواصل، الفوتر، شريط آخر الصفحة */
-  var HIDE_SEL = 'footer, #contact, .contact-block, .foot-contact, #bk, form, .md-bar';
+  var HIDE_SEL = 'footer, #contact, .contact-block, .foot-contact, #bk, form';
   var nearEnd = false;
 
   function menuOpen() {
