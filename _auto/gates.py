@@ -158,7 +158,7 @@ def check_article(article, facts, limits):
             "words": wc, "used_facts": [u for u in used if u in known]}
 
 
-def check_video(script, facts, cfg):
+def check_video(script, facts, cfg, article=None):
     errors, warnings = [], []
     beats = script.get("beats") or []
     if not 4 <= len(beats) <= 12:
@@ -193,7 +193,99 @@ def check_video(script, facts, cfg):
     max_s = cfg.get("video", {}).get("max_seconds", 80)
     if total > max_s:
         errors.append("مدة الريل %.1f ثانية (الحد %d)." % (total, max_s))
-    thumb = script.get("thumb") or {}
-    if not thumb.get("title"):
-        warnings.append("مفيش عنوان للصورة المصغرة — هيستخدم عنوان المقال.")
+    errors.extend(check_pronunciation(script, cfg))
+    errors.extend(check_end_card(script, cfg))
+    errors.extend(check_thumb(script, article))
+    errors.extend(check_script_text(script))
     return {"ok": not errors, "errors": errors, "warnings": warnings, "seconds": round(total, 1)}
+
+# ===== بوابة النطق (قبل توليد الصوت) =====
+DIGIT_RE = re.compile(r"[0-9]")
+
+
+def check_pronunciation(script, cfg):
+    """كل مصطلح قانوني لازم يكون له نطق معتمد، والأرقام تتكتب بالحروف."""
+    errors = []
+    pron = (cfg.get("pronunciation") or {})
+    watch = pron.get("watch") or []
+    terms = pron.get("terms") or {}
+    for i, b in enumerate(script.get("beats") or [], 1):
+        txt = b.get("sentence") or ""
+        for t in watch:
+            if t in txt and t not in terms:
+                errors.append("المشهد %d: المصطلح «%s» من غير نطق معتمد في pronunciation.terms." % (i, t))
+        for w, spoken in terms.items():
+            if w != spoken and w in txt:
+                errors.append("المشهد %d: «%s» لازم تتكتب بالشكل المنطوق «%s»." % (i, w, spoken))
+        if DIGIT_RE.search(txt):
+            errors.append("المشهد %d: فيه أرقام بالصيغة الرقمية — تتكتب بالحروف عشان تتقرأ صح." % i)
+    return errors
+
+
+# ===== بوابة الختم =====
+def check_end_card(script, cfg):
+    errors = []
+    ec = ((cfg.get("video") or {}).get("end_card")) or {}
+    tagline = (ec.get("tagline") or "").strip()
+    if tagline != "اسأل قبل ما تقرر":
+        errors.append("ختم الفيديو: الجملة الثابتة لازم تكون «اسأل قبل ما تقرر» بدل %r." % tagline)
+    if "محمود هشام" not in (ec.get("name") or ""):
+        errors.append("ختم الفيديو: الاسم مش مظبوط: %r." % (ec.get("name") or ""))
+    if "01035718878" not in str(ec.get("whatsapp") or ""):
+        errors.append("ختم الفيديو: رقم الواتساب مش مظبوط: %r." % (ec.get("whatsapp") or ""))
+    if "medadlegal.github.io" not in str(ec.get("site") or ""):
+        errors.append("ختم الفيديو: رابط الموقع مش مظبوط: %r." % (ec.get("site") or ""))
+    end = script.get("end") or {}
+    for k in ("tagline", "name"):
+        if end.get(k) and end.get(k) != ec.get(k):
+            errors.append("السكريبت فيه ختم مختلف عن الإعدادات في %s." % k)
+    return errors
+
+
+# ===== بوابة تطابق العنوان والصورة المصغرة =====
+STOP = {"في", "من", "على", "عن", "إلى", "الى", "اللي", "التي", "الذي", "مع", "بس", "ده", "دي", "هو", "هي", "كل", "بعد", "قبل", "عشان", "ولا", "مش", "إيه", "ايه", "ليه", "إزاي", "ازاي", "كام"}
+
+
+def _tokens(s):
+    return {w for w in re.findall(r"[\w\u0600-\u06FF]{3,}", s or "") if w not in STOP}
+
+
+def check_thumb(script, article):
+    errors = []
+    th = script.get("thumb") or {}
+    t_title = (th.get("title") or "").strip()
+    a_title = (article.get("title") or "").strip() if article else ""
+    v_title = (script.get("title") or (script.get("meta") or {}).get("title") or a_title).strip()
+    if not t_title:
+        errors.append("مفيش عنوان للصورة المصغرة.")
+    if not v_title:
+        errors.append("مفيش عنوان للفيديو ولا للمقال — مش ممكن نتحقق من التطابق.")
+    if t_title and v_title and not (_tokens(t_title) & _tokens(v_title)):
+        errors.append("عنوان الصورة المصغرة مش متطابق مع عنوان الفيديو.")
+    if t_title and a_title and not (_tokens(t_title) & _tokens(a_title)):
+        errors.append("عنوان الصورة المصغرة مش متطابق مع عنوان المقال.")
+    if not (th.get("sub") or th.get("audience")):
+        errors.append("الصورة المصغرة من غير سطر ثاني.")
+    return errors
+
+
+# ===== بوابة الوعود وأسماء الموكلين ورقم النقابة (على الريل كمان) =====
+CLIENT_RE = re.compile(r"(موكلي|موكلنا|الموكل\s+\S+|الموكلة\s+\S+)")
+BAR_RE = re.compile(r"(رقم\s*القيد|قيد\s*النقابة|نقابة\s*المحامين\s*[0-9])")
+
+
+def check_script_text(script):
+    errors = []
+    items = []
+    for i, b in enumerate(script.get("beats") or [], 1):
+        items.append(("المشهد %d" % i, (b.get("sentence") or "") + " " + ((b.get("card") or {}).get("title") or "")))
+    items.append(("الصورة المصغرة", (script.get("thumb") or {}).get("title") or ""))
+    for where, txt in items:
+        for phrase, why in BANNED.items():
+            if phrase in txt:
+                errors.append("%s: %s" % (where, why))
+        if CLIENT_RE.search(txt):
+            errors.append("%s: فيه ذكر لموكل — ممنوع." % where)
+        if BAR_RE.search(txt):
+            errors.append("%s: فيه رقم قيد أو نقابة — ممنوع." % where)
+    return errors

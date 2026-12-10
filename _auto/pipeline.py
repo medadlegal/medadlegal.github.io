@@ -215,7 +215,7 @@ def main():
     used = [f for f in facts if f["id"] in set(ga["used_facts"])]
 
     # بوابة الريل
-    gv = gates.check_video(script, facts, cfg)
+    gv = gates.check_video(script, facts, cfg, art)
     for e in gv["errors"]:
         print("  ✗ %s" % e)
     if not gv["ok"]:

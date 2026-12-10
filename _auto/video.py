@@ -39,7 +39,7 @@ def build_content(script, cfg, narration):
                   "tail": 0.6, "underVoiceDb": 8, "duckDb": 20,
                   "targetLufs": -14, "truePeak": -1, "levelLines": True},
         "beats": beats,
-        "end": {"duration": 4.0, "staticHold": 1.0, "tagline": "حقك بسنده",
+        "end": {"duration": 4.0, "staticHold": 1.0, "tagline": _end_card()["tagline"],
                 "button": "استشر الآن", "name": "الأستاذ محمود هشام، المحامي",
                 "lines": ["واتساب: 01035718878", site["base_url"].replace("https://", "")],
                 "disclaimer": "المحتوى للتوعية القانونية ولا يغني عن استشارة محامٍ"},
@@ -63,7 +63,7 @@ def thumb_content(script, article, width, height, slug):
         "beats": [{"type": "hook", "duration": 3.0, "audience": t.get("audience", ""),
                    "card": {"tone": "dark", "hero": True, "icon": "scale",
                             "title": _mark_first(title), "y": 130 if height > width else 0}}],
-        "end": {"duration": 3.0, "tagline": "حقك بسنده", "button": "استشر الآن", "name": "x", "lines": []},
+        "end": {"duration": 3.0, "tagline": _end_card()["tagline"], "button": "استشر الآن", "name": _end_card()["name"], "lines": ["واتساب: %s" % _end_card()["whatsapp"], _end_card()["site"]]},
     }
 
 
