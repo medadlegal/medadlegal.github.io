@@ -1,0 +1,58 @@
+name: site-checks
+
+# فحص الموقع: روابط داخلية مكسورة، ملفات ناقصة، صور من غير alt، وروابط خارجية ميتة.
+# بيشتغل مع كل دفعة على main، ومع أي pull request، ومرة كل أسبوع.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Internal links, local assets, and alt text
+        # سكربت موجود في المستودع أصلًا: بيفشل لو فيه رابط داخلي أو ملف ناقص،
+        # أو صورة من غير alt. مفيش أي اعتماديات خارجية.
+        run: python3 scripts/check-site.py
+
+      - name: External and internal links on the live site
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --base-url https://medadlegal.github.io
+            --accept 200,206,301,302,403,429
+            --max-retries 2
+            --max-concurrency 4
+            --timeout 20
+            --exclude 'youtube\.com'
+            --exclude 'youtu\.be'
+            --exclude 'tiktok\.com'
+            --exclude 'google\.com/maps'
+            --exclude 'maps\.app\.goo\.gl'
+            --exclude 'wa\.me'
+            --exclude 'whatsapp\.com'
+            --exclude 'mailto:'
+            './**/*.html'
+          fail: true
+          jobSummary: true

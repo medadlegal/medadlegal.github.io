@@ -1,0 +1,35 @@
+name: keep-supabase-awake
+
+# Supabase المجاني بيوقف المشروع لو عدّى أسبوع من غير أي نشاط،
+# وساعتها لوحة التحكم وتوليد المقالات بيقفوا. البينج ده كل ٣ أيام بيمنع ده.
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row from the public endpoint
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          # نفس المفتاح العام اللي الموقع بيشحنه في app.html: قراءة فقط
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/out.json -w '%{http_code}' \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/articles?select=id&limit=1")
+          echo "HTTP $code"
+          head -c 300 /tmp/out.json; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase did not answer 200 — the project may be paused."
+            exit 1
+          fi
+          echo "Supabase is awake."

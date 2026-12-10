@@ -3,6 +3,7 @@
 (function () {
   var ITEMS = [
     ["/", "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"],
+    ["/search/", "\u0628\u062d\u062b"],
     ["/legal/", "\u0645\u062c\u0627\u0644\u0627\u062a \u0627\u0644\u0639\u0645\u0644"],
     ["/articles/", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a"],
     ["/videos/", "\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a"],
@@ -111,6 +112,18 @@
     bar.insertBefore(headTheme, trigger);
   } else if (bar) {
     bar.appendChild(headTheme);
+  }
+
+  /* search icon in the mobile header (hidden on desktop, the top menu has its own links) */
+  var headSearch = document.createElement("a");
+  headSearch.className = "md-searchhead";
+  headSearch.setAttribute("href", "/search/");
+  headSearch.setAttribute("aria-label", "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639");
+  headSearch.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>';
+  if (bar && headTheme.parentNode === bar) {
+    bar.insertBefore(headSearch, headTheme);
+  } else if (bar) {
+    bar.appendChild(headSearch);
   }
 
   var closeBtn = head.querySelector(".md-close");
