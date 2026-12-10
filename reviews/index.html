@@ -125,6 +125,7 @@
           <p class="rev-msg" id="revMsg" role="status" aria-live="polite"></p>
         </form>
       </section>
+      <p class="rev-note" id="revClosed" hidden>استقبال التقييمات متوقف حاليًا. تقدر تتواصل مع المكتب على واتساب في أي وقت.</p>
       <div id="revSummary" class="rev-summary" hidden></div>
       <div id="revList" class="rev-list"></div>
       <div id="revEmpty" class="rev-empty">لا توجد تقييمات منشورة حتى الآن. أول ما يوصلنا تقييم حقيقي ونراجعه ونعتمده، هيظهر هنا بالاسم والتاريخ كما كتبه صاحبه.</div>
@@ -172,8 +173,9 @@
   var anonEl = document.getElementById('revAnon');
   var serviceEl = document.getElementById('revService');
 
-  var HAS_RPC = false;
+  var MIGRATED = false;
   var ACCEPTING = true;
+  var closedEl = document.getElementById('revClosed');
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -230,33 +232,31 @@
     .then(function (rows) { if (Array.isArray(rows) && rows.length) render(rows); })
     .catch(function () { });
 
+  // The migration that enables the form also creates the reviews_accept setting,
+  // and it is the one flag the public can read. Its presence is the signal that
+  // the whole file ran; the API spec does not list /rpc/ paths, so it cannot be
+  // used as the check.
   fetch(SB_URL + '/rest/v1/site_settings?select=key,value_ar&key=eq.reviews_accept', { headers: HDR })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
-      if (rows && rows.length && String(rows[0].value_ar).trim() !== 'on') ACCEPTING = false;
-      maybeShow();
-    })
-    .catch(function () { maybeShow(); });
-
-  fetch(SB_URL + '/rest/v1/', { headers: HDR })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (spec) {
-      HAS_RPC = !!(spec && spec.paths && spec.paths['/rpc/submit_review']);
+      if (rows && rows.length) {
+        MIGRATED = true;
+        if (String(rows[0].value_ar).trim() !== 'on') ACCEPTING = false;
+      }
       maybeShow();
     })
     .catch(function () { maybeShow(); });
 
   function maybeShow() {
     if (!write) return;
-    if (!HAS_RPC) { write.hidden = true; return; }
-    write.hidden = false;
+    if (!MIGRATED) { write.hidden = true; if (closedEl) closedEl.hidden = true; return; }
     if (!ACCEPTING) {
-      write.classList.add('sent');
-      if (msg) {
-        msg.className = 'rev-msg err';
-        msg.textContent = 'استقبال التقييمات متوقف حاليًا. تقدر تتواصل مع المكتب على واتساب.';
-      }
+      write.hidden = true;
+      if (closedEl) closedEl.hidden = false;
+      return;
     }
+    if (closedEl) closedEl.hidden = true;
+    write.hidden = false;
   }
 
   if (serviceEl) {
