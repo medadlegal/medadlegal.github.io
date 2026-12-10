@@ -33,6 +33,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 PAGES = ('index.html', 'founder/index.html', 'book/index.html')
+# Generated helpers that are rebuilt from a file on disk rather than from the
+# dashboard content, so they stay current even when Supabase is unreachable.
+HELPERS = ('run-sql.html',)
 
 
 def ensure_deps():
@@ -70,13 +73,13 @@ def fetch():
         return None
 
 
-def commit_pages():
-    """Commit and push the page files when they changed. CI only."""
+def commit_pages(files=PAGES, message='site: refresh the pages from the dashboard content'):
+    """Commit and push the given files when they changed. CI only."""
     def git(*args):
         return subprocess.run(['git'] + list(args), cwd=ROOT, text=True,
                               capture_output=True)
 
-    status = git('status', '--porcelain', '--', *PAGES)
+    status = git('status', '--porcelain', '--', *files)
     if status.returncode != 0:
         print('git status failed: %s' % status.stderr.strip())
         return
@@ -86,11 +89,11 @@ def commit_pages():
     print('changed pages:\n%s' % status.stdout.strip())
     git('config', 'user.name', 'medad-publisher')
     git('config', 'user.email', 'medad-publisher@users.noreply.github.com')
-    add = git('add', '--', *PAGES)
+    add = git('add', '--', *files)
     if add.returncode != 0:
         print('git add failed: %s' % add.stderr.strip())
         return
-    commit = git('commit', '-m', 'site: refresh the pages from the dashboard content')
+    commit = git('commit', '-m', message)
     if commit.returncode != 0:
         print('git commit failed: %s' % (commit.stderr or commit.stdout).strip())
         return
@@ -102,6 +105,12 @@ def commit_pages():
 def main(argv):
     check = '--check' in argv
     commit = '--commit' in argv or os.environ.get('GITHUB_ACTIONS') == 'true'
+
+    # The SQL helper page is rebuilt from the file itself, with no network call,
+    # so it is refreshed before anything can return early.
+    import build_run_sql
+    if build_run_sql.build(check=check) and commit:
+        commit_pages(HELPERS, 'site: refresh the SQL helper page')
 
     ensure_deps()
     import build_site  # noqa: E402  (needs bs4 first)
