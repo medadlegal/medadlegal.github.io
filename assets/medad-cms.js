@@ -72,7 +72,7 @@
     var mail = s.email && s.email.ar;
     if (phone) {
       $$('a[href^="tel:"]').forEach(function (a) {
-        a.setAttribute('href', 'tel:+2' + digits(phone).replace(/^0/, ''));
+        a.setAttribute('href', 'tel:+20' + digits(phone).replace(/^0/, ''));
         if (/^اتصال/.test(a.getAttribute('aria-label') || '')) a.setAttribute('aria-label', 'اتصال على ' + phone);
         if (/^اتصال/.test(a.getAttribute('title') || '')) a.setAttribute('title', 'اتصال على ' + phone);
       });
