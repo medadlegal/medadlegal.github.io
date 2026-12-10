@@ -52,8 +52,34 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 /* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
 
-/* شريط عائم: يظهر بعد 300px سكرول، وبياخد مساحة تحت عشان ميتغطّاش آخر المحتوى */
-.md-bar.md-bar-float{position:fixed;inset-inline:0;bottom:0;z-index:90;transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s ease;box-shadow:0 -8px 22px rgba(0,0,0,.28)}
-.md-bar.md-bar-float.is-on{transform:none;opacity:1;pointer-events:auto}
-body.fb-on{padding-bottom:84px}
-@media(prefers-reduced-motion:reduce){.md-bar.md-bar-float{transition:none}}
+/* ===== زرار «احجز استشارة» في الهيدر — كل الصفحات ===== */
+header .hdr-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:#B18A55;color:#241019;font-weight:700;font-size:.85rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none;margin-inline-start:8px}
+header .hdr-cta:hover,header .hdr-cta:focus-visible{filter:brightness(1.07);text-decoration:none}
+
+/* ===== رقم التليفون في الهيدر: أيقونة على الموبايل، رقم كامل على الشاشات الكبيرة ===== */
+header .hdr-tel,.mh-bar .mh-tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0;border-radius:999px;border:1px solid rgba(177,138,85,.5);background:transparent;color:#B18A55;font-weight:600;font-size:.85rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none}
+header .hdr-tel svg,.mh-bar .mh-tel svg{width:18px;height:18px;fill:currentColor;flex:none;display:block}
+header .hdr-tel:hover,.mh-bar .mh-tel:hover{background:rgba(177,138,85,.12);border-color:#B18A55;text-decoration:none}
+header .hdr-tel span,.mh-bar .mh-tel span{display:none}
+@media(min-width:1100px){header .hdr-tel,.mh-bar .mh-tel{padding:0 12px}header .hdr-tel span,.mh-bar .mh-tel span{display:inline}}
+
+/* على الموبايل: شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
+@media(max-width:430px){
+  /* شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
+  header .brand span{display:none}
+  .mh-bar .mh-brand span{display:none}
+  header .container.nav{gap:6px}
+  .mh-bar{gap:6px}
+  header .hdr-cta{padding:0 10px;font-size:.78rem;margin-inline-start:4px}
+  .mh-bar .mh-cta{padding:0 11px;font-size:.8rem}
+}
+
+/* ===== زرار واتساب العائم (دائري 52px، تحت على الشمال) ===== */
+.md-fab{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#B18A55;color:#321923;box-shadow:0 6px 18px rgba(36,16,25,.32);z-index:80;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.md-fab.is-on{opacity:1;visibility:visible;transform:none}
+.md-fab svg{width:26px;height:26px;fill:currentColor;display:block}
+.md-fab:hover{background:#C29A62;text-decoration:none}
+.md-fab:active{background:#9C7746}
+.md-fab:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.md-fab{transition:none}}
+@media print{.md-fab{display:none}}
