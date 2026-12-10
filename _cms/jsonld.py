@@ -23,6 +23,7 @@ Usage:
   python3 _cms/jsonld.py index.html legal/civil/index.html   # just these
 """
 import json
+import hashlib
 import os
 import re
 import sys
@@ -318,12 +319,26 @@ def with_visible_trail(rel, html, items):
 
 
 CSS_HREF = "/assets/medad-sticky.css"
-CSS_VERSIONED = "/assets/medad-sticky.css?v=20261210"
+_CSS_VER = None
+
+
+def css_version():
+    """Fingerprint the stylesheet so a changed rule always reaches the visitor."""
+    global _CSS_VER
+    if _CSS_VER is None:
+        path = os.path.join(ROOT, "assets", "medad-sticky.css")
+        try:
+            _CSS_VER = hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
+        except OSError:
+            _CSS_VER = "1"
+    return _CSS_VER
 
 
 def with_css_version(html):
     """Bust the cached stylesheet so the trail's rules actually reach the visitor."""
-    return html.replace('href="%s"' % CSS_HREF, 'href="%s"' % CSS_VERSIONED)
+    versioned = "%s?v=%s" % (CSS_HREF, css_version())
+    out = re.sub(re.escape(CSS_HREF) + r"(\?v=[0-9a-f]+)?", versioned, html)
+    return out
 
 
 def prepare(rel, html, dates):
