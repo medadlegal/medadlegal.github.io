@@ -53,19 +53,19 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
 
 /* ===== زرار «احجز استشارة» في الهيدر — كل الصفحات ===== */
-header .hdr-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:#B18A55;color:#241019;font-weight:700;font-size:.85rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none;margin-inline-start:8px}
+header .hdr-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px;border-radius:999px;background:#B18A55;color:#241019;font-weight:700;font-size:.78rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none;margin-inline-start:8px}
 header .hdr-cta:hover,header .hdr-cta:focus-visible{filter:brightness(1.07);text-decoration:none}
-
-/* ===== رقم التليفون في الهيدر: أيقونة على الموبايل، رقم كامل على الشاشات الكبيرة ===== */
-header .hdr-tel,.mh-bar .mh-tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0;border-radius:999px;border:1px solid rgba(177,138,85,.5);background:transparent;color:#B18A55;font-weight:600;font-size:.85rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none}
-header .hdr-tel svg,.mh-bar .mh-tel svg{width:18px;height:18px;fill:currentColor;flex:none;display:block}
-header .hdr-tel:hover,.mh-bar .mh-tel:hover{background:rgba(177,138,85,.12);border-color:#B18A55;text-decoration:none}
-header .hdr-tel span,.mh-bar .mh-tel span{display:none}
-@media(min-width:1100px){header .hdr-tel,.mh-bar .mh-tel{padding:0 12px}header .hdr-tel span,.mh-bar .mh-tel span{display:inline}}
 
 /* على الموبايل: شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
 @media(max-width:430px){
-  /* اللوجو كامل (العلامة + كلمة مِداد) بحجم مضغوط زي باقي الموقع، عشان التليفون والزرار يقعدوا في سطر واحد */
+  header .container.nav{gap:6px}
+  .mh-bar{gap:6px}
+  header .hdr-cta{padding:0 9px;font-size:.74rem;margin-inline-start:4px}
+  .mh-bar .mh-cta{padding:0 10px;font-size:.76rem}
+}
+
+/* شاشات أصغر من ٣٦٠px: اللوجو بحجم مضغوط (العلامة + كلمة مِداد) عشان الهيدر يفضل سطر واحد */
+@media(max-width:359px){
   header .container.nav .brand{font-size:.92rem;gap:5px}
   header .container.nav .brand .lg{width:24px;height:24px}
   header .container.nav .brand span br{display:none}
@@ -73,10 +73,6 @@ header .hdr-tel span,.mh-bar .mh-tel span{display:none}
   .mh-bar .mh-brand{font-size:.92rem;gap:5px}
   .mh-bar .mh-brand img{width:24px;height:24px}
   .mh-bar .mh-brand small{display:none}
-  header .container.nav{gap:6px}
-  .mh-bar{gap:6px}
-  header .hdr-cta{padding:0 10px;font-size:.78rem;margin-inline-start:4px}
-  .mh-bar .mh-cta{padding:0 11px;font-size:.8rem}
 }
 
 /* ===== زرار واتساب العائم (دائري 52px، تحت على الشمال) ===== */
