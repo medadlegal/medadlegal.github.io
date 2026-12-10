@@ -309,8 +309,37 @@
         if (meta) f.appendChild(document.createTextNode(meta));
         card.appendChild(f);
       }
+      if (t.id) card.setAttribute('data-rev-id', t.id);
       host.appendChild(card);
     });
+    creditSources(host);
+  }
+
+  /* المصدر: التقييم اللي جاي من جوجل أو منصة تانية لازم يتكتب مصدره.
+     الحقل مش راجع من public_content، فبنجيبه من الجدول مباشرة للكروت المعروضة بس. */
+  function creditSources(host) {
+    var cards = $$('[data-rev-id]', host);
+    if (!cards.length) return;
+    var ids = cards.map(function (c) { return c.getAttribute('data-rev-id'); });
+    var url = SB.url + '/rest/v1/testimonials?select=id,source_ar&id=in.(' + ids.join(',') + ')';
+    try {
+      fetch(url, { headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rows) {
+          if (!rows || !rows.length) return;
+          var byId = {};
+          rows.forEach(function (r) { byId[r.id] = (r.source_ar || '').trim(); });
+          cards.forEach(function (card) {
+            var src = byId[card.getAttribute('data-rev-id')];
+            if (!src) return;
+            var f = card.querySelector('footer');
+            if (!f) { f = document.createElement('footer'); card.appendChild(f); }
+            if (f.textContent.indexOf('المصدر:') !== -1) return;
+            f.appendChild(document.createTextNode((f.textContent.trim() ? ' \u00b7 ' : '') + 'المصدر: ' + src));
+          });
+        })
+        .catch(function () {});
+    } catch (e) {}
   }
 
   function apply(data) {
