@@ -1100,7 +1100,7 @@ const PROJECTS=[
 const CATS={law:{ar:"القانون",en:"Law"},ent:{ar:"ريادة الأعمال",en:"Entrepreneurship"},biz:{ar:"الإدارة والأعمال",en:"Management & Business"},tech:{ar:"التكنولوجيا والذكاء الاصطناعي",en:"Technology & AI"},career:{ar:"التطوير المهني",en:"Professional Development"},knowledge:{ar:"الاقتصاد والمعرفة العامة",en:"Economics & General Knowledge"}};
 const I18N={
  ar:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
- nav2:{about:"عن مِداد",legal:"مِداد للقانون",knowledge:"مِداد للمعرفة",academy:"الأكاديمية",innovation:"مِداد للابتكار",founder:"المؤسس",partnership:"التعاون",contact:"تواصل"},brand:"مِداد",tagline:"مِداد القانون.",
+ nav2:{about:"عن مِداد",legal:"مِداد للقانون",knowledge:"مِداد للمعرفة",academy:"الأكاديمية",innovation:"مِداد للابتكار",founder:"المؤسس",partnership:"الأعضاء",contact:"تواصل"},brand:"مِداد",tagline:"مِداد القانون.",
    heroSub:"منصة مستقلة تجمع المعرفة والأفكار والأدوات التي تساعدك على التعلم والتطور وصناعة فرص جديدة.",
    cta1:"اكتشف المعرفة",cta2:"تصفح المكتبة",cta3:"استكشف الدورات",
    sections:"الأقسام الرئيسية",latest:"أحدث المقالات",allArticles:"كل المقالات ←",
@@ -1120,7 +1120,7 @@ const I18N={
    mktTitle:"سوق مِداد",mktSoon:"السوق قادم مع نظام المدفوعات: كتب إلكترونية، نماذج قانونية، قوالب أعمال، واشتراكات.",
    searchPh:"ابحث في المقالات…",noRes:"لا نتائج مطابقة لبحثك.",readMin:"دقائق قراءة",back:"→ عودة",
    aboutP1:"مِداد مكتب محاماة مصري، شغله الاستشارات القانونية وصياغة المستندات والعقود وتجهيز الملفات والترافع، بمعرفة قانونية وطريقة عمل منظمة. بدأ من فكرة إن العميل محتاج يعرف مركزه القانوني بلغة مفهومة، ويعرف الخطوة الجاية قبل ما يبدأ.",
-   aboutP2:"المكتب بيمسك الاستشارة والصياغة والمتابعة، وبيشتغل على ملفات العملاء بالتعاون حاليًا مع الأستاذ أحمد خلاف، المحامي بالنقض، بأكثر من عشرين سنة خبرة في المحاماة.",
+   aboutP2:"المكتب بيمسك الاستشارة والصياغة والمتابعة، وبيشتغل على ملفات العملاء بمعرفة قانونية وطريقة عمل منظمة.",
    founderName:"محمود هشام محمود أبو الفضل",founderRole:"مؤسس مِداد",
    founderBio:"محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي. وبيبني مِداد على أساس إن المعرفة القانونية لازم تبقى عملية، وبهدف إن الممارسة القانونية تبقى مهنية وتكبر بالمسؤولية والتعلم المستمر.",
    projTitle:"مشروعات مِداد",projNote:"هذه مشروعات حقيقية منشورة وتعمل — جرّبها بنفسك. هذا هو معيار مِداد: لا وظائف شكلية.",
@@ -1146,7 +1146,7 @@ const I18N={
    mktTitle:"MEDAD Market",mktSoon:"The market arrives with the payments system: e-books, legal templates, business templates and subscriptions.",
    searchPh:"Search articles…",noRes:"No results match your search.",readMin:"min read",back:"← Back",
    aboutP1:"MEDAD is an Egyptian law office working on legal consultations, drafting documents and contracts, preparing case files and pleadings, with a structured way of working. It started from a simple idea: a client should understand their legal position in plain language and know the next step before it begins.",
-   aboutP2:"The office handles consultations, drafting and follow-up, and currently works on client files in cooperation with Mr. Ahmed Khalaf, a cassation lawyer with more than twenty years of practice.",
+   aboutP2:"The office handles consultations, drafting and follow-up, and works on client files with organised legal knowledge and a clear way of working.",
    founderName:"Mahmoud Hesham Mahmoud Abou El-Fadl",founderRole:"Founder of MEDAD",
    founderBio:"Egyptian lawyer and founder of MEDAD. His interests include law, legislation, contracts, business, technology, and artificial intelligence. He is developing MEDAD around a vision that connects legal knowledge with practical thinking, with the long-term objective of building a professional legal practice grounded in responsibility and continuous learning.",
    projTitle:"MEDAD Projects",projNote:"These are real projects, published and working — try them yourself. That is the MEDAD standard: no decorative features.",
@@ -1174,7 +1174,7 @@ function seo(){
   else if(x){title=(ar?x.ar:x.en)+" | "+B;desc=(ar?x.dAr:x.dEn)+(ar?" اطلب استشارة عبر واتساب.":" Book a consultation on WhatsApp.");canon=ROOT+"legal/"+x.id+"/";}
   else if(view==="legal"){title=(ar?"مجالات العمل القانوني":"Legal practice areas")+" | "+B;desc=ar?"مجالات عمل مِداد للمحاماة في القانون المصري: التقاضي، والجرائم الإلكترونية، والجنائي، والمدني، والأسرة، والشركات، والعقارات، والعمل وغيرها.":"MEDAD Legal practice areas in Egyptian law: litigation, cybercrime, criminal, civil, family, corporate, real estate, labour and more.";canon=ROOT+"legal/";}
   else if(view==="founder"){title=(ar?"محمود هشام، محامٍ مصري ومؤسس مِداد":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD");desc=ar?"محمود هشام محامٍ مصري ومؤسس مِداد للمحاماة. ليسانس الحقوق من جامعة سوهاج.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. LL.B., Faculty of Law, Sohag University.";canon=ROOT+"founder/";}
-  else if(view==="mahmoud-hesham"){title=(ar?"المحامي محمود هشام | محامٍ مصري ومؤسس مِداد للمحاماة":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD Legal");desc=(ar?"المحامي محمود هشام: محامٍ مصري ومؤسس مِداد للمحاماة، يعمل مع مكتب الأستاذ أحمد خلاف. مجالات العمل: العقارات والإخلاء، والشيكات، والمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والمطالبات المدنية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal, working with the office of Ahmed Khalaf. Practice areas: property and eviction, cheques, documents signed in blank, messaging evidence and civil claims.");canon=ROOT+"mahmoud-hesham.html";}
+  else if(view==="mahmoud-hesham"){title=(ar?"المحامي محمود هشام | محامٍ مصري ومؤسس مِداد للمحاماة":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD Legal");desc=(ar?"المحامي محمود هشام: محامٍ مصري ومؤسس مِداد للمحاماة. مجالات العمل: العقارات والإخلاء، والشيكات، والمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والمطالبات المدنية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. Practice areas: property and eviction, cheques, documents signed in blank, messaging evidence and civil claims.");canon=ROOT+"mahmoud-hesham.html";}
   else{const n=(T().nav&&T().nav[view])||(T().nav2&&T().nav2[view])||"";title=(n?n+" | ":"")+B;desc=homeD;}
   if(!ar&&canon===ROOT)canon+="?lang=en";
   document.title=title;
@@ -1196,7 +1196,7 @@ const I={
 /* ================= PARTIALS ================= */
 function navHTML(){
   const n=T().nav;
-  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/founder",ar?"المؤسس":"Founder"],["#/partnership",ar?"التعاون":"Cooperation"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/videos",ar?"الفيديوهات":"Videos"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
+  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/founder",ar?"المؤسس":"Founder"],["#/partnership",ar?"الأعضاء":"Members"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/videos",ar?"الفيديوهات":"Videos"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
   return links.map(([h,l])=>`<a href="${h}">${l}</a>`).join("")+
    `<button class="icon-btn lang-btn" onclick="setLang('${lang==="ar"?"en":"ar"}')">${lang==="ar"?"EN":"ع"}</button>`+
    `<button class="icon-btn" onclick="setTheme('${theme==="dark"?"light":"dark"}')" aria-label="theme">${theme==="dark"?"☀":"☾"}</button>`;
@@ -1399,9 +1399,9 @@ const V={
      <p style="margin-top:20px"><a class="btn btn-ghost" href="#/founder">${ar?"الملف المهني":"Professional profile"}</a></p></div>
     <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="420" height="525" loading="lazy" style="max-width:420px">
   </div></div></section>
-  <section class="section container"><div class="team" style="margin-top:0;border-top:0;padding-top:0"><span class="eyebrow">${ar?"تعاون":"COOPERATION"}</span><h2 style="font-size:1.6rem;margin:8px 0 0">${ar?"التعاون مع مكتب الأستاذ أحمد خلاف":"Cooperation with the office of Mr. Ahmed Khalaf"}</h2>
-   <div class="tm"><img src="${AHMED_IMG}" alt="${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}" width="96" height="96" loading="lazy"><div><h3>${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}</h3><p>${ar?"محامٍ بالنقض، أكثر من ٢٠ سنة خبرة في المحاماة":"Cassation lawyer, with more than 20 years of experience in legal practice"}</p></div></div><p class="tj">${ar?"كل ملف بيتشتغل عليه محمود هشام والأستاذ أحمد خلاف مع بعض، من قراءة الأوراق لحد الجلسات":"Every client file is worked on by Mahmoud Hesham and Mr. Ahmed Khalaf together, from reading the papers to the hearings."}</p>
-   <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/partnership">${ar?"التعاون":"Cooperation"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
+  <section class="section container"><div class="team" style="margin-top:0;border-top:0;padding-top:0"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h2 style="font-size:1.6rem;margin:8px 0 0">${ar?"الأعضاء":"Members"}</h2>
+   <p class="tj">${ar?"كل ملف بيتشتغل عليه المكتب من قراءة الأوراق لحد الجلسات":"Every client file is handled by the office, from reading the papers to the hearings."}</p>
+   <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/partnership">${ar?"الأعضاء":"Members"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
 
   <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"احجز استشارة":"Book a consultation"}</h2></div></div>
    <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
@@ -1465,15 +1465,15 @@ const V={
     <p class="scope">${t.scope}</p>
     <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/mahmoud-hesham">${ar?"الملف المهني الكامل":"Full professional profile"}</a><a class="btn btn-ghost" href="#/journal">${ar?"المقالات والمنشورات":"Articles & publications"}</a><a class="btn btn-ghost" href="#/projects">${ar?"المشروعات":"Projects"}</a></div>
     <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${emailAddr()}">${emailAddr()}</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">${phoneDisp()}</a></div></div>
-    <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="340" height="425"></div><div class="team"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h3 class="tp">${ar?"التعاون مع مكتب الأستاذ أحمد خلاف":"Cooperation with the office of Mr. Ahmed Khalaf"}</h3><div class="tm"><img src="${AHMED_IMG}" alt="${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}" width="96" height="96" loading="lazy"><div><h3>${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}</h3><p>${ar?"محامٍ بالنقض، أكثر من ٢٠ سنة خبرة في المحاماة":"Cassation lawyer, with more than 20 years of experience in legal practice"}</p></div></div><p class="tj">${ar?"كل ملف بيتشتغل عليه محمود هشام والأستاذ أحمد خلاف مع بعض، من قراءة الأوراق لحد الجلسات":"Every client file is worked on by Mahmoud Hesham and Mr. Ahmed Khalaf together, from reading the papers to the hearings."}</p></div></section>`;
+    <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="340" height="425"></div><div class="team"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h3 class="tp">${ar?"العمل على الملفات":"Working on files"}</h3><p class="tj">${ar?"كل ملف بيتشتغل عليه المكتب من قراءة الأوراق لحد الجلسات":"Every client file is handled by the office, from reading the papers to the hearings."}</p></div></section>`;
  },
  partnership(){
   const ar=lang==="ar";
-  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">${ar?"تعاون":"COOPERATION"}</span><h2>${ar?"التعاون":"Cooperation"}</h2></div></div>
-   <div class="team" style="margin-top:0"><h3 class="tp">${ar?"التعاون مع مكتب الأستاذ أحمد خلاف":"Cooperation with the office of Mr. Ahmed Khalaf"}</h3>
-   <div class="tm"><img src="${AHMED_IMG}" alt="${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}" width="96" height="96" loading="lazy"><div><h3>${ar?"الأستاذ أحمد خلاف":"Mr. Ahmed Khalaf"}</h3><p>${ar?"محامٍ بالنقض، أكثر من ٢٠ سنة خبرة في المحاماة":"Cassation lawyer, with more than 20 years of experience in legal practice"}</p></div></div>
-   <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"التعاون حاليًا":"Current cooperation"}</h3>
-   <p class="tj">${ar?"مِداد مكتب محاماة، وبيشتغل على ملفات العملاء بالتعاون حاليًا مع الأستاذ أحمد خلاف، المحامي بالنقض، اللي ليه أكثر من عشرين سنة خبرة في المحاماة والمرافعة.":"MEDAD is a law office, currently working on client files in cooperation with Mr. Ahmed Khalaf, a cassation lawyer with more than twenty years of experience in legal practice and advocacy before the courts."}</p>
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h2>${ar?"الأعضاء":"Members"}</h2></div></div>
+   <div class="team" style="margin-top:0"><h3 class="tp">${ar?"العمل على الملفات":"Working on files"}</h3>
+   
+   <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"عن المكتب":"About the office"}</h3>
+   <p class="tj">${ar?"مِداد مكتب محاماة مصري، يعمل في الاستشارات القانونية وصياغة المستندات والعقود وتجهيز الملفات والترافع، بمعرفة قانونية وطريقة عمل منظمة.":"MEDAD is an Egyptian law office working in legal consultations, drafting documents and contracts, preparing case files and advocacy, with organised legal knowledge and a clear way of working."}</p>
    <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"طريقة العمل على الملف":"Working on the file"}</h3>
    <p class="tj">${ar?"كل ملف بيتشتغل عليه الاتنين مع بعض: قراءة الأوراق، وتحديد المركز القانوني، والصياغة وتجهيز المذكرات، وحضور الجلسات والمرافعة.":"Every client file is worked on by both: reading the papers, defining the legal position, drafting and preparing memoranda, attending hearings and pleading."}</p>
    <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"مين بيتابع معاك":"Who follows up with you"}</h3>
@@ -1513,14 +1513,14 @@ const V={
  },
  "mahmoud-hesham"(){
   const ar=lang==="ar";
-  const facts=ar?[["المؤهل","ليسانس الحقوق، جامعة سوهاج"],["العمل","محامٍ يعمل مع مكتب الأستاذ أحمد خلاف"],["التأسيس","مؤسس مِداد للمحاماة"]]:[["Education","LL.B. – Faculty of Law, Sohag University"],["Practice","Lawyer working with the office of Ahmed Khalaf"],["Founder","Founder of MEDAD Legal"]];
+  const facts=ar?[["المؤهل","ليسانس الحقوق، جامعة سوهاج"],["التخصص العام","القانون المدني والتجاري والعقود"],["التأسيس","مؤسس مِداد للمحاماة"]]:[["Education","LL.B. – Faculty of Law, Sohag University"],["Practice areas","Civil, commercial and contract law"],["Founder","Founder of MEDAD Legal"]];
   const areas=ar?[["العقارات والإيجار والإخلاء","#/legal/realestate"],["الشيكات والمنازعات التجارية","#/legal/business"],["المستندات الموقّعة على بياض","#/journal"],["أدلة المحادثات الرقمية (واتساب)","#/legal/cybercrime"],["المطالبات المدنية والتعويضات","#/legal/civil"]]:[["Property, rent and eviction","#/legal/realestate"],["Cheques and commercial disputes","#/legal/business"],["Documents signed in blank","#/journal"],["Digital messaging evidence (WhatsApp)","#/legal/cybercrime"],["Civil claims and compensation","#/legal/civil"]];
   return `<section class="section container">
     <div class="section-head"><div><span class="eyebrow">PROFILE</span><h2>${ar?"المحامي محمود هشام":"Mahmoud Hesham, Lawyer"}</h2></div></div>
     <div class="two">
       <div>
         <span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${ar?"محامٍ مصري · مؤسس مِداد للمحاماة":"Egyptian lawyer · Founder of MEDAD Legal"}</span>
-        <p class="lead" style="margin-top:12px">${ar?"محمود هشام محامٍ مصري ومؤسس مِداد للمحاماة، ويعمل مع مكتب الأستاذ أحمد خلاف. يهتم بالقضايا المدنية والعقارية، وبالمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والشيكات، والجرائم الإلكترونية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal, working with the office of Ahmed Khalaf. His work focuses on civil and property disputes, documents signed in blank, digital messaging evidence, cheques and cybercrime."}</p>
+        <p class="lead" style="margin-top:12px">${ar?"محمود هشام محامٍ مصري ومؤسس مِداد للمحاماة. يهتم بالقضايا المدنية والعقارية، وبالمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والشيكات، والجرائم الإلكترونية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. His work focuses on civil and property disputes, documents signed in blank, digital messaging evidence, cheques and cybercrime."}</p>
         <div class="facts">${facts.map(([b,v])=>`<div><b>${b}</b>${v}</div>`).join("")}</div>
         <p class="lead" style="margin-top:14px">${ar?"يكتب في مِداد عن القانون المصري بلغة مبسّطة، ويشرح الإجراءات والميعاد القانوني والعقوبة في كل موضوع، مع الرجوع إلى نصوص القانون وأحكام المحاكم.":"He writes on MEDAD about Egyptian law in plain language, explaining procedure, deadlines and penalties for each topic, grounded in the text of the law and court rulings."}</p>
       </div>
