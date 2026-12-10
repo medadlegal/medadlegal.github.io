@@ -235,6 +235,14 @@
       });
       foot.textContent = '';
       foot.appendChild(f2);
+      /* البحث ثابت في الفوتر: قائمة الفوتر بتتحدث من الداشبورد، واللينك ده مايتشالش معاها */
+      if (!foot.querySelector('a[href="/search/"]')) {
+        var sLink = document.createElement('a');
+        sLink.setAttribute('href', '/search/');
+        sLink.textContent = '\u0628\u062d\u062b';
+        var firstLink = foot.querySelector('a');
+        foot.insertBefore(sLink, firstLink ? firstLink.nextSibling : null);
+      }
       icons.forEach(function (a) { foot.appendChild(a); });
     }
   }

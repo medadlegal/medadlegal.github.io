@@ -65,6 +65,16 @@ html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,
 .md-themehead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#FBF6EC;font-size:1.15rem;line-height:1;cursor:pointer;flex:none;padding:0}
 html[data-theme="light"] .md-themehead{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
 .md-themehead:hover,.md-themehead:focus-visible{background:rgba(177,138,85,.18)}
+/* search icon in the mobile header, before the theme button */
+.md-searchhead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#241019;border:1px solid #3A2231;color:#B18A55;flex:none;padding:0;text-decoration:none}
+html[data-theme="light"] .md-searchhead{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#8A6A38}
+.md-searchhead:hover,.md-searchhead:focus-visible{background:rgba(177,138,85,.18);border-color:rgba(177,138,85,.55)}
+.md-searchhead svg{width:20px;height:20px}
+@media(max-width:860px){
+  .md-searchhead{display:inline-flex;margin-inline-start:auto}
+  .container.nav .md-searchhead+.md-themehead,
+  .mh-bar .md-searchhead+.md-themehead{margin-inline-start:6px}
+}
 @media(max-width:860px){
   .md-themehead{display:inline-flex;margin-inline-start:auto}
   .container.nav .md-themehead+.md-burger,
