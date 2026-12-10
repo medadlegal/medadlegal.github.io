@@ -10,7 +10,7 @@
   var moreBtn = document.getElementById('srchMore');
 
   var SHOWN = 8, PAGE_SIZE = 30;
-  var pf = null, loading = null, seq = 0, current = [], shown = 0, lastQuery = '';
+  var pf = null, loading = null, seq = 0, current = [], shown = 0, lastQuery = '', totalResults = 0;
 
   function kindOf(url) {
     if (/^\/articles\//.test(url)) return 'مقال';
@@ -20,10 +20,6 @@
     if (/^\/reviews\//.test(url)) return 'رأي';
     if (/^\/book\//.test(url)) return 'حجز';
     return 'صفحة';
-  }
-
-  function ar(n) {
-    try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); }
   }
 
   function loadIndex() {
@@ -37,6 +33,14 @@
   }
 
   function setStatus(text) { statusEl.textContent = text || ''; }
+
+  /* العدّاد بيوصف اللي على الشاشة فعلًا: الإجمالي، وكام واحد ظاهر منه */
+  function refreshStatus() {
+    if (!lastQuery) { setStatus(''); return; }
+    var label = totalResults === 1 ? 'نتيجة واحدة' : totalResults + ' نتيجة';
+    var tail = totalResults > shown ? ' — ظاهر منها ' + shown : '';
+    setStatus(label + ' عن «' + lastQuery + '»' + tail);
+  }
 
   function showEmpty(on, query) {
     emptyEl.hidden = !on;
@@ -79,13 +83,14 @@
     }
     shown = end;
     moreBtn.hidden = shown >= current.length;
+    refreshStatus();
   }
 
   function run(q) {
     var mySeq = ++seq;
     lastQuery = q;
     if (q.length < 2) {
-      current = []; shown = 0; listEl.innerHTML = '';
+      current = []; shown = 0; totalResults = 0; listEl.innerHTML = '';
       moreBtn.hidden = true;
       setStatus('');
       showEmpty(true, '');
@@ -113,7 +118,8 @@
             return;
           }
           showEmpty(false, q);
-          setStatus(ar(current.length) + (current.length === 1 ? ' نتيجة' : ' نتيجة') + ' عن «' + q + '»');
+          totalResults = (typeof search.unfilteredResultCount === 'number' && search.unfilteredResultCount > 0)
+            ? search.unfilteredResultCount : current.length;
           render(0);
         });
       });
