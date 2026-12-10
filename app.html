@@ -798,8 +798,8 @@ function admAutoDetailHTML(){
 function admAutoHTML(){
   if(ADM_STATE.topics===null||ADM_STATE.jobs===null){
     return `<div class="card"><h3 style="margin-top:0">الأتمتة لسه مش متظبطة</h3>
-      <p style="font-size:.9rem;opacity:.8">جداول الأتمتة مش موجودة على قاعدة البيانات بعد. شغّل ملف SQL مرة واحدة من الصفحة دي، وبعدها ارجع هنا وحدّث.</p>${ADM_STATE.autoErr?`<p style="font-size:.78rem;opacity:.75;direction:ltr;text-align:left;background:#2a1119;border:1px solid #7a1f3d;border-radius:8px;padding:8px 12px;word-break:break-word">${esc(ADM_STATE.autoErr)}</p>`:""}
-      <p><a class="btn btn-primary" style="padding:8px 20px;font-size:.85rem" href="/run-sql.html" target="_blank" rel="noopener">افتح صفحة تشغيل الجداول</a>
+      <p style="font-size:.9rem;opacity:.8">تعذّرت قراءة بيانات الأتمتة. جرّب التحديث مرة أخرى.</p>${ADM_STATE.autoErr?`<p style="font-size:.78rem;opacity:.75;direction:ltr;text-align:left;background:#2a1119;border:1px solid #7a1f3d;border-radius:8px;padding:8px 12px;word-break:break-word">${esc(ADM_STATE.autoErr)}</p>`:""}
+      <p>
       <button class="btn btn-ghost" style="padding:8px 20px;font-size:.85rem;margin-inline-start:8px" onclick="adminLoad()">حدّث</button></p></div>`;
   }
   const topics=ADM_STATE.topics||[];
