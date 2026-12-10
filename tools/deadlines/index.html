@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>حاسبة الميعاد: آخر يوم للاستئناف أو النقض | مِداد للمحاماة</title>
+<meta name="description" content="احسب آخر ميعاد للاستئناف (40 يومًا) أو الطعن بالنقض (60 يومًا) من تاريخ الحكم أو إعلانه، مع الجُمَع والعطلات الرسمية. النتيجة استرشادية، والمكتب هو اللي بيأكد الميعاد النهائي.">
+<link rel="canonical" href="https://medadlegal.github.io/tools/deadlines/">
+
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#241019">
+<meta property="og:title" content="حاسبة الميعاد: آخر يوم للاستئناف أو النقض | مِداد للمحاماة"><meta property="og:description" content="احسب آخر ميعاد للاستئناف (40 يومًا) أو الطعن بالنقض (60 يومًا) من تاريخ الحكم أو إعلانه، مع الجُمَع والعطلات الرسمية. النتيجة استرشادية، والمكتب هو اللي بيأكد الميعاد النهائي."><meta property="og:type" content="website"><meta property="og:url" content="https://medadlegal.github.io/tools/deadlines/"><meta property="og:site_name" content="مِداد للمحاماة"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="https://medadlegal.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="مِداد للمحاماة — استشارات قانونية وتقاضٍ وعقود في مصر"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://medadlegal.github.io/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIwIDI1IDE2NSAxMzUiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMzIxOTIzIi8+PHBvbHlnb24gZmlsbD0iI0IxOEE1NSIgcG9pbnRzPSIxMDgsNDAgMTMwLDQwIDEzMCwxNTAgMTA4LDE1MCIvPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTUyLDQwIDE3NCw0MCAxNzQsMTUwIDE1MiwxNTAiLz48cG9seWdvbiBmaWxsPSIjRURFNUQ5IiBzdHJva2U9IiMzMjE5MjMiIHN0cm9rZS13aWR0aD0iNSIgcG9pbnRzPSIzMCwxNTAgMzAsNDAgNTIsNDAgNzQsNzggOTYsNDAgMTE4LDQwIDExOCwxNTAgOTYsMTUwIDk2LDg2IDgwLDExMiA2OCwxMTIgNTIsODYgNTIsMTUwIi8+PHJlY3QgZmlsbD0iI0IxOEE1NSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHg9IjEwOCIgeT0iOTAiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyMCIvPjwvc3ZnPgo=">
+<style>
+:root{
+  --burgundy:#241019; --burgundy-deep:#1E0F16; --charcoal:#241019;
+  --gold:#B18A55; --gold-soft:#D3B98F; --ivory:#FBF6EC; --white:#FFFFFF;
+  --bg:#F2EBDF; --surface:#FBF6EC; --ink:#2A2521;
+  --ink-soft:#5F564E; --line:#E3D8C6; --accent:var(--burgundy); --accent-ink:var(--white);
+  --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
+}
+html[data-theme="dark"]{
+  --bg:#241019; --surface:#2e1724; --ink:#FBF6EC;
+  --ink-soft:#C9BCA9; --line:#38202c; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.8;
+  transition:background .3s,color .3s;
+}
+html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;font-weight:600;line-height:1.35}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;font-size:1.35rem;font-weight:700;color:var(--burgundy);letter-spacing:.02em}
+html[data-theme="dark"] .brand{color:var(--gold)}
+.brand:hover{text-decoration:none}
+.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
+html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy-deep)}
+.brand small{font-size:.75rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
+.nav-links a{color:var(--ink-soft);font-size:.875rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
+.icon-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:1rem;
+  display:inline-grid;place-items:center;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"Inter",sans-serif}
+
+/* ---------- Hero ---------- */
+.hero{padding:96px 0 72px;text-align:center;position:relative}
+.hero .kicker{font-size:.75rem;letter-spacing:.35em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:700;color:var(--burgundy)}
+html[data-theme="dark"] .hero h1{color:var(--gold)}
+.hero .latin{font-family:"Inter",sans-serif;font-size:clamp(1rem,2.4vw,1.25rem);letter-spacing:.5em;color:var(--ink-soft);margin-top:6px;font-weight:500}
+.hero .tagline{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--ink);margin-top:22px;font-weight:500}
+.hero .sub{max-width:640px;margin:16px auto 0;color:var(--ink-soft);font-size:1.02rem}
+.hero-rule{width:72px;height:2px;background:var(--gold);margin:30px auto}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{
+  display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;font-size:1rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--burgundy);color:#fff}
+html[data-theme="dark"] .btn-primary{background:var(--gold);color:var(--burgundy-deep)}
+.btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn-ghost:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+
+/* ---------- Sections ---------- */
+.section{padding:64px 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.section-head h2{font-size:1.7rem;color:var(--burgundy)}
+html[data-theme="dark"] .section-head h2{color:var(--gold)}
+.section-head .more{font-size:.875rem;font-weight:500}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:8px}
+
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:28px;box-shadow:var(--shadow);transition:.25s;display:block;color:var(--ink);
+}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+  background:color-mix(in srgb,var(--burgundy) 9%,transparent);color:var(--burgundy);
+}
+html[data-theme="dark"] .card .icon{background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p{font-size:.875rem;color:var(--ink-soft)}
+.badge{
+  display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;
+  padding:3px 10px;border-radius:99px;margin-top:14px;
+  background:color-mix(in srgb,var(--gold) 22%,transparent);color:#8a6d3b;
+}
+html[data-theme="dark"] .badge{color:var(--gold)}
+.badge-live{background:color-mix(in srgb,#2e7d4f 16%,transparent);color:#2e7d4f}
+html[data-theme="dark"] .badge-live{color:#7fc79c}
+
+/* ---------- Articles ---------- */
+.article-card{display:flex;flex-direction:column;gap:10px}
+.article-card .cat{font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.12em}
+.article-card h3{font-size:1.15rem}
+.article-card .meta{font-size:.78rem;color:var(--ink-soft)}
+.article-card p{font-size:.875rem}
+.article-body{max-width:720px;margin:0 auto}
+.article-body h2{font-size:1.9rem;color:var(--burgundy);margin-bottom:6px}
+html[data-theme="dark"] .article-body h2{color:var(--gold)}
+.article-body .meta{color:var(--ink-soft);font-size:.875rem;margin-bottom:28px;display:block}
+.article-body p{margin-bottom:18px;font-size:1.03rem}
+.article-body h3{margin:30px 0 10px;color:var(--burgundy)}
+html[data-theme="dark"] .article-body h3{color:var(--gold)}
+.article-body blockquote{
+  border-inline-start:3px solid var(--gold);padding:6px 18px;margin:24px 0;
+  color:var(--ink-soft);font-style:italic;background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:0 8px 8px 0;
+}
+html[dir="rtl"] .article-body blockquote{border-radius:8px 0 0 8px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.875rem}
+.search-box{
+  width:100%;max-width:420px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;margin-bottom:28px;
+}
+.search-box:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s;
+}
+.chip.active,.chip:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
+.empty{
+  text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:16px;color:var(--ink-soft);
+}
+.empty .big{font-size:2rem;margin-bottom:10px}
+
+/* ---------- Founder ---------- */
+.founder{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow)}
+@media(max-width:640px){.founder{grid-template-columns:1fr;text-align:center}}
+.avatar{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto;
+  background:linear-gradient(135deg,var(--burgundy),var(--burgundy-deep));color:var(--gold);
+  font-family:"IBM Plex Sans Arabic";font-size:2rem;font-weight:700;
+}
+.founder h3{font-size:1.25rem;margin-bottom:4px}
+.founder .role{color:var(--gold);font-size:.875rem;font-weight:600;margin-bottom:10px;display:block}
+.founder p{color:var(--ink-soft);font-size:1rem}
+.founder .links{margin-top:14px;display:flex;gap:16px;font-size:.875rem;flex-wrap:wrap;justify-content:inherit}
+
+/* ---------- Newsletter ---------- */
+.newsletter{text-align:center;background:var(--burgundy);border-radius:20px;padding:52px 28px;color:var(--ivory)}
+html[data-theme="dark"] .newsletter{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.newsletter h2{font-size:1.5rem;margin-bottom:10px;color:inherit}
+.newsletter p{opacity:.85;font-size:1rem;max-width:480px;margin:0 auto 8px}
+.newsletter .soon{display:inline-block;margin-top:14px;font-size:.875rem;letter-spacing:.1em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);padding:6px 16px;border-radius:99px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .brand{font-size:1.1rem}
+.foot small{color:var(--ink-soft);font-size:.875rem;display:block;margin-top:6px}
+.foot-links{display:flex;gap:18px;font-size:.875rem;flex-wrap:wrap}
+.credit{text-align:center;color:var(--ink-soft);font-size:.75rem;margin-top:26px;opacity:.8}
+
+/* ---------- Projects ---------- */
+.project-link{font-size:.875rem;font-weight:600;margin-top:12px;display:inline-block}
+.note{font-size:.875rem;color:var(--ink-soft);margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
+
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
+.wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
+.wa-head{padding:7px 14px;font-size:.875rem}header .wa-head{margin-inline-start:auto;flex:none}
+
+.cta-box{margin-top:34px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+.cta-box h3{color:var(--burgundy);margin:0 0 8px}
+html[data-theme="dark"] .cta-box h3{color:var(--gold)}
+.cta-box p{color:var(--ink-soft);margin:0 0 14px}
+.cta-form{display:grid;gap:10px;max-width:520px;margin:0 auto}
+.foot-wa{margin-top:10px;font-size:.875rem}
+
+/* ---------- PREVIEW: redesign ---------- */
+h1,h2,h3{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"Inter",system-ui,sans-serif}
+.section{padding-block:84px}
+.mh{background:linear-gradient(160deg,#241019 0%,#1E0F16 100%);color:#FBF6EC;position:relative;overflow:hidden}
+.mh:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 0%,rgba(177,138,85,.22),transparent 70%);pointer-events:none}
+.mh .in{position:relative;padding:112px 0 104px;max-width:880px}
+.mh .kick{font-family:"Inter",sans-serif;letter-spacing:.42em;font-size:.78rem;color:#B18A55;font-weight:600}
+.mh h1{font-family:"Inter",sans-serif;font-size:clamp(3rem,10vw,6rem);letter-spacing:.14em;font-weight:600;color:#FBF6EC;line-height:1.05;margin-top:18px}
+.mh .en{font-family:"Inter",sans-serif;font-size:clamp(1.1rem,3vw,1.6rem);color:#B18A55;letter-spacing:.06em;margin-top:14px;font-weight:500}
+.mh .ar{font-size:clamp(1.25rem,3.4vw,1.8rem);margin-top:30px;font-weight:500;line-height:1.7;max-width:640px}
+.mh .sub{margin-top:14px;color:#cbbfae;max-width:560px}
+.mh .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.mh .btn-g{background:#B18A55;color:#241019}
+.mh .btn-o{border-color:rgba(251,246,236,.5);color:#FBF6EC;background:transparent}
+.mh .btn-o:hover{background:rgba(251,246,236,.1)}
+.mh .rule{width:64px;height:2px;background:#B18A55;margin-top:30px}
+html[dir="rtl"] .mh .kick,html[dir="rtl"] .mh h1,html[dir="rtl"] .mh .en{direction:ltr;text-align:right}
+.band{background:color-mix(in srgb,var(--gold) 9%,var(--bg));border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:30px}.section{padding-block:56px}.mh .in{padding:72px 0 64px}}
+.portrait{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:18px;border:1px solid var(--gold);box-shadow:0 18px 44px rgba(50,25,35,.22);display:block;margin-inline:auto}
+.lead{font-size:1.12rem;line-height:2;color:var(--ink)}
+.facts{display:grid;gap:10px;margin:18px 0 22px}
+.facts div{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.facts b{display:block;font-size:.75rem;letter-spacing:.18em;color:var(--gold);font-family:"Inter",sans-serif}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.scope{font-size:.875rem;color:var(--ink-soft);border-inline-start:3px solid var(--gold);padding:8px 16px;margin-top:22px}
+.cta-box{background:var(--surface)}
+.card{transition:transform .25s ease,border-color .25s ease}
+@media(prefers-reduced-motion:no-preference){.fade{animation:fd .6s ease both}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.avatar.photo-av{background:none;border:2px solid var(--gold);overflow:hidden;width:132px;height:132px}
+.avatar.photo-av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.founder{grid-template-columns:132px 1fr}@media(max-width:640px){.founder{grid-template-columns:1fr}}
+@media(max-width:860px){.nav{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px}.nav-links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:4px;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.wa-head{margin-inline-start:auto}.container{padding-inline:20px}}
+.mh .en{line-height:1.45}
+.fade{animation:none!important}
+.hp{position:absolute;inset-inline-end:max(40px,calc((100% - 1160px)/2 + 20px));top:50%;transform:translateY(-50%);text-align:center;z-index:1}
+.hp img{width:260px;height:260px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #B18A55;box-shadow:0 0 0 10px rgba(177,138,85,.14),0 24px 60px rgba(0,0,0,.45)}
+.hp span{display:block;margin-top:18px;color:#B18A55;font-size:13px;letter-spacing:.12em}
+.mh .in{max-width:620px}
+.topbar{background:#241019;color:#FBF6EC;font-size:13px;padding:7px 0;text-align:center}
+.topbar a{color:#B18A55;font-weight:600;text-decoration:none;margin-inline:8px}
+.card,.svc,.band .card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.svc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(50,25,35,.16)}
+@media(max-width:900px){.hp{position:static;transform:none;padding:40px 0 0}.hp img{width:150px;height:150px}.mh .in{max-width:none}}
+.lg{border-radius:9px;display:inline-block;vertical-align:middle}
+.mh{background:radial-gradient(900px 480px at 85% 0%,rgba(177,138,85,.16),transparent 60%),linear-gradient(160deg,#241019 0%,#0f0f10 100%)!important}
+.mh::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 46px,rgba(177,138,85,.07) 46px 47px);pointer-events:none}
+.mh .rule{background:#B18A55!important}
+
+/* luxury polish */
+.nav-links a{white-space:nowrap;padding-inline:9px}
+.wa-head{white-space:nowrap}
+@media(min-width:861px){.nav-links{flex-wrap:nowrap;gap:0}.nav-links a{padding-inline:7px;font-size:.875rem}}
+.nav{gap:12px}
+h1,h2,h3{letter-spacing:-.005em;line-height:1.25}
+.section-title,h2{position:relative}
+h2::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir=rtl] h2::after{background:linear-gradient(270deg,var(--gold),transparent)}
+.hero{padding:120px 0 96px}
+.hero .kicker{letter-spacing:.42em}
+.hero h1{text-shadow:0 2px 30px rgba(177,138,85,.18)}
+.eyebrow{letter-spacing:.38em}
+.card{border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));padding:28px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px rgba(50,25,35,.06);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.card:hover{border-color:var(--gold);box-shadow:0 18px 44px rgba(50,25,35,.16)}
+.cta-box{border-radius:22px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(251,246,236,.55));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 20px 50px rgba(50,25,35,.12);padding:34px}
+html[data-theme=dark] .cta-box{background:linear-gradient(145deg,rgba(62,33,48,.78),rgba(50,25,35,.6));box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.btn,.wa-btn{box-shadow:0 8px 22px rgba(177,138,85,.25);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.btn:hover,.wa-btn:hover{box-shadow:0 12px 30px rgba(177,138,85,.4)}
+section,.sec{scroll-margin-top:90px}
+@keyframes mdRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main>*,#app>*{animation:mdRise .7s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){.hero{padding:72px 0 56px}.card{padding:22px}.cta-box{padding:22px}h2::after{width:44px}}
+
+.hsub{max-width:640px;margin:14px 0 0;color:#cfc6b8;font-size:1rem;line-height:1.9}
+.grp{margin:34px 0 14px;color:var(--accent);font-size:1.15rem}
+.badge{display:inline-block}
+
+/* margin audit */
+.two.fnd{align-items:start}
+.two.fnd>div:last-child{position:sticky;top:110px}
+.section-head>img{height:64px;width:auto;border-radius:10px;align-self:center}
+.brand{align-items:center}
+.brand>span{line-height:1.15}
+.brand .lg{width:40px;height:40px}
+@media(max-width:820px){.two.fnd>div:last-child{position:static}.section-head>img{height:52px}}
+
+/* spacing system: 1200px container, 8px scale */
+.container{max-width:1200px;padding-inline:clamp(20px,4vw,40px)}
+.section{padding-block:96px}
+.section-head{margin-bottom:48px;gap:24px}
+.grid{gap:24px}
+.two{gap:64px}
+.lead,.section p.lead{max-width:68ch}
+.card{padding:32px}
+.hero{padding:136px 0 112px}
+@media(max-width:860px){.section{padding-block:64px}.section-head{margin-bottom:32px}.two{gap:32px}.card{padding:24px}.hero{padding:88px 0 64px}}
+@media(max-width:640px){.section{padding-block:56px}.hero{padding:72px 0 56px}.card{padding:20px}.mh .in{padding:64px 0 56px}.mh h1{margin-top:10px}.mh .ar{margin-top:20px}.mh .btns{margin-top:26px}}
+
+.stepn{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#241019;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px;font-family:Inter,sans-serif}
+
+/* ===== premium polish layer ===== */
+:root{--hair:color-mix(in srgb,var(--gold) 38%,transparent)}
+body{letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.section{padding-block:112px}
+@media(max-width:800px){.section{padding-block:72px}}
+.section-head{margin-bottom:56px;padding-bottom:20px;border-bottom:1px solid var(--hair)}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:600;line-height:1.25;letter-spacing:-.005em}
+.eyebrow{font-size:.75rem;letter-spacing:.42em;margin-bottom:14px}
+.section-head h2:after,.section-head>div:after{display:none}
+.card{border-radius:4px;border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:none;padding:36px 32px;background:var(--surface)}
+.card:hover{transform:none;box-shadow:0 22px 50px rgba(50,25,35,.10);border-color:var(--gold)}
+.card h3{font-size:1.25rem;font-weight:600;margin-bottom:12px;color:var(--burgundy)}
+html[data-theme="dark"] .card h3{color:var(--gold)}
+.card p{font-size:1rem;line-height:1.95}
+.grid{gap:28px}
+.btn{border-radius:2px;padding:15px 30px;font-weight:600;letter-spacing:.02em}
+.mh .in{padding:150px 0 140px}
+@media(max-width:800px){.mh .in{padding:84px 0 76px}}
+.mh h1{font-weight:500;letter-spacing:.2em}
+.mh .en{letter-spacing:.2em;font-size:clamp(1rem,2.4vw,1.35rem)}
+.mh .ar{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:500;line-height:1.75;max-width:680px}
+.mh .rule{width:88px;height:1px}
+.mh .hsub{color:#cbbfae;max-width:560px;line-height:2}
+.hp img{border-radius:50%}
+.band{background:color-mix(in srgb,var(--gold) 6%,var(--bg))}
+.lead{line-height:2.05}
+.portrait{border-radius:4px;box-shadow:0 30px 70px rgba(50,25,35,.22)}
+.stepn{border-radius:2px;background:transparent;border:1px solid var(--gold);color:var(--gold);width:40px;height:40px}
+.scope{border-inline-start-width:2px}
+.nav{backdrop-filter:blur(10px)}
+.cta-box{border-radius:4px;border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:0 30px 70px rgba(50,25,35,.08)}
+.wa-btn{border-radius:2px}
+.ffacts{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}.ffacts li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);position:relative;padding-inline-start:22px}.ffacts li::before{content:"";position:absolute;inset-inline-start:0;top:20px;width:8px;height:8px;background:var(--gold)}.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mobile polish */
+@media(max-width:860px){
+.nav-links a{padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links .icon-btn{position:static;order:-1;flex:none;min-width:44px;height:44px;background:var(--surface);box-shadow:none}
+.nav-links{gap:6px}
+
+
+
+input,select,textarea{font-size:16px!important}
+header{padding-top:env(safe-area-inset-top,0px)}
+.container{padding-inline-start:max(20px,env(safe-area-inset-left,0px));padding-inline-end:max(20px,env(safe-area-inset-right,0px))}
+}
+.vposter{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#241019}
+.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vposter .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.vposter .vplay span{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-inline-start:4px;border:2px solid #fff}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){.btn,button,.nav-links a{min-height:44px}a,button,.btn,.card{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}}
+@media(hover:none){.card:hover,.btn:hover{transform:none}}
+html,body{min-height:100%}
+@supports(height:100dvh){body{min-height:100dvh}}
+.team{margin-top:36px;padding-top:24px;border-top:1px solid var(--gold)}
+.team .tm{display:flex;align-items:center;gap:18px;margin-top:14px}
+.team .tm img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--gold);flex:none;box-shadow:0 8px 22px rgba(50,25,35,.2)}
+.team h3{margin:0 0 4px;font-size:1.2rem}.team p.tj{margin-top:14px;font-weight:600;color:var(--accent)}.team h3.tp{font-size:1.35rem;margin:8px 0 0;line-height:1.6}.team p{margin:0;line-height:1.7}
+@media(max-width:560px){.team .tm img{width:80px;height:80px}.team .tm{gap:14px}}
+@media(max-width:560px){.eyebrow{font-size:12.5px}.badge,.tag{font-size:12px}}
+/* design review fixes v41 */
+.article-body h2{text-wrap:balance}
+.article-body ol,.article-body ul{padding-inline-start:1.7em;margin:0 0 18px}
+.article-body li{margin-bottom:8px;line-height:1.9}
+.article-body li::marker{color:var(--gold);font-weight:600}
+.article-body p{font-size:1.09rem;line-height:1.9}
+.eyebrow,.article-card .cat,.article-body .cat{color:#6E5127}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html[data-theme="dark"] .article-body .cat{color:var(--gold)}
+.section.art{padding-top:44px}
+@media(max-width:640px){.section.art{padding-top:32px}}
+
+.list{display:grid;gap:10px;padding-inline-start:22px;list-style:disc;line-height:1.9;color:var(--ink)}.card .badge{display:inline-block;margin-bottom:10px}</style>
+<style>.mh .in{padding:88px 0 76px}.mh h1{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:clamp(1.95rem,5.2vw,3.2rem);line-height:1.3;font-weight:600}.mh .ar{font-size:clamp(1.08rem,2.4vw,1.45rem);font-weight:600;max-width:780px;line-height:1.7}.mh .hsub{font-size:1rem;line-height:1.95;max-width:780px;color:#cbbfae}.mh .kick{letter-spacing:.34em}.cta-box .btn-g{background:#B18A55;color:#241019;border-color:#B18A55}.fband .two{display:grid;gap:28px;align-items:center}@media(min-width:860px){.fband .two{grid-template-columns:1.12fr .88fr;gap:52px}}.fband .portrait{width:100%;max-width:300px;border-radius:18px;border:1px solid #B18A55;box-shadow:0 18px 40px rgba(0,0,0,.16);margin:0 auto;display:block}@media(max-width:640px){.mh h1{font-size:1.85rem}.mh .in{padding:64px 0 60px}}
+body,p,li,a,span,div,small,strong,em,button,input,textarea,td,th,.lead,.role,.eyebrow{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
+h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif!important}
+
+@media(max-width:520px){.nav-links{gap:2px}.nav-links a{padding:10px 8px;font-size:.875rem}.nav-links .icon-btn{min-width:40px;height:40px;padding:0}}
+</style>
+<style>.share a.s{display:inline-flex;align-items:center;gap:6px}.share a.s svg{width:18px!important;height:18px!important;display:block;fill:currentColor}.share a.s.cp svg{width:16px!important;height:16px!important}</style>
+<style id="gold-head-css">.wa-head{background:#B18A55!important;color:#2A1B12!important;border-color:#B18A55!important}.wa-head:hover{background:#B18A55!important;color:#2A1B12!important}</style><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-600.woff2" crossorigin><link rel="stylesheet" href="/assets/site-fonts.33b655f5.css"><link rel="stylesheet" href="/assets/fonts/cairo.css"><link rel="stylesheet" href="/assets/medad-sticky.css?v=6b8434a8"><style id="trust-css">body{font-size:1.0625rem}.trust-note{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:.875rem;line-height:1.9;color:var(--ink-soft)}</style><style id="polish-css">body,h1,h2,h3,h4,h5,h6,.brand{--x:0}.mh{border-bottom:1px solid rgba(177,138,85,.28)}.mh:after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(177,138,85,.65),transparent)}.section{padding-block:64px}@media(max-width:720px){.section{padding-block:44px}}.section+.section{border-top:1px solid var(--line)}html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .ameta,html[data-theme="dark"] .badge{color:#D3B98F}html[data-theme="light"] .mh .kick,html[data-theme="light"] .mh .en,html[data-theme="light"] .hp span,html[data-theme="light"] .topbar a,html[data-theme="light"] .hero-link{color:#D3B98F}</style><style id="list-css">.list{display:grid;gap:10px;padding-inline-start:22px;list-style:disc;line-height:1.9;color:var(--ink)}.card .badge{display:inline-block;margin-bottom:10px}</style><style id="hero-band-css">.mh{border-top:2px solid #B18A55;border-bottom:2px solid #B18A55}.mh:after{content:none}</style><style id="more-types-css">details.more-types{margin-top:12px}details.more-types summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--accent)}details.more-types summary::marker{color:var(--gold)}details.more-types ul{margin-top:10px}</style><style id="seam-css">.mh{border-top:2px solid #B18A55!important;border-bottom:2px solid #B18A55!important;border-left:0!important;border-right:0!important}.mh:after{content:none!important;background:none!important}</style><style id="navbar-one-row">@media(min-width:430px){.container.nav{height:auto;flex-wrap:nowrap;align-items:center;gap:6px;padding:6px 12px;padding-inline-end:44px;position:relative}.container.nav .brand{flex:none;gap:5px;align-items:center;font-size:.92rem;letter-spacing:0}.container.nav .brand .lg{width:24px;height:24px}.container.nav .brand span br{display:none}.container.nav .brand small{display:none}.container.nav .nav-links{order:2;flex:0 1 auto;width:auto;min-width:0;flex-wrap:nowrap;overflow:visible;justify-content:flex-start;gap:2px;margin:0;padding:0}.container.nav .nav-links a{padding:5px 5px;font-size:.7rem;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:8px}.container.nav .wa-head{order:3;margin-inline-start:auto;padding:6px 8px;font-size:.7rem;line-height:1.2;white-space:nowrap}.container.nav .icon-btn{order:4;position:absolute;inset-inline-end:10px;inset-inline-start:auto;top:50%;transform:translateY(-50%);width:28px;height:28px;min-width:28px;margin:0}}</style><style id="navbar-one-row-wide">@media(min-width:780px){.container.nav{gap:12px;padding:8px 16px;padding-inline-end:52px}.container.nav .brand{font-size:1.05rem;gap:8px}.container.nav .brand .lg{width:30px;height:30px}.container.nav .brand small{display:inline;font-size:.55rem;letter-spacing:.14em;margin-inline-start:5px}.container.nav .nav-links{gap:3px}.container.nav .nav-links a{padding:6px 9px;font-size:.8rem;min-height:34px}.container.nav .wa-head{padding:7px 12px;font-size:.8rem}.container.nav .icon-btn{inset-inline-end:11px;width:34px;height:34px;min-width:34px}}</style><style id="medad-cairo">body,h1,h2,h3,h4,h5,h6,p,li,a,button,input,select,textarea,small,strong,b{font-family:'Cairo',var(--font-ar,system-ui),sans-serif}</style><link rel="stylesheet" href="/assets/medad-drawer.css?v=6"><link rel="stylesheet" href="/assets/medad-bar.css?v=15">
+<!-- JSON-LD: generated by _cms/jsonld.py from this page's own visible content. Do not hand-edit this block; edit _cms/jsonld.py and run it. -->
+<!-- JSON-LD: hand-written for this page (not generated by _cms/jsonld.py). -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"حاسبة الميعاد القانوني","url":"https://medadlegal.github.io/tools/deadlines/","applicationCategory":"LegalService","inLanguage":"ar-EG","isAccessibleForFree":true,"description":"احسب آخر ميعاد للاستئناف (40 يومًا) أو الطعن بالنقض (60 يومًا) من تاريخ الحكم أو إعلانه، مع الجُمَع والعطلات الرسمية. النتيجة استرشادية، والمكتب هو اللي بيأكد الميعاد النهائي.","provider":{"@type":"LegalService","name":"مِداد للمحاماة","url":"https://medadlegal.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://medadlegal.github.io/"},{"@type":"ListItem","position":2,"name":"أدوات مِداد","item":"https://medadlegal.github.io/tools/deadlines/"}]}]}</script>
+
+<style id="dl-css">
+.dl-hero{padding:52px 0 10px;text-align:center}
+.dl-hero h1{font-size:clamp(1.85rem,4.6vw,2.7rem);color:var(--burgundy);line-height:1.4}
+html[data-theme="dark"] .dl-hero h1{color:var(--gold)}
+.dl-hero p{max-width:680px;margin:14px auto 0;color:var(--ink-soft);font-size:1rem;line-height:1.95}
+.dl-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);margin-top:26px}
+.dl-step{border:0;margin:0 0 24px;padding:0}
+.dl-step:last-of-type{margin-bottom:8px}
+.dl-step>legend,.dl-lbl{font-weight:700;font-size:.98rem;margin-bottom:12px;padding:0;color:var(--ink);display:block}
+.dl-num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#241019;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;margin-inline-end:9px;vertical-align:middle}
+.dl-opts{display:grid;gap:10px}
+@media(min-width:760px){.dl-opts.two{grid-template-columns:1fr 1fr}}
+.dl-opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--bg);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dl-opt:hover{border-color:var(--gold)}
+.dl-opt input{margin-top:5px;accent-color:var(--gold);width:19px;height:19px;flex:0 0 auto}
+.dl-opt b{display:block;font-size:.97rem;line-height:1.6;color:var(--ink)}
+.dl-opt small{display:block;font-size:.82rem;color:var(--ink-soft);line-height:1.75}
+.dl-opt.is-sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:color-mix(in srgb,var(--gold) 11%,var(--bg))}
+input[type=date].dl-date{width:100%;max-width:340px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;min-height:48px}
+input[type=date].dl-date:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dl-go{width:100%;min-height:52px;font-size:1.02rem;margin-top:4px}
+.dl-note{font-size:.82rem;color:var(--ink-soft);margin-top:14px;line-height:1.85}
+.dl-out{margin-top:22px;border:1px solid var(--gold);border-radius:16px;padding:24px;background:color-mix(in srgb,var(--gold) 9%,var(--surface));scroll-margin-top:90px}
+.dl-kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.dl-big{font-size:clamp(1.35rem,4.2vw,1.95rem);font-weight:700;color:var(--burgundy);line-height:1.6;margin-top:6px}
+html[data-theme="dark"] .dl-big{color:var(--gold)}
+.dl-status{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:700;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 24%,transparent);color:#7A5C2E}
+html[data-theme="dark"] .dl-status{color:#E8CFA6}
+.dl-trail{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.dl-trail li{display:block;font-size:.9rem;border-top:1px dashed var(--line);padding-top:9px;line-height:1.75}
+.dl-trail .k{display:block;font-size:.78rem;letter-spacing:.02em;color:var(--ink-soft)}
+.dl-trail .v{display:block;font-weight:600}
+.dl-flag{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(192,57,43,.45);background:rgba(192,57,43,.09);font-size:.88rem;font-weight:600;color:#A3251A;line-height:1.85}
+html[data-theme="dark"] .dl-flag{color:#F2B8B0;border-color:rgba(242,184,176,.45);background:rgba(192,57,43,.18)}
+.dl-cites{margin-top:18px}
+.dl-cites details{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--surface);margin-top:8px}
+.dl-cites summary{cursor:pointer;font-weight:700;font-size:.88rem;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dl-cites summary::after{content:"+";color:var(--gold);font-weight:700;font-size:1.05rem;line-height:1}
+.dl-cites details[open] summary::after{content:"–"}
+.dl-cites p{font-size:.84rem;color:var(--ink-soft);margin-top:8px;line-height:1.95}
+.dl-cites a{font-size:.8rem}
+.dl-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:18px;padding:14px 20px;border-radius:12px;background:#25D366;color:#0B3D1F;font-weight:700;text-decoration:none;min-height:50px;font-size:.98rem}
+.dl-wa:hover{text-decoration:none;filter:brightness(1.04)}
+.dl-wa svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
+.dl-disc{font-size:.84rem;color:var(--ink-soft);margin-top:16px;line-height:1.95;border-inline-start:3px solid var(--gold);padding:6px 14px}
+.dl-h2{font-size:1.3rem;margin:44px 0 4px;color:var(--burgundy);line-height:1.5}
+html[data-theme="dark"] .dl-h2{color:var(--gold)}
+.dl-p{color:var(--ink-soft);font-size:.92rem;margin-top:8px;line-height:1.95}
+.dl-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:14px;background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.dl-table th,.dl-table td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);line-height:1.8}
+.dl-table th{background:color-mix(in srgb,var(--gold) 13%,var(--surface));font-size:.8rem;font-weight:700}
+.dl-table tr:last-child td{border-bottom:0}
+.dl-table b{color:var(--gold)}
+.dl-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dl-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:.88rem;font-weight:600;background:var(--surface)}
+.dl-links a:hover{border-color:var(--gold);text-decoration:none}
+@media(max-width:520px){.dl-card{padding:20px}.dl-out{padding:20px}}
+@media print{.dl-card,.dl-links,.dl-wa,.md-fab,.md-ctaband{display:none!important}}
+</style>
+</head>
+<body><style id="a11y-css">.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:#B18A55;color:#2A1B12;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;font-weight:700}.skip-link:focus{inset-inline-start:0}</style><a class="skip-link" href="#main-content">تخطّي إلى المحتوى</a>
+<header><div class="container nav"><a class="brand" href="../../" aria-label="MEDAD home"><img class="lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsNSkiPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTA4LDQwIDEzMCw0MCAxMzAsMTUwIDEwOCwxNTAiLz48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjE1Miw0MCAxNzQsNDAgMTc0LDE1MCAxNTIsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0VERTVEOSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHBvaW50cz0iMzAsMTUwIDMwLDQwIDUyLDQwIDc0LDc4IDk2LDQwIDExOCw0MCAxMTgsMTUwIDk2LDE1MCA5Niw4NiA4MCwxMTIgNjgsMTEyIDUyLDg2IDUyLDE1MCIvPjxyZWN0IGZpbGw9IiNCMThBNTUiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiB4PSIxMDgiIHk9IjkwIiB3aWR0aD0iNjYiIGhlaWdodD0iMjAiLz48L2c+PC9zdmc+Cg==" alt="MEDAD" width="38" height="38"><span><span>مِداد</span><br><small>MEDAD</small></span></a><nav class="nav-links" id="navLinks"><a href="/">الرئيسية</a><a href="/legal/">مجالات العمل</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/contact/">تواصل</a><button class="icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والصباحي" aria-pressed="false">&#9789;<span class="only-drawer">الوضع الليلي / النهاري</span></button></nav></div></header>
+<main id="main-content" data-pagefind-body>
+<nav class="bc container" aria-label="مسار التنقل" style="padding-top:14px;font-size:.85rem;color:var(--ink-soft)">
+  <a href="/">الرئيسية</a><span aria-hidden="true"> / </span><a href="/articles/">المقالات</a><span aria-hidden="true"> / </span><span aria-current="page">حاسبة الميعاد</span>
+</nav>
+
+<section class="dl-hero container">
+  <span class="eyebrow">أدوات مِداد</span>
+  <h1>حاسبة الميعاد: آخر يوم للاستئناف أو النقض</h1>
+  <p>اختار نوع الحكم والتاريخ ونوع الطعن، والحاسبة تجيب لك آخر يوم، وتحسب الجُمَع والعطلات الرسمية.
+  النتيجة استرشادية، والمكتب هو اللي بيأكد الميعاد النهائي قبل أي إجراء.</p>
+</section>
+
+<div class="container">
+  <form id="dl-form" class="dl-card" novalidate>
+    <fieldset class="dl-step">
+      <legend><span class="dl-num">1</span>إيه نوع الحكم؟</legend>
+      <div class="dl-opts two">
+        <label class="dl-opt" for="t-had">
+          <input type="radio" id="t-had" name="kind" value="had" checked>
+          <span><b>حكم حضوري</b><small>الميعاد بيبدأ من تاريخ صدور الحكم (المادة 213 مرافعات).</small></span>
+        </label>
+        <label class="dl-opt" for="t-ghy">
+          <input type="radio" id="t-ghy" name="kind" value="ghy">
+          <span><b>حكم غيابي</b><small>الميعاد بيبدأ من تاريخ إعلان الحكم للمحكوم عليه (المادة 213 مرافعات).</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="dl-step">
+      <legend><span class="dl-num">2</span>تاريخ الحكم أو الإعلان</legend>
+      <label class="dl-lbl" for="dl-date">اكتب التاريخ اللي الميعاد بيبدأ منه</label>
+      <input class="dl-date" type="date" id="dl-date" name="date" required>
+      <p class="dl-note">يوم الواقعة نفسه مش بيتحسب في الميعاد (المادة 15 مرافعات)، فالعد بيبدأ من اليوم اللي بعده.</p>
+    </fieldset>
+
+    <fieldset class="dl-step">
+      <legend><span class="dl-num">3</span>نوع الطعن</legend>
+      <div class="dl-opts two">
+        <label class="dl-opt" for="p-appeal">
+          <input type="radio" id="p-appeal" name="path" value="appeal" checked>
+          <span><b>استئناف — 40 يومًا</b><small>«ميعاد الاستئناف أربعون يوما ما لم ينص القانون على غير ذلك» (المادة 227 مرافعات).</small></span>
+        </label>
+        <label class="dl-opt" for="p-cass">
+          <input type="radio" id="p-cass" name="path" value="cassation">
+          <span><b>نقض — 60 يومًا</b><small>«فى ظرف ستين يوما من تاريخ الحكم الحضورى» (المادة 34 من القانون 57 لسنة 1959).</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary dl-go">احسب آخر ميعاد</button>
+    <p class="dl-note">النسخة دي بتغطي الاستئناف والنقض بس. المعارضة واستئناف المستعجل (15 يومًا) لسه مش داخلين فيها.</p>
+  </form>
+
+  <section id="dl-out" class="dl-out" hidden aria-live="polite" tabindex="-1">
+    <span class="dl-kicker">آخر ميعاد</span>
+    <div class="dl-big" id="dl-big"></div>
+    <div class="dl-status" id="dl-status"></div>
+    <ul class="dl-trail" id="dl-trail"></ul>
+    <div id="dl-flags"></div>
+    <div class="dl-cites" id="dl-cites"></div>
+    <a class="dl-wa" id="dl-wa" href="https://wa.me/201154951067" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.92-1.15-4.75-4.18-4.9-4.38-.14-.2-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.35.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.96.87 2.1.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.09 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+      ابعت التواريخ للمكتب على واتساب
+    </a>
+    <p class="dl-disc">النتيجة استرشادية وبتحسب الجُمَع والعطلات الرسمية المعروفة، ومش بتعرف حاجات زي المواعيد المرتبطة بالمسافة، أو الوقف، أو إعادة السير في الدعوى.
+    الميعاد النهائي بيتأكد من المكتب على المستندات قبل أي إجراء.</p>
+  </section>
+
+  <h2 class="dl-h2">إيه اللي الحاسبة بتحسبه فعلًا؟</h2>
+  <p class="dl-p">كل سطر هنا مربوط بنص مادة، والمادة ظاهرة في النتيجة وفي القسم اللي تحت.</p>
+  <table class="dl-table">
+    <caption class="dl-p" style="text-align:start;caption-side:top">القواعد المستخدمة في النسخة دي</caption>
+    <thead><tr><th>القاعدة</th><th>المدة</th><th>السند</th></tr></thead>
+    <tbody>
+      <tr><td>ميعاد الاستئناف</td><td>40 يومًا</td><td>م 227 مرافعات</td></tr>
+      <tr><td>ميعاد الطعن بالنقض</td><td>60 يومًا</td><td>م 34 من القانون 57 لسنة 1959</td></tr>
+      <tr><td>بداية الميعاد</td><td>من تاريخ صدور الحكم، ومن تاريخ الإعلان لو الحكم غيابي</td><td>م 213 مرافعات</td></tr>
+      <tr><td>يوم الواقعة</td><td>مش بيتحسب في الميعاد</td><td>م 15 مرافعات</td></tr>
+      <tr><td>آخر يوم في عطلة</td><td>يمتد لأول يوم عمل بعدها</td><td>م 18 مرافعات</td></tr>
+    </tbody>
+  </table>
+  <p class="dl-p"><b>مش داخل النسخة دي:</b> المعارضة، واستئناف المواد المستعجلة (15 يومًا)، وميعاد النائب العام (60 يومًا)،
+  وميعاد المسافة لمن موطنه خارج مصر (م 17)، والحالات اللي فيها وقف أو انقطاع في الخصومة.
+  وحالة النقض في حكم غيابي محتاجة ميعاد المعارضة الأول (م 34)، فالحاسبة بتنبهك بدل ما تطلع رقم غلط.</p>
+
+  <h2 class="dl-h2">المقالات والمواضيع المرتبطة</h2>
+  <div class="dl-links">
+    <a href="/articles/deadlines/">أهم المواعيد القانونية في مصر</a>
+    <a href="/legal/civil/">القانون المدني</a>
+    <a href="/legal/litigation/">التقاضي وقضايا التنفيذ</a>
+    <a href="/articles/fasl-taasofi/">الفصل التعسفي</a>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/"><img class="lg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIsNSkiPjxwb2x5Z29uIGZpbGw9IiNCMThBNTUiIHBvaW50cz0iMTA4LDQwIDEzMCw0MCAxMzAsMTUwIDEwOCwxNTAiLz48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjE1Miw0MCAxNzQsNDAgMTc0LDE1MCAxNTIsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0VERTVEOSIgc3Ryb2tlPSIjMzIxOTIzIiBzdHJva2Utd2lkdGg9IjUiIHBvaW50cz0iMzAsMTUwIDMwLDQwIDUyLDQwIDc0LDc4IDk2LDQwIDExOCw0MCAxMTgsMTUwIDk2LDE1MCA5Niw4NiA4MCwxMTIgNjgsMTEyIDUyLDg2IDUyLDE1MCIvPjxyZWN0IGZpbGw9IiNCMThBNTUiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiB4PSIxMDgiIHk9IjkwIiB3aWR0aD0iNjYiIGhlaWdodD0iMjAiLz48L2c+PC9zdmc+Cg==" alt="MEDAD" width="38" height="38"> <span data-i18n="brand">مِداد</span></a>
+        <small data-i18n="footTag">مِداد للمحاماة</small>
+      </div>
+      <div class="foot-links" id="footLinks"><a href="/">الرئيسية</a><a href="/search/">بحث</a><a href="/legal/">مجالات العمل</a><a href="/articles/">المقالات</a><a href="/founder/">مِداد للابتكار</a><a href="/founder/">المؤسس</a><a href="https://wa.me/201035718878" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.4.5-.2.2-.3.4-.1.6.2.3.8 1.3 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .8-.2 1.4z"></path></svg>واتساب</a><a href="mailto:mahmoud2014hesham@gmail.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm8 6.5L3.7 6.2v11.6h16.6V6.2L12 10.5z"></path></svg>البريد الإلكتروني</a><a href="https://www.youtube.com/@medadlegal" target="_blank" rel="noopener" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2C18.7 3.9 12 3.9 12 3.9s-6.7 0-8.4.5c-1 .3-1.8 1-2.1 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2 1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.6.5-5.6zM9.8 15.6V8.4l6.1 3.6-6.1 3.6z"></path></svg>يوتيوب</a><a href="/reviews/">آراء العملاء</a><a href="/privacy.html">سياسة الخصوصية</a></div>
+    </div>
+    <div class="foot-wa">للاستشارات القانونية: <a class="foot-tel-ic" id="footWaNum" href="tel:+201035718878" aria-label="اتصال على 01035718878" title="اتصال على 01035718878"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.7-.4 1-.2 1.1.4 2.2.6 3.4.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.3.6 3.4.1.4 0 .8-.3 1l-1.9 1.4z"/></svg><span>للاتصال</span></a></div>
+    <div class="credit" data-i18n="credit">مِداد للمحاماة © 2026 — جميع الحقوق محفوظة. صُنع بإتقان في مصر</div>
+  </div>
+<div class="container"><div class="trust-note">المحتوى مبني على القانون المصري · الرد على الاستفسارات خلال يوم عمل واحد · المسؤول عن المحتوى: محمود هشام محمود أبو الفضل.</div></div></footer>
+<script>
+(function(){
+  var K='medad-theme';
+  function apply(t){document.documentElement.setAttribute('data-theme',t);}
+  try{var s=localStorage.getItem(K);apply(s==='light'?'light':'dark');}catch(e){apply('dark')}
+  window.toggleTheme=function(){var c=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';apply(c);try{localStorage.setItem(K,c)}catch(e){}};
+  function waURL(m){return 'https://wa.me/201035718878?text='+encodeURIComponent(m);}
+  window.contactSend=function(ev,kind){ev.preventDefault();var f=ev.target;
+    var m='السلام عليكم، أنا '+f.n.value.trim()+'.'+'\n'+
+      (kind==='collab'?'استفسار عن تعاون: ':((f.k&&f.k.value?'نوع الطلب: '+f.k.value+'\n':'')+(f.a&&f.a.value?'المجال: '+f.a.value+'\n':'')+(f.c&&f.c.value?'طريقة التواصل المفضلة: '+f.c.value+'\n':'')+'الموضوع: '))+
+      f.d.value.trim()+'\n(عبر منصة مِداد)';
+    window.open(waURL(m),'_blank','noopener');};
+  window.payReveal=function(btn){
+    var card=btn.parentElement||document;
+    var num=card.querySelector('.pay-num');
+    if(!num){return;}
+    if(!num.classList.contains('on')){num.classList.add('on');btn.textContent='\u0646\u0633\u062e \u0627\u0644\u0631\u0642\u0645';return;}
+    window.copyPayNum(btn);
+  };
+  window.copyPayNum=function(btn){
+    var t=btn.textContent;
+    var box=btn.parentElement||document;
+    var sp=box.querySelector('span[dir="ltr"]');
+    var num=sp?sp.textContent.trim():'';
+    function done(){btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=t;},1600);}
+    function fb(){var i=document.createElement('input');i.value=num;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove();done();}
+    if(!num){return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done).catch(fb);}else fb();
+  };
+})();
+</script>
+
+<script id="a11y-js">(function(){function sync(){var d=document.documentElement.getAttribute('data-theme');document.querySelectorAll('button[aria-label="تبديل الوضع الليلي والصباحي"]').forEach(function(b){b.setAttribute('aria-pressed', d==='light'?'true':'false');});}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button[aria-label="تبديل الوضع الليلي والصباحي"]'))setTimeout(sync,60);});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();}})();</script>
+<script src="/assets/medad-track.js?v=2" defer></script>
+<script src="/assets/medad-drawer.js?v=6" defer></script>
+<script src="/assets/medad-bar.js?v=7" defer></script><script defer src="../../assets/medad-cms.js?v=5"></script>
+
+<script id="dl-js">
+(function(){
+  var HOL = {"2025":[["2025-01-07","عيد الميلاد المجيد"],["2025-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2025-03-30","عيد الفطر (اليوم الأول)"],["2025-03-31","عيد الفطر (اليوم الثاني)"],["2025-04-21","عيد شم النسيم"],["2025-04-25","عيد تحرير سيناء"],["2025-05-01","عيد العمال"],["2025-06-05","وقفة عرفة"],["2025-06-06","عيد الأضحى (اليوم الأول)"],["2025-06-07","عيد الأضحى (اليوم الثاني)"],["2025-06-26","رأس السنة الهجرية"],["2025-06-30","عيد ثورة ٣٠ يونيو"],["2025-07-23","عيد ثورة ٢٣ يوليو"],["2025-09-04","المولد النبوي الشريف"],["2025-10-06","عيد القوات المسلحة"]],"2026":[["2026-01-07","عيد الميلاد المجيد"],["2026-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2026-03-20","عيد الفطر (اليوم الأول)"],["2026-03-21","عيد الفطر (اليوم الثاني)"],["2026-04-13","عيد شم النسيم"],["2026-04-25","عيد تحرير سيناء"],["2026-05-01","عيد العمال"],["2026-05-26","وقفة عرفة"],["2026-05-27","عيد الأضحى (اليوم الأول)"],["2026-05-28","عيد الأضحى (اليوم الثاني)"],["2026-06-16","رأس السنة الهجرية"],["2026-06-30","عيد ثورة ٣٠ يونيو"],["2026-07-23","عيد ثورة ٢٣ يوليو"],["2026-08-25","المولد النبوي الشريف"],["2026-10-06","عيد القوات المسلحة"]],"2027":[["2027-01-07","عيد الميلاد المجيد"],["2027-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2027-03-09","عيد الفطر (اليوم الأول)"],["2027-03-10","عيد الفطر (اليوم الثاني)"],["2027-04-25","عيد تحرير سيناء"],["2027-05-01","عيد العمال"],["2027-05-03","عيد شم النسيم"],["2027-05-15","وقفة عرفة"],["2027-05-16","عيد الأضحى (اليوم الأول)"],["2027-05-17","عيد الأضحى (اليوم الثاني)"],["2027-06-06","رأس السنة الهجرية"],["2027-06-30","عيد ثورة ٣٠ يونيو"],["2027-07-23","عيد ثورة ٢٣ يوليو"],["2027-08-14","المولد النبوي الشريف"],["2027-10-06","عيد القوات المسلحة"]],"2028":[["2028-01-07","عيد الميلاد المجيد"],["2028-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2028-02-26","عيد الفطر (اليوم الأول)"],["2028-02-27","عيد الفطر (اليوم الثاني)"],["2028-04-17","عيد شم النسيم"],["2028-04-25","عيد تحرير سيناء"],["2028-05-01","عيد العمال"],["2028-05-04","وقفة عرفة"],["2028-05-05","عيد الأضحى (اليوم الأول)"],["2028-05-06","عيد الأضحى (اليوم الثاني)"],["2028-05-25","رأس السنة الهجرية"],["2028-06-30","عيد ثورة ٣٠ يونيو"],["2028-07-23","عيد ثورة ٢٣ يوليو"],["2028-08-03","المولد النبوي الشريف"],["2028-10-06","عيد القوات المسلحة"]],"2029":[["2029-01-07","عيد الميلاد المجيد"],["2029-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2029-02-14","عيد الفطر (اليوم الأول)"],["2029-02-15","عيد الفطر (اليوم الثاني)"],["2029-04-09","عيد شم النسيم"],["2029-04-23","وقفة عرفة"],["2029-04-24","عيد الأضحى (اليوم الأول)"],["2029-04-25","عيد تحرير سيناء"],["2029-04-25","عيد الأضحى (اليوم الثاني)"],["2029-05-01","عيد العمال"],["2029-05-14","رأس السنة الهجرية"],["2029-06-30","عيد ثورة ٣٠ يونيو"],["2029-07-23","عيد ثورة ٢٣ يوليو"],["2029-07-24","المولد النبوي الشريف"],["2029-10-06","عيد القوات المسلحة"]],"2030":[["2030-01-07","عيد الميلاد المجيد"],["2030-01-25","عيد ثورة ٢٥ يناير وعيد الشرطة"],["2030-02-04","عيد الفطر (اليوم الأول)"],["2030-02-05","عيد الفطر (اليوم الثاني)"],["2030-04-12","وقفة عرفة"],["2030-04-13","عيد الأضحى (اليوم الأول)"],["2030-04-14","عيد الأضحى (اليوم الثاني)"],["2030-04-25","عيد تحرير سيناء"],["2030-04-29","عيد شم النسيم"],["2030-05-01","عيد العمال"],["2030-05-04","رأس السنة الهجرية"],["2030-06-30","عيد ثورة ٣٠ يونيو"],["2030-07-13","المولد النبوي الشريف"],["2030-07-23","عيد ثورة ٢٣ يوليو"],["2030-10-06","عيد القوات المسلحة"]]};
+  var WA_NUMBER = '201154951067';
+  var PATHS = {
+    appeal:    {label:'استئناف', days:40, cite:'م 227 مرافعات', short:'المادة 227 من قانون المرافعات المدنية والتجارية'},
+    cassation: {label:'نقض',     days:60, cite:'م 34 من القانون 57 لسنة 1959', short:'المادة 34 من قانون حالات وإجراءات الطعن أمام محكمة النقض'}
+  };
+  var KINDS = {had:'حكم حضوري', ghy:'حكم غيابي'};
+  var fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  var fmtShort = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {day:'numeric', month:'long', year:'numeric'});
+  var DOW = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setUTCDate(x.getUTCDate()+n); return x; }
+  function holidayName(d){
+    var y = d.getUTCFullYear(), list = HOL[y] || [];
+    var s = iso(d);
+    for (var i=0;i<list.length;i++){ if(list[i][0]===s) return list[i][1]; }
+    return null;
+  }
+  function isHijriHoliday(d){
+    var y = d.getUTCFullYear(), list = HOL[y] || [], s = iso(d);
+    for (var i=0;i<list.length;i++){ if(list[i][0]===s) return /عيد|المولد|رأس السنة الهجرية|عرفة/.test(list[i][1]) && !/ثورة|العمال|سيناء|القوات|الميلاد المجيد|شم النسيم/.test(list[i][1]); }
+    return false;
+  }
+  function markOptions(){
+    var opts = document.querySelectorAll('.dl-opt');
+    for (var i=0;i<opts.length;i++){
+      var inp = opts[i].querySelector('input');
+      opts[i].classList.toggle('is-sel', !!(inp && inp.checked));
+    }
+  }
+
+  function calc(ev){
+    ev.preventDefault();
+    var kindEl = document.querySelector('input[name="kind"]:checked');
+    var pathEl = document.querySelector('input[name="path"]:checked');
+    var dateEl = document.getElementById('dl-date');
+    var out = document.getElementById('dl-out');
+    if (!dateEl.value) { dateEl.focus(); dateEl.reportValidity && dateEl.reportValidity(); return; }
+    var kind = kindEl.value, path = pathEl.value, rule = PATHS[path];
+    var parts = dateEl.value.split('-');
+    var eventDate = new Date(Date.UTC(+parts[0], +parts[1]-1, +parts[2]));
+    var trail = [], flags = [];
+
+    if (path === 'cassation' && kind === 'ghy') {
+      document.getElementById('dl-big').textContent = 'الحالة دي محتاجة ميعاد المعارضة';
+      document.getElementById('dl-status').textContent = 'مش محسوبة في النسخة دي';
+      document.getElementById('dl-trail').innerHTML = '';
+      document.getElementById('dl-cites').innerHTML =
+        '<details><summary>نص المادة 34 من القانون 57 لسنة 1959 (النقض)</summary><p>«يحصل الطعن بتقرير فى قلم كتاب المحكمة (الديوان) التى أصدر الحكم فى ظرف ستين يوما من تاريخ الحكم الحضورى، أو من تاريخ انقضاء ميعاد المعارضة أو من تاريخ الحكم الصادر فى المعارضة.» <a href="https://fahmqanon.com/laws/57-1959/34" target="_blank" rel="noopener">النص الكامل</a></p></details>';
+      document.getElementById('dl-flags').innerHTML = '<div class="dl-flag">المادة 34 بتقول إن ميعاد النقض في الحكم الغيابي بيبدأ من تاريخ انقضاء ميعاد المعارضة أو من تاريخ الحكم الصادر في المعارضة. عشان كده الحاسبة مش هتطلع رقم، والمكتب هو اللي يحسبه معاك.</div>';
+      var gm = 'حاسبة الميعاد — مِداد للمحاماة\n' +
+        'نوع الحكم: حكم غيابي\n' +
+        'التاريخ: ' + fmt.format(eventDate) + '\n' +
+        'الطعن: نقض (60 يومًا)\n' +
+        'الحالة محتاجة ميعاد المعارضة الأول (م 34)، فمحتاج المكتب يحسب الميعاد معايا.';
+      document.getElementById('dl-wa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(gm);
+      out.hidden = false; out.focus();
+      return;
+    }
+
+    var start = addDays(eventDate, 1);
+    var last = addDays(start, rule.days - 1);
+    var moved = 0, holidaysHit = [];
+
+    trail.push(['تاريخ ' + (kind === 'ghy' ? 'الإعلان' : 'الحكم'), fmt.format(eventDate) + ' — اليوم مش محسوب (م 15)']);
+    trail.push(['بداية العد', fmt.format(start)]);
+    trail.push(['المدة', rule.days + ' يومًا (' + rule.cite + ')']);
+    trail.push(['آخر يوم قبل العطلات', fmt.format(last)]);
+
+    while (true) {
+      var dow = last.getUTCDay();
+      var hn = holidayName(last);
+      if (dow === 5 || hn) {
+        if (hn) holidaysHit.push(hn + ' — ' + fmtShort.format(last));
+        last = addDays(last, 1); moved++;
+      } else break;
+      if (moved > 30) break;
+    }
+    if (moved) trail.push(['الامتداد', 'اتأخر ' + moved + ' يوم لأول يوم عمل (' + DOW[last.getUTCDay()] + ') — م 18']);
+    trail.push(['آخر ميعاد', fmt.format(last)]);
+
+    var today = new Date();
+    var todayUTC = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+    var diff = Math.round((last - todayUTC) / 86400000);
+    var status;
+    if (diff > 0) status = 'باقي ' + diff + ' يوم من النهارده';
+    else if (diff === 0) status = 'آخر ميعاد النهارده';
+    else status = 'الميعاد فات من ' + Math.abs(diff) + ' يوم';
+
+    if (last.getUTCDay() === 6) flags.push('آخر ميعاد وقع يوم سبت. الحاسبة مش بتمدّد للسبت، فلو المحكمة عندك مقفولة السبت، راجع المكتب.');
+    if (holidaysHit.length) {
+      var sighting = holidaysHit.some(function(x){ return /عيد|المولد|رأس السنة الهجرية|عرفة/.test(x) && !/ثورة|العمال|سيناء|القوات|الميلاد المجيد|شم النسيم/.test(x); });
+      flags.push('الامتداد اتحصل بسبب عطلة: ' + holidaysHit.join('، ') + '.' + (sighting ? ' الأعياد الشرعية بتتحدد بالرؤية، فأكد الميعاد مع المكتب.' : ''));
+    }
+    if (diff < 0) flags.push('الميعاد فات حسب الحساب. لسه في طرق قانونية ممكن تنظر فيها المحكمة (زي المعارضة أو التماس إعادة النظر)، والمكتب هو اللي يقدر يقولك لو فيه أمل.');
+
+    document.getElementById('dl-big').textContent = fmt.format(last);
+    document.getElementById('dl-status').textContent = status;
+    var tl = document.getElementById('dl-trail');
+    tl.innerHTML = '';
+    for (var i=0;i<trail.length;i++){
+      var li = document.createElement('li');
+      var k = document.createElement('span'); k.className='k'; k.textContent = trail[i][0];
+      var v = document.createElement('span'); v.className='v'; v.textContent = trail[i][1];
+      li.appendChild(k); li.appendChild(v); tl.appendChild(li);
+    }
+    document.getElementById('dl-flags').innerHTML = flags.map(function(f){ return '<div class="dl-flag">' + f + '</div>'; }).join('');
+    document.getElementById('dl-cites').innerHTML =
+      '<details><summary>نص المادة 227 مرافعات (الاستئناف)</summary><p>«ميعاد الاستئناف أربعون يوما ما لم ينص القانون على غير ذلك. ويكون الميعاد خمسة عشر يوما فى المواد المستعجلة أيا كانت المحكمة التى أصدرت الحكم.» <a href="https://fahmqanon.com/laws/13-1968/227" target="_blank" rel="noopener">النص الكامل</a></p></details>' +
+      '<details><summary>نص المادة 34 من القانون 57 لسنة 1959 (النقض)</summary><p>«يحصل الطعن بتقرير فى قلم كتاب المحكمة (الديوان) التى أصدر الحكم فى ظرف ستين يوما من تاريخ الحكم الحضورى، أو من تاريخ انقضاء ميعاد المعارضة أو من تاريخ الحكم الصادر فى المعارضة.» <a href="https://fahmqanon.com/laws/57-1959/34" target="_blank" rel="noopener">النص الكامل</a></p></details>' +
+      '<details><summary>نص المادة 213 مرافعات (بداية الميعاد)</summary><p>«يبدأ ميعاد الطعن في الحكم من تاريخ صدوره ما لم ينص القانون على غير ذلك. ويبدأ هذا الميعاد من تاريخ إعلان الحكم إلى المحكوم عليه في الأحوال التي يكون فيها قد تخلف عن الحضور في جميع الجلسات...» <a href="https://fahmqanon.com/laws/13-1968/213" target="_blank" rel="noopener">النص الكامل</a></p></details>' +
+      '<details><summary>نص المادة 18 مرافعات (العطلة الرسمية)</summary><p>«إذا صادف آخر الميعاد عطلة رسمية امتد إلى أول يوم عمل بعدها.» <a href="https://fahmqanon.com/laws/13-1968/18" target="_blank" rel="noopener">النص الكامل</a></p></details>' +
+      '<details><summary>نص المادة 15 مرافعات (يوم الواقعة)</summary><p>«إذا عين القانون للحضور أو لحصول الإجراء ميعادا مقدرا بالأيام أو بالشهور أو بالسنين فلا يحسب منه يوم الإعلان أو حصول الأمر المعتبر فى نظر القانون مجريا للميعاد.» <a href="https://fahmqanon.com/laws/13-1968/15" target="_blank" rel="noopener">النص الكامل</a></p></details>';
+
+    var msg = 'حاسبة الميعاد — مِداد للمحاماة\n' +
+      'نوع الحكم: ' + KINDS[kind] + '\n' +
+      'التاريخ: ' + fmt.format(eventDate) + '\n' +
+      'الطعن: ' + rule.label + ' (' + rule.days + ' يومًا)\n' +
+      'آخر ميعاد حسب الحاسبة: ' + fmt.format(last) + '\n' +
+      'محتاج المكتب يراجع الميعاد على المستندات.';
+    document.getElementById('dl-wa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+    out.hidden = false;
+    out.focus();
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    markOptions();
+    var inputs = document.querySelectorAll('#dl-form input');
+    for (var i=0;i<inputs.length;i++){ inputs[i].addEventListener('change', markOptions); }
+    document.getElementById('dl-form').addEventListener('submit', calc);
+    var d = new Date(); document.getElementById('dl-date').value = iso(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
+  });
+})();
+</script>
+</body>
+</html>
