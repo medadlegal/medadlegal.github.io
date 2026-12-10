@@ -73,6 +73,42 @@ def _law_near(text, pos, window=160):
     return (m.group(1), m.group(2)) if m else None
 
 
+
+def _norm_quote(s):
+    s = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", s or "")
+    s = re.sub(r"[إأآٱ]", "ا", s)
+    s = re.sub(r"ى", "ي", s)
+    s = re.sub(r"ة", "ه", s)
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def check_quotes(article, facts):
+    """كل نص بين «» لازم يطابق حرفيًا نص واقعة متحققة. كلمة واحدة مختلفة = الخط يقف."""
+    body = plain(article.get("body_html") or "")
+    faq = " ".join(((f.get("a") or "") + " " + (f.get("q") or "")) for f in (article.get("faq") or []))
+    quotes = re.findall(r"«([^»]{25,})»", body + " " + faq)
+    corpus = [_norm_quote(f.get("text") or "") for f in facts]
+    errors = []
+    for q in quotes:
+        nq = _norm_quote(q)
+        if not nq:
+            continue
+        if any(nq in t for t in corpus if t):
+            continue
+        qw = nq.split()
+        best_ratio, best_t = 0.0, ""
+        for t in corpus:
+            tw = set(t.split())
+            ratio = sum(1 for w in qw if w in tw) / len(qw)
+            if ratio > best_ratio:
+                best_ratio, best_t = ratio, t
+        diff = [w for w in qw if w not in set(best_t.split())][:6]
+        errors.append("اقتباس مش مطابق حرفيًا لنص الواقعة (%d%%) — الكلمات المختلفة: %s — «%s…»"
+                      % (round(best_ratio * 100), "، ".join(diff), q[:50]))
+    return errors
+
+
 def check_article(article, facts, limits):
     """بيرجع dict فيه ok / errors / warnings / used_facts."""
     errors, warnings = [], []
@@ -154,6 +190,7 @@ def check_article(article, facts, limits):
     if notes:
         warnings.append("ملاحظات من الكاتب: %s" % notes[:300])
 
+    errors.extend(check_quotes(article, facts))
     return {"ok": not errors, "errors": errors, "warnings": warnings,
             "words": wc, "used_facts": [u for u in used if u in known]}
 
