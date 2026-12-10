@@ -90,7 +90,7 @@
           <div class="rev-field">
             <label for="revName">الاسم</label>
             <input id="revName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="الاسم اللي تحب يظهر بيه">
-            <label class="rev-check" for="revAnon"><input type="checkbox" id="revAnon" name="anon"> فضّل عدم ذكر الاسم</label>
+            <label class="rev-check" for="revAnon"><input type="checkbox" id="revAnon" name="anon"> فضل عدم ذكر الاسم</label>
             <p class="rev-err" id="errName" hidden></p>
           </div>
           <div class="rev-field">
@@ -323,7 +323,7 @@
       return;
     }
     if (!anon && name.length < 2) {
-      showErr('errName', 'اكتب اسمك، حرفين على الأقل، أو اختار «فضّل عدم ذكر الاسم».');
+      showErr('errName', 'اكتب اسمك، حرفين على الأقل، أو اختار «فضل عدم ذكر الاسم».');
       markField(nameEl, true);
       firstBad = nameEl;
     } else if (!anon && name.length > 60) {
