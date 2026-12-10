@@ -451,6 +451,16 @@
     inputs.forEach(function (inp, i) {
       inp.addEventListener('focus', function () { paint(i + 1); });
       inp.addEventListener('blur', function () { paint(selected()); });
+      // Enter وSpace يختاروا النجمة اللي عليها التركيز من غير ما يبعتوا الفورم،
+      // لأن Enter جوّه فورم فيه زرار إرسال بيبعت الفورم لوحده.
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          inp.checked = true;
+          paint(i + 1);
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
     });
     box.addEventListener('change', function () { paint(selected()); });
     window.revPaintStars = paint;
