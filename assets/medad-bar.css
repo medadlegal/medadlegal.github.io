@@ -65,9 +65,14 @@ header .hdr-tel span,.mh-bar .mh-tel span{display:none}
 
 /* على الموبايل: شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
 @media(max-width:430px){
-  /* شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
-  header .brand span{display:none}
-  .mh-bar .mh-brand span{display:none}
+  /* اللوجو كامل (العلامة + كلمة مِداد) بحجم مضغوط زي باقي الموقع، عشان التليفون والزرار يقعدوا في سطر واحد */
+  header .container.nav .brand{font-size:.92rem;gap:5px}
+  header .container.nav .brand .lg{width:24px;height:24px}
+  header .container.nav .brand span br{display:none}
+  header .container.nav .brand small{display:none}
+  .mh-bar .mh-brand{font-size:.92rem;gap:5px}
+  .mh-bar .mh-brand img{width:24px;height:24px}
+  .mh-bar .mh-brand small{display:none}
   header .container.nav{gap:6px}
   .mh-bar{gap:6px}
   header .hdr-cta{padding:0 10px;font-size:.78rem;margin-inline-start:4px}
