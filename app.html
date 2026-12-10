@@ -1165,10 +1165,27 @@ async function cmsMoveFaq(id,dir){
 }
 
 /* ---------- آراء العملاء ---------- */
+function tstStars(n){const v=Math.max(0,Math.min(5,Number(n)||0));let o="";for(let i=1;i<=5;i++)o+=i<=v?"★":'<i style="opacity:.3;font-style:normal">★</i>';return o;}
 function admReviewsHTML(){
   if(!cmsReady())return cmsMissing();
-  const rows=(ADM_STATE.tst||[]).slice().sort((a,b)=>a.sort_order-b.sort_order);
-  return `<div class="card"><h3 style="margin-top:0">آراء العملاء (${rows.length})</h3>
+  const all=ADM_STATE.tst||[];
+  const pend=all.filter(r=>!r.visible).sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+  const rows=all.filter(r=>r.visible).sort((a,b)=>a.sort_order-b.sort_order);
+  const pendCard=`<div class="card" style="margin-bottom:18px;border-color:var(--accent)">
+    <h3 style="margin-top:0">مستنية المراجعة (${pend.length})</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">دي الآراء اللي وصلت من النموذج في الموقع. مفيش واحدة منها ظاهرة للزوار. اعتمد اللي تحبه، وارفض اللي مش عايزه (الرفض بيحذفها).</p>
+    ${pend.length?`<div class="bk-list">${pend.map(r=>`<div class="bk-row" style="align-items:flex-start">
+      <div class="bk-main">
+        <strong>${esc(r.name_ar||"بدون اسم")}</strong> <span style="color:var(--accent);letter-spacing:1px">${tstStars(r.rating)}</span>
+        <small style="white-space:pre-wrap;line-height:1.8">${esc(r.quote_ar||"")}</small>
+        <small style="opacity:.6">${r.role_ar?esc(r.role_ar)+" · ":""}${esc((r.created_at||"").slice(0,16).replace("T"," "))}</small>
+      </div>
+      <div class="bk-act" style="flex-direction:column;align-items:stretch;gap:6px">
+        <button class="btn btn-primary" style="padding:6px 12px;font-size:.8rem" onclick="cmsApproveTst('${r.id}')">اعتماد ونشر</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsRejectTst('${r.id}','${esc(r.name_ar||"")}')">رفض وحذف</button>
+      </div></div>`).join("")}</div>`:'<p style="opacity:.7">مفيش آراء مستنية المراجعة.</p>'}
+  </div>`;
+  return `${pendCard}<div class="card"><h3 style="margin-top:0">آراء العملاء المنشورة (${rows.length})</h3>
     <p style="font-size:.85rem;opacity:.75;margin-top:0">القسم بيظهر في الصفحة الرئيسية بعد أول رأي تنشره. ما نكتبش آراء من عندنا: اكتب رأي عميل حقيقي وموافق على نشره.</p>
     ${rows.length?`<div class="bk-list">${rows.map(r=>`<div class="bk-row" style="align-items:center">
       <div class="bk-main"><strong>${esc(r.name_ar)}</strong><small>${esc(r.quote_ar)}</small></div>
@@ -1193,6 +1210,8 @@ function admReviewsHTML(){
     </form></div>`;
 }
 async function cmsToggleTst(id,val){try{await cmsPatch("testimonials",id,{visible:val});await cmsReload();}catch(e){cmsErr(e);}}
+async function cmsApproveTst(id){try{await cmsPatch("testimonials",id,{visible:true});await cmsReload("تم اعتماد الرأي ونشره على الموقع");}catch(e){cmsErr(e);}}
+async function cmsRejectTst(id,name){if(!confirm("رفض وحذف رأي "+(name||"")+"؟ الحذف نهائي ومش هينفع نرجّعه."))return;try{await cmsDelete("testimonials",id);await cmsReload("تم رفض الرأي وحذفه");}catch(e){cmsErr(e);}}
 async function cmsSaveTst(ev){
   ev.preventDefault();const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
   try{
@@ -1412,7 +1431,9 @@ function adminPanelHTML(){
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelFile('${x.id}','${esc(x.storage_path)}')">حذف</button>
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
-  const tabDefs=[["main","الإدارة"],["bookings","الحجوزات"+(nNewBk?" ("+nNewBk+")":"")]].concat(CMS_TABS);
+  const nPendTst=(s.tst||[]).filter(t=>!t.visible).length;
+  const cmsTabs=CMS_TABS.map(t=>t[0]==="reviews"&&nPendTst?[t[0],t[1]+" ("+nPendTst+")"]:t);
+  const tabDefs=[["main","الإدارة"],["bookings","الحجوزات"+(nNewBk?" ("+nNewBk+")":"")]].concat(cmsTabs);
   const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px">${tabDefs.map(t=>`<button role="tab" aria-selected="${s.tab===t[0]}" class="btn ${s.tab===t[0]?"btn-primary":"btn-ghost"}" style="white-space:nowrap" onclick="admSetTab('${t[0]}')">${t[1]}</button>`).join("")}</div>`;
   if(CMS_TABS.some(t=>t[0]===s.tab))return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>${tabs}${cmsView(s.tab)}`;
@@ -1420,7 +1441,7 @@ function adminPanelHTML(){
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>
-  ${tabs}${admStatsHTML()}
+  ${tabs}${nPendTst?`<div class="card" style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><strong>عندك ${nPendTst} رأي مستني المراجعة</strong><br><small style="opacity:.75">الآراء دي جاية من النموذج اللي في صفحة «آراء العملاء»، ومش ظاهرة للزوار لحد ما تعتمدها.</small></div><button class="btn btn-primary" onclick="admSetTab('reviews')">راجع الآراء</button></div></div>`:""}${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
       <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>
