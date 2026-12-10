@@ -52,29 +52,6 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 /* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
 
-/* ===== زرار «احجز استشارة» في الهيدر — كل الصفحات ===== */
-header .hdr-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px;border-radius:999px;background:#B18A55;color:#241019;font-weight:700;font-size:.78rem;line-height:1;text-decoration:none;white-space:nowrap;flex:none;margin-inline-start:8px}
-header .hdr-cta:hover,header .hdr-cta:focus-visible{filter:brightness(1.07);text-decoration:none}
-
-/* على الموبايل: شعار الماركة بس من غير كلمة مِداد/MEDAD عشان التليفون والزرار يقعدوا في سطر واحد */
-@media(max-width:430px){
-  header .container.nav{gap:6px}
-  .mh-bar{gap:6px}
-  header .hdr-cta{padding:0 9px;font-size:.74rem;margin-inline-start:4px}
-  .mh-bar .mh-cta{padding:0 10px;font-size:.76rem}
-}
-
-/* شاشات أصغر من ٣٦٠px: اللوجو بحجم مضغوط (العلامة + كلمة مِداد) عشان الهيدر يفضل سطر واحد */
-@media(max-width:359px){
-  header .container.nav .brand{font-size:.92rem;gap:5px}
-  header .container.nav .brand .lg{width:24px;height:24px}
-  header .container.nav .brand span br{display:none}
-  header .container.nav .brand small{display:none}
-  .mh-bar .mh-brand{font-size:.92rem;gap:5px}
-  .mh-bar .mh-brand img{width:24px;height:24px}
-  .mh-bar .mh-brand small{display:none}
-}
-
 /* ===== زرار واتساب العائم (دائري 52px، تحت على الشمال) ===== */
 .md-fab{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#B18A55;color:#321923;box-shadow:0 6px 18px rgba(36,16,25,.32);z-index:80;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 .md-fab.is-on{opacity:1;visibility:visible;transform:none}
@@ -84,3 +61,17 @@ header .hdr-cta:hover,header .hdr-cta:focus-visible{filter:brightness(1.07);text
 .md-fab:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.md-fab{transition:none}}
 @media print{.md-fab{display:none}}
+
+/* ===== بانر «احجز استشارة» فوق الفوتر — كل الصفحات ===== */
+.md-ctaband{background:#2A1620;border-top:1px solid rgba(177,138,85,.42);padding:30px 16px}
+.md-ctaband-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.md-ctaband p{margin:0;color:#FBF6EC;font-size:1.05rem;font-weight:700;line-height:1.7}
+.md-ctaband a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:#B18A55;color:#241019;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
+.md-ctaband a:hover{background:#C29A62;text-decoration:none}
+.md-ctaband a:active{background:#9C7746}
+.md-ctaband a:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
+html[data-theme="light"] .md-ctaband{background:#F4EAD8;border-top-color:rgba(177,138,85,.55)}
+html[data-theme="light"] .md-ctaband p{color:#2A1B12}
+@media(max-width:430px){.md-ctaband{padding:24px 14px}.md-ctaband p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.md-ctaband a{transition:none}}
+@media print{.md-ctaband{display:none}}

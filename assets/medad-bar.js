@@ -29,6 +29,19 @@
     document.body.appendChild(bar);
   }
 
+  /* ---------- بانر «احجز استشارة» فوق الفوتر ---------- */
+  if (!document.querySelector('.md-ctaband')) {
+    var foots = document.querySelectorAll('footer');
+    var foot = foots.length ? foots[foots.length - 1] : null;   /* فوتر الصفحة هو الأخير، مش فوتر اقتباس آراء العملاء */
+    if (foot && foot.parentNode) {
+      var band = document.createElement('section');
+      band.className = 'md-ctaband';
+      band.setAttribute('aria-label', 'احجز استشارة');
+      band.innerHTML = '<div class="md-ctaband-in"><p>محتاج استشارة قانونية؟</p><a href="/book/">احجز استشارة</a></div>';
+      foot.parentNode.insertBefore(band, foot);
+    }
+  }
+
   /* ---------- زرار واتساب العائم ---------- */
   if (document.querySelector('.md-fab')) return;
 
