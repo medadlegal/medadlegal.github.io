@@ -519,7 +519,8 @@ def render_home_reviews(container, reviews, section):
         service = (r.get('service') or '').strip()
         meta = ' · '.join([p for p in [role, service] if p])
         if who and meta:
-            foot = '<footer><b>%s</b> — %s</footer>' % (esc(who), esc(meta))
+            foot = ('<footer><b>%s</b><span style="margin:0 .35em;opacity:.6">—</span>%s</footer>'
+                    % (esc(who), esc(meta)))
         elif who:
             foot = '<footer><b>%s</b></footer>' % esc(who)
         elif meta:
