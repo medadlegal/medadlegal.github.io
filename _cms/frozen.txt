@@ -5,4 +5,3 @@
 khul-egypt: hand-authored page, richer than the template render
 sab-qazf-facebook-egypt: hand-authored page, richer than the template render
 fasl-taasofi: hand-authored page, richer than the template render
-deadlines: hand-fixed the duplicated "الميعاد" sentence; remove this line after the same edit is made in the dashboard
