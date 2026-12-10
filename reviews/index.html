@@ -466,9 +466,23 @@
     // الوقوف عليه بينوّر الخمسة كمعاينة من غير ما يختار حاجة.
     var rateLabel = document.getElementById('revRateLabel');
     if (rateLabel) {
-      rateLabel.addEventListener('pointerenter', function () { paint(5); });
-      rateLabel.addEventListener('pointermove', function () { paint(5); });
-      rateLabel.addEventListener('pointerleave', function () { paint(selected()); });
+      var touchTimer = null;
+      var previewAll = function (e) {
+        if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
+        paint(5);
+        // على الموبايل مفيش وقوف، فاللمسة تعرض الخمسة لحظة قصيرة وبعدها ترجع
+        // للحالة الحقيقية، عشان النجوم ما تبانش كأنها متختارة.
+        if (e && e.pointerType === 'touch') {
+          touchTimer = setTimeout(function () { touchTimer = null; paint(selected()); }, 1200);
+        }
+      };
+      rateLabel.addEventListener('pointerenter', previewAll);
+      rateLabel.addEventListener('pointermove', previewAll);
+      rateLabel.addEventListener('pointerdown', previewAll);
+      rateLabel.addEventListener('pointerleave', function () {
+        if (touchTimer) return;
+        paint(selected());
+      });
     }
     box.addEventListener('change', function () { paint(selected()); });
     window.revPaintStars = paint;
