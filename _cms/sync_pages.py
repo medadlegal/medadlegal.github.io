@@ -124,6 +124,10 @@ def main(argv):
     cms_engine.render(seed)
     print('rendered %d blocks, %d items, %d faqs' % (
         len(seed['blocks']), len(seed['items']), len(seed['faqs'])))
+    # The rendered text feeds the JSON-LD (FAQ answers, page names), so the
+    # markup is rebuilt from the page as it now stands.
+    import jsonld
+    jsonld.main(list(PAGES))
     if commit:
         commit_pages()
     return 0
