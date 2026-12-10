@@ -1,0 +1,48 @@
+/* مِداد — ملخص الموعد والدفع في صفحة الحجز */
+.bkok{display:block!important;padding:0;overflow:hidden}
+.bk-head{display:flex;gap:10px;align-items:center;padding:14px}
+.bk-head.bd{border-bottom:1px solid var(--line)}
+.bk-badge{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto;font-weight:800}
+.bk-badge.ok{background:color-mix(in srgb,#3FA76A 20%,transparent);color:#7FD6A4;border:1px solid color-mix(in srgb,#3FA76A 55%,transparent)}
+.bk-badge.wait{background:color-mix(in srgb,#C08A3E 18%,transparent);color:#E9BC80;border:1px solid color-mix(in srgb,#C08A3E 55%,transparent)}
+.bkok h2{margin:0;font-size:1.02rem;font-weight:800;color:var(--heading);line-height:1.4}
+.bk-sub{margin:2px 0 0;font-size:.78rem;color:var(--ink-soft)}
+.bk-body{padding:4px 14px 14px}
+.bk-rows{margin:0;padding:2px 0 0}
+.bk-rows>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.88rem}
+.bk-rows dt{color:var(--ink-soft);margin:0}
+.bk-rows dd{margin:0;font-weight:700;text-align:left}
+.bk-note{font-size:.84rem;color:var(--ink-soft);line-height:1.85;margin:10px 0 0;text-align:right}
+.bk-wa{display:flex!important;align-items:center;justify-content:center;margin-top:12px;min-height:48px;padding:0 24px;
+  border-radius:999px;background:var(--gold);color:#2A1B12;font-weight:700;font-size:.95rem;text-decoration:none}
+.bk-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0;padding:12px;border-radius:12px;
+  background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 42%,transparent)}
+.bk-total .l{font-size:.78rem;color:var(--ink-soft)}
+.bk-total b{font-size:1.22rem;color:var(--gold-text);font-weight:800}
+.bk-total .s{display:block;font-size:.7rem;color:var(--ink-soft);margin-top:2px}
+.bk-terms{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);font-size:.75rem;
+  color:var(--ink-soft);line-height:1.8;text-align:right}
+.bk-terms b{display:block;color:var(--ink);font-size:.79rem;margin-bottom:3px}
+.bk-terms p{margin:0}
+.bk-terms .bk-fee{color:var(--gold-text);font-weight:600;margin-top:6px}
+.mpay{margin:10px 0 0}
+.mpay-btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--gold);color:#2A1B12;font-family:inherit;
+  font-weight:800;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+.mpay-btn .chev{transition:transform .2s}
+.mpay.is-open .mpay-btn .chev{transform:rotate(180deg)}
+.mpay-panel{display:none;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.mpay.is-open .mpay-panel{display:block}
+.mpay-hint{font-size:.8rem;color:var(--ink-soft);margin:0 0 10px}
+.mpay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mpay-m{padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:center}
+.mpay-m.sel{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.mpay-logo{height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.mpay-logo img,.mpay-logo svg{max-height:20px;max-width:100%;width:auto}
+.mpay-nm{display:block;margin-top:8px;font-size:.85rem;font-weight:800;direction:ltr;color:var(--ink)}
+.mpay-details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.mpay-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem;padding:5px 0}
+.mpay-row span{color:var(--ink-soft);flex:0 0 auto}
+.mpay-row b{font-weight:800;text-align:left;line-height:1.5}
+.mpay-copy{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--gold);background:transparent;
+  color:var(--gold-text);font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.mpay-note{font-size:.75rem;color:var(--ink-soft);margin:10px 0 0;line-height:1.75}

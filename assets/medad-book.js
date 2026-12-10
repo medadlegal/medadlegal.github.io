@@ -7,6 +7,8 @@
   var dayEl = $('bk-d'), slotEl = $('bk-t'), err = $('bk-err'), go = $('bk-go');
   var busy = false;
   var CONS = 'استشارة قانونية';
+  /* مدة الاستشارة بالدقايق — القيمة الوحيدة اللي تتغير في مكان واحد. null = السطر مخفي */
+  var DURATION_MIN = null;
   var TYPES = { phone: { label: 'بالتليفون أو واتساب', price: 200 }, office: { label: 'في المكتب', price: 300 } };
   /* المواعيد وأنواع الاستشارات بقت من لوحة التحكم؛ دي قيم احتياطية لو الداتابيز مش متاحة */
   var HOURS = null, BLOCKED = {};
@@ -23,6 +25,7 @@
           d.consult_types.forEach(function (t) { TYPES[t.id] = { label: t.label, price: t.price }; });
           renderTypes();
           refreshPrice();
+          if (confRefresh) confRefresh();
         }
         if (d.hours && d.hours.length) HOURS = d.hours;
         if (d.blocked_days) d.blocked_days.forEach(function (x) { BLOCKED[String(x).slice(0, 10)] = 1; });
@@ -99,6 +102,19 @@
     return String(s).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; })
                     .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; });
   }
+  var AR_D = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var confRefresh = null;
+  function arDate(s) {
+    var d = new Date(String(s) + 'T12:00:00');
+    if (isNaN(d)) return String(s);
+    return AR_D[d.getDay()] + ' ' + d.getDate() + ' ' + AR_M[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function show(msg) { err.textContent = msg; err.style.display = msg ? 'block' : 'none'; }
   var MSG = {
     phone: 'رقم الموبايل غير صحيح. اكتب رقمًا مصريًا مثل 01012345678.',
@@ -145,7 +161,11 @@
       .then(function (res) {
         if (res.ok && res.j && res.j.ok) {
           f.style.display = 'none';
-          $('bk-sum').textContent = svcFull + ' يوم ' + v.d + ' الساعة ' + label(v.t) + '. سنتواصل معك على ' + v.p + ' لتأكيد الموعد.';
+          var rows = $('bk-req-rows');
+          if (rows) rows.innerHTML =
+            '<div><dt>نوع الاستشارة</dt><dd>' + esc(svcFull) + '</dd></div>' +
+            '<div><dt>اليوم المطلوب</dt><dd>' + esc(arDate(v.d)) + '</dd></div>' +
+            '<div><dt>الساعة</dt><dd>' + esc(label(v.t)) + '</dd></div>';
           $('bk-wa').href = waLink(v, svcFull);
           var ok = $('bk-ok'); ok.style.display = 'block'; ok.focus();
         } else if (res.j && res.j.error && MSG[res.j.error]) {
@@ -166,5 +186,51 @@
       })
       .then(function () { clearTimeout(to); busy = false; go.disabled = false; go.textContent = 'أرسل طلب الحجز'; });
   });
-})();
 
+  /* لينك تأكيد الموعد اللي المكتب بيبعته للعميل:
+     /book/?c=1&d=2026-12-12&t=13:00&k=office  (k = office أو phone) */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('c') !== '1' || !q.get('d') || !q.get('t')) return;
+    var k = q.get('k') === 'phone' ? 'phone' : 'office';
+    function paint() {
+      var t = TYPES[k];
+      if (!t) return;
+      var line = 'استشارة قانونية — ' + t.label;
+      $('bk-conf-kind').textContent = line;
+      $('bk-conf-type').textContent = line;
+      $('bk-conf-total').textContent = fmtPrice(t.price);
+      var dur = $('bk-conf-dur'), durRow = $('bk-conf-dur-row');
+      if (dur && durRow) {
+        if (DURATION_MIN) { dur.textContent = DURATION_MIN + ' دقيقة'; durRow.hidden = false; }
+        else { dur.textContent = ''; durRow.hidden = true; }
+      }
+    }
+    $('bk-conf-day').textContent = arDate(q.get('d'));
+    $('bk-conf-time').textContent = label(q.get('t'));
+    paint();
+    confRefresh = paint;
+    f.style.display = 'none';
+    $('bk-req').hidden = true;
+    $('bk-conf').hidden = false;
+    var ok = $('bk-ok'); ok.style.display = 'block';
+  })();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t.closest ? t.closest('.mpay-btn') : null;
+    if (b) {
+      var w = b.closest('.mpay');
+      var open = w.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var c = t.closest ? t.closest('.mpay-copy') : null;
+    if (c) {
+      var done = function () { c.textContent = 'تم النسخ'; setTimeout(function () { c.textContent = 'نسخ الرقم'; }, 1600); };
+      var num = c.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(done, done);
+      else done();
+    }
+  });
+})();
