@@ -1100,7 +1100,7 @@ const PROJECTS=[
 const CATS={law:{ar:"القانون",en:"Law"},ent:{ar:"ريادة الأعمال",en:"Entrepreneurship"},biz:{ar:"الإدارة والأعمال",en:"Management & Business"},tech:{ar:"التكنولوجيا والذكاء الاصطناعي",en:"Technology & AI"},career:{ar:"التطوير المهني",en:"Professional Development"},knowledge:{ar:"الاقتصاد والمعرفة العامة",en:"Economics & General Knowledge"}};
 const I18N={
  ar:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
- nav2:{about:"عن مِداد",legal:"مِداد للقانون",knowledge:"مِداد للمعرفة",academy:"الأكاديمية",innovation:"مِداد للابتكار",founder:"المؤسس",partnership:"الأعضاء",contact:"تواصل"},brand:"مِداد",tagline:"مِداد القانون.",
+ nav2:{about:"عن مِداد",legal:"مِداد للقانون",knowledge:"مِداد للمعرفة",academy:"الأكاديمية",innovation:"مِداد للابتكار",founder:"المؤسس",members:"الأعضاء",contact:"تواصل"},brand:"مِداد",tagline:"مِداد القانون.",
    heroSub:"منصة مستقلة تجمع المعرفة والأفكار والأدوات التي تساعدك على التعلم والتطور وصناعة فرص جديدة.",
    cta1:"اكتشف المعرفة",cta2:"تصفح المكتبة",cta3:"استكشف الدورات",
    sections:"الأقسام الرئيسية",latest:"أحدث المقالات",allArticles:"كل المقالات ←",
@@ -1126,7 +1126,7 @@ const I18N={
    projTitle:"مشروعات مِداد",projNote:"هذه مشروعات حقيقية منشورة وتعمل — جرّبها بنفسك. هذا هو معيار مِداد: لا وظائف شكلية.",
    visit:"زيارة المشروع ←",notFound:"الصفحة غير موجودة",notFoundP:"يبدو أنك وصلت إلى رابط غير صحيح."},
  en:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
- nav2:{about:"About",legal:"MEDAD Legal",knowledge:"MEDAD Knowledge",academy:"Academy",innovation:"MEDAD Innovation",founder:"Founder",partnership:"The Partnership",contact:"Contact"},brand:"MEDAD",tagline:"MEDAD Legal.",
+ nav2:{about:"About",legal:"MEDAD Legal",knowledge:"MEDAD Knowledge",academy:"Academy",innovation:"MEDAD Innovation",founder:"Founder",members:"The Partnership",contact:"Contact"},brand:"MEDAD",tagline:"MEDAD Legal.",
    heroSub:"An independent platform bringing together the knowledge, ideas and tools that help you learn, grow and create new opportunities.",
    cta1:"Discover knowledge",cta2:"Browse the library",cta3:"Explore courses",
    sections:"Main sections",latest:"Latest articles",allArticles:"All articles →",
@@ -1196,7 +1196,7 @@ const I={
 /* ================= PARTIALS ================= */
 function navHTML(){
   const n=T().nav;
-  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/founder",ar?"المؤسس":"Founder"],["#/partnership",ar?"الأعضاء":"Members"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/videos",ar?"الفيديوهات":"Videos"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
+  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/founder",ar?"المؤسس":"Founder"],["#/members",ar?"الأعضاء":"Members"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/videos",ar?"الفيديوهات":"Videos"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
   return links.map(([h,l])=>`<a href="${h}">${l}</a>`).join("")+
    `<button class="icon-btn lang-btn" onclick="setLang('${lang==="ar"?"en":"ar"}')">${lang==="ar"?"EN":"ع"}</button>`+
    `<button class="icon-btn" onclick="setTheme('${theme==="dark"?"light":"dark"}')" aria-label="theme">${theme==="dark"?"☀":"☾"}</button>`;
@@ -1401,7 +1401,7 @@ const V={
   </div></div></section>
   <section class="section container"><div class="team" style="margin-top:0;border-top:0;padding-top:0"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h2 style="font-size:1.6rem;margin:8px 0 0">${ar?"الأعضاء":"Members"}</h2>
    <p class="tj">${ar?"كل ملف بيتشتغل عليه المكتب من قراءة الأوراق لحد الجلسات":"Every client file is handled by the office, from reading the papers to the hearings."}</p>
-   <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/partnership">${ar?"الأعضاء":"Members"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
+   <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/members">${ar?"الأعضاء":"Members"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
 
   <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"احجز استشارة":"Book a consultation"}</h2></div></div>
    <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
@@ -1467,7 +1467,7 @@ const V={
     <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${emailAddr()}">${emailAddr()}</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">${phoneDisp()}</a></div></div>
     <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="340" height="425"></div><div class="team"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h3 class="tp">${ar?"العمل على الملفات":"Working on files"}</h3><p class="tj">${ar?"كل ملف بيتشتغل عليه المكتب من قراءة الأوراق لحد الجلسات":"Every client file is handled by the office, from reading the papers to the hearings."}</p></div></section>`;
  },
- partnership(){
+ members(){
   const ar=lang==="ar";
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h2>${ar?"الأعضاء":"Members"}</h2></div></div>
    <div class="team" style="margin-top:0"><h3 class="tp">${ar?"العمل على الملفات":"Working on files"}</h3>
@@ -1632,7 +1632,7 @@ function route(){
 }
 function render(keepFocus){
   document.getElementById("navLinks").innerHTML=navHTML();
-  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["partnership","partnership"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/mahmoud-hesham">${lang==="ar"?"الملف المهني":"Professional profile"}</a>`+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a>${contactLinksFooter()}<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a><a href="#/admin" style="opacity:.5">${lang==="ar"?"دخول":"Sign in"}</a>`;
+  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["members","members"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/mahmoud-hesham">${lang==="ar"?"الملف المهني":"Professional profile"}</a>`+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a>${contactLinksFooter()}<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a><a href="#/admin" style="opacity:.5">${lang==="ar"?"دخول":"Sign in"}</a>`;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
   document.getElementById("app").innerHTML=route();seo();
   {const rm=document.querySelector('meta[name="robots"]');if(rm)rm.content=(location.hash||"").replace(/^#\/?/,"").split("/")[0]==="admin"?"noindex,nofollow":"index,follow";}
