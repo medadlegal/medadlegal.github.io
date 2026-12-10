@@ -462,6 +462,14 @@
         }
       });
     });
+    // النص اللي فوق النجوم («تقييمك من 1 لـ 5») جزء من نفس التحكم، فلمسه أو
+    // الوقوف عليه بينوّر الخمسة كمعاينة من غير ما يختار حاجة.
+    var rateLabel = document.getElementById('revRateLabel');
+    if (rateLabel) {
+      rateLabel.addEventListener('pointerenter', function () { paint(5); });
+      rateLabel.addEventListener('pointermove', function () { paint(5); });
+      rateLabel.addEventListener('pointerleave', function () { paint(selected()); });
+    }
     box.addEventListener('change', function () { paint(selected()); });
     window.revPaintStars = paint;
     paint(selected());
