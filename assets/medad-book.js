@@ -193,8 +193,20 @@
     var q = new URLSearchParams(location.search);
     if (q.get('c') !== '1' || !q.get('d') || !q.get('t')) return;
     var k = q.get('k') === 'phone' ? 'phone' : 'office';
+    /* أنواع الاستشارات بقت من لوحة التحكم ومعرّفاتها UUID، فاللينك بيفضل بيستخدم
+       office / phone ونطابق النوع بالاسم: أول حاجة المعرّف القديم، وبعده الكلمة في العنوان */
+    function typeByKind(kind) {
+      if (TYPES[kind]) return TYPES[kind];
+      var re = kind === 'phone' ? /تليفون|هاتف|واتس/ : /مكتب/;
+      var keys = Object.keys(TYPES);
+      for (var i = 0; i < keys.length; i++) {
+        var t = TYPES[keys[i]];
+        if (t && re.test(t.label || '')) return t;
+      }
+      return null;
+    }
     function paint() {
-      var t = TYPES[k];
+      var t = typeByKind(k);
       if (!t) return;
       var line = 'استشارة قانونية — ' + t.label;
       $('bk-conf-kind').textContent = line;
