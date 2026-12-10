@@ -230,33 +230,85 @@
     }
   }
 
-  function renderTestimonials(list) {
-    var rows = (list || []).filter(function (t) { return t.quote; });
-    if (!rows.length) return;
+  var REVIEW_CAP = 3;
+
+  function renderTestimonials(list, sections) {
+    var rows = (list || []).filter(function (t) { return (t.quote || '').trim(); });
+    var featured = rows.filter(function (t) { return t.featured; });
+    var shown = (featured.length ? featured : rows).slice(0, REVIEW_CAP);
     var host = document.querySelector('[data-cms-list="testimonials"]');
-    if (!host) {
-      var faq = document.querySelector('section[data-section="faq"]');
-      if (!faq || !faq.parentNode) return;
-      var sec = document.createElement('section');
-      sec.className = 'section container';
-      sec.setAttribute('data-section', 'testimonials');
-      sec.innerHTML = '<div class="section-head"><div><span class="eyebrow">TESTIMONIALS</span>' +
-        '<h2>آراء العملاء</h2></div></div><div class="grid grid-3" data-cms-list="testimonials"></div>';
-      faq.parentNode.insertBefore(sec, faq);
-      host = sec.querySelector('[data-cms-list="testimonials"]');
+    var sec = document.querySelector('section[data-section="reviews"]') ||
+              document.querySelector('section[data-section="testimonials"]');
+    var hiddenByAdmin = false;
+    (sections || []).forEach(function (s) {
+      if ((s.key === 'reviews' || s.key === 'testimonials') && !s.visible) hiddenByAdmin = true;
+    });
+    if (sec && !hiddenByAdmin) {
+      if (shown.length) {
+        sec.removeAttribute('hidden');
+        sec.style.removeProperty('display');
+      } else {
+        sec.setAttribute('hidden', '');
+        sec.style.display = 'none';
+      }
     }
+    var countEl = sec ? sec.querySelector('.rev-home-count') : null;
+    if (countEl) {
+      countEl.textContent = '';
+      if (shown.length) {
+        var rated = rows.filter(function (t) { return typeof t.rating === 'number' && t.rating > 0; });
+        var parts = [];
+        if (rated.length) {
+          var sum = rated.reduce(function (s, t) { return s + t.rating; }, 0);
+          parts.push('متوسط التقييم ' + String(Math.round(sum / rated.length * 10) / 10) + ' من 5');
+        }
+        parts.push('عدد التقييمات: ' + rows.length);
+        countEl.textContent = parts.join(' · ');
+      }
+    }
+    if (!host) return;
     host.textContent = '';
-    rows.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (t) {
+    shown.forEach(function (t) {
       var card = document.createElement('div');
       card.className = 'card';
-      var q = document.createElement('p');
-      q.textContent = '«' + t.quote + '»';
-      var n = document.createElement('strong');
-      n.textContent = t.name || '';
-      var r = document.createElement('small');
-      r.textContent = t.role || '';
-      card.appendChild(q); card.appendChild(n);
-      if (t.role) card.appendChild(r);
+      var rating = t.rating;
+      if (typeof rating === 'number' && rating > 0 && rating <= 5) {
+        var p = document.createElement('p');
+        p.className = 'rev-home-stars';
+        p.setAttribute('style', 'margin:0 0 10px;display:flex;align-items:center;gap:8px;line-height:1');
+        p.setAttribute('aria-label', rating + ' من 5');
+        var st = document.createElement('span');
+        st.setAttribute('aria-hidden', 'true');
+        st.setAttribute('style', 'color:#B18A55;letter-spacing:2px;font-size:1rem');
+        st.textContent = new Array(rating + 1).join('\u2605') + new Array(6 - rating).join('\u2606');
+        var sc = document.createElement('span');
+        sc.setAttribute('style', 'font-size:.9rem;color:var(--ink-soft)');
+        sc.textContent = rating + ' من 5';
+        p.appendChild(st); p.appendChild(sc);
+        card.appendChild(p);
+      }
+      var q = document.createElement('blockquote');
+      q.setAttribute('style', 'margin:0 0 10px;line-height:1.9');
+      q.textContent = t.quote;
+      card.appendChild(q);
+      var who = (t.name || '').trim();
+      var meta = [(t.role || '').trim(), (t.service || '').trim()].filter(function (x) { return x; }).join(' \u00b7 ');
+      if (who || meta) {
+        var f = document.createElement('footer');
+        if (who) {
+          var b = document.createElement('b');
+          b.textContent = who;
+          f.appendChild(b);
+        }
+        if (who && meta) {
+          var d = document.createElement('span');
+          d.setAttribute('style', 'margin:0 .35em;opacity:.6');
+          d.textContent = '\u2014';
+          f.appendChild(d);
+        }
+        if (meta) f.appendChild(document.createTextNode(meta));
+        card.appendChild(f);
+      }
       host.appendChild(card);
     });
   }
@@ -275,7 +327,7 @@
     var faq = document.querySelector('[data-cms-list="faqs"]');
     if (faq) renderFaqs(faq, data.faqs);
     renderMenus(data.menus);
-    renderTestimonials(data.testimonials);
+    renderTestimonials(data.testimonials, data.sections);
   }
 
   function load() {
