@@ -1,5 +1,5 @@
 /* مِداد — ملخص الموعد والدفع في صفحة الحجز */
-.bkok{display:block!important;padding:0;overflow:hidden}
+.bkok{display:block;padding:0;overflow:hidden}
 [hidden]{display:none!important}
 .bk-head{display:flex;gap:10px;align-items:center;padding:14px}
 .bk-head.bd{border-bottom:1px solid var(--line)}
