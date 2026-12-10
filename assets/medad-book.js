@@ -20,12 +20,8 @@
         if (!d) return;
         if (d.consult_types && d.consult_types.length) {
           TYPES = {};
-          var opts = '<option value="">اختر نوع الاستشارة</option>';
-          d.consult_types.forEach(function (t) {
-            TYPES[t.id] = { label: t.label, price: t.price };
-            opts += '<option value="' + t.id + '">' + t.label + '</option>';
-          });
-          cEl.innerHTML = opts;
+          d.consult_types.forEach(function (t) { TYPES[t.id] = { label: t.label, price: t.price }; });
+          renderTypes();
           refreshPrice();
         }
         if (d.hours && d.hours.length) HOURS = d.hours;
@@ -35,11 +31,27 @@
   }
   loadSchedule();
   var cw = $('bk-cw'), cEl = $('bk-c'), priceEl = $('bk-price');
+  /* السعر في اسم الاختيار وفي السطر اللي تحته بياخدوا من نفس القيمة (TYPES[x].price) */
+  function fmtPrice(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '';
+    return (Math.round(v * 100) / 100).toString().replace(/\.00$/, '') + ' جنيه';
+  }
+  function typeText(t) {
+    if (!t) return '';
+    return (t.price === null || t.price === undefined || t.price === '') ? t.label : t.label + ' — ' + fmtPrice(t.price);
+  }
+  function renderTypes() {
+    var opts = '<option value="">اختر نوع الاستشارة</option>';
+    Object.keys(TYPES).forEach(function (k) { opts += '<option value="' + k + '">' + typeText(TYPES[k]) + '</option>'; });
+    cEl.innerHTML = opts;
+  }
+  renderTypes();
   function refreshPrice() {
     var isCons = f.s.value === CONS;
     cw.hidden = !isCons;
     var txt = '';
-    if (isCons && TYPES[cEl.value]) txt = 'سعر الاستشارة ' + TYPES[cEl.value].label + ': ' + TYPES[cEl.value].price + ' جنيهًا';
+    if (isCons && TYPES[cEl.value]) txt = 'سعر الاستشارة ' + TYPES[cEl.value].label + ': ' + fmtPrice(TYPES[cEl.value].price);
     else if (f.s.value && !isCons) txt = 'الأتعاب حسب الحالة';
     priceEl.textContent = txt; priceEl.hidden = !txt;
   }
@@ -155,3 +167,4 @@
       .then(function () { clearTimeout(to); busy = false; go.disabled = false; go.textContent = 'أرسل طلب الحجز'; });
   });
 })();
+
