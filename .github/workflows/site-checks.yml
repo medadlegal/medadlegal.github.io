@@ -37,16 +37,19 @@ jobs:
         # أو صورة من غير alt. مفيش أي اعتماديات خارجية.
         run: python3 scripts/check-site.py
 
-      - name: External and internal links on the live site
+      - name: External links on every published page
+        # check-site.py فوق بيتولى الروابط الداخلية (وبيحلّها من مكان الملف نفسه)،
+        # فدور lychee هنا هو الروابط الخارجية بس: مصادر قانونية، يوتيوب، سوشيال.
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
-            --base-url https://medadlegal.github.io
             --accept 200,206,301,302,403,429,999
             --max-retries 2
             --max-concurrency 4
             --timeout 20
+            --exclude '^file://'
+            --exclude 'medadlegal\.github\.io'
             --exclude 'youtube\.com'
             --exclude 'youtu\.be'
             --exclude 'tiktok\.com'
@@ -62,6 +65,9 @@ jobs:
             --exclude '^https://fonts\.googleapis\.com/?$'
             --exclude '^https://fonts\.gstatic\.com/?$'
             --exclude 'ncw\.gov\.eg'
+            --exclude-path '^_cms/'
+            --exclude-path '^_video/'
+            --exclude-path '^_auto/'
             './**/*.html'
           fail: true
           jobSummary: true
