@@ -855,7 +855,7 @@ function admStatsHTML(){
 }
 function pubFileURL(p){return SB.url+"/storage/v1/object/public/library/"+p.split("/").map(encodeURIComponent).join("/");}
 /* ===== CMS: إدارة محتوى الموقع ===== */
-const CMS_TABS=[["content","المحتوى"],["design","الأقسام"],["services","الخدمات"],["faq","الأسئلة"],["reviews","الآراء"],["menus","القوائم"],["lawyer","المحامي"],["reels","الريلز"],["hours","المواعيد"]];
+const CMS_TABS=[["content","المحتوى"],["design","الأقسام"],["services","الخدمات"],["faq","الأسئلة"],["reviews","التقييمات"],["menus","القوائم"],["lawyer","المحامي"],["reels","الريلز"],["hours","المواعيد"]];
 const PAGE_LABELS={home:"الصفحة الرئيسية",founder:"صفحة المحامي",book:"صفحة الحجز"};
 const GRP_LABELS={services:"الخدمات القانونية",areas:"مجالات العمل",how:"كيف نبدأ"};
 const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
@@ -873,6 +873,7 @@ async function cmsLoad(){
   s.types=await get("/rest/v1/consult_types?order=sort_order.asc&select=*");
   s.hours=await get("/rest/v1/availability_hours?order=weekday.asc&select=*");
   s.blocked=await get("/rest/v1/availability_blocks?order=day.asc&select=*");
+  s.revset=await get("/rest/v1/site_settings?key=in.(reviews_accept,reviews_auto_publish)&select=key,value_ar");
 }
 function cmsReady(){return ADM_STATE.blocks!==undefined&&ADM_STATE.blocks!==null;}
 function cmsMissing(){return `<div class="card"><h3 style="margin-top:0">لسه محتاج خطوة واحدة</h3>
@@ -1165,42 +1166,129 @@ async function cmsMoveFaq(id,dir){
 }
 
 /* ---------- آراء العملاء ---------- */
+/* ---------- التقييمات: الحالة، الفلترة، الإجراءات ---------- */
+var TST_FILTER = "all";
+var TST_Q = "";
+var TST_ST = { pending: "قيد المراجعة", published: "منشور", rejected: "مرفوض" };
+
 function tstWhen(v){if(!v)return "";var d=new Date(v);if(isNaN(d.getTime()))return String(v).slice(0,16).replace("T"," ");try{return d.toLocaleString("ar-EG",{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return String(v).slice(0,16).replace("T"," ");}}
 function tstStars(n){const v=Math.max(0,Math.min(5,Number(n)||0));let o="";for(let i=1;i<=5;i++)o+=i<=v?"★":'<i style="opacity:.3;font-style:normal">★</i>';return o;}
+
+/* هل قاعدة البيانات فيها الأعمدة الجديدة (sql/06-review-submissions.sql)؟ */
+function tstV2(){
+  const rows=ADM_STATE.tst||[];
+  if(rows.length)return Object.prototype.hasOwnProperty.call(rows[0],"status");
+  const st=ADM_STATE.revset||[];
+  return st.some(r=>r.key==="reviews_accept");
+}
+function tstState(r){return r.status||(r.visible?"published":"pending");}
+function tstBadge(s){
+  const cls=s==="published"?"badge badge-live":"badge";
+  return `<span class="${cls}">${TST_ST[s]||s}</span>`;
+}
+function tstSet(kind,on){
+  const rs=ADM_STATE.revset||[];
+  const row=rs.find(r=>r.key===kind);
+  if(!row)return false;
+  return String(row.value_ar||"").trim()===(on?"on":"off");
+}
+function tstCounts(){
+  const c={pending:0,published:0,rejected:0};
+  (ADM_STATE.tst||[]).forEach(r=>{const s=tstState(r);if(c[s]!=null)c[s]++;});
+  return c;
+}
+function tstListHTML(){
+  const all=ADM_STATE.tst||[];
+  const q=TST_Q.trim().toLowerCase();
+  const rows=all.filter(r=>{
+    if(TST_FILTER!=="all"&&tstState(r)!==TST_FILTER)return false;
+    if(!q)return true;
+    return [r.name_ar,r.quote_ar,r.service_ar,r.role_ar].join(" ").toLowerCase().indexOf(q)>=0;
+  }).sort((a,b)=>{
+    const pa=tstState(a)==="pending"?0:1, pb=tstState(b)==="pending"?0:1;
+    if(pa!==pb)return pa-pb;
+    return String(b.created_at||"").localeCompare(String(a.created_at||""));
+  });
+  if(!rows.length)return '<p style="opacity:.7;margin:0">مفيش تقييمات في الفلتر ده.</p>';
+  const v2=tstV2();
+  return `<div class="bk-list">${rows.map(r=>{
+    const s=tstState(r);
+    const acts=[];
+    if(s!=="published")acts.push(`<button class="btn btn-primary" style="padding:6px 12px;font-size:.8rem" onclick="cmsSetTst('${r.id}','published')">نشر</button>`);
+    if(s==="published")acts.push(`<button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsSetTst('${r.id}','pending')">إخفاء</button>`);
+    if(s!=="rejected")acts.push(`<button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsSetTst('${r.id}','rejected')">رفض</button>`);
+    acts.push(`<button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsEditTstText('${r.id}')">تعديل النص</button>`);
+    if(v2)acts.push(`<button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsToggleFeat('${r.id}',${r.featured?"false":"true"})">${r.featured?"إلغاء التمييز":"تمييز"}</button>`);
+    acts.push(`<button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsDelRow('testimonials','${r.id}')">حذف</button>`);
+    const meta=[r.role_ar?esc(r.role_ar):"",r.service_ar?esc(r.service_ar):"",tstWhen(r.created_at)].filter(Boolean).join(" · ");
+    return `<div class="bk-row" style="align-items:flex-start">
+      <div class="bk-main">
+        <strong>${esc(r.name_ar||"بدون اسم")}</strong>
+        <span style="color:var(--accent);letter-spacing:1px">${tstStars(r.rating)}</span>
+        ${tstBadge(s)}${r.featured?' <span class="badge badge-live">مميز</span>':""}
+        <small style="white-space:pre-wrap;line-height:1.8">${esc(r.quote_ar||"")}</small>
+        <small style="opacity:.6">${meta}</small>
+      </div>
+      <div class="bk-act" style="flex-direction:column;align-items:stretch;gap:6px">${acts.join("")}</div>
+    </div>`;
+  }).join("")}</div>`;
+}
+function cmsTstSearch(v){
+  TST_Q=v||"";
+  const box=document.getElementById("tstList");
+  if(box)box.innerHTML=tstListHTML();
+}
+function cmsTstFilter(f){
+  TST_FILTER=f||"all";
+  paintAdmin();
+}
 function admReviewsHTML(){
   if(!cmsReady())return cmsMissing();
-  const all=ADM_STATE.tst||[];
-  const pend=all.filter(r=>!r.visible).sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
-  const rows=all.filter(r=>r.visible).sort((a,b)=>a.sort_order-b.sort_order);
-  const pendCard=`<div class="card" style="margin-bottom:18px;border-color:var(--accent)">
-    <h3 style="margin-top:0">مستنية المراجعة (${pend.length})</h3>
-    <p style="font-size:.85rem;opacity:.75;margin-top:0">دي الآراء اللي وصلت من النموذج في الموقع. مفيش واحدة منها ظاهرة للزوار. اعتمد اللي تحبه، وارفض اللي مش عايزه (الرفض بيحذفها).</p>
-    ${pend.length?`<div class="bk-list">${pend.map(r=>`<div class="bk-row" style="align-items:flex-start">
-      <div class="bk-main">
-        <strong>${esc(r.name_ar||"بدون اسم")}</strong> <span style="color:var(--accent);letter-spacing:1px">${tstStars(r.rating)}</span>
-        <small style="white-space:pre-wrap;line-height:1.8">${esc(r.quote_ar||"")}</small>
-        <small style="opacity:.6">${r.role_ar?esc(r.role_ar)+" · ":""}${esc(tstWhen(r.created_at))}</small>
-      </div>
-      <div class="bk-act" style="flex-direction:column;align-items:stretch;gap:6px">
-        <button class="btn btn-primary" style="padding:6px 12px;font-size:.8rem" onclick="cmsApproveTst('${r.id}')">اعتماد ونشر</button>
-        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsRejectTst('${r.id}','${esc(r.name_ar||"")}')">رفض وحذف</button>
-      </div></div>`).join("")}</div>`:'<p style="opacity:.7">مفيش آراء مستنية المراجعة.</p>'}
-  </div>`;
-  return `${pendCard}<div class="card"><h3 style="margin-top:0">آراء العملاء المنشورة (${rows.length})</h3>
-    <p style="font-size:.85rem;opacity:.75;margin-top:0">القسم بيظهر في الصفحة الرئيسية بعد أول رأي تنشره. ما نكتبش آراء من عندنا: اكتب رأي عميل حقيقي وموافق على نشره.</p>
-    ${rows.length?`<div class="bk-list">${rows.map(r=>`<div class="bk-row" style="align-items:center">
-      <div class="bk-main"><strong>${esc(r.name_ar)}</strong><small>${esc(r.quote_ar)}</small></div>
-      <div class="bk-act">
-        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsToggleTst('${r.id}',${!r.visible})">${r.visible?"إخفاء":"إظهار"}</button>
-        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="cmsDelRow('testimonials','${r.id}')">حذف</button>
-      </div></div>`).join("")}</div>`:'<p style="opacity:.7">لا توجد آراء بعد.</p>'}
-    <form onsubmit="cmsSaveTst(event)" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 20%,transparent);padding-top:14px;margin-top:12px">
-      <strong>إضافة رأي</strong>
+  const v2=tstV2();
+  const c=tstCounts();
+  const chip=(k,label,n)=>{
+    const on=TST_FILTER===k;
+    return `<button class="btn ${on?"btn-primary":"btn-ghost"}" style="padding:8px 14px;font-size:.85rem" onclick="cmsTstFilter('${k}')">${label}${n?" ("+n+")":""}</button>`;
+  };
+  const warn=v2?"":`<div class="card" style="margin-bottom:18px;border-color:#A3271F">
+    <strong>لسه محتاج خطوة واحدة:</strong> شغّل الملف <code dir="ltr">sql/06-review-submissions.sql</code> من Supabase → SQL Editor.
+    لحد ما يتنفّذ: الفورم مش بيظهر للزوار، وأزرار الحالة والتمييز والإعدادات مش هتشتغل.
+    (النشر والإخفاء والحذف وتعديل النص شغالين عادي.)</div>`;
+  return `${warn}
+  <div class="card" style="margin-bottom:18px">
+    <h3 style="margin-top:0">إعدادات التقييمات</h3>
+    <label style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);cursor:pointer">
+      <span>استقبال تقييمات جديدة<br><small style="opacity:.7">لو مقفول، الفورم بيختفي من الموقع ويظهر مكانه إن الاستقبال متوقف.</small></span>
+      <input type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--accent)" ${tstSet("reviews_accept",true)?"checked":""} onchange="cmsSetRevSetting('reviews_accept',this.checked)">
+    </label>
+    <label style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);cursor:pointer">
+      <span>النشر التلقائي<br><small style="opacity:.7">مقفول = كل تقييم يستنى مراجعتك (الافتراضي). مفتوح = التقييم بيظهر على الموقع فورًا.</small></span>
+      <input type="checkbox" style="width:22px;height:22px;flex:none;accent-color:var(--accent)" ${tstSet("reviews_auto_publish",true)?"checked":""} onchange="cmsSetRevSetting('reviews_auto_publish',this.checked)">
+    </label>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+    <h3 style="margin-top:0">التقييمات (${(ADM_STATE.tst||[]).length})</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      ${chip("all","الكل",(ADM_STATE.tst||[]).length)}
+      ${chip("pending","قيد المراجعة",c.pending)}
+      ${chip("published","منشور",c.published)}
+      ${chip("rejected","مرفوض",c.rejected)}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <input class="search-box" style="flex:1;min-width:170px" placeholder="ابحث بالاسم أو النص أو نوع الخدمة" value="${esc(TST_Q)}" oninput="cmsTstSearch(this.value)">
+      <button class="btn btn-ghost" style="white-space:nowrap" onclick="cmsExportTst()">تصدير CSV</button>
+    </div>
+    <div id="tstList">${tstListHTML()}</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">إضافة تقييم بيد المكتب</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">للتقييمات اللي بتوصلك على واتساب أو في المكتب، بموافقة صاحبها على النشر.</p>
+    <form onsubmit="cmsSaveTst(event)" style="display:grid;gap:10px">
       <input class="search-box" name="name_ar" placeholder="الاسم *" required>
       <input class="search-box" name="role_ar" placeholder="الصفة (اختياري، مثال: صاحب شركة)">
-      <textarea class="search-box" name="quote_ar" rows="3" placeholder="نص الرأي *" required></textarea>
+      <textarea class="search-box" name="quote_ar" rows="3" maxlength="500" placeholder="نص التقييم * (500 حرف كحد أقصى)" required></textarea>
       <select class="search-box" name="rating" aria-label="التقييم من 5">
-        <option value="">التقييم: بدون رقم (نص الرأي بس)</option>
+        <option value="">التقييم: بدون رقم</option>
         <option value="5">5 من 5</option>
         <option value="4">4 من 5</option>
         <option value="3">3 من 5</option>
@@ -1208,28 +1296,79 @@ function admReviewsHTML(){
         <option value="1">1 من 5</option>
       </select>
       <button class="btn btn-primary" type="submit" style="justify-self:start">إضافة</button>
-    </form></div>`;
+    </form>
+  </div>`;
 }
-async function cmsToggleTst(id,val){try{await cmsPatch("testimonials",id,{visible:val});await cmsReload();}catch(e){cmsErr(e);}}
-async function cmsApproveTst(id){try{await cmsPatch("testimonials",id,{visible:true});await cmsReload("تم اعتماد الرأي ونشره على الموقع");}catch(e){cmsErr(e);}}
-async function cmsRejectTst(id,name){if(!confirm("رفض وحذف رأي "+(name||"")+"؟ الحذف نهائي ومش هينفع نرجّعه."))return;try{await cmsDelete("testimonials",id);await cmsReload("تم رفض الرأي وحذفه");}catch(e){cmsErr(e);}}
+async function cmsSetTst(id,status){
+  const msg=status==="published"?"تم النشر على الموقع":status==="rejected"?"تم رفض التقييم (مش بيظهر للزوار)":"تم الإخفاء ورجع لقيد المراجعة";
+  if(status==="rejected"){
+    const r=(ADM_STATE.tst||[]).find(x=>x.id===id)||{};
+    if(tstState(r)==="published"&&!confirm("رفض تقييم منشور هيشيله من الموقع. تكمل؟"))return;
+  }
+  try{
+    if(tstV2())await cmsPatch("testimonials",id,{status:status});
+    else await cmsPatch("testimonials",id,{visible:status==="published"});
+    await cmsReload(msg);
+  }catch(e){cmsErr(e);}
+}
+async function cmsToggleFeat(id,val){
+  if(!tstV2()){alert("التمييز محتاج تشغيل sql/06-review-submissions.sql الأول.");return;}
+  try{
+    await cmsPatch("testimonials",id,{featured:val});
+    await cmsReload(val?"التقييم بقى مميز وهينزل في الصفحة الرئيسية":"تم إلغاء التمييز");
+  }catch(e){cmsErr(e);}
+}
+async function cmsEditTstText(id){
+  const r=(ADM_STATE.tst||[]).find(x=>x.id===id)||{};
+  const t=prompt("عدّل نص التقييم (لو فيه معلومة لازم تتشال):",r.quote_ar||"");
+  if(t===null)return;
+  const v=t.trim();
+  if(v.length<10){alert("النص قصير أوي: 10 حروف على الأقل.");return;}
+  if(v.length>500){alert("النص أطول من 500 حرف.");return;}
+  try{await cmsPatch("testimonials",id,{quote_ar:v});await cmsReload("تم تعديل النص");}catch(e){cmsErr(e);}
+}
+function cmsExportTst(){
+  const rows=(ADM_STATE.tst||[]);
+  if(!rows.length){alert("مفيش تقييمات للتصدير.");return;}
+  const head=["الاسم","الصفة","نوع الخدمة","التقييم","الحالة","مميز","تاريخ الإرسال","نص التقييم"];
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const lines=[head.map(q).join(",")].concat(rows.map(r=>[
+    r.name_ar||"",r.role_ar||"",r.service_ar||"",r.rating==null?"":r.rating,
+    TST_ST[tstState(r)]||tstState(r),r.featured?"نعم":"لا",r.created_at||"",r.quote_ar||""
+  ].map(q).join(",")));
+  const csv="\uFEFF"+lines.join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="medad-reviews-"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+}
+async function cmsSetRevSetting(key,on){
+  const val=on?"on":"off";
+  try{
+    await sbFetch("/rest/v1/site_settings",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify([{key:key,value_ar:val,value_en:val,is_public:key==="reviews_accept"}])});
+    const rs=(ADM_STATE.revset||[]).filter(r=>r.key!==key);
+    rs.push({key:key,value_ar:val});
+    ADM_STATE.revset=rs;
+    await cmsReload(on?"تم التشغيل":"تم الإيقاف");
+  }catch(e){cmsErr(e);}
+}
 async function cmsSaveTst(ev){
   ev.preventDefault();const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
   try{
     const row={name_ar:f.name_ar.value.trim(),role_ar:f.role_ar.value.trim(),quote_ar:f.quote_ar.value.trim(),
-      sort_order:((ADM_STATE.tst||[]).length+1)*10,visible:true};
-    /* التقييم الرقمي بيتبعت بس لو موجود في الجدول (sql/05-reviews.sql).
-       لو العمود لسه مش متضاف، بنحفظ الرأي من غيره بدل ما الحفظ يفشل. */
+      sort_order:((ADM_STATE.tst||[]).length+1)*10};
     const stars=f.rating&&f.rating.value?Number(f.rating.value):null;
-    if(stars){
-      try{ await cmsInsert("testimonials",Object.assign({rating:stars},row)); }
-      catch(e){
-        if(!/rating/i.test(String(e&&e.message||e))) throw e;
-        await cmsInsert("testimonials",row);
-        cmsErr({message:"اتحفظ الرأي بدون تقييم رقمي: عمود rating لسه مش متضاف في قاعدة البيانات (نفّذ sql/05-reviews.sql)."});
-      }
-    } else {
-      await cmsInsert("testimonials",row);
+    const withState=tstV2()?Object.assign({status:"published"},row):Object.assign({visible:true},row);
+    const body=stars?Object.assign({rating:stars},withState):withState;
+    try{ await cmsInsert("testimonials",body); }
+    catch(e){
+      if(!/rating/i.test(String(e&&e.message||e))) throw e;
+      delete body.rating;
+      await cmsInsert("testimonials",body);
+      cmsErr({message:"اتحفظ التقييم بدون رقم: عمود rating لسه مش متضاف (نفّذ sql/05-reviews.sql)."});
     }
     await cmsReload("تمت الإضافة");
   }catch(e){cmsErr(e,btn);}
@@ -1432,7 +1571,7 @@ function adminPanelHTML(){
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelFile('${x.id}','${esc(x.storage_path)}')">حذف</button>
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
-  const nPendTst=(s.tst||[]).filter(t=>!t.visible).length;
+  const nPendTst=(s.tst||[]).filter(t=>tstState(t)==="pending").length;
   const cmsTabs=CMS_TABS.map(t=>t[0]==="reviews"&&nPendTst?[t[0],t[1]+" ("+nPendTst+")"]:t);
   const tabDefs=[["main","الإدارة"],["bookings","الحجوزات"+(nNewBk?" ("+nNewBk+")":"")]].concat(cmsTabs);
   const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px">${tabDefs.map(t=>`<button role="tab" aria-selected="${s.tab===t[0]}" class="btn ${s.tab===t[0]?"btn-primary":"btn-ghost"}" style="white-space:nowrap" onclick="admSetTab('${t[0]}')">${t[1]}</button>`).join("")}</div>`;
@@ -1442,7 +1581,7 @@ function adminPanelHTML(){
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="bkupBtn" onclick="admBackup()">نسخة احتياطية JSON</button><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></span></div>
-  ${tabs}${nPendTst?`<div class="card" style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><strong>عندك ${nPendTst} رأي مستني المراجعة</strong><br><small style="opacity:.75">الآراء دي جاية من النموذج اللي في صفحة «آراء العملاء»، ومش ظاهرة للزوار لحد ما تعتمدها.</small></div><button class="btn btn-primary" onclick="admSetTab('reviews')">راجع الآراء</button></div></div>`:""}${admStatsHTML()}
+  ${tabs}${nPendTst?`<div class="card" style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><strong>عندك ${nPendTst} تقييم مستني المراجعة</strong><br><small style="opacity:.75">التقييمات دي جاية من الفورم اللي في صفحة «آراء العملاء»، ومش ظاهرة للزوار لحد ما تنشرها.</small></div><button class="btn btn-primary" onclick="admSetTab('reviews')">راجع التقييمات</button></div></div>`:""}${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
       <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>

@@ -53,10 +53,14 @@ def to_seed(data):
                       'visible': True})
     faqs = [{'question_ar': f.get('q') or '', 'answer_ar': f.get('a') or '',
              'order': f.get('order') or 0, 'visible': True} for f in data.get('faqs') or []]
+    reviews = [{'name': t.get('name') or '', 'role': t.get('role') or '',
+                'quote': t.get('quote') or '', 'service': t.get('service') or '',
+                'featured': bool(t.get('featured')), 'order': t.get('order') or 0}
+               for t in data.get('testimonials') or []]
     sections = [{'key': s.get('key'), 'order': s.get('order') or 0,
                  'visible': bool(s.get('visible'))} for s in data.get('sections') or []]
     return {'blocks': blocks, 'items': items, 'home_items': items,
-            'faqs': faqs, 'sections': sections}
+            'faqs': faqs, 'sections': sections, 'reviews': reviews}
 
 
 def main(argv):

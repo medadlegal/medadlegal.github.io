@@ -106,6 +106,10 @@ BLOCKS = [
     ('home.partnership.btn1', 'home', 'section[data-section="partnership"] a.btn-ghost:nth-of-type(1)', 'link', 'زر أول', ''),
     ('home.partnership.btn2', 'home', 'section[data-section="partnership"] a.btn-ghost:nth-of-type(2)', 'link', 'زر ثاني', ''),
 
+    ('home.reviews.eyebrow', 'home', 'section[data-section="reviews"] .eyebrow', 'text', 'السطر الصغير فوق عنوان الآراء', ''),
+    ('home.reviews.title', 'home', 'section[data-section="reviews"] h2', 'text', 'عنوان قسم الآراء', ''),
+    ('home.reviews.more', 'home', 'section[data-section="reviews"] a.more', 'link', 'رابط «كل الآراء»', ''),
+    ('home.reviews.cta', 'home', 'section[data-section="reviews"] a.btn-ghost', 'link', 'زر «اكتب تقييمك»', ''),
     ('home.faq.eyebrow', 'home', 'section[data-section="faq"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.faq.title', 'home', 'section[data-section="faq"] h2', 'text', 'عنوان القسم', ''),
 
@@ -157,6 +161,7 @@ LIST_ATTRS = [
     ('home_items:areas', 'home', 'section[data-section="areas"] .grid', 'home_items'),
     ('home_items:how', 'home', 'section[data-section="how"] .grid', 'home_items'),
     ('faqs', 'home', 'section[data-section="faq"] .faq', 'faqs'),
+    ('testimonials', 'home', 'section[data-section="reviews"] .grid', 'reviews'),
 ]
 
 SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js"></script>'
@@ -475,6 +480,57 @@ def render_faqs(container, faqs):
     container.append(BeautifulSoup(html, 'html.parser'))
 
 
+def esc(value):
+    """HTML-escape a plain text value before it goes into the page."""
+    from html import escape
+    return escape('' if value is None else str(value), quote=False)
+
+
+REVIEW_CAP = 3
+
+
+def render_home_reviews(container, reviews, section):
+    """كروت قسم «آراء العملاء» في الصفحة الرئيسية.
+
+    القاعدة: المميز لو موجود، وإلا المنشور بترتيبه العادي، وبحد أقصى REVIEW_CAP.
+    القسم بيختفي بس لو مفيش أي تقييم منشور. مفيش سطر نجوم في الكارت: التقييم
+    والمتوسط مكانهم صفحة الآراء. التذييل بيتبني من الأجزاء اللي فيها قيمة بس،
+    فالتقييم بدون اسم بيظهر بالصفة لوحدها من غير شرطة معلقة.
+    """
+    rows = [r for r in (reviews or []) if (r.get('quote') or '').strip()]
+    featured = [r for r in rows if r.get('featured')]
+    shown = (featured or rows)[:REVIEW_CAP]
+    for child in list(container.children):
+        if getattr(child, 'name', None):
+            child.extract()
+    if section is not None:
+        if shown:
+            section.attrs.pop('hidden', None)
+            section.attrs.pop('style', None)
+        else:
+            section['hidden'] = ''
+            section['style'] = 'display:none'
+    if not shown:
+        return
+    html = []
+    for r in shown:
+        who = (r.get('name') or '').strip()
+        role = (r.get('role') or '').strip()
+        service = (r.get('service') or '').strip()
+        meta = ' · '.join([p for p in [role, service] if p])
+        if who and meta:
+            foot = '<footer><b>%s</b> — %s</footer>' % (esc(who), esc(meta))
+        elif who:
+            foot = '<footer><b>%s</b></footer>' % esc(who)
+        elif meta:
+            foot = '<footer>%s</footer>' % esc(meta)
+        else:
+            foot = ''
+        html.append('<div class="card"><blockquote style="margin:0 0 10px;line-height:1.9">%s</blockquote>%s</div>'
+                    % (esc(r.get('quote')), foot))
+    container.append(BeautifulSoup(''.join(html), 'html.parser'))
+
+
 def render(data, write=True):
     for page in PAGES:
         before = soup_of(page)
@@ -503,6 +559,9 @@ def render(data, write=True):
                     render_home_items(els[0], attr.split(':')[1], data.get('home_items', []))
                 elif kind == 'faqs':
                     render_faqs(els[0], data.get('faqs', []))
+                elif kind == 'reviews':
+                    render_home_reviews(els[0], data.get('reviews', []),
+                                        soup.select_one('section[data-section="reviews"]'))
         if write and changed and soup.get_text('\n', strip=True) != before_text:
             save(page, soup)
     return True
