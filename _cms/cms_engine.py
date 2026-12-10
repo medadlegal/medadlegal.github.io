@@ -108,8 +108,7 @@ BLOCKS = [
 
     ('home.reviews.eyebrow', 'home', 'section[data-section="reviews"] .eyebrow', 'text', 'السطر الصغير فوق عنوان الآراء', ''),
     ('home.reviews.title', 'home', 'section[data-section="reviews"] h2', 'text', 'عنوان قسم الآراء', ''),
-    ('home.reviews.more', 'home', 'section[data-section="reviews"] a.more', 'link', 'رابط «كل الآراء»', ''),
-    ('home.reviews.cta', 'home', 'section[data-section="reviews"] a.btn-ghost', 'link', 'زر «اكتب تقييمك»', ''),
+    ('home.reviews.cta', 'home', 'section[data-section="reviews"] a.rev-all', 'link', 'رابط «شوف كل آراء العملاء» في نهاية القسم', ''),
     ('home.faq.eyebrow', 'home', 'section[data-section="faq"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.faq.title', 'home', 'section[data-section="faq"] h2', 'text', 'عنوان القسم', ''),
 
@@ -493,9 +492,11 @@ def render_home_reviews(container, reviews, section):
     """كروت قسم «آراء العملاء» في الصفحة الرئيسية.
 
     القاعدة: المميز لو موجود، وإلا المنشور بترتيبه العادي، وبحد أقصى REVIEW_CAP.
-    القسم بيختفي بس لو مفيش أي تقييم منشور. مفيش سطر نجوم في الكارت: التقييم
-    والمتوسط مكانهم صفحة الآراء. التذييل بيتبني من الأجزاء اللي فيها قيمة بس،
-    فالتقييم بدون اسم بيظهر بالصفة لوحدها من غير شرطة معلقة.
+    القسم بيختفي بس لو مفيش أي تقييم منشور. القسم نصّي بالكامل: نجوم التقييم
+    والاسم ونص الرأي، بدون أي روابط أو صور جوه الكارت، والرابط الوحيد هو اللي
+    في آخر القسم اللي بيوصل لصفحة الآراء. وفوق الكروت سطر بالمتوسط والعدد عشان
+    القسم يبان مقصود حتى لو فيه تقييم واحد. التذييل بيتبني من الأجزاء اللي فيها
+    قيمة بس، فالتقييم بدون اسم بيظهر بالصفة لوحدها من غير شرطة معلقة.
     """
     rows = [r for r in (reviews or []) if (r.get('quote') or '').strip()]
     featured = [r for r in rows if r.get('featured')]
@@ -503,6 +504,7 @@ def render_home_reviews(container, reviews, section):
     for child in list(container.children):
         if getattr(child, 'name', None):
             child.extract()
+    count_el = section.select_one('.rev-home-count') if section is not None else None
     if section is not None:
         if shown:
             section.attrs.pop('hidden', None)
@@ -510,6 +512,16 @@ def render_home_reviews(container, reviews, section):
         else:
             section['hidden'] = ''
             section['style'] = 'display:none'
+    if count_el is not None:
+        count_el.clear()
+        if shown:
+            rated = [r for r in rows if isinstance(r.get('rating'), int) and r.get('rating') > 0]
+            parts = []
+            if rated:
+                avg = round(sum(r['rating'] for r in rated) / float(len(rated)), 1)
+                parts.append('متوسط التقييم %s من 5' % ('%g' % avg))
+            parts.append('عدد التقييمات: %d' % len(rows))
+            count_el.append(' · '.join(parts))
     if not shown:
         return
     html = []
@@ -517,7 +529,21 @@ def render_home_reviews(container, reviews, section):
         who = (r.get('name') or '').strip()
         role = (r.get('role') or '').strip()
         service = (r.get('service') or '').strip()
+        source = (r.get('source') or '').strip()
         meta = ' · '.join([p for p in [role, service] if p])
+        if source:
+            meta = ('%s · المصدر: %s' % (meta, source)) if meta else ('المصدر: %s' % source)
+        rating = r.get('rating')
+        stars = ''
+        if isinstance(rating, int) and 0 < rating <= 5:
+            filled = u'★' * rating
+            empty = u'☆' * (5 - rating)
+            rest = ('<span style="opacity:.35">%s</span>' % empty) if empty else ''
+            stars = ('<p class="rev-home-stars" style="margin:0 0 10px;display:flex;'
+                     'align-items:center;gap:8px;line-height:1" aria-label="%d من 5">'
+                     '<span aria-hidden="true" style="color:#B18A55;letter-spacing:2px;font-size:1rem">%s%s</span>'
+                     '<span style="font-size:.9rem;color:var(--ink-soft)">%d من 5</span></p>'
+                     % (rating, filled, rest, rating))
         if who and meta:
             foot = ('<footer><b>%s</b><span style="margin:0 .35em;opacity:.6">—</span>%s</footer>'
                     % (esc(who), esc(meta)))
@@ -527,8 +553,8 @@ def render_home_reviews(container, reviews, section):
             foot = '<footer>%s</footer>' % esc(meta)
         else:
             foot = ''
-        html.append('<div class="card"><blockquote style="margin:0 0 10px;line-height:1.9">%s</blockquote>%s</div>'
-                    % (esc(r.get('quote')), foot))
+        html.append('<div class="card">%s<blockquote style="margin:0 0 10px;line-height:1.9">%s</blockquote>%s</div>'
+                    % (stars, esc(r.get('quote')), foot))
     container.append(BeautifulSoup(''.join(html), 'html.parser'))
 
 

@@ -55,6 +55,7 @@ def to_seed(data):
              'order': f.get('order') or 0, 'visible': True} for f in data.get('faqs') or []]
     reviews = [{'name': t.get('name') or '', 'role': t.get('role') or '',
                 'quote': t.get('quote') or '', 'service': t.get('service') or '',
+                'rating': t.get('rating'), 'source': t.get('source') or '',
                 'featured': bool(t.get('featured')), 'order': t.get('order') or 0}
                for t in data.get('testimonials') or []]
     sections = [{'key': s.get('key'), 'order': s.get('order') or 0,
