@@ -109,9 +109,12 @@ def page_title(html):
 
 
 def meta_description(html):
-    for pat in (r'<meta content="(.*?)" name="description"',
-                r'<meta name="description" content="(.*?)"'):
-        m = re.search(pat, html, re.S)
+    # [^"]* (not .*? with DOTALL): a greedy-free wildcard across the whole head
+    # walked from the first <meta content="..." in the document, which on some
+    # pages is the viewport tag, and copied it into the schema description.
+    for pat in (r'<meta content="([^"]*)" name="description"',
+                r'<meta name="description" content="([^"]*)"'):
+        m = re.search(pat, html)
         if m:
             return strip_tags(m.group(1))
     return ""
@@ -445,6 +448,10 @@ def founder(html):
         "url": SITE + "/founder/",
         "worksFor": {"@id": ORG_ID},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "جامعة سوهاج"},
+        "description": ("محمود هشام محمود أبو الفضل، محامٍ مصري مقيّد بنقابة المحامين "
+                        "ومؤسس مِداد للمحاماة. ليسانس الحقوق، جامعة سوهاج 2023."),
+        "knowsLanguage": [{"@type": "Language", "name": "العربية"},
+                          {"@type": "Language", "name": "الإنجليزية"}],
         "sameAs": ["https://www.youtube.com/@medadlegal",
                    "https://www.linkedin.com/in/mahmoud-hesham92"],
     }
