@@ -144,7 +144,7 @@ def insert_card(article, has_webp):
         return False
     img_attrs = 'src="../assets/img/thumbs/%s.jpg"' % slug
     if has_webp:
-        img_attrs = ('srcset="../assets/img/thumbs/{s}-480.webp 480w, ../assets/img/thumbs/{s}-960.webp 960w" '
+        img_attrs = ('srcset="../assets/img/thumbs/%(s)s-480.webp 480w, ../assets/img/thumbs/%(s)s-960.webp 960w" '
                      'sizes="(min-width:960px) 380px, (min-width:600px) 46vw, 92vw" ' % {"s": slug}) + img_attrs
     card = ('<a class="acard" href="%s/articles/%s/"><img %s alt="%s" width="1200" height="675" '
             'loading="lazy" decoding="async"><div class="acard-b"><h3>%s</h3><p>%s</p>'
