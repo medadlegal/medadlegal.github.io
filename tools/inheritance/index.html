@@ -553,7 +553,16 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       </fieldset>
 
       <fieldset class="dl-step">
-        <legend><span class="dl-num">5</span> المال: التركة والديون والوصية (اختياري)</legend>
+        <legend><span class="dl-num">5</span> حالات خاصة</legend>
+        <div class="in-grid">
+          <label class="in-chk"><input type="checkbox" id="in-killer"><span><b>في وارث قتل الميت عمدًا</b><small>مانع إرث (م 5) — الحاسبة هتوقف وتشرح</small></span></label>
+          <label class="in-chk"><input type="checkbox" id="in-religion"><span><b>في وارث مختلف الدين</b><small>مانع إرث (م 6) — الحاسبة هتوقف وتشرح</small></span></label>
+          <label class="in-chk in-wide"><input type="checkbox" id="in-other"><span><b>في وارث تاني مش في الخانات اللي فوق</b><small>زي ابن أخ أو عم أو خال — القسمة بتتغير بوجوده</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dl-step">
+        <legend><span class="dl-num">6</span> المال: التركة والديون والوصية (اختياري)</legend>
         <div class="in-grid">
           <div class="in-row"><label for="in-estate">قيمة التركة<small>كل اللي سابه الميت قبل أي خصم</small></label><input id="in-estate" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-debts">الديون<small>اللي عليه من ديون مؤكدة</small></label><input id="in-debts" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
@@ -744,6 +753,18 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     var anyone = false;
     for (k in h) { if (h[k] > 0) { anyone = true; break; } }
     if (!anyone) return fail('مفيش ورثة', 'محتاج تحدد وارث واحد على الأقل.', '');
+
+    // ---------- موانع الإرث (م 5 و6) ----------
+    if (h.killer || h.diffReligion) {
+      return fail('فيه مانع من موانع الإرث',
+        'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب.',
+        'م 5 و6');
+    }
+    if (h.otherRelatives) {
+      return fail('في وارث تاني مش في القايمة',
+        'القسمة بتتغير لو في وارث مش موجود في خانات الحاسبة، زي أبناء الإخوة أو الأعمام أو أولادهم. الحالة دي محتاجة مراجعة بشرية عشان تتحدد درجته وتعصيبه.',
+        'م 17');
+    }
 
     // ---------- المال: التركة والديون والوصية ----------
     var money = null;
@@ -1017,7 +1038,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       paternalBrothers: num('in-pb'),
       paternalSisters: num('in-ps'),
       maternal: num('in-mat'),
-      estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest')
+      estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest'),
+      killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other')
     };
   }
 
