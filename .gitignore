@@ -4,3 +4,5 @@ _video/node_modules/
 _auto/discovery/state/
 __pycache__/
 *.pyc
+out/
+state.json
