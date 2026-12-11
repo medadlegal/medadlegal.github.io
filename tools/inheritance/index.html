@@ -527,6 +527,10 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         <div class="in-grid">
           <div class="in-row"><label for="in-sons">أبناء<small>ذكور</small></label><input id="in-sons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-daughters">بنات<small>إناث</small></label><input id="in-daughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-gsons">أبناء الابن<small>ذكور — أولاد الابن</small></label><input id="in-gsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-gdaughters">بنات الابن<small>إناث</small></label><input id="in-gdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-ggsons">أبناء ابن الابن<small>الجيل الأبعد — ينزل منزلة أولاد الابن لو مفيش أقرب</small></label><input id="in-ggsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-ggdaughters">بنات ابن الابن<small>إناث</small></label><input id="in-ggdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
         </div>
       </fieldset>
 
@@ -724,6 +728,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     grandDaughtersSix: { a: 'م 12', t: 'ولبنات الابن واحدة أو أكثر السدس مع البنت أو بنت الابن الأعلى درجة.' },
     hijbGrandDaughter: { a: 'م 27', t: 'يحجب كل من الابن وابن الابن وإن نزل بنت الابن التي تكون أنزل منه درجة، ويحجبها أيضًا بنتان أو بنتا ابن أعلى منهما درجة ما لم يكن معها من يعصبها طبقًا للمادة 19.' },
     asabaGrandSons: { a: 'م 19', t: 'بنات الابن وإن نزل مع أبناء الابن وإن نزل عصبة بالغير، ويكون الإرث بينهم للذكر مثل حظ الأنثيين.' },
+    grandfatherSix: { a: 'م 9', t: 'الجد الصحيح الذي لا يدخل في نسبته إلى الميت أنثى له فرض السدس إذا وجد للميت ولد أو ولد ابن وإن نزل.' },
     bequest: { a: 'قانون الوصية', t: 'الوصية تنفذ في حدود ثلث التركة بعد الديون، وما زاد على الثلث موقوف على إجازة الورثة.' },
     hijbGrandma: { a: 'م 25', t: 'تحجب الأم الجدة الصحيحة مطلقًا، ويحجب الأب الجدة لأب.' }
   };
@@ -798,8 +803,9 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       }
     }
 
+    var gpa = (h.grandfather && !h.father) ? 1 : 0;   // الجد الصحيح محجوب بالأب
     var sibTotal = h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal;
-    if (h.grandfather && sibTotal > 0) {
+    if (gpa && sibTotal > 0) {
       return fail('الحالة فيها جد مع إخوة',
         'المادة 22 بتنظم حالة الجد مع الإخوة والأخوات (المقاسمة أو التعصيب أو السدس، وأخذ الأفضل له)، ودي حالة محتاجة مقارنة بين ثلاث نتائج. النسخة دي مش بتحسبها، والمكتب يحسبها على الورق.',
         'م 22');
@@ -867,6 +873,9 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       else if (h.daughters > 0) give('father', F(1, 6), 1, ART.fatherWithDaughter, 'السدس فرضًا، والباقي تعصيبًا بعد فرض البنت');
       // غير ذلك: يأخذ الباقي تعصيبًا في خطوة العصبة
     }
+
+    // الجد الصحيح (م 9 و21)
+    if (gpa && hasDesc) give('grandfather', F(1, 6), 1, ART.grandfatherSix, 'السدس فرضًا لوجود الفرع الوارث');
 
     // الأم
     if (h.mother) {
@@ -936,6 +945,9 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         S = add(S, residue); residue = ZERO();
       } else if (h.father) {
         merge('father', residue, 1, h.daughters > 0 ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
+        S = add(S, residue); residue = ZERO();
+      } else if (gpa) {
+        merge('grandfather', residue, 1, hasDesc ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
         S = add(S, residue); residue = ZERO();
       } else if (fullEligible && h.fullBrothers > 0) {
         var fm = h.fullBrothers, ff = h.fullSisters, fp = fm * 2 + ff;
@@ -1017,12 +1029,14 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   var ENGINE = window.MedadFaraid;
   var NAMES = {
     husband: 'الزوج', wives: 'الزوجة/الزوجات', sons: 'الأبناء', daughters: 'البنات',
+    gsons: 'أبناء الابن', gdaughters: 'بنات الابن',
     father: 'الأب', mother: 'الأم', grandfather: 'الجد', grandmothers: 'الجدات',
     fullBrothers: 'الإخوة الأشقاء', fullSisters: 'الأخوات الشقيقات',
     paternalBrothers: 'الإخوة لأب', paternalSisters: 'الأخوات لأب', maternal: 'أولاد الأم'
   };
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
-    'motherSix','motherThird','motherUmar','grandmother','daughters','fullSisters','paternalSisters',
+    'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
+    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','fullSisters','paternalSisters',
     'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
@@ -1040,6 +1054,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       wives: m ? num('in-wives') : 0,
       sons: num('in-sons'),
       daughters: num('in-daughters'),
+      gsons: num('in-gsons'), gdaughters: num('in-gdaughters'),
+      ggsons: num('in-ggsons'), ggdaughters: num('in-ggdaughters'),
       father: chk('in-father'),
       mother: chk('in-mother'),
       grandfather: chk('in-grandfather'),
