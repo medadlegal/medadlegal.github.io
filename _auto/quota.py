@@ -4,7 +4,7 @@ import datetime
 import json
 import os
 
-STATE = "/tmp/medad-quota.json"
+STATE = os.environ.get("MEDAD_QUOTA_STATE", "/tmp/medad-quota.json")
 PER_KEY = 20  # حصة Free tier لكل مفتاح في اليوم
 
 

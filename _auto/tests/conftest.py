@@ -151,3 +151,9 @@ class FakeAdapter:
         if self.fail:
             return [], "المصدر وقع (اختبار)"
         return list(self.items), ""
+
+import os as _os
+import tempfile as _tempfile
+
+# كل الاختبارات بتشتغل على عدّاد حصة معزول ومليان — مش على عدّاد الماكينة الحقيقي
+_os.environ.setdefault("MEDAD_QUOTA_STATE", _os.path.join(_tempfile.mkdtemp(prefix="quota-"), "q.json"))
