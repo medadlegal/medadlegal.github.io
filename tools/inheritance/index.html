@@ -479,15 +479,16 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   .in-tbl{display:block;background:transparent;border:0;border-radius:0}
   .in-tbl thead{display:none}
   .in-tbl tbody{display:block}
-  .in-tbl tr{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .in-tbl tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
   .in-tbl tr:last-child{border-bottom:0}
   .in-tbl td{display:block;padding:0;border:0}
   .in-tbl td.nm{grid-column:1;grid-row:1;font-size:.95rem}
   .in-tbl td.fr{grid-column:2;grid-row:1;text-align:left;font-size:1rem}
-  .in-tbl td.pct{display:none}
   .in-tbl td.amt{grid-column:1;grid-row:2;color:var(--ink-soft);font-size:.82rem}
-  .in-tbl td.sub{grid-column:2;grid-row:2;text-align:left;font-size:.74rem}
-  .in-tbl .kind{display:none}
+  .in-tbl td.pct{grid-column:2;grid-row:2;text-align:left;color:var(--ink-soft);font-size:.8rem}
+  .in-tbl td.sub{grid-column:1/-1;grid-row:3;margin-top:5px;font-size:.76rem}
+  .in-tbl .kind{display:inline}
+  .in-tbl .artref{display:inline;margin-inline-start:6px}
 }
 .in-rules td:first-child{white-space:nowrap;font-weight:700;color:var(--gold)}
 .in-out-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
@@ -554,7 +555,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       <fieldset class="dl-step">
         <legend><span class="dl-num">5</span> قيمة التركة (اختياري)</legend>
         <div class="in-row">
-          <label for="in-total">قيمة التركة الصافية<small>بعد تجهيز الميت وديونه والوصية النافذة. لو كتبت الرقم، يظهر جنب كل نصيب مبلغًا بالجنيه</small></label>
+          <label for="in-total">قيمة التركة الصافية<small>اكتب الصافي بعد تجهيز الميت وديونه والوصية. الحاسبة مش بتحسب الديون ولا الوصية، فهي بتقسم الصافي اللي بتكتبه بس. ولو كتبت رقم، يظهر مع كل وارث مبلغه بالجنيه</small></label>
           <input id="in-total" type="number" min="0" step="any" placeholder="500000" inputmode="numeric">
         </div>
       </fieldset>
@@ -572,6 +573,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     <thead><tr><th>المادة</th><th>القاعدة</th></tr></thead>
     <tbody></tbody>
   </table>
+  <p class="dl-p">القواعد دي هي اللي بنشتغل عليها في <a href="/legal/inheritance/">ملفات المواريث والتركات</a>، وكل نصيب في النتيجة جنبه المادة اللي بيسنده.</p>
 
   <h2 class="dl-h2">حالات الحاسبة مش بتحسبها</h2>
   <p class="dl-p">النسخة دي من الحاسبة مبنية على النطاق المحدد اللي تحت. لو الحالة فيها واحد من دول، الحاسبة مش بتطلع رقم قاطع، وبتقول «مش قادر أحسب نتيجة موثوقة» وترجعك للمكتب:</p>
@@ -985,75 +987,98 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     for (var i = 0; i < RULE_KEYS.length; i++){
       var a = ENGINE.ART[RULE_KEYS[i]];
       if (!a) continue;
-      html += '<tr><td>' + esc(a.a) + '</td><td>' + esc(a.t) + '</td></tr>';
+      html += '<tr><td>' + esc(a.a.replace(/^م\s*/, '').replace(/\s*،\s*م\s*/g, '، ')) + '</td><td>' + esc(a.t) + '</td></tr>';
     }
     tb.innerHTML = html;
+  }
+
+  function artLabel(a){
+    return String(a || '').replace(/م\s+(?=\d)/g, 'المادة ');
   }
 
   function render(r, h, total){
     var out = document.getElementById('in-out');
     var html = '<span class="dl-kicker">النتيجة</span>';
-    var msgHead = 'السلام عليكم، حسبت أنصبة ميراث على حاسبة الموقع ومحتاج تأكيد المكتب:\n' +
-      '- الحالة: ' + describe(h) + '\n';
+    var head = 'السلام عليكم، استخدمت حاسبة الميراث على موقع مِداد.\nالحالة: ' + describe(h) + '\n';
     var waMsg;
+    var isInputError = (r.title === 'تحقق من البيانات' || r.title === 'مفيش ورثة');
 
     if (!r.ok){
-      html += '<div class="dl-big">مش قادر أحسب نتيجة موثوقة</div>';
-      html += '<p class="dl-p">' + esc(r.title) + (r.detail ? ' — ' + esc(r.detail) : '') + '</p>';
-      if (r.art) html += '<p class="dl-p"><b>المادة المرجعية: ' + esc(r.art) + '</b></p>';
-      html += '<div class="dl-flag">الحالة دي مش داخلة في نطاق النسخة الحالية من الحاسبة، فمش صح تطلع فيها رقم قاطع. ابعتها للمكتب على واتساب وهنرجعلك بالأنصبة موثقة.</div>';
-      waMsg = msgHead + '- الحاسبة رجعت: مش قادر أحسب نتيجة موثوقة' + (r.art ? ' (' + r.art + ')' : '') + '\n' +
-        'محتاج أعرف الأنصبة الصح للحالة دي.';
+      var why = (r.title || '') + (r.detail ? ' — ' + r.detail : '');
+      html += '<div class="dl-big">' + esc(isInputError ? r.title : 'مش قادر أحسب نتيجة موثوقة') + '</div>';
+      if (isInputError){
+        html += '<div class="dl-flag">راجع المدخلات: ' + esc(r.detail || r.title) + '</div>';
+      } else {
+        html += '<div class="dl-flag">الحاسبة ما حسبتش أنصبة لأن الحالة دي خارج نطاق النسخة الحالية: ' +
+          esc(why) + ' راجع المدخلات لو فيها خطأ، أو تواصل مع المكتب لمراجعة حالتك.</div>';
+      }
+      if (r.art) html += '<p class="dl-p"><b>المرجع: ' + esc(artLabel(r.art)) + '</b></p>';
+      waMsg = head + 'الحاسبة ما حسبتش أنصبة للحالة دي: ' + (r.title || '') +
+        (r.art ? ' (' + artLabel(r.art) + ')' : '') + '\nمحتاج مراجعة المكتب.';
     } else {
       var n = r.shares.length;
-      html += '<div class="dl-big">التركة اتقسمت على ' + n + (n === 1 ? ' نصيب' : ' أنصبة') + (r.awl ? ' — وفيها عول' : '') + '</div>';
-      var rows = '';
-      var msgRows = [];
+      html += '<div class="dl-big">تقدير استرشادي للأنصبة</div>';
+      html += '<p class="dl-status">' + n + (n === 1 ? ' نصيب' : ' أنصبة') +
+        (r.awl ? ' · وفيها عول (المادة 15)' : '') + '</p>';
+      var rows = '', msgRows = [];
       for (var i = 0; i < r.shares.length; i++){
-        var s = r.shares[i];
-        var nm = NAMES[s.key] || s.key;
-        var sub = '';
-        if (s.count > 1) sub = s.count + ' × ' + ENGINE.label(s.per) + ' لكل واحد';
-        var fr = ENGINE.label(s.frac);
-        var amt = total ? money(total * (s.frac.n / s.frac.d)) : '';
+        var sh = r.shares[i];
+        var nm = NAMES[sh.key] || sh.key;
+        var fr = ENGINE.label(sh.frac);
+        var perTxt = '';
+        var amt = '';
+        if (sh.count > 1) perTxt = 'لكل واحد من ' + sh.count + ': ' + ENGINE.label(sh.per);
+        if (total){
+          var perAmt = total * (sh.per.n / sh.per.d);
+          amt = (sh.count > 1 ? 'لكل واحد: ' : 'الوارث الواحد: ') + money(perAmt);
+        }
         rows += '<tr>' +
-          '<td class="nm">' + esc(nm) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</td>' +
+          '<td class="nm">' + esc(nm) + (perTxt ? '<span class="sub">' + esc(perTxt) + '</span>' : '') + '</td>' +
           '<td class="fr">' + esc(fr) + '</td>' +
-          '<td class="pct">' + esc(ENGINE.pct(s.frac)) + '%</td>' +
+          '<td class="pct">' + esc(ENGINE.pct(sh.frac)) + '%</td>' +
           (total ? '<td class="amt">' + esc(amt) + '</td>' : '') +
-          '<td class="sub"><span class="kind">' + esc(s.kind) + '</span><span class="artref">' +
-          esc(s.art && s.art.a ? s.art.a : '') + '</span></td>' +
+          '<td class="sub"><span class="kind">' + esc(sh.kind) + '</span><span class="artref">' +
+            esc(artLabel(sh.art && sh.art.a ? sh.art.a : '')) + '</span></td>' +
         '</tr>';
-        msgRows.push(nm + ': ' + fr + (sub ? ' (' + sub + ')' : '') + ' — ' + (s.art && s.art.a ? s.art.a : ''));
+        msgRows.push(nm + ': ' + fr + (sh.count > 1 ? ' (' + sh.count + ' × ' + ENGINE.label(sh.per) + ')' : '') +
+          ' — ' + artLabel(sh.art && sh.art.a ? sh.art.a : ''));
       }
       html += '<div class="in-scroll"><table class="dl-table in-tbl"><thead><tr><th>الوارث</th><th>النصيب</th><th>النسبة</th>' +
-        (total ? '<th>المبلغ</th>' : '') + '<th>السند</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-
+        (total ? '<th>المبلغ لكل وارث</th>' : '') + '<th>السند</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      if (total){
+        html += '<p class="dl-note">المبالغ دي محسوبة على المبلغ الصافي اللي كتبته، بعد الديون والوصية. الحاسبة مش بتحسب الديون ولا الوصية، فهي بتقسم الصافي اللي انت بيدخله بس.</p>';
+      }
       if (r.trail && r.trail.length){
         html += '<ul class="dl-trail">';
         for (var j = 0; j < r.trail.length; j++){
           var t = r.trail[j];
-          html += '<li><span class="k">' + esc(t.art && t.art.a ? t.art.a : '') + '</span><span class="v">' +
+          html += '<li><span class="k">' + esc(artLabel(t.art && t.art.a ? t.art.a : '')) + '</span><span class="v">' +
             esc(t.t || (t.art && t.art.t) || '') + '</span>' +
             (t.note ? '<span class="k">' + esc(t.note) + '</span>' : '') + '</li>';
         }
         html += '</ul>';
       }
-      waMsg = msgHead + '- الأنصبة اللي طلعت: ' + msgRows.join(' | ') +
-        (r.awl ? '\n- الحالة فيها عول (م 15).' : '') +
-        (total ? '\n- قيمة التركة: ' + money(total) : '') +
-        '\nمحتاج تأكيد المكتب على الأنصبة قبل القسمة.';
+      waMsg = head + 'الأنصبة اللي طلعت: ' + msgRows.join(' | ') +
+        '\nمحتاج تأكيد المكتب على الأنصبة قبل أي قسمة.';
     }
 
     html += '<a class="dl-wa" id="in-wa" target="_blank" rel="noopener">' + WA_ICON +
       '<span>ابعت الحالة على واتساب</span></a>';
-    html += '<p class="dl-disc">النتيجة استرشادية. التقسيم النهائي بيعتمد على إعلام الوراثة والمستندات، والمكتب هو اللي يعتمده.</p>';
+    html += '<p class="dl-note">الرسالة بتتفتح في واتساب وانت تقدر تعدلها قبل ما تبعت.</p>';
+    if (r.ok){
+      html += '<p class="dl-disc">تقدير استرشادي مبني على البيانات اللي كتبتها. التقسيم النهائي بيعتمد على إعلام الوراثة والمستندات، والمكتب هو اللي يعتمده.</p>';
+    }
 
     out.innerHTML = html;
     var wa = document.getElementById('in-wa');
     if (wa) wa.href = waLink(waMsg);
     out.hidden = false;
     out.focus();
+  }
+
+  function clearOut(){
+    var out = document.getElementById('in-out');
+    if (out && !out.hidden){ out.innerHTML = ''; out.hidden = true; }
   }
 
   function calc(ev){
@@ -1087,12 +1112,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     var form = document.getElementById('in-form');
     if (!form) return;
     form.addEventListener('submit', calc);
-    form.addEventListener('change', markOptions);
+    form.addEventListener('change', function(){ markOptions(); clearOut(); });
     form.addEventListener('input', function(e){
       if (e.target && e.target.type === 'number'){
         var v = parseInt(e.target.value, 10);
         if (isFinite(v) && v < 0) e.target.value = '0';
       }
+      clearOut();
     });
   });
 })();
