@@ -30,6 +30,7 @@ sys.path.insert(0, HERE)
 
 import gates  # noqa: E402
 import quota  # noqa: E402
+import videocheck  # noqa: E402
 import llm  # noqa: E402
 import publish  # noqa: E402
 import video  # noqa: E402
@@ -482,6 +483,15 @@ def main():
         print("[7/8] الريل: %s (%.1f ثانية)" % (os.path.relpath(vout["mp4"], ROOT), vout["duration"]))
     else:
         print("[7/8] الريل: اتخطى (--no-video)")
+
+    # فحص الفيديو النهائي قبل أي رفع
+    if vout:
+        exp = sum((b.get("duration") or 0) for b in (script.get("beats") or [])) or None
+        vc = videocheck.check_video_file(vout["mp4"], expected_seconds=exp,
+                                         max_seconds=cfg.get("video", {}).get("max_seconds", 62))
+        print("[فحص الفيديو] %s %s" % ("نجح" if vc["ok"] else "فشل", vc["checks"]))
+        if not vc["ok"]:
+            raise SystemExit("فحص الفيديو النهائي فشل — مفيش رفع: " + " | ".join(vc["errors"]))
 
     # يوتيوب
     yt = None
