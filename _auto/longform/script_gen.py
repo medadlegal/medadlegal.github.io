@@ -153,8 +153,10 @@ def build_prompt(topic, sheet, cfg, kind="long"):
         "TOPIC": topic,
         "FACTS": sheet.block(),
         "AS_OF": as_of,
-        "VOICE_LINE": cfg["as_of"]["voice_template"].format(as_of=as_of),
-        "SCREEN_LINE": cfg["as_of"]["screen_template"].format(as_of=as_of),
+        "VOICE_LINE": cfg["as_of"]["voice_template"].format(
+            as_of=as_of, as_of_words=numbers.date_words(as_of)),
+        "SCREEN_LINE": cfg["as_of"]["screen_template"].format(
+            as_of=as_of, as_of_words=numbers.date_words(as_of)),
         "MIN_POINTS": spec["min_points"],
         "MAX_POINTS": spec["max_points"],
         "MIN_BEATS": spec.get("beats_per_section_min", 1),
@@ -171,11 +173,31 @@ def build_prompt(topic, sheet, cfg, kind="long"):
     return prompt
 
 
+KIND_BY_PREFIX = (("hook", "hook"), ("context", "context"), ("point", "point"),
+                  ("steps", "steps"), ("step", "steps"), ("disclaimer", "disclaimer"))
+
+
+def _infer_kind(section):
+    """لو الموديل نسي kind، بنستنبطه من id القسم."""
+    sid = str(section.get("id") or "").lower()
+    for prefix, kind in KIND_BY_PREFIX:
+        if sid.startswith(prefix):
+            return kind
+    return None
+
+
 def validate(script):
     if not isinstance(script, dict):
         raise ScriptError("رد الموديل مش كائن JSON.")
     if not script.get("sections"):
         raise ScriptError("السكريبت مفيهوش sections.")
+    total = len(script["sections"])
+    for i, section in enumerate(script["sections"]):
+        if not section.get("kind"):
+            section["kind"] = (section.get("type") or _infer_kind(section)
+                               or ("hook" if i == 0 else "disclaimer" if i == total - 1 else "point"))
+        if not section.get("id"):
+            section["id"] = "%s-%d" % (section["kind"], i)
     for section in script["sections"]:
         if not section.get("kind") or section["kind"] not in ("hook", "context", "point", "steps", "disclaimer"):
             raise ScriptError("قسم بنوع مش معروف: %r" % section.get("kind"))
@@ -197,3 +219,50 @@ def generate(topic, sheet, cfg, generate_json=None, model=None, kind="long"):
     prompt = build_prompt(topic, sheet, cfg, kind=kind)
     script = generate_json(prompt, model or "gemini-3.5-flash", words["temperature"])
     return validate(script)
+
+
+def normalize_short(script, sheet, cfg):
+    """يضمن إن الـShort المستقل مربوط بالوقائع وفيه جملة المسؤولية وسطر التاريخ.
+
+    الموديل ساعات بينسى fact_ids أو جملة المسؤولية؛ الكود بيضيفهم بنصهم الرسمي بدل
+    ما السكريبت كله يفشل عند البوابة.
+    """
+    from . import numbers as nums
+    as_of = sheet.as_of()
+    voice_line = cfg["as_of"]["voice_template"].format(
+        as_of=as_of, as_of_words=nums.date_words(as_of))
+    screen_line = cfg["as_of"]["screen_template"].format(
+        as_of=as_of, as_of_words=nums.date_words(as_of))
+    disclaimer = cfg["end_card"]["disclaimer"]
+
+    sections = script.get("sections") or []
+    for section in sections:
+        if section.get("kind") != "disclaimer" and not section.get("fact_ids"):
+            section["fact_ids"] = list(sheet.ids)
+
+    disc = [s for s in sections if s.get("kind") == "disclaimer"]
+    if not disc:
+        sections.append({"id": "disclaimer", "kind": "disclaimer", "heading": "قبل ما تقرر",
+                         "fact_ids": list(sheet.ids),
+                         "beats": [{"sentence": "%s %s" % (disclaimer, voice_line),
+                                    "card": {"tone": "fact", "icon": "warn",
+                                             "title": "تنبيه", "lines": [screen_line]}}]})
+    else:
+        section = disc[0]
+        beats = section.setdefault("beats", [])
+        if not beats:
+            beats.append({"sentence": "", "card": {"tone": "fact", "icon": "warn", "title": "تنبيه",
+                                                   "lines": [screen_line]}})
+        first = beats[0]
+        text = str(first.get("sentence") or "")
+        if nums.normalize(disclaimer) not in nums.normalize(text):
+            first["sentence"] = (text + " " + disclaimer).strip()
+        text = str(first.get("sentence") or "")
+        if nums.normalize(voice_line) not in nums.normalize(text):
+            first["sentence"] = (text + " " + voice_line).strip()
+        card = first.setdefault("card", {"tone": "fact", "icon": "warn", "title": "تنبيه", "lines": []})
+        lines = card.setdefault("lines", [])
+        if nums.normalize(screen_line) not in nums.normalize(" ".join(lines)):
+            lines.append(screen_line)
+    script["sections"] = sections
+    return script

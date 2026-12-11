@@ -59,8 +59,10 @@ def word_count(script):
 
 # ---------------- البوابات ----------------
 
-def check_structure(script, cfg, sheet_ids=()):
+def check_structure(script, cfg, sheet_ids=(), kind="long"):
     errors, checks = [], {}
+    spec = cfg["long"] if kind == "long" else cfg["short"]
+    words_spec = cfg["script"] if kind == "long" else cfg["short_script"]
     sections = script.get("sections") or []
     if not sections:
         return ["السكريبت مفيهوش أقسام."], {}
@@ -75,28 +77,28 @@ def check_structure(script, cfg, sheet_ids=()):
         errors.append("لازم قسم steps واحد بالظبط (لقيت %d)." % kinds.count("steps"))
     points = kinds.count("point")
     checks["points"] = points
-    if not (cfg["long"]["min_points"] <= points <= cfg["long"]["max_points"]):
-        errors.append("عدد النقاط %d بره المدى %d-%d." % (points, cfg["long"]["min_points"],
-                                                        cfg["long"]["max_points"]))
+    if not (spec["min_points"] <= points <= spec["max_points"]):
+        errors.append("عدد النقاط %d بره المدى %d-%d." % (points, spec["min_points"],
+                                                        spec["max_points"]))
     for section in sections:
         n = len(section.get("beats") or [])
-        if section.get("kind") == "point" and not (cfg["long"]["beats_per_section_min"] <= n
-                                                   <= cfg["long"]["beats_per_section_max"]):
+        if section.get("kind") == "point" and not (spec["beats_per_section_min"] <= n
+                                                   <= spec["beats_per_section_max"]):
             errors.append("القسم %s فيه %d بيت، والمسموح %d-%d." % (
-                section.get("id"), n, cfg["long"]["beats_per_section_min"],
-                cfg["long"]["beats_per_section_max"]))
+                section.get("id"), n, spec["beats_per_section_min"],
+                spec["beats_per_section_max"]))
     steps = [s for s in sections if s.get("kind") == "steps"]
     if steps:
         n = len(steps[0].get("beats") or [])
         checks["steps"] = n
-        if not (cfg["long"]["min_steps"] <= n <= cfg["long"]["max_steps"]):
-            errors.append("الخطوات العملية %d، والمسموح %d-%d." % (n, cfg["long"]["min_steps"],
-                                                              cfg["long"]["max_steps"]))
+        if not (spec["min_steps"] <= n <= spec["max_steps"]):
+            errors.append("الخطوات العملية %d، والمسموح %d-%d." % (n, spec["min_steps"],
+                                                              spec["max_steps"]))
     words = word_count(script)
     checks["words"] = words
-    if not (cfg["script"]["min_words"] <= words <= cfg["script"]["max_words"]):
+    if not (words_spec["min_words"] <= words <= words_spec["max_words"]):
         errors.append("عدد كلمات التعليق %d بره المدى %d-%d." % (
-            words, cfg["script"]["min_words"], cfg["script"]["max_words"]))
+            words, words_spec["min_words"], words_spec["max_words"]))
     known = set(sheet_ids)
     for section in sections:
         if section.get("kind") != "disclaimer" and not section.get("fact_ids"):
@@ -196,11 +198,11 @@ def check_as_of(script, sheet, cfg):
     return errors, {"as_of": as_of}
 
 
-def run_script_gates(script, sheet, cfg):
+def run_script_gates(script, sheet, cfg, kind="long"):
     """كل بوابات النصوص. بيرجع dict فيه ok/errors/checks."""
     errors, checks = [], {}
     for fn, args in (
-        (check_structure, (script, cfg, sheet.ids)),
+        (check_structure, (script, cfg, sheet.ids, kind)),
         (check_numbers, (script, sheet)),
         (check_articles, (script, sheet)),
         (check_disclaimer, (script, cfg)),

@@ -64,7 +64,7 @@ def build_content(script, narration, cfg, kind="long", beat_picks=None):
         elif pick["section"] not in placed:
             # صوت القسم كله مرة واحدة عند أول بيت فيه — القسم متصل من غير تقطيع
             src = next(e for e in per_section if e["at"] == _section_first_index(narration, pick["section"]))
-            entries.append({"at": len(beats), "file": src["file"], "tail": src["tail"]})
+            entries.append({"at": len(beats), "file": _rel(src["file"]), "tail": src["tail"]})
             placed.add(pick["section"])
         beats.append({"type": beat_type, "duration": round(audio["duration"], 3),
                       "sentence": source.get("sentence") or "", "card": card})

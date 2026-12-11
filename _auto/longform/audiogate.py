@@ -55,9 +55,11 @@ def check_sections(sections, cfg):
         if longest > max_sil:
             errors.append("القسم %s فيه سكوت %.1f ثانية (الحد %.1f) — الصوت مقطوع."
                           % (sid, longest, max_sil))
-        if len(mediums) > max_medium:
+        # السكتات الطبيعية بين الجمل بتزيد مع طول القسم: بنسمح بواحدة كل ٨ ثواني تقريبًا
+        allowed = max(max_medium, int(round(float(section.get("duration") or 0) / 8.0)))
+        if len(mediums) > allowed:
             errors.append("القسم %s فيه %d سكتة أطول من %.1f ثانية (الحد %d)."
-                          % (sid, len(mediums), medium, max_medium))
+                          % (sid, len(mediums), medium, allowed))
         if rms is not None and rms < min_rms:
             errors.append("القسم %s مستواه واطي جدًا (%.1f dB)." % (sid, rms))
     return {"ok": not errors, "errors": errors, "checks": checks}

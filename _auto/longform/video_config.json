@@ -32,7 +32,11 @@
   "max_points": 4,
   "hook_max_seconds": 10,
   "end_card_seconds": 4.5,
-  "independent": true
+  "independent": true,
+  "beats_per_section_min": 1,
+  "beats_per_section_max": 2,
+  "min_steps": 1,
+  "max_steps": 2
  },
  "script": {
   "target_words": 430,

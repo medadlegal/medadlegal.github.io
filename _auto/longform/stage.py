@@ -111,8 +111,9 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
 
     # ٥. الـShort المستقل: سكريبت من الوقائع + تعليق صوتي خاص + رندر عمودي من الصفر
     short_script = script_gen.generate(topic, sheet, cfg, generate_json=generate_json, kind="short")
+    short_script = script_gen.normalize_short(short_script, sheet, cfg)
     short_script = spelling.fix_script(short_script)
-    short_script_gate = gates.run_script_gates(short_script, sheet, cfg)
+    short_script_gate = gates.run_script_gates(short_script, sheet, cfg, kind="short")
     short_script_gate["errors"].extend(gates.check_blocklist(short_script, config_mod.blocklist(cfg))[0])
     short_script_gate["ok"] = not short_script_gate["errors"]
     result["gates"]["short_script"] = short_script_gate
