@@ -326,3 +326,59 @@ def check_script_text(script):
         if BAR_RE.search(txt):
             errors.append("%s: فيه رقم قيد أو نقابة — ممنوع." % where)
     return errors
+
+URL_RE = re.compile(r"https?://\S+")
+PHONE_RE = re.compile(r"\b0[0-9]{9,11}\b")
+
+
+def _clean_for_numbers(t):
+    t = URL_RE.sub(" ", t or "")
+    t = PHONE_RE.sub(" ", t)
+    return t
+
+
+def check_texts(article, script, meta, facts):
+    """بوابة كل نص هيظهر للمشاهد أو القارئ: عنوان، وصف، كابشن، سكريبت، نص على الشاشة.
+
+    أي رقم أو مدة في أي نص لازم يكون موجود حرفيًا في الوقائع. أي نص فاضي = خطأ.
+    """
+    errors, warnings = [], []
+    fact_text = (_fact_texts(facts) + " "
+                 + " ".join(lat("%s %s %s" % (f.get("article", ""), f.get("law_no", ""),
+                                              f.get("law_year", ""))) for f in facts))
+    texts = {}
+    for k in ("title", "seo_title", "seo_desc", "share_title", "thumb_title", "thumb_sub", "kicker"):
+        v = (article or {}).get(k)
+        if isinstance(v, str) and v.strip():
+            texts["article." + k] = v
+    for i, b in enumerate((script or {}).get("beats") or [], 1):
+        if isinstance(b.get("sentence"), str):
+            texts["beat%d.sentence" % i] = b["sentence"]
+        card = b.get("card") or {}
+        if isinstance(card.get("title"), str):
+            texts["beat%d.card.title" % i] = card["title"]
+        for j, line in enumerate(card.get("lines") or [], 1):
+            texts["beat%d.card.line%d" % (i, j)] = str(line)
+    for k in ("title", "description", "caption", "comment", "hashtags"):
+        v = (meta or {}).get(k)
+        if isinstance(v, str) and v.strip():
+            texts["meta." + k] = v
+
+    if not texts:
+        return {"ok": False, "errors": ["مفيش أي نص اتبعت للمراجعة — وقفنا."],
+                "warnings": [], "checked": []}
+
+    for name, raw in sorted(texts.items()):
+        if not raw.strip():
+            errors.append("%s فاضي." % name)
+            continue
+        t = lat(_clean_for_numbers(raw))
+        for num in re.findall(r"[0-9]+", t):
+            if num not in fact_text:
+                errors.append("%s فيه رقم (%s) مش في الوقائع المتحققة." % (name, num))
+        for m in DURATION_RE.finditer(t):
+            if m.group(1) not in fact_text:
+                errors.append("%s فيه مدة بأرقام (%s %s) — لازم تتكتب بالحروف زي الوقائع."
+                              % (name, m.group(1), m.group(2)))
+    return {"ok": not errors, "errors": errors, "warnings": warnings,
+            "checked": sorted(texts)}

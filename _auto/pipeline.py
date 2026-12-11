@@ -169,6 +169,45 @@ def stage_article(cfg, topic, facts):
     return art, area_facts
 
 
+def _texts_for_polish(art, script, meta):
+    out = []
+    for k in ("title", "seo_title", "seo_desc", "share_title", "thumb_title", "thumb_sub"):
+        v = (art or {}).get(k)
+        if isinstance(v, str) and v.strip():
+            out.append("[%s] %s" % (k, v))
+    for i, b in enumerate((script or {}).get("beats") or [], 1):
+        if b.get("sentence"):
+            out.append("[مشهد %d] %s" % (i, b["sentence"]))
+        card = b.get("card") or {}
+        if card.get("title"):
+            out.append("[كارت %d عنوان] %s" % (i, card["title"]))
+        for line in (card.get("lines") or []):
+            out.append("[كارت %d سطر] %s" % (i, line))
+    for k in ("title", "description", "caption"):
+        v = (meta or {}).get(k)
+        if isinstance(v, str) and v.strip():
+            out.append("[%s] %s" % (k, v))
+    return "\n".join(out)
+
+
+def stage_polish(cfg, art, script, meta=None):
+    """مراجعة الصياغة العربية لكل نص. أي مشكلة أو أي تعطل = وقف، مش تعدية."""
+    texts = _texts_for_polish(art, script, meta)
+    if not texts.strip():
+        raise SystemExit("مفيش نصوص لمراجعة الصياغة — وقفنا.")
+    p = fill(prompt("08-polish.md"), TEXTS=texts)
+    try:
+        out = llm.generate_json(p, cfg["models"]["text"], temperature=0.1)
+    except SystemExit:
+        raise
+    except Exception as e:
+        raise SystemExit("خطوة مراجعة الصياغة اتعطلت (%s) — وقفنا من غير نشر." % e)
+    issues = [str(x) for x in (out.get("issues") or []) if str(x).strip()]
+    if out.get("ok") is not True or issues:
+        raise SystemExit("مراجعة الصياغة رفضت النشر:\n  - " + "\n  - ".join(issues[:10]))
+    return True
+
+
 def stage_review(cfg, art, facts):
     p = fill(prompt("03-review.md"), FACTS=facts_block(facts),
              ARTICLE=json.dumps(art, ensure_ascii=False, indent=1))
@@ -287,6 +326,18 @@ def main():
     if not gv["ok"]:
         raise SystemExit("الريل اتوقف عند بوابة التحقق — المقال كمان مش هينشر.")
     print("[6/8] بوابة الريل نجحت (%.1f ثانية)" % gv["seconds"])
+
+    # بوابة كل النصوص
+    gt = gates.check_texts(art, script, None, facts)
+    for e in gt["errors"]:
+        print("  ✗ %s" % e)
+    if not gt["ok"]:
+        raise SystemExit("بوابة النصوص اتوقفت — مفيش نشر. (%d مشكلة)" % len(gt["errors"]))
+    print("[6/8] بوابة النصوص نجحت (%d نص)" % len(gt["checked"]))
+
+    # مراجعة الصياغة
+    stage_polish(cfg, art, script, None)
+    print("[6/8] مراجعة الصياغة نجحت")
 
     if args.no_audio:
         req_dir = os.path.join(ROOT, "_video", "content", "auto", today)
