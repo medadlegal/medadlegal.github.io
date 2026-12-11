@@ -1198,6 +1198,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     var sibLive = (fullEligible ? h.fullBrothers + h.fullSisters : 0) + (paternalEligible ? h.paternalBrothers + h.paternalSisters : 0);
     var sibEligible = (fullEligible ? h.fullBrothers + h.fullSisters : 0) + (paternalEligible ? h.paternalBrothers + h.paternalSisters : 0) + (maternalEligible ? h.maternal : 0);
 
+    // ---------- م 22: الجد مع الإخوة أو الأخوات — الحالة ترجع للمكتب ----------
+    if (gpa && sibLive > 0) {
+      return fail('الجد مع الإخوة أو الأخوات',
+        'المقاسمة أو الباقي بعد الفروض فيها تفاصيل بتختلف من حالة لحالة، والحاسبة مش بتفتي فيها. ابعتها للمكتب يحسبها على الورق.',
+        'م 22');
+    }
+
     // ---------- الفروض ----------
     var S = ZERO();
     function merge(key, frac, count, art, why, kind) {
@@ -1300,6 +1307,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     // ---------- العصبة: الباقي ----------
     var residue = sub(F(1, 1), S);
     if (cmp(residue, ZERO()) < 0) residue = ZERO();
+
+    // ---------- م 10: المشتركة — الحالة ترجع للمكتب ----------
+    if (maternalEligible && h.maternal >= 2 && fullEligible && (h.fullBrothers + h.fullSisters) > 0 && cmp(residue, ZERO()) <= 0) {
+      return fail('المشتركة',
+        'الفروض استغرقت التركة، وفيها خلاف في مشاركة الإخوة الأشقاء لأولاد الأم في ثلثهم. ابعتها للمكتب يحسبها على الورق.',
+        'م 10');
+    }
 
     // ---------- م 22: الجد مع الإخوة والأخوات ----------
     if (gpa && sibLive > 0 && h.sons === 0 && gsons === 0) {
