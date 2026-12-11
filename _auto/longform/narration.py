@@ -113,9 +113,11 @@ def split_beats(section_file, section_duration, beats, out_dir, prefix):
 
 
 def narrate(script, cfg, work_dir, speak=None, probe=None, quota_remaining=None):
-    """بيرجع {"sections": [...], "beats": [...], "requests": n}.
+    """بيرجع {"sections": [...], "beats": [...], "entries": [...], "requests": n}.
 
-    كل قسم: {id, file, duration}. كل بيت: {section, index, text, start, duration}.
+    طلب TTS واحد لكل قسم، والقسم بيتساب كملف واحد متصل — مفيش تقطيع ولا لزق.
+    توقيت البيوت جوه القسم بيتوزع على عدد كلمات كل بيت (مجموعها = مدة القسم)،
+    والفواصل بين الأقسام بس، بمدة موحّدة قصيرة.
     """
     speak = speak or _default_speak()
     probe = probe or probe_duration
@@ -131,8 +133,11 @@ def narrate(script, cfg, work_dir, speak=None, probe=None, quota_remaining=None)
                        % (len(planned), limit))
 
     model, voice = cfg["voice"]["model"], cfg["voice"]["name"]
-    sections, beats = [], []
-    for section in script["sections"]:
+    gap = float(cfg["voice"].get("section_gap_seconds", 0.4))
+    sections, beats, entries = [], [], []
+    cursor = 0.0
+    beat_index = 0
+    for n, section in enumerate(script["sections"]):
         sid = section["id"]
         text = section_text(section)
         path = os.path.join(work_dir, "%s.wav" % sid)
@@ -141,20 +146,23 @@ def narrate(script, cfg, work_dir, speak=None, probe=None, quota_remaining=None)
         if not duration or duration <= 0:
             raise SystemExit("الصوت بتاع القسم %s طوله صفر — TTS مردّش صوت." % sid)
         sections.append({"id": sid, "file": path, "duration": duration})
+        entries.append({"at": beat_index, "file": path, "tail": gap if n < len(script["sections"]) - 1 else 0.0})
 
         group = section.get("beats") or []
-        weights = [{"words": max(1, len(numbers.normalize(b.get("sentence") or "").split()))}
-                   for b in group]
-        pieces = split_beats(path, duration, weights, work_dir, sid)
-        for i, (beat, piece) in enumerate(zip(group, pieces)):
+        weights = [max(1, len(numbers.normalize(b.get("sentence") or "").split())) for b in group]
+        total_w = float(sum(weights)) or 1.0
+        start = cursor
+        for i, (beat, w) in enumerate(zip(group, weights)):
+            d = duration * w / total_w
             beats.append({"section": sid, "index": i, "text": beat.get("sentence"),
-                          "file": piece["file"], "duration": round(piece["duration"], 3)})
-    # توقيت مطلق متصل
-    cursor = 0.0
-    for beat in beats:
-        beat["start"] = round(cursor, 3)
-        cursor += beat["duration"]
-    return {"sections": sections, "beats": beats, "requests": len(planned), "total": round(cursor, 3)}
+                          "file": path, "duration": round(d, 3), "start": round(start, 3)})
+            start += d
+            beat_index += 1
+        cursor += duration + (gap if n < len(script["sections"]) - 1 else 0.0)
+
+    total = cursor
+    return {"sections": sections, "beats": beats, "entries": entries,
+            "requests": len(planned), "total": round(total, 3)}
 
 
 def _default_speak():

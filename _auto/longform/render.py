@@ -23,6 +23,13 @@ def _end_block(cfg, short=False):
     return block
 
 
+def _section_first_index(narration, sid):
+    for i, beat in enumerate(narration["beats"]):
+        if beat["section"] == sid:
+            return i
+    raise SystemExit("مفيش بيوت للقسم %s" % sid)
+
+
 def _rel(path):
     """مسار نسبي لمجلد _video — render.mjs بيقرا منه."""
     video_dir = config_mod.video_dir()
@@ -41,6 +48,8 @@ def build_content(script, narration, cfg, kind="long", beat_picks=None):
     by_key = {(b["section"], b["index"]): b for b in narration["beats"]}
 
     beats, entries = [], []
+    per_section = narration.get("entries")
+    placed = set()
     for pick in picked:
         section = sections.get(pick["section"])
         if section is None:
@@ -49,8 +58,14 @@ def build_content(script, narration, cfg, kind="long", beat_picks=None):
         audio = by_key[(pick["section"], pick["index"])]
         card = dict(source.get("card") or {})
         beat_type = "hook" if section["kind"] == "hook" and pick["index"] == 0 else "card"
-        entries.append({"at": len(beats), "file": _rel(audio["file"]),
-                        "tail": cfg["voice"]["tail_seconds"]})
+        if per_section is None:
+            entries.append({"at": len(beats), "file": _rel(audio["file"]),
+                            "tail": cfg["voice"]["tail_seconds"]})
+        elif pick["section"] not in placed:
+            # صوت القسم كله مرة واحدة عند أول بيت فيه — القسم متصل من غير تقطيع
+            src = next(e for e in per_section if e["at"] == _section_first_index(narration, pick["section"]))
+            entries.append({"at": len(beats), "file": src["file"], "tail": src["tail"]})
+            placed.add(pick["section"])
         beats.append({"type": beat_type, "duration": round(audio["duration"], 3),
                       "sentence": source.get("sentence") or "", "card": card})
 

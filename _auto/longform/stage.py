@@ -7,8 +7,8 @@ import datetime
 import json
 import os
 
-from . import captions, config as config_mod, covers, gates, metadata, narration as narration_mod
-from . import render, script_gen, short_select, videogate
+from . import audiogate, captions, config as config_mod, covers, gates, metadata, narration as narration_mod, spelling
+from . import render, script_gen, videogate
 
 KIND_DIR = "out"
 
@@ -47,6 +47,7 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
     # ١. السكريبت
     if script is None:
         script = script_gen.generate(topic, sheet, cfg, generate_json=generate_json)
+    script = spelling.fix_script(script)
     script_gen.validate(script)
     slug = slug or script.get("slug") or "video"
     out_dir = os.path.join(out_root or os.path.join(config_mod.REPO, KIND_DIR), "%s-%s" % (date, slug))
@@ -77,6 +78,13 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
         _write_json(os.path.join(out_dir, "report.json"), result)
         return result
     result["gemini_requests"] = narr["requests"]
+    audio_gate = audiogate.check_sections(narr["sections"], cfg)
+    result["gates"]["audio_long"] = audio_gate
+    if not audio_gate["ok"]:
+        result["errors"].extend(audio_gate["errors"])
+        result["status"] = "failed"
+        _write_json(os.path.join(out_dir, "report.json"), result)
+        return result
 
     # ٤. الفيديو الطويل
     long_content = render.build_content(script, narr, cfg, kind="long")
@@ -101,25 +109,47 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
         _write_json(os.path.join(out_dir, "report.json"), result)
         return result
 
-    # ٥. الـShort — من نفس الأصول، بدون أي طلب TTS جديد
-    durations = {s["id"]: s["duration"] for s in narr["sections"]}
-    pick = short_select.select(script, narr["beats"], cfg)
-    result["gates"]["short_selection"] = pick
-    result["warnings"].extend(pick.get("warnings") or [])
-    if not pick["ok"]:
-        result["errors"].extend(pick["errors"])
+    # ٥. الـShort المستقل: سكريبت من الوقائع + تعليق صوتي خاص + رندر عمودي من الصفر
+    short_script = script_gen.generate(topic, sheet, cfg, generate_json=generate_json, kind="short")
+    short_script = spelling.fix_script(short_script)
+    short_script_gate = gates.run_script_gates(short_script, sheet, cfg)
+    short_script_gate["errors"].extend(gates.check_blocklist(short_script, config_mod.blocklist(cfg))[0])
+    short_script_gate["ok"] = not short_script_gate["errors"]
+    result["gates"]["short_script"] = short_script_gate
+    if not short_script_gate["ok"]:
+        result["errors"].extend(short_script_gate["errors"])
+        result["status"] = "long_ok_short_failed"
+        _write_json(os.path.join(out_dir, "report.json"), result)
+        return result
+    _write_json(os.path.join(out_dir, "short_script.json"), short_script)
+
+    try:
+        short_narr = narration_mod.narrate(
+            short_script, cfg,
+            os.path.join(config_mod.video_dir(), cfg["paths"]["voice_dir"], "%s-short" % slug),
+            speak=speak, quota_remaining=quota_remaining)
+    except narration_mod.Deferred as exc:
+        result["status"] = "long_ok_short_deferred"
+        result["errors"].append(str(exc))
+        _write_json(os.path.join(out_dir, "report.json"), result)
+        return result
+    result["gemini_requests"] = narr["requests"] + short_narr["requests"]
+    audio_gate_short = audiogate.check_sections(short_narr["sections"], cfg)
+    result["gates"]["audio_short"] = audio_gate_short
+    if not audio_gate_short["ok"]:
+        result["errors"].extend(audio_gate_short["errors"])
         result["status"] = "long_ok_short_failed"
         _write_json(os.path.join(out_dir, "report.json"), result)
         return result
 
-    short_content = render.build_content(script, narr, cfg, kind="short", beat_picks=pick["beats"])
+    short_content = render.build_content(short_script, short_narr, cfg, kind="short")
     short_content_path = render.write_content(short_content, os.path.join(content_dir, "%s-9x16.json" % slug))
     short_mp4 = os.path.join(out_dir, "short_9x16.mp4")
     if not skip_render:
         render_fn(short_content_path, short_mp4)
     short_expected = render.expected_seconds(short_content)
     short_gate = videogate.check_file(short_mp4, "short", cfg, expected_seconds=short_expected)
-    short_beats = _srt_beats(script, narr, picks=pick["beats"])
+    short_beats = _srt_beats(short_script, short_narr)
     short_srt = captions.build(short_beats, os.path.join(out_dir, "short_9x16.srt"), max_chars=max_chars)
     srt_errors, srt_checks = captions.check(short_srt, len(short_beats), cfg)
     short_gate["errors"].extend(srt_errors)
@@ -127,7 +157,7 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
     short_gate["ok"] = not short_gate["errors"]
     result["gates"]["short"] = short_gate
     result["short"] = {"file": short_mp4, "srt": short_srt,
-                       "beats": [{"section": b["section"], "index": b["index"]} for b in pick["beats"]],
+                       "script": os.path.join(out_dir, "short_script.json"),
                        "duration": videogate.duration(short_mp4) if os.path.exists(short_mp4) else None}
     if not short_gate["ok"]:
         result["errors"].extend(short_gate["errors"])

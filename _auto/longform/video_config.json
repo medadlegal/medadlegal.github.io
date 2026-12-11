@@ -25,13 +25,14 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "min_seconds": 30,
-  "max_seconds": 55,
-  "target_seconds": 42,
-  "min_points": 2,
-  "max_points": 3,
-  "hook_max_seconds": 8.0,
-  "end_card_seconds": 3.5
+  "min_seconds": 90,
+  "max_seconds": 120,
+  "target_seconds": 105,
+  "min_points": 3,
+  "max_points": 4,
+  "hook_max_seconds": 10,
+  "end_card_seconds": 4.5,
+  "independent": true
  },
  "script": {
   "target_words": 430,
@@ -48,6 +49,7 @@
   "atempo": false,
   "max_requests_per_run": 10,
   "tail_seconds": 0.3,
+  "section_gap_seconds": 0.4,
   "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
   "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals",
   "_note": "مقفول بموافقة المستشار ١٠ ديسمبر. الحصة المجانية ١٠ طلبات TTS في اليوم لكل مفتاح، فالمرحلة كلها بتولّد الصوت مرة واحدة لكل قسم (section) وبس، والـShort بيعيد استخدام نفس الملفات من غير أي طلب جديد."
@@ -93,7 +95,11 @@
   "min_endcard_ssim": 0.9,
   "max_caption_chars": 95,
   "min_words_per_second": 1.6,
-  "max_words_per_second": 6.0
+  "max_words_per_second": 6.0,
+  "max_silence_seconds": 1.5,
+  "medium_silence_seconds": 0.6,
+  "max_medium_silences": 2,
+  "min_rms_db": -45
  },
  "metadata": {
   "title_max": 70,
@@ -130,5 +136,11 @@
    "historical"
   ],
   "_note": "أي واقعة usable=false أو حالتها من دول بتتشال قبل بناء السكريبت، وأرقامها مش بتدخل قائمة الأرقام المسموحة."
+ },
+ "short_script": {
+  "target_words": 280,
+  "min_words": 240,
+  "max_words": 320,
+  "temperature": 0.7
  }
 }

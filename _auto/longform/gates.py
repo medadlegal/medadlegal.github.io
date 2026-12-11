@@ -4,7 +4,7 @@
 """
 import re
 
-from . import numbers
+from . import numbers, spelling
 
 MARK = re.compile(r"\[\[\[?(.+?)\]\]\]?")
 ARTICLE_RE = re.compile(r"الماد[ةه]\s*\(?\s*([0-9]{1,3})\s*\)?")
@@ -205,6 +205,7 @@ def run_script_gates(script, sheet, cfg):
         (check_articles, (script, sheet)),
         (check_disclaimer, (script, cfg)),
         (check_as_of, (script, sheet, cfg)),
+        (spelling.check, (script,)),
     ):
         errs, chk = fn(*args)
         errors.extend(errs)

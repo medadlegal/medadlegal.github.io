@@ -93,29 +93,79 @@ JSON واحد بس، بالشكل ده بالظبط:
 """
 
 
+SHORT_PROMPT = """# الدور
+
+انت كاتب سكريبت لفيديو Short عمودي (9:16) لقناة «مِداد للمحاماة» (مكتب محاماة مصري).
+الفيديو مستقل: ملخص كامل للموضوع من الوقائع نفسها، مش مقتطع من فيديو تاني.
+مدته من ٩٠ لـ ١٢٠ ثانية، لهجة مصرية بسيطة، جمل قصيرة.
+
+# الموضوع
+
+{{TOPIC}}
+
+# الوقائع الموثقة — المصدر الوحيد لأي رقم أو مدة أو مادة أو اسم قانون
+
+{{FACTS}}
+
+**ممنوع** أي رقم مادة أو رقم قانون أو مدة أو تاريخ أو نسبة مش موجود حرفيًا في الوقائع.
+**قاعدة المدد:** أي مدة تُكتب بالحروف زي ما هي في نص الواقعة بالحرف.
+**قاعدة الأرقام المنطوقة:** أي رقم في `sentence` يُكتب بالحروف بالكامل.
+
+# تاريخ الوقائع
+
+آخر تحديث للوقائع: {{AS_OF}}. لازم يظهر في السكريبت:
+- في الصوت، جوه قسم disclaimer: «{{VOICE_LINE}}»
+- على الشاشة، جوه قسم disclaimer: «{{SCREEN_LINE}}»
+
+# الهيكل المطلوب (٤ لـ ٥ أقسام بس، ومفيش قسم زيادة)
+
+1. `hook` — بيت واحد، سؤال مباشر يخص الجمهور.
+2. من {{MIN_POINTS}} لـ {{MAX_POINTS}} أقسام `point`، كل قسم فكرة واحدة في بيت واحد
+   أو اتنين، مختصرة.
+3. قسم `steps` واحد، بيت واحد أو اتنين: خطوة عملية واحدة واضحة.
+4. قسم `disclaimer` بيت واحد فيه جملة المسؤولية والتاريخ.
+
+إجمالي كلمات الصوت: من {{MIN_WORDS}} لـ {{MAX_WORDS}} كلمة (المستهدف {{TARGET_WORDS}}).
+
+# قواعد الكارت
+
+- كل بيت له `card` بيتعرض على الشاشة وقت الكلام: `card.title` قصير، و`card.lines` سطر أو اتنين.
+- `icon` من دول بس: scale, document, gavel, child, pen, lock, clock, warn.
+- `tone` من دول بس: fact, dark, warn.
+- `[[كلمة]]` تطلع ذهبي وقت نطقها. للكلمات المفتاحية بس.
+- ممنوع أي ضمان نتيجة أو نصيحة لحالة فردية أو اسم شخص حقيقي أو كلمة «خبير».
+
+# الرد
+
+JSON واحد بس بنفس شكل السكريبت الطويل: slug، title، audience، sections، thumb.
+"""
+
+
 class ScriptError(SystemExit):
     pass
 
 
-def build_prompt(topic, sheet, cfg):
+def build_prompt(topic, sheet, cfg, kind="long"):
     as_of = sheet.as_of()
+    spec = cfg["long"] if kind == "long" else cfg["short"]
+    words = cfg["script"] if kind == "long" else cfg["short_script"]
     values = {
         "TOPIC": topic,
         "FACTS": sheet.block(),
         "AS_OF": as_of,
         "VOICE_LINE": cfg["as_of"]["voice_template"].format(as_of=as_of),
         "SCREEN_LINE": cfg["as_of"]["screen_template"].format(as_of=as_of),
-        "MIN_POINTS": cfg["long"]["min_points"],
-        "MAX_POINTS": cfg["long"]["max_points"],
-        "MIN_BEATS": cfg["long"]["beats_per_section_min"],
-        "MAX_BEATS": cfg["long"]["beats_per_section_max"],
-        "MIN_STEPS": cfg["long"]["min_steps"],
-        "MAX_STEPS": cfg["long"]["max_steps"],
-        "MIN_WORDS": cfg["script"]["min_words"],
-        "MAX_WORDS": cfg["script"]["max_words"],
-        "TARGET_WORDS": cfg["script"]["target_words"],
+        "MIN_POINTS": spec["min_points"],
+        "MAX_POINTS": spec["max_points"],
+        "MIN_BEATS": spec.get("beats_per_section_min", 1),
+        "MAX_BEATS": spec.get("beats_per_section_max", 2),
+        "MIN_STEPS": spec.get("min_steps", 1),
+        "MAX_STEPS": spec.get("max_steps", 2),
+        "MIN_WORDS": words["min_words"],
+        "MAX_WORDS": words["max_words"],
+        "TARGET_WORDS": words["target_words"],
     }
-    prompt = PROMPT
+    prompt = PROMPT if kind == "long" else SHORT_PROMPT
     for key, value in values.items():
         prompt = prompt.replace("{{%s}}" % key, str(value))
     return prompt
@@ -138,11 +188,12 @@ def validate(script):
     return script
 
 
-def generate(topic, sheet, cfg, generate_json=None, model=None):
+def generate(topic, sheet, cfg, generate_json=None, model=None, kind="long"):
     """بيكلّم Gemini ويرجع السكريبت متحقق الشكل."""
     if generate_json is None:
         import llm  # استيراد متأخر: محتاج GEMINI_API_KEY
         generate_json = llm.generate_json
-    prompt = build_prompt(topic, sheet, cfg)
-    script = generate_json(prompt, model or "gemini-3.5-flash", cfg["script"]["temperature"])
+    words = cfg["script"] if kind == "long" else cfg["short_script"]
+    prompt = build_prompt(topic, sheet, cfg, kind=kind)
+    script = generate_json(prompt, model or "gemini-3.5-flash", words["temperature"])
     return validate(script)
