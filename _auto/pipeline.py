@@ -233,6 +233,45 @@ def _texts_for_polish(art, script, meta):
     return "\n".join(out)
 
 
+def _review_model(cfg):
+    """موديل المراجعة القانونية لازم يكون مختلف عن موديل الكتابة."""
+    writer = (cfg.get("models") or {}).get("text") or ""
+    forced = (cfg.get("models") or {}).get("review")
+    if forced:
+        return forced
+    return "gemini-3.8-flash" if "3.5" in writer else "gemini-3.5-flash"
+
+
+def _content_for_review(art, script):
+    parts = ["العنوان: %s" % (art.get("title") or ""), "", art.get("body_html") or ""]
+    for i, b in enumerate((script or {}).get("beats") or [], 1):
+        parts.append("مشهد %d: %s" % (i, b.get("sentence") or ""))
+        card = b.get("card") or {}
+        if card.get("title"):
+            parts.append("  كارت: %s" % card["title"])
+        for line in (card.get("lines") or []):
+            parts.append("  - %s" % line)
+    return "\n".join(parts)
+
+
+def stage_legal_review(cfg, art, script, facts):
+    """مراجعة قانونية بموديل تاني. أي خطأ أو أي تعطل = وقف، مش تعدية."""
+    model = _review_model(cfg)
+    p = fill(prompt("09-legal-review.md"), FACTS=facts_block(facts),
+             CONTENT=_content_for_review(art, script))
+    try:
+        out = llm.generate_json(p, model, temperature=0.1)
+    except SystemExit:
+        raise
+    except Exception as e:
+        raise SystemExit("المراجعة القانونية التانية اتعطلت (%s) — وقفنا من غير نشر." % e)
+    issues = [str(x) for x in (out.get("issues") or []) if str(x).strip()]
+    if out.get("ok") is not True or issues:
+        raise SystemExit("المراجعة القانونية التانية رفضت النشر:\n  - " + "\n  - ".join(issues[:10]))
+    print("[6/8] المراجعة القانونية التانية نجحت (موديل %s)" % model)
+    return True
+
+
 def stage_polish(cfg, art, script, meta=None):
     """مراجعة الصياغة العربية لكل نص. أي مشكلة أو أي تعطل = وقف، مش تعدية."""
     texts = _texts_for_polish(art, script, meta)
@@ -381,6 +420,9 @@ def main():
     # مراجعة الصياغة
     stage_polish(cfg, art, script, None)
     print("[6/8] مراجعة الصياغة نجحت")
+
+    # المراجعة القانونية التانية بموديل مختلف
+    stage_legal_review(cfg, art, script, facts)
 
     if args.no_audio:
         req_dir = os.path.join(ROOT, "_video", "content", "auto", today)
