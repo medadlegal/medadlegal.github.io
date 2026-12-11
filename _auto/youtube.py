@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 API = "https://www.googleapis.com/youtube/v3"
+EXPECTED_CHANNEL = "UCY9nOSRgOoha4Ivx5iQkPWg"  # قناة مِداد للمحاماة | MEDAD
 
 
 def _env(name):
@@ -43,6 +44,57 @@ def access_token():
                          (e.code, e.read().decode()[:400]))
 
 
+def _get_json(url, token):
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
+
+
+def verify_channel(token):
+    """يتأكد إن التوكن بيخص قناة مِداد. أي قناة تانية = وقف فورًا."""
+    data = _get_json(API + "/channels?part=snippet&mine=true", token)
+    items = data.get("items") or []
+    if not items:
+        raise SystemExit("التوكن مش مربوط بأي قناة يوتيوب — وقفت الرفع.")
+    cid = items[0].get("id")
+    if cid != EXPECTED_CHANNEL:
+        raise SystemExit("التوكن بيخص قناة غلط: %s (%s) — المتوقع %s. وقفت الرفع."
+                         % (cid, (items[0].get("snippet") or {}).get("title"), EXPECTED_CHANNEL))
+    return cid
+
+
+def _uploads_playlist(token):
+    data = _get_json(API + "/channels?part=contentDetails&mine=true", token)
+    items = data.get("items") or []
+    if not items:
+        return None
+    return (((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads"))
+
+
+def confirm_on_channel(video_id, token):
+    """يتأكد إن الفيديو نزل على قناة مِداد فعلًا. لو على قناة تانية: يمسحه فورًا."""
+    uploads = _uploads_playlist(token)
+    if not uploads:
+        raise SystemExit("مش لاقي uploads playlist للقناة — مش هقدر أتأكد من الفيديو.")
+    data = _get_json(API + "/playlistItems?part=snippet&playlistId=%s&maxResults=50" % uploads, token)
+    for item in data.get("items") or []:
+        sn = item.get("snippet") or {}
+        if (sn.get("resourceId") or {}).get("videoId") == video_id:
+            cid = sn.get("channelId")
+            if cid == EXPECTED_CHANNEL:
+                return cid
+            delete_video(video_id, token)
+            raise SystemExit("الفيديو نزل على قناة غلط (%s) واتمسح فورًا." % cid)
+    raise SystemExit("الفيديو %s مش ظاهر في قناة مِداد — وقفت ومش هكمل." % video_id)
+
+
+def delete_video(video_id, token):
+    req = urllib.request.Request(API + "/videos?id=" + video_id, method="DELETE",
+                                 headers={"Authorization": "Bearer " + token})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.status
+
+
 def next_publish_at(local_hhmm, tz="Africa/Cairo"):
     """أقرب معاد للنشر بالتوقيت المحلي (لو فات النهاردة، يبقى بكرة)."""
     now = datetime.datetime.now(ZoneInfo(tz))
@@ -55,6 +107,7 @@ def next_publish_at(local_hhmm, tz="Africa/Cairo"):
 
 def upload(video_path, meta, cfg):
     token = access_token()
+    verify_channel(token)
     vcfg = cfg.get("video", {})
     status = {
         "privacyStatus": vcfg.get("privacy", "private"),
@@ -99,6 +152,7 @@ def upload(video_path, meta, cfg):
                 video = json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             raise SystemExit("الرفع فشل: %s %s" % (e.code, e.read().decode()[:600]))
+    confirm_on_channel(video["id"], token)
     return {"id": video["id"], "url": "https://www.youtube.com/watch?v=%s" % video["id"],
             "publish_at": publish_at, "publish_local": str(when) if when else None}
 
