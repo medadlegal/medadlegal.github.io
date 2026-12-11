@@ -12,6 +12,8 @@ import time
 import urllib.error
 import urllib.request
 
+import quota
+
 API = "https://generativelanguage.googleapis.com/v1beta"
 
 SAFETY = [
@@ -57,6 +59,7 @@ def _next_key():
 
 
 def _post(path, body, timeout=180):
+    quota.add(1)
     url = "%s/%s?key=%s" % (API, path, api_key())
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(

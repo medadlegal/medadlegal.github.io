@@ -29,6 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import gates  # noqa: E402
+import quota  # noqa: E402
 import llm  # noqa: E402
 import publish  # noqa: E402
 import video  # noqa: E402
@@ -363,6 +364,22 @@ def main():
     facts = load_facts()
     today = datetime.date.today().isoformat()
 
+    # بوابة الحصة: منبدأش شغل مش هنقدر نكمله
+    MARGIN = 2
+    need_article = 4 + MARGIN   # موضوع + مقال/سكريبت + صياغة + مراجعة قانونية
+    need_full = 5 + MARGIN      # + الميتاداتا
+    left = quota.remaining()
+    print("[quota] %s" % quota.summary())
+    if left < need_article:
+        raise SystemExit(
+            "مؤجل — حصة: متبقي %d طلب والناقص %d لتشغيلة مقال بس. مفيش بداية النهاردة."
+            % (left, need_article)
+        )
+    defer_video = False
+    if left < need_full:
+        defer_video = True
+        print("[quota] الفيديو والرفع اتأجلوا لبكرة — حصة (متبقي %d، المطلوب %d)." % (left, need_full))
+
     if args.offline:
         fx = json.load(open(args.offline, encoding="utf-8"))
         art, script, meta = fx["article"], fx["script"], fx.get("metadata") or {}
@@ -439,10 +456,12 @@ def main():
         for l in req["lines"]:
             print("  %d. %s" % (l["n"], l["text"]))
         print("[no-audio] الملف: %s" % os.path.relpath(os.path.join(req_dir, "narration-request.json"), ROOT))
+        print("[quota] %s" % quota.summary())
         return 0
 
     if args.dry_run:
         print("[dry-run] مش هنكتب على الموقع ولا نرفع حاجة.")
+        print("[quota] %s" % quota.summary())
         return 0
 
     # النشر على الموقع
@@ -458,7 +477,7 @@ def main():
 
     # الريل
     vout = None
-    if not args.no_video:
+    if not args.no_video and not defer_video:
         vout = video.produce(script, art, cfg, art["slug"])
         print("[7/8] الريل: %s (%.1f ثانية)" % (os.path.relpath(vout["mp4"], ROOT), vout["duration"]))
     else:
@@ -466,7 +485,7 @@ def main():
 
     # يوتيوب
     yt = None
-    if not args.no_upload and vout:
+    if not args.no_upload and vout and not defer_video:
         import youtube
         meta = meta if args.offline else stage_metadata(cfg, art, script)
         if not (meta.get("description") or "").startswith("http"):
