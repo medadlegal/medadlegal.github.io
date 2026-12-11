@@ -460,6 +460,13 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 .in-chk input{margin-top:4px;accent-color:var(--gold);width:19px;height:19px;flex:0 0 auto}
 .in-chk b{display:block;font-size:.93rem;line-height:1.6;color:var(--ink)}
 .in-chk small{display:block;font-size:.78rem;color:var(--ink-soft);line-height:1.7}
+.in-ww-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);margin:8px 0}
+.in-ww-row select,.in-ww-row input[type=number]{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;min-height:44px}
+.in-ww-row input[type=number]{width:86px;text-align:center}
+.in-ww-row .in-ww-lbl{font-size:.84rem;color:var(--ink-soft)}
+.in-ww-row label{display:flex;gap:6px;align-items:center;font-size:.86rem;color:var(--ink);cursor:pointer}
+.in-ww-row .in-ww-del{margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink-soft);font-family:inherit;font-size:.85rem;padding:8px 12px;cursor:pointer;min-height:44px}
+.in-ww-row .in-ww-del:hover{color:var(--ink);border-color:var(--gold)}
 .in-chk.is-sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:color-mix(in srgb,var(--gold) 11%,var(--bg))}
 .in-wide{grid-column:1/-1}
 #in-total{width:128px}
@@ -577,6 +584,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         <p class="dl-note">لو مليت الخانات دي، الحاسبة تخصم الديون والوصية الأول وتقسم الباقي، ويظهر مع كل وارث مبلغه بالجنيه.</p>
       </fieldset>
 
+      <fieldset class="dl-step">
+        <legend><span class="dl-num">7</span> الوصية الواجبة (لو في ولد مات في حياة المتوفى)</legend>
+        <p class="dl-note">قانون الوصية 71 لسنة 1946، المادة 76: لو ولد من أولاد المتوفى مات في حياته أو معه، أولاده ليهم وصية واجبة بقدر نصيب أبوهم لو كان حيًا، في حدود ثلث التركة، بشرط إنهم مش وارثين. زوّد سطر لكل ولد متوفى.</p>
+        <div id="in-ww-rows"></div>
+        <button type="button" class="btn in-ww-add" id="in-ww-add">أضف ولد متوفى</button>
+      </fieldset>
+
       <button class="btn btn-g dl-go" type="submit">احسب الأنصبة</button>
       <p class="dl-note">الحاسبة بتشتغل بالكامل جوه المتصفح، ومفيش بيانات بتتبعت لأي مكان إلا لو انت بعت النتيجة للمكتب على واتساب بنفسك.</p>
     </form>
@@ -595,22 +609,18 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   <h2 class="dl-h2">حالات الحاسبة مش بتحسبها</h2>
   <p class="dl-p">النسخة دي من الحاسبة مبنية على النطاق المحدد اللي تحت. لو الحالة فيها واحد من دول، الحاسبة مش بتطلع رقم قاطع، وبتقول «مش قادر أحسب نتيجة موثوقة» وترجعك للمكتب:</p>
   <ul class="in-out-list">
-    <li><b>الجد مع الإخوة والأخوات</b> — المادة 22 بتحتاج مقارنة بين المقاسمة والتعصيب والسدس، وأخذ الأفضل للجد.</li>
-    <li><b>المسألة المشتركة</b> — المادة 10، لما فروض أولاد الأم تستغرق التركة ويشاركهم الأخ الشقيق.</li>
-    <li><b>أولاد الابن وإن نزل</b> — ابن الابن وبنت الابن وبنات الابن، وفروضهم وحجبهم.</li>
-    <li><b>الوصية الواجبة</b> — لأولاد الابن المتوفى في حياة أصله، ولها حساب مستقل.</li>
-    <li><b>الحمل والمفقود والغرقى</b> — حالات الوقف والتحرز اللي مش بتتحسب بقسمة واحدة.</li>
-    <li><b>موانع الإرث</b> — القتل العمد، واختلاف الدين، وأي مانع بيغير قائمة الورثة نفسها.</li>
     <li><b>ذوو الأرحام</b> — الأقارب اللي مش أصحاب فرض ولا عصبة، ولهم ترتيب خاص.</li>
     <li><b>غير المسلمين</b> — ليهم توزيع خاص مش داخل في القانون ده.</li>
-    <li><b>الوصية والديون والتقسيم العيني</b> — الحاسبة بتقسم التركة الصافية اللي انت بتدخلها، مش بتحدد هي.</li>
+    <li><b>وارث مش في خانات الحاسبة</b> — زي ابن الأخ أو العم أو الخال، لأن وجوده بيغير القسمة.</li>
+    <li><b>الغرقى والمفقود والحمل</b> — الحاسبة بتوقف وتقول «مش قادر أحسب نتيجة موثوقة» لحد ما تتحقق الحالة.</li>
   </ul>
 
   <h2 class="dl-h2">افتراضات الحاسبة</h2>
   <ul class="in-out-list">
-    <li>الأنصبة بتتحسب على إن مفيش وصية ولا دين، والرقم اللي بتدخله هو التركة الصافية بعد الحقوق دي.</li>
+    <li>الأنصبة بتطلع ككسور من التركة الصافية بعد الديون والوصية. لو مليت قيمة التركة، الحاسبة تخصم الديون والوصية الواجبة والوصية الاختيارية في حدود الثلث، وتقسم الباقي.</li>
     <li>مفيش وارث تاني غير اللي انت محدده. أي وارث مش مذكور مش داخل في القسمة.</li>
     <li>الإخوة المحجوبون (زي المحجوبين بالأب) ليهم أثر في حجب الأم من الثلث إلى السدس، وده اللي بيمشي عليه العمل.</li>
+    <li>الوصية الواجبة بتتحسب على إن الولد المتوفى كان حيًا وقت الوفاة بنفس الورثة اللي فوق، وبتتقدم على الوصايا الاختيارية.</li>
     <li>الأنصبة بتطلع بالكسر الدقيق، والنسبة المئوية للتقريب بس.</li>
   </ul>
 
@@ -680,7 +690,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
    حقوق النشر © 2026 مِداد للمحاماة — محمود هشام محمود أبو الفضل.
    كل الحقوق محفوظة. الكود ده مكتوب لصفحات مِداد ومش مبني على كود
    أي مكتبة تانية، ولا يجوز نسخه أو إعادة توزيعه بدون إذن كتابي.
-   المرجع: قانون المواريث المصري 77 لسنة 1943 والقانون 71 لسنة 1962.
+   المرجع: قانون المواريث المصري 77 لسنة 1943، وقانون الوصية 71 لسنة 1946 (م 76).
    ============================================================ */
 (function (root) {
   'use strict';
@@ -728,6 +738,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     grandDaughtersSix: { a: 'م 12', t: 'ولبنات الابن واحدة أو أكثر السدس مع البنت أو بنت الابن الأعلى درجة.' },
     hijbGrandDaughter: { a: 'م 27', t: 'يحجب كل من الابن وابن الابن وإن نزل بنت الابن التي تكون أنزل منه درجة، ويحجبها أيضًا بنتان أو بنتا ابن أعلى منهما درجة ما لم يكن معها من يعصبها طبقًا للمادة 19.' },
     asabaGrandSons: { a: 'م 19', t: 'بنات الابن وإن نزل مع أبناء الابن وإن نزل عصبة بالغير، ويكون الإرث بينهم للذكر مثل حظ الأنثيين.' },
+    wasiyyaWajiba: { a: 'قانون الوصية 71/1946، م 76', t: 'إذا لم يوصِ الميت لفرع ولده الذي مات في حياته أو مات معه ولو حكمًا وجبت لفرعه وصية بقدر ما كان يستحقه هذا الولد ميراثًا في تركته في حدود الثلث، بشرط أن يكون الفرع غير وارث وألا يكون الميت قد أعطاه بغير عوض قدر ما يجب له. وتكون الوصية لأهل الطبقة الأولى من أولاد البنات ولأولاد الأبناء وإن نزلوا، ويحجب كل أصل فرعه دون فرع غيره، ويقسم نصيب كل أصل على فرعه قسمة الميراث.' },
     musharrika: { a: 'م 10', t: 'لأولاد الأم السدس للواحد والثلث للاثنين فأكثر، ذكورهم وإناثهم سواء. وإذا استغرقت الفروض التركة شارك أولاد الأم الأخ الشقيق أو الإخوة الأشقاء بالانفراد أو مع أخت شقيقة أو أكثر، ويقسم الثلث بينهم جميعًا بالتساوي.' },
     jadWithSiblings: { a: 'م 22', t: 'إذا اجتمع الجد مع الإخوة والأخوات لأبوين أو لأب قاسمهم كأخ إن كانوا ذكورًا أو ذكورًا وإناثًا أو إناثًا عصبن مع الفرع الوارث، وإلا أخذ الباقي بعد أصحاب الفروض بطريق التعصيب. وإذا كانت المقاسمة أو التعصيب تحرمه أو تنقصه عن السدس اعتبر صاحب فرض بالسدس. ولا يعتبر في المقاسمة من كان محجوبًا من الإخوة أو الأخوات لأب.' },
     grandfatherSix: { a: 'م 9', t: 'الجد الصحيح الذي لا يدخل في نسبته إلى الميت أنثى له فرض السدس إذا وجد للميت ولد أو ولد ابن وإن نزل.' },
@@ -785,24 +796,110 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         'م 17');
     }
 
+    // ---------- الوصية الواجبة (قانون الوصية 71 لسنة 1946، م 76) ----------
+    var wwIn = [], wi;
+    if (input && input.ww && input.ww.length) {
+      for (wi = 0; wi < input.ww.length; wi++) {
+        var rowIn = input.ww[wi] || {};
+        var wBoys = Number(rowIn.boys) || 0, wGirls = Number(rowIn.girls) || 0;
+        if (wBoys + wGirls <= 0) continue;
+        if (wBoys < 0 || wGirls < 0 || Math.floor(wBoys) !== wBoys || Math.floor(wGirls) !== wGirls) return fail('تحقق من البيانات', 'أعداد أولاد الولد المتوفى لازم تكون صحيحة وغير سالبة.', '');
+        wwIn.push({ type: rowIn.type === 'daughter' ? 'daughter' : 'son', boys: wBoys, girls: wGirls, gave: rowIn.gave ? 1 : 0 });
+      }
+    }
+    var ww = null;
+    if (wwIn.length) {
+      var deadSons = 0, deadDaus = 0;
+      for (wi = 0; wi < wwIn.length; wi++) { if (wwIn[wi].type === 'daughter') deadDaus++; else deadSons++; }
+      var h2 = {}, k2;
+      for (k2 in h) h2[k2] = h[k2];
+      h2.sons = h.sons + deadSons;
+      h2.daughters = h.daughters + deadDaus;
+      h2.estate = 0; h2.debts = 0; h2.bequest = 0;
+      h2.killer = 0; h2.diffReligion = 0; h2.pregnant = 0; h2.missing = 0; h2.otherRelatives = 0;
+      var hypo = solve(h2);
+      if (!hypo.ok) return fail('مش قادر أحسب نتيجة موثوقة', 'الوصية الواجبة بتتحسب على نصيب الولد لو كان حيًا، والحساب ده مش مكتمل في الحالة دي. المكتب يحسبها على الورق.', ART.wasiyyaWajiba.a);
+      var perSon = ZERO(), perDau = ZERO(), hi;
+      for (hi = 0; hi < hypo.shares.length; hi++) {
+        if (hypo.shares[hi].key === 'sons') perSon = hypo.shares[hi].per;
+        if (hypo.shares[hi].key === 'daughters') perDau = hypo.shares[hi].per;
+      }
+      var wwBranches = [], wwSum = ZERO(), wwNotes = [];
+      for (wi = 0; wi < wwIn.length; wi++) {
+        var br = wwIn[wi], num = wi + 1;
+        if (br.gave) { wwNotes.push('فرع الولد المتوفى ' + num + ': الميت كان أوصى له أو أعطاه بغير عوض، فمافيش وصية واجبة له (م 76).'); continue; }
+        if (br.type === 'son' && h.sons === 0) { wwNotes.push('فرع الابن المتوفى ' + num + ': أولاده وارثون فعلًا لأن مفيش ابن حي، وشرط الوصية الواجبة إن الفرع يكون غير وارث (م 76).'); continue; }
+        var per = br.type === 'daughter' ? perDau : perSon;
+        if (cmp(per, ZERO()) <= 0) { wwNotes.push('فرع الولد المتوفى ' + num + ': نصيبه لو كان حيًا صفر، فمافيش وصية واجبة له.'); continue; }
+        wwBranches.push({ type: br.type, boys: br.boys, girls: br.girls, frac: per, amount: 0 });
+        wwSum = add(wwSum, per);
+      }
+      if (wwBranches.length) {
+        var wwThird = F(1, 3), wwCapped = false;
+        if (cmp(wwSum, wwThird) > 0) {
+          wwCapped = true;
+          for (wi = 0; wi < wwBranches.length; wi++) wwBranches[wi].frac = mul(wwBranches[wi].frac, div(wwThird, wwSum));
+          wwSum = wwThird;
+        }
+        ww = { branches: wwBranches, frac: wwSum, capped: wwCapped, notes: wwNotes, amount: 0 };
+        trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t,
+          note: 'الوصية الواجبة لفرع ' + wwBranches.length + ' من الأولاد المتوفين، بقدر نصيب كل واحد منهم لو كان حيًا، ' +
+            (wwCapped ? 'ووقفت على ثلث التركة لأن مجموعها زاد عليه.' : 'وهي في حدود ثلث التركة.') });
+      } else {
+        ww = { branches: [], frac: ZERO(), capped: false, notes: wwNotes, amount: 0 };
+      }
+      for (wi = 0; wi < wwNotes.length; wi++) trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t, note: wwNotes[wi] });
+    }
+
     // ---------- المال: التركة والديون والوصية ----------
     var money = null;
     if (h.estate > 0) {
       var netEstate = h.estate - h.debts;
       if (netEstate < 0) netEstate = 0;
-      var cap = netEstate / 3;
+      var thirdAmt = netEstate / 3;
+      var wwAmt = 0;
+      if (ww && ww.branches.length) {
+        wwAmt = netEstate * (ww.frac.n / ww.frac.d);
+        if (wwAmt > thirdAmt + 0.005) wwAmt = thirdAmt;
+        ww.amount = Math.round(wwAmt * 100) / 100;
+        for (var bi = 0; bi < ww.branches.length; bi++) {
+          var bfr = ww.branches[bi].frac, sfr = ww.frac;
+          var share = wwAmt * ((bfr.n / bfr.d) / (sfr.n / sfr.d));
+          ww.branches[bi].amount = Math.round(share * 100) / 100;
+        }
+      }
       var beq = h.bequest > 0 ? h.bequest : 0;
-      var allowed = Math.min(beq, cap);
-      var capped = beq > cap + 0.005;
-      money = { estate: h.estate, debts: h.debts, bequest: beq, allowed: Math.round(allowed * 100) / 100,
-                capped: capped, base: Math.round((netEstate - allowed) * 100) / 100 };
+      var room = thirdAmt - wwAmt;
+      if (room < 0) room = 0;
+      var allowed = Math.min(beq, room);
+      var capped = beq > room + 0.005;
+      money = { estate: h.estate, debts: h.debts, ww: Math.round(wwAmt * 100) / 100,
+                bequest: beq, allowed: Math.round(allowed * 100) / 100, capped: capped,
+                third: Math.round(thirdAmt * 100) / 100,
+                base: Math.round((netEstate - wwAmt - allowed) * 100) / 100 };
+      if (wwAmt > 0) {
+        var merged = false;
+        for (var ti = 0; ti < trail.length; ti++) {
+          if (trail[ti].art === ART.wasiyyaWajiba.a && trail[ti].note.indexOf('الوصية الواجبة لفرع') === 0) {
+            trail[ti].note += ' والمبلغ المحسوب ' + Math.round(wwAmt) + ' ج.م اتخصم من التركة قبل الوصايا الاختيارية وقبل القسمة.';
+            merged = true; break;
+          }
+        }
+        if (!merged) {
+          trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t,
+            note: 'الوصية الواجبة ' + Math.round(wwAmt) + ' ج.م اتخصمت من التركة قبل الوصايا الاختيارية وقبل القسمة.' });
+        }
+      }
       if (capped) {
         trail.push({ art: ART.bequest.a, t: ART.bequest.t,
-          note: 'الوصية المكتوبة ' + Math.round(beq) + ' والمسموح بها في حدود الثلث ' + Math.round(cap) + '، فحسبت على الثلث والباقي موقوف على إجازة الورثة.' });
+          note: 'الوصية المكتوبة ' + Math.round(beq) + ' والمسموح بها بعد الوصية الواجبة ' + Math.round(room) + '، فحسبت على المسموح والباقي موقوف على إجازة الورثة.' });
       } else if (beq > 0) {
         trail.push({ art: ART.bequest.a, t: ART.bequest.t,
           note: 'الوصية ' + Math.round(beq) + ' جوه حدود الثلث، فاتخصمت من التركة قبل القسمة.' });
       }
+    } else if (ww && ww.branches.length) {
+      trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t,
+        note: 'الوصية الواجبة محتاجة قيمة التركة عشان تتحسب بالمبلغ، اكتب قيمة التركة لو عايز المبلغ.' });
     }
 
     var gpa = (h.grandfather && !h.father) ? 1 : 0;   // الجد الصحيح محجوب بالأب
@@ -1062,7 +1159,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     if (cmp(check, F(1, 1)) !== 0) {
       return fail('مش قادر أحسب نتيجة موثوقة', 'مجموع الأنصبة طلع ' + label(check) + ' مش 1، وده معناه إن الحالة فيها تفصيلة مش مغطاة في النسخة دي. المكتب يحسبها على الورق.', '');
     }
-    return { ok: true, shares: shares, trail: trail, awl: awl, total: total, label: label, pct: pct, heirs: h, money: money };
+    return { ok: true, shares: shares, trail: trail, awl: awl, total: total, label: label, pct: pct, heirs: h, money: money, ww: ww };
   }
 
   function fail(title, detail, art) { return { ok: false, title: title, detail: detail, art: art }; }
@@ -1085,7 +1182,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   };
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
-    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','fullSisters','paternalSisters',
+    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','fullSisters','paternalSisters',
     'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
@@ -1095,6 +1192,35 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   function chk(id){ var e = document.getElementById(id); return e && e.checked ? 1 : 0; }
   function money(v){ return new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(v) + ' ج.م'; }
   function isMale(){ var e = document.querySelector('input[name="sex"]:checked'); return !e || e.value === 'm'; }
+
+  function wwRows(){ return document.querySelectorAll('#in-ww-rows .in-ww-row'); }
+  function addWwRow(){
+    var box = document.getElementById('in-ww-rows');
+    if (!box) return;
+    var row = document.createElement('div');
+    row.className = 'in-ww-row';
+    row.innerHTML = '<select class="in-ww-type" aria-label="نوع الولد المتوفى"><option value="son">ابن مات</option><option value="daughter">بنت ماتت</option></select>' +
+      '<span class="in-ww-lbl">أولاد</span><input type="number" min="0" max="20" class="in-ww-boys" placeholder="0" inputmode="numeric" aria-label="عدد أولاده الذكور">' +
+      '<span class="in-ww-lbl">بنات</span><input type="number" min="0" max="20" class="in-ww-girls" placeholder="0" inputmode="numeric" aria-label="عدد أولاده الإناث">' +
+      '<label><input type="checkbox" class="in-ww-gave"> أوصى لهم أو أعطاهم بغير عوض</label>' +
+      '<button type="button" class="in-ww-del">حذف</button>';
+    box.appendChild(row);
+    var del = row.querySelector('.in-ww-del');
+    del.addEventListener('click', function(){ row.parentNode.removeChild(row); });
+  }
+  function readWw(){
+    var rows = wwRows(), out = [];
+    for (var i = 0; i < rows.length; i++){
+      var t = rows[i].querySelector('.in-ww-type').value;
+      var b = parseInt(rows[i].querySelector('.in-ww-boys').value, 10);
+      var g = parseInt(rows[i].querySelector('.in-ww-girls').value, 10);
+      b = isFinite(b) && b > 0 ? b : 0;
+      g = isFinite(g) && g > 0 ? g : 0;
+      if (!b && !g) continue;
+      out.push({ type: t, boys: b, girls: g, gave: rows[i].querySelector('.in-ww-gave').checked ? 1 : 0 });
+    }
+    return out;
+  }
 
   function collect(){
     var m = isMale();
@@ -1117,7 +1243,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       maternal: num('in-mat'),
       estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest'),
       killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other'),
-      pregnant: chk('in-pregnant'), missing: chk('in-missing')
+      pregnant: chk('in-pregnant'), missing: chk('in-missing'),
+      ww: readWw()
     };
   }
 
@@ -1189,8 +1316,30 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       if (r.money){
         html += '<p class="dl-note">التركة ' + money(r.money.estate) +
           (r.money.debts ? ' − ديون ' + money(r.money.debts) : '') +
+          (r.money.ww ? ' − وصية واجبة ' + money(r.money.ww) : '') +
           (r.money.allowed ? ' − وصية ' + money(r.money.allowed) : '') +
           ' = ' + money(r.money.base) + ' هي اللي اتقسمت.</p>';
+      }
+      if (r.ww && r.ww.branches.length){
+        var wwT = '<p class="dl-p"><b>الوصية الواجبة (قانون الوصية 71/1946، المادة 76)</b></p><div class="in-scroll"><table class="dl-table"><thead><tr><th>الفرع</th><th>عدد الأولاد</th><th>النصيب</th>' +
+          (total ? '<th>المبلغ</th>' : '') + '</tr></thead><tbody>';
+        var wwMsg = [];
+        for (var w = 0; w < r.ww.branches.length; w++){
+          var br = r.ww.branches[w];
+          var bName = (br.type === 'daughter' ? 'أولاد البنت المتوفاة' : 'أولاد الابن المتوفى') + ' ' + (w + 1);
+          var kids = [];
+          if (br.boys) kids.push(br.boys + ' ولد');
+          if (br.girls) kids.push(br.girls + ' بنت');
+          var shareTxt = br.boys && br.girls ? 'للذكر مثل حظ الأنثيين' : (br.boys ? 'بالتساوي بينهم' : 'بالتساوي بينهن');
+          wwT += '<tr><td class="nm">' + esc(bName) + '<span class="sub">' + esc(shareTxt) + '</span></td>' +
+            '<td class="fr">' + esc(kids.join(' و ')) + '</td>' +
+            '<td class="pct">' + esc(ENGINE.label(br.frac)) + ' · ' + esc(ENGINE.pct(br.frac)) + '%</td>' +
+            (total ? '<td class="amt">' + esc(money(br.amount)) + '</td>' : '') + '</tr>';
+          wwMsg.push(bName + ': ' + ENGINE.label(br.frac) + (total ? ' (' + money(br.amount) + ')' : ''));
+        }
+        wwT += '</tbody></table></div>';
+        if (r.ww.capped) wwT += '<p class="dl-note">مجموع الوصية الواجبة زاد على ثلث التركة، فوقفت على الثلث واتقسمت بين الفروع بنسبة أنصبتها.</p>';
+        html += wwT;
       }
       var rows = '', msgRows = [];
       for (var i = 0; i < r.shares.length; i++){
@@ -1229,6 +1378,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
             (t.note ? '<span class="k">' + esc(t.note) + '</span>' : '') + '</li>';
         }
         html += '</ul>';
+      }
+      if (r.ww && r.ww.branches.length && total){
+        var wlines = [];
+        for (var w2 = 0; w2 < r.ww.branches.length; w2++){
+          wlines.push((r.ww.branches[w2].type === 'daughter' ? 'أولاد البنت المتوفاة' : 'أولاد الابن المتوفى') + ' ' + (w2 + 1) + ': ' + money(r.ww.branches[w2].amount));
+        }
+        head += 'الوصية الواجبة (م 76): ' + wlines.join(' | ') + '\n';
       }
       waMsg = head + 'الأنصبة اللي طلعت: ' + msgRows.join(' | ') +
         '\nمحتاج تأكيد المكتب على الأنصبة قبل أي قسمة.';
@@ -1278,6 +1434,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   document.addEventListener('DOMContentLoaded', function(){
     buildRules();
     markOptions();
+    var addBtn = document.getElementById('in-ww-add');
+    if (addBtn) addBtn.addEventListener('click', function(){ addWwRow(); clearOut(); });
     var form = document.getElementById('in-form');
     if (!form) return;
     form.addEventListener('submit', calc);
