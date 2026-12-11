@@ -11,6 +11,7 @@ AR2LAT = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 ARTICLE_RE = re.compile(r"الماد[ةه]\s*\(?\s*([0-9]{1,3})\s*\)?\s*(مكرر[ًا]?)?")
 LAW_RE = re.compile(r"قانون\s*(?:رقم\s*)?([0-9]{1,3})\s*ل\s*سنة\s*([0-9]{4})")
 CASE_RE = re.compile(r"(?:الطعن|نقض|الدستورية|قضائية)\s*(?:رقم\s*)?([0-9]{1,5})")
+RULING_RE = re.compile(r"حكم\s*(?:رقم\s*)?([0-9]{1,5})")
 PERCENT_RE = re.compile(r"([0-9]{1,3})\s*(?:%|في\s*المية|بالمية)")
 MONEY_RE = re.compile(r"([0-9][0-9,\.]{2,})\s*(?:جنيه|جنية|ج\.م)")
 DURATION_RE = re.compile(r"([0-9]{1,3})\s*(يوم|أيام|شهر|شهور|سنة|سنوات|سنين|أسبوع|أسابيع|ساعة|ساعات)")
@@ -65,6 +66,23 @@ def approved_refs(facts):
         laws.add((law_no, year))
         arts.add((law_no, year, art_no, bis))
     return laws, arts
+
+
+def approved_case_numbers(facts):
+    """أرقام الأحكام اللي في الوقائع (المحكمة الدستورية/النقض) — عشان الاقتباس منها مسموح."""
+    out = set()
+    for f in facts:
+        art = str(f.get("article") or "").strip()
+        if art[:1].isdigit():
+            continue
+        law = lat(str(f.get("law") or ""))
+        for n in re.findall(r"[0-9]+", law):
+            out.add(n)
+        for key in ("law_no", "law_year"):
+            v = str(f.get(key) or "").strip()
+            if v.isdigit():
+                out.add(v)
+    return out
 
 
 def _law_near(text, pos, window=160):
@@ -169,9 +187,14 @@ def check_article(article, facts, limits):
         if (m.group(1), m.group(2)) not in laws:
             errors.append("قانون %s لسنة %s مش في الوقائع المتحققة." % (m.group(1), m.group(2)))
 
-    # 5. أحكام النقض والدستورية
+    # 5. أحكام النقض والدستورية: مسموح بس الأرقام اللي في الوقائع
+    cases = approved_case_numbers(facts)
     for m in CASE_RE.finditer(text):
-        errors.append("فيه إشارة لحكم/طعن (رقم %s) ومش في الوقائع المتحققة." % m.group(1))
+        if m.group(1) not in cases:
+            errors.append("فيه إشارة لحكم/طعن (رقم %s) ومش في الوقائع المتحققة." % m.group(1))
+    for m in RULING_RE.finditer(text):
+        if m.group(1) not in cases:
+            errors.append("فيه إشارة لحكم برقم %s ومش في الوقائع المتحققة." % m.group(1))
 
     # 6. النسب والمبالغ
     for m in PERCENT_RE.finditer(text):

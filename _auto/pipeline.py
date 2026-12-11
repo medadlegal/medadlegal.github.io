@@ -43,7 +43,9 @@ def load_cfg():
 
 
 def load_facts():
-    return json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))["facts"]
+    """الوقائع القابلة للاستخدام بس: أي واقعة عليها usable=false متدخلش الخط أصلًا."""
+    data = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))["facts"]
+    return [f for f in data if f.get("usable") is not False]
 
 
 def prompt(name):
@@ -59,12 +61,23 @@ def fill(tpl, **kw):
     return tpl
 
 
+def is_ruling(fact):
+    """واقعة حكم محكمة (مش مادة قانون): رقم المادة مش رقم."""
+    art = str(fact.get("article") or "").strip()
+    return not art[:1].isdigit()
+
+
 def facts_block(facts):
     out = []
     for f in facts:
-        out.append(
-            "- id: %s\n  القانون: %s\n  المادة: %s\n  الموضوع: %s\n  النص الحرفي: «%s»\n  المصدر: %s"
-            % (f["id"], f["law"], f["article"], f.get("topic", ""), f["text"], f["source_url"]))
+        if is_ruling(f):
+            out.append(
+                "- id: %s\n  الحكم: %s\n  الجزء: %s\n  الموضوع: %s\n  النص الحرفي: «%s»\n  المصدر: %s"
+                % (f["id"], f["law"], f["article"], f.get("topic", ""), f["text"], f["source_url"]))
+        else:
+            out.append(
+                "- id: %s\n  القانون: %s\n  المادة: %s\n  الموضوع: %s\n  النص الحرفي: «%s»\n  المصدر: %s"
+                % (f["id"], f["law"], f["article"], f.get("topic", ""), f["text"], f["source_url"]))
     return "\n".join(out) if out else "(مفيش وقائع متحققة في المجال ده — ممنوع أي رقم في المقال)"
 
 
