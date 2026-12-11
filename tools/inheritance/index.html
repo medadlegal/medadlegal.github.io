@@ -873,6 +873,7 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
     religion: { a: 'م 6', t: 'لا توريث مع اختلاف الدين بين الميت والوارث. والقانون 77 لسنة 1943 هو اللي بيحكم التركة لكل المصريين، فمفيش قسمة مختلفة لغير المسلمين، والفرق بس في اختلاف الدين بين الوارث والميت.' },
     arhamSecond: { a: 'م 33، 38', t: 'الصنف الثاني من ذوي الأرحام، وهم الجد غير الصحيح والجدة غير الصحيحة وإن علا، أولاهم بالميراث أقربهم إلى الميت درجة، فإن استووا في الدرجة قدم من كان يدلي بصاحب فرض، وإن اتحدوا في حيز القرابة اشتركوا، وإن اختلفوا في الحيز فالثلثان لقرابة الأب والثلث لقرابة الأم، وفيهم للذكر مثل حظ الأنثيين.' },
     arhamThird: { a: 'م 34، 38', t: 'الصنف الثالث من ذوي الأرحام، وهم أولاد الإخوة والأخوات وبناتهم وإن نزلوا، أولاهم أقربهم درجة، فإن استووا وكان فيهم ولد عاصب فهو أولى من ولد ذي الرحم، وإلا قدم أقواهم قرابة للميت: فمن كان أصله لأبوين فهو أولى ممن كان أصله لأب، ومن كان أصله لأب فهو أولى ممن كان أصله لأم، فإن اتحدوا في الدرجة وقوة القرابة اشتركوا في الإرث، وفيهم للذكر مثل حظ الأنثيين.' },
+    uncles: { a: 'م 17، 18', t: 'للعصبة بالنفس جهات أربع مقدم بعضها على بعض: البنوة، ثم الأبوة، ثم الإخوة، ثم العمومة، وتشمل أعمام الميت وأعمام أبيه وأعمام جده الصحيح وإن علا وأبناء من ذكروا. وإذا اتحدت العصبة في الجهة كان المستحق للإرث أقربهم درجة إلى الميت، فإذا اتحدوا في الجهة والدرجة كان التقديم بالقوة، فإذا اتحدوا في الجهة والدرجة والقوة كان الإرث بينهم على السواء.' },
     arhamFourth: { a: 'م 35، 38', t: 'الطائفة الأولى من الصنف الرابع، وهم أعمام الميت وعماته وأخواله وخالاته، إذا انفرد فريق الأب أو فريق الأم قدم أقواهم قرابة، وعند اجتماع الفريقين يكون الثلثان لقرابة الأب والثلث لقرابة الأم، ويقسم نصيب كل فريق على النحو المتقدم، وفيهم للذكر مثل حظ الأنثيين.' },
     arham: { a: 'م 31، 32، 38', t: 'إذا لم يوجد أحد من العصبة بالنسب ولا أحد من ذوي الفروض النسبية كانت التركة أو الباقي منها لذوي الأرحام، وأولاهم الصنف الأول: أولاد البنات وإن نزلوا وأولاد بنات الابن وإن نزل، والأقرب درجة أولى فيهم، وفيهم للذكر مثل حظ الأنثيين.' },
     wasiyyaWajiba: { a: 'قانون الوصية 71/1946، م 76', t: 'إذا لم يوصِ الميت لفرع ولده الذي مات في حياته أو مات معه ولو حكمًا وجبت لفرعه وصية بقدر ما كان يستحقه هذا الولد ميراثًا في تركته في حدود الثلث، بشرط أن يكون الفرع غير وارث وألا يكون الميت قد أعطاه بغير عوض قدر ما يجب له. وتكون الوصية لأهل الطبقة الأولى من أولاد البنات ولأولاد الأبناء وإن نزلوا، ويحجب كل أصل فرعه دون فرع غيره، ويقسم نصيب كل أصل على فرعه قسمة الميراث.' },
@@ -1336,7 +1337,7 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
     if (cmp(residue, ZERO()) < 0) residue = ZERO();
 
     // ---------- م 10: المشتركة — الحالة ترجع للمكتب ----------
-    if (maternalEligible && h.maternal >= 2 && fullEligible && (h.fullBrothers + h.fullSisters) > 0 && cmp(residue, ZERO()) <= 0) {
+    if (maternalEligible && h.maternal >= 2 && fullEligible && h.fullBrothers > 0 && cmp(residue, ZERO()) <= 0) {
       return fail('المشتركة',
         'الفروض استغرقت التركة، وفيها خلاف في مشاركة الإخوة الأشقاء لأولاد الأم في ثلثهم. ابعتها للمكتب يحسبها على الورق.',
         'م 10');
@@ -1413,6 +1414,10 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
         S = add(S, residue); residue = ZERO();
       } else if (paternalEligible && h.paternalSisters > 0 && femaleDesc) {
         merge('paternalSisters', residue, h.paternalSisters, ART.asabaSistersWithDaughter, 'الباقي عصبة مع الغير مع البنت', 'تعصيب');
+        S = add(S, residue); residue = ZERO();
+      } else if (h.u1m > 0 && (h.u1rel === 1 || h.u1rel === 2)) {
+        // م 17/4 و18: العمومة جهة رابعة من العصبة بالنفس — الباقي للأعمام
+        merge('u1m', residue, h.u1m, ART.uncles, 'الباقي تعصيبًا للأعمام (عصبة بالنفس)', 'تعصيب');
         S = add(S, residue); residue = ZERO();
       }
     }
@@ -1631,13 +1636,13 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
     ggsons: 'ابن ابن الابن', ggdaughters: 'بنت ابن الابن',
     fullBrothers: 'الأخ الشقيق', fullSisters: 'الأخت الشقيقة',
     paternalBrothers: 'الأخ لأب', paternalSisters: 'الأخت لأب',
-    grandmothers: 'الجدة', maternal: 'أحد أولاد الأم'
+    grandmothers: 'الجدة', maternal: 'أحد أولاد الأم', u1m: 'العم', c1m: 'الخال'
   };
   function nameOf(key, count){ return (count === 1 && SINGULAR[key]) ? SINGULAR[key] : (NAMES[key] || key); }
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
     'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','arham','arhamSecond','arhamThird','arhamFourth','fullSisters','paternalSisters',
-    'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
+    'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','uncles','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
