@@ -377,7 +377,27 @@
     const speakDur = b.voice != null ? b.voice : Math.max(0.6, b.duration - 0.6);
     let acc = 0;
     const wt = wl.map(l => { const x = speakStart + (acc / totW) * speakDur; acc += l; return x; });
-    sentences.push({ el, spans, words, wt, start: b.start, end: b.end, h: 0 });
+
+    /* ---- مقاطع جمل بدل كلمة كلمة: ٢–٤ مقاطع للبيت، ٦–٨ كلمات للمقطع ---- */
+    const CHUNK_MAX = 7;
+    const chunks = [];
+    let cur = [];
+    for (let i = 0; i < words.length; i++) {
+      cur.push(i);
+      const atBreak = /[.،؟!:؛]$/.test(words[i].t) || words[i].em;
+      if (cur.length >= CHUNK_MAX || (atBreak && cur.length >= 3) || i === words.length - 1) {
+        chunks.push(cur); cur = [];
+      }
+    }
+    if (cur.length) chunks.push(cur);
+    const chunkInfo = chunks.map((idxs, ci) => {
+      const start = wt[idxs[0]];
+      const nextStart = ci + 1 < chunks.length ? wt[chunks[ci + 1][0]] : speakStart + speakDur;
+      const end = Math.max(start + 0.5, nextStart - 0.02);
+      const emIdx = idxs.find(i => words[i].em);
+      return { idxs, start, end, em: emIdx != null ? emIdx : null };
+    });
+    sentences.push({ el, spans, words, wt, chunks: chunkInfo, start: b.start, end: b.end, h: 0 });
   }
 
   /* ---------- end card ---------- */
@@ -549,7 +569,12 @@
         const slideX = c.spec.slide ? (1 - easeOut(clamp01((t - b.start) / 0.5))) * 1400 : 0;
         const offY = c.spec.y || 0;
         const offX = c.spec.x || 0;
-        c.el.style.transform = 'translate(-50%, -50%) translate(' + (px(slideX) + px(offX)).toFixed(2) + 'px,' + px(offY).toFixed(2) + 'px) scale(' + scale.toFixed(5) + ')' + rot;
+        /* دخول الكارت: من تحت + fade، وKen Burns بطيء ١٠٠٪→١٠٤٪ خلال ظهوره */
+        const enterP = easeOut(clamp01((t - b.start) / 0.35));
+        const enterY = (1 - enterP) * px(46);
+        const lifeP = clamp01((t - b.start) / Math.max(0.6, b.end - b.start));
+        const kb = 1 + 0.04 * lifeP;
+        c.el.style.transform = 'translate(-50%, -50%) translate(' + (px(slideX) + px(offX)).toFixed(2) + 'px,' + (px(offY) + enterY).toFixed(2) + 'px) scale(' + (scale * kb).toFixed(5) + ')' + rot;
 
         if (c.statNum) {
           const target = c.spec.stat.value;
@@ -634,16 +659,31 @@
         const pin = easeOut(clamp01((t - sn.start) / 0.30));
         sn.el.style.opacity = (pin * clearMul).toFixed(4);
         sn.el.style.transform = 'translate(-50%, 0px) scale(1)';
-        for (let j = 0; j < sn.spans.length; j++) {
-          if (SPEC) {
-            /* kinetic: each word arrives when it is spoken; key words turn gold at that moment */
-            const p = easeOut(clamp01((t - sn.wt[j]) / 0.22));
-            sn.spans[j].style.opacity = p.toFixed(4);
-            sn.spans[j].style.transform = 'translateY(' + px((1 - p) * 20).toFixed(2) + 'px)';
-            if (sn.words[j].em) {
-              sn.spans[j].style.color = mixHex(SPEC_INK, SPEC_GOLD_TXT, clamp01((t - sn.wt[j]) / 0.18));
-            }
-          } else {
+        /* مقطع واحد بس على الشاشة في أي لحظة، بكلمة مفتاحية ذهبية وتكبير خفيف */
+        let active = -1;
+        if (SPEC && sn.chunks) {
+          for (let ci = 0; ci < sn.chunks.length; ci++) {
+            if (t >= sn.chunks[ci].start && t < sn.chunks[ci].end) { active = ci; break; }
+          }
+          const done = active < 0 && sn.chunks.length && t >= sn.chunks[sn.chunks.length - 1].end;
+          const show = active >= 0 ? active : (done ? sn.chunks.length - 1 : -1);
+          for (let j = 0; j < sn.spans.length; j++) {
+            const inChunk = show >= 0 && sn.chunks[show].idxs.indexOf(j) >= 0;
+            const sp = sn.spans[j];
+            sp.style.display = inChunk ? 'inline-block' : 'none';
+            if (!inChunk) continue;
+            const c0 = sn.chunks[show];
+            const pin = easeOut(clamp01((t - c0.start) / 0.26));
+            const isEm = j === c0.em;
+            sp.style.opacity = pin.toFixed(4);
+            sp.style.transform = 'translateY(' + px((1 - pin) * 24).toFixed(2) + 'px) scale(' +
+              (isEm ? (0.96 + 0.04 * pin).toFixed(4) : '1') + ')';
+            if (isEm) sp.style.color = mixHex(SPEC_INK, SPEC_GOLD_TXT, clamp01((t - c0.start) / 0.18));
+            else sp.style.color = '';
+          }
+        }
+        for (let j = 0; j < sn.spans.length && !SPEC; j++) {
+          {
             const p = easeOut(clamp01((t - sn.start - 0.06 - j * 0.045) / 0.30));
             sn.spans[j].style.opacity = p.toFixed(4);
             sn.spans[j].style.transform = 'translateY(' + px((1 - p) * 16).toFixed(2) + 'px)';
