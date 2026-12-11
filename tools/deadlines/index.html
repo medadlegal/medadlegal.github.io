@@ -396,6 +396,9 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 .dl-assume{margin:10px 0 0;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-cal{margin-top:12px;font-size:.8rem;line-height:1.9;color:var(--ink-soft)}
 .dl-review{margin:12px 0 0;text-decoration:none}
+.dl-ics{margin:12px 0 0;text-decoration:none;cursor:pointer}
+.dl-ics[hidden]{display:none}
+#dl-notify-wrap{margin-top:16px}
 .dl-review[hidden]{display:none}
 .dl-fixed-warn{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 b,select,caption{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important}
@@ -511,9 +514,14 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     </fieldset>
 
     <fieldset class="dl-step">
-      <legend><span class="dl-num">3</span>تاريخ الحكم أو الإعلان</legend>
-      <label class="dl-lbl" for="dl-date">اكتب التاريخ اللي الميعاد بيبدأ منه</label>
+      <legend><span class="dl-num">3</span>تاريخ الحكم</legend>
+      <label class="dl-lbl" for="dl-date">تاريخ صدور الحكم</label>
       <input class="dl-date" type="date" id="dl-date" name="date" required>
+      <div id="dl-notify-wrap" hidden>
+        <label class="dl-lbl" for="dl-notify">تاريخ إعلان الحكم للمحكوم عليه</label>
+        <input class="dl-date" type="date" id="dl-notify" name="notify">
+        <p class="dl-note">في الحكم الغيابي الميعاد بيبدأ من تاريخ الإعلان مش من تاريخ الحكم (المادة 213 مرافعات).</p>
+      </div>
       <p class="dl-note">يوم الواقعة نفسه مش بيتحسب في الميعاد (المادة 15 مرافعات)، فالعد بيبدأ من اليوم اللي بعده.</p>
     </fieldset>
 
@@ -545,6 +553,13 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       </div>
     </fieldset>
 
+    <fieldset class="dl-step">
+      <legend><span class="dl-num">6</span>أيام وقف السير (اختياري)</legend>
+      <label class="dl-lbl" for="dl-stop">عدد أيام وقف السير في الدعوى</label>
+      <input class="dl-date" type="number" id="dl-stop" name="stop" min="0" step="1" value="0" inputmode="numeric">
+      <p class="dl-note">الأيام دي بتتخصم من المدة قبل حساب العطلات. سيبها صفر لو مفيش وقف.</p>
+    </fieldset>
+
     <button type="submit" class="btn btn-primary dl-go">احسب آخر ميعاد</button>
     <p class="dl-note">النسخة دي بتغطي الاستئناف والنقض بس. المعارضة واستئناف المستعجل (15 يومًا) لسه مش داخلين فيها.</p>
   </form>
@@ -561,6 +576,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     <p class="dl-est" id="dl-est" hidden></p>
     <p class="dl-cal"><span id="dl-cal"></span> · <a id="dl-cal-link" href="https://www.presidency.eg/" target="_blank" rel="noopener">التقويم الرسمي</a></p>
     <a class="btn btn-o dl-review" id="dl-review" href="/book/" hidden>راجع مع المكتب</a>
+    <a class="btn btn-o dl-ics" id="dl-ics" href="#" hidden>أضف الميعاد للتقويم</a>
     <a class="dl-wa" id="dl-wa" href="https://wa.me/201035718878" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.92-1.15-4.75-4.18-4.9-4.38-.14-.2-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.35.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.8 1.96.87 2.1.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.09 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
       ابعت التواريخ للمكتب على واتساب
@@ -748,6 +764,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     document.getElementById('dl-flags').innerHTML = '<div class="dl-flag">' + reason + '</div>';
     document.getElementById('dl-cites').innerHTML = citeHtml || '';
     var rev = document.getElementById('dl-review'); if (rev) { rev.hidden = false; }
+    var icsBtn = document.getElementById('dl-ics'); if (icsBtn) { icsBtn.hidden = true; }
     var gm = 'حاسبة الميعاد — مِداد للمحاماة\n' + reason + '\nمحتاج المكتب يحسب الميعاد معايا.';
     document.getElementById('dl-wa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(gm);
     var out = document.getElementById('dl-out');
@@ -781,6 +798,19 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     var kind = kindEl.value, path = pathEl.value, rule = PATHS[path];
     var parts = dateEl.value.split('-');
     var eventDate = new Date(Date.UTC(+parts[0], +parts[1]-1, +parts[2]));
+    var notifyEl = document.getElementById('dl-notify');
+    var startDate = eventDate, startLabel = 'تاريخ الحكم';
+    if (kind === 'ghy') {
+      if (!notifyEl.value) {
+        refuse('مش قادر أحسب', 'تاريخ الإعلان مطلوب',
+          'الحكم غيابي، فالميعاد بيبدأ من تاريخ إعلان الحكم للمحكوم عليه (المادة 213 مرافعات). اكتب تاريخ الإعلان الأول.', '');
+        notifyEl.focus();
+        return;
+      }
+      var np = notifyEl.value.split('-');
+      startDate = new Date(Date.UTC(+np[0], +np[1]-1, +np[2]));
+      startLabel = 'تاريخ الإعلان';
+    }
     var trail = [], flags = [];
 
     var M227 = '<details><summary>نص المادة 227 مرافعات (الاستئناف)</summary><p>«ميعاد الاستئناف أربعون يوما ما لم ينص القانون على غير ذلك. ويكون الميعاد خمسة عشر يوما فى المواد المستعجلة أيا كانت المحكمة التى أصدرت الحكم.» <a href="https://fahmqanon.com/laws/13-1968/227" target="_blank" rel="noopener">النص الكامل</a></p></details>';
@@ -795,9 +825,9 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 
     var nowUTC = new Date();
     var todayUTC = Date.UTC(nowUTC.getFullYear(), nowUTC.getMonth(), nowUTC.getDate());
-    if (eventDate.getTime() > todayUTC) {
+    if (startDate.getTime() > todayUTC || eventDate.getTime() > todayUTC) {
       refuse('مش قادر أحسب التاريخ ده', 'التاريخ في المستقبل',
-        'الميعاد بيبدأ من تاريخ حكم صدر أو إعلان حصل، فالتاريخ لازم يكون في الماضي أو النهارده. راجع التاريخ اللي كتبته.', '');
+        'الميعاد بيبدأ من تاريخ حكم صدر أو إعلان حصل، فالتاريخ لازم يكون في الماضي أو النهارده. راجع التواريخ اللي كتبتها.', '');
       return;
     }
 
@@ -807,15 +837,25 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       return;
     }
 
-    var start = addDays(eventDate, 1);
-    var last = addDays(start, rule.days - 1);
+    var stopEl = document.getElementById('dl-stop');
+    var stop = stopEl ? parseInt(stopEl.value || '0', 10) : 0;
+    if (isNaN(stop) || stop < 0) stop = 0;
+    if (stop >= rule.days) {
+      refuse('مش قادر أحسب', 'أيام الوقف أكبر من المدة',
+        'أيام وقف السير (' + stop + ') أكبر من أو تساوي مدة الطعن (' + rule.days + ' يومًا)، فمفيش ميعاد يتحسب. راجع الأرقام مع المكتب.', '');
+      return;
+    }
+    var effDays = rule.days - stop;
+    var start = addDays(startDate, 1);
+    var last = addDays(start, effDays - 1);
     var moved = 0, holidaysHit = [];
     var covered = HOL_META.official.map(function(y){ return y + ' (رسمي)'; })
       .concat(HOL_META.estimated.map(function(y){ return y + ' (تقديري)'; })).join(' · ');
 
-    trail.push(['تاريخ ' + (kind === 'ghy' ? 'الإعلان' : 'الحكم'), fmt.format(eventDate) + ' — اليوم مش محسوب (م 15)']);
+    trail.push([startLabel, fmt.format(startDate) + ' — اليوم مش محسوب (م 15)']);
+    if (kind === 'ghy') trail.push(['تاريخ الحكم', fmt.format(eventDate)]);
     trail.push(['بداية العد', fmt.format(start)]);
-    trail.push(['المدة', rule.days + ' يومًا (' + rule.cite + ')']);
+    trail.push(['المدة', stop > 0 ? (effDays + ' يومًا (' + rule.days + ' − ' + stop + ' يوم وقف)') : (rule.days + ' يومًا (' + rule.cite + ')')]);
     trail.push(['آخر يوم قبل العطلات', fmt.format(last)]);
 
     while (true) {
@@ -877,6 +917,26 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       '<details><summary>نص المادة 18 مرافعات (العطلة الرسمية)</summary><p>«إذا صادف آخر الميعاد عطلة رسمية امتد إلى أول يوم عمل بعدها.» <a href="https://fahmqanon.com/laws/13-1968/18" target="_blank" rel="noopener">النص الكامل</a></p></details>' +
       '<details><summary>نص المادة 15 مرافعات (يوم الواقعة)</summary><p>«إذا عين القانون للحضور أو لحصول الإجراء ميعادا مقدرا بالأيام أو بالشهور أو بالسنين فلا يحسب منه يوم الإعلان أو حصول الأمر المعتبر فى نظر القانون مجريا للميعاد.» <a href="https://fahmqanon.com/laws/13-1968/15" target="_blank" rel="noopener">النص الكامل</a></p></details>';
 
+    function icsEsc(t){ return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,'); }
+    var icsStart = iso(last), icsEnd = iso(addDays(last, 1));
+    var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    var stampNow = new Date();
+    var stamp = stampNow.getUTCFullYear() + pad2(stampNow.getUTCMonth()+1) + pad2(stampNow.getUTCDate()) + 'T' + pad2(stampNow.getUTCHours()) + pad2(stampNow.getUTCMinutes()) + pad2(stampNow.getUTCSeconds()) + 'Z';
+    var icsLines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MEDAD//Deadline Calculator//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:medad-deadline-' + icsStart + '-' + Math.random().toString(36).slice(2,8) + '@medadlegal.github.io',
+      'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + icsStart.replace(/-/g, ''),
+      'DTEND;VALUE=DATE:' + icsEnd.replace(/-/g, ''),
+      'SUMMARY:' + icsEsc('آخر ميعاد طعن — مِداد'),
+      'DESCRIPTION:' + icsEsc('آخر ميعاد محسوب (استرشادي): ' + fmt.format(last) + ' — ' + rule.label + ' في قضية مدنية وتجارية. النتيجة استرشادية، والمكتب هو اللي بيأكد الميعاد النهائي.'),
+      'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR'];
+    var icsA = document.getElementById('dl-ics');
+    if (icsA._url) { URL.revokeObjectURL(icsA._url); }
+    icsA._url = URL.createObjectURL(new Blob([icsLines.join('\r\n') + '\r\n'], {type:'text/calendar;charset=utf-8'}));
+    icsA.href = icsA._url;
+    icsA.download = 'medad-deadline-' + icsStart + '.ics';
+    icsA.hidden = false;
+
     var msg = 'حاسبة الميعاد — مِداد للمحاماة\n' +
       'نوع القضية: مدني وتجاري\n' +
       'نوع الحكم: ' + KINDS[kind] + '\n' +
@@ -895,6 +955,13 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     var inputs = document.querySelectorAll('#dl-form input');
     for (var i=0;i<inputs.length;i++){ inputs[i].addEventListener('change', markOptions); }
     document.getElementById('dl-form').addEventListener('submit', calc);
+    var kindInputs = document.querySelectorAll('input[name="kind"]');
+    for (var k=0;k<kindInputs.length;k++){
+      kindInputs[k].addEventListener('change', function(){
+        var sel = document.querySelector('input[name="kind"]:checked');
+        document.getElementById('dl-notify-wrap').hidden = !(sel && sel.value === 'ghy');
+      });
+    }
   });
 })();
 </script>
