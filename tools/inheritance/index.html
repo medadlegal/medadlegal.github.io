@@ -505,6 +505,10 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
 .in-scroll>.in-ww-tbl{min-width:540px}
 .in-tbl .kind{display:block}
 .in-tbl .artref{display:block;color:var(--gold);font-weight:600}
+a.artlink{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;border-radius:4px;padding:1px 2px;display:inline-block;min-height:22px;line-height:1.6;cursor:pointer}
+a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold) 22%,transparent);outline:none}
+#in-rules tr.is-hl td{background:color-mix(in srgb,var(--gold) 26%,var(--surface));transition:background .35s ease}
+#in-rules tr{scroll-margin-top:96px}
 @media(max-width:560px){
   .in-tbl{display:block;background:transparent;border:0;border-radius:0}
   .in-tbl thead{display:none}
@@ -1175,8 +1179,14 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           note: 'الوصية ' + Math.round(beq) + ' جوه حدود الثلث، فاتخصمت من التركة قبل القسمة.' });
       }
     } else if (ww && ww.branches.length) {
-      trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t,
-        note: 'الوصية الواجبة محتاجة قيمة التركة عشان تتحسب بالمبلغ، اكتب قيمة التركة لو عايز المبلغ.' });
+      // مفيش تركة: نضيف الملاحظة على نفس المادة بدل ما نكرر نصها في الـtrail
+      var wwNoteNoMoney = 'الوصية الواجبة محتاجة قيمة التركة عشان تتحسب بالمبلغ، اكتب قيمة التركة لو عايز المبلغ.';
+      var wwSameArt = null;
+      for (var wt = 0; wt < trail.length; wt++) {
+        if (trail[wt].art === ART.wasiyyaWajiba.a) { wwSameArt = trail[wt]; break; }
+      }
+      if (wwSameArt) { wwSameArt.note = (wwSameArt.note ? wwSameArt.note + ' ' : '') + wwNoteNoMoney; }
+      else { trail.push({ art: ART.wasiyyaWajiba.a, t: ART.wasiyyaWajiba.t, note: wwNoteNoMoney }); }
     }
 
     var gpa = (h.grandfather && !h.father) ? 1 : 0;   // الجد الصحيح محجوب بالأب
@@ -1615,6 +1625,15 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     dauSons: 'أولاد البنات (ذكور)', dauDaughters: 'أولاد البنات (إناث)',
     dauGSons: 'أولاد بنات الابن (ذكور)', dauGDaughters: 'أولاد بنات الابن (إناث)'
   };
+  var SINGULAR = {
+    wives: 'الزوجة', sons: 'الابن', daughters: 'البنت',
+    gsons: 'ابن الابن', gdaughters: 'بنت الابن',
+    ggsons: 'ابن ابن الابن', ggdaughters: 'بنت ابن الابن',
+    fullBrothers: 'الأخ الشقيق', fullSisters: 'الأخت الشقيقة',
+    paternalBrothers: 'الأخ لأب', paternalSisters: 'الأخت لأب',
+    grandmothers: 'الجدة', maternal: 'أحد أولاد الأم'
+  };
+  function nameOf(key, count){ return (count === 1 && SINGULAR[key]) ? SINGULAR[key] : (NAMES[key] || key); }
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
     'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','arham','arhamSecond','arhamThird','arhamFourth','fullSisters','paternalSisters',
@@ -1723,7 +1742,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     out.push('المتوفى: ' + (male === true ? 'رجل' : male === false ? 'ست' : 'غير محدد'));
     for (var k in NAMES){
       var n = Number(h[k]) || 0;
-      if (n > 0) out.push(NAMES[k] + (n > 1 ? ': ' + n : ''));
+      if (n > 0) out.push(nameOf(k, n) + (n > 1 ? ': ' + n : ''));
     }
     if (h.pregnant) out.push('في حمل مستحق للإرث');
     if (h.missing) out.push('في وارث مفقود');
@@ -1751,7 +1770,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     for (var i = 0; i < RULE_KEYS.length; i++){
       var a = ENGINE.ART[RULE_KEYS[i]];
       if (!a) continue;
-      html += '<tr><td>' + esc(a.a.replace(/^م\s*/, '').replace(/\s*،\s*م\s*/g, '، ')) + '</td><td>' + esc(a.t) + '</td></tr>';
+      var artNums = String(a.a).match(/\d+/g) || [];
+      html += '<tr id="art-' + (artNums[0] || '') + '"><td>' + esc(a.a.replace(/^م\s*/, '').replace(/\s*،\s*م\s*/g, '، ')) + '</td><td>' + esc(a.t) + '</td></tr>';
     }
     tb.innerHTML = html;
   }
@@ -1759,6 +1779,69 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   function artLabel(a){
     return String(a || '').replace(/م\s+(?=\d)/g, 'المادة ');
   }
+
+  // كل «المادة N» في النتيجة بقت لينك ينزل لنصها في جدول القواعد
+  function linkArticles(root){
+    if (!root) return;
+    var re = /(المادة\s+\d+(?:\s*[،و]\s*\d+)*)/g;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())){
+      if (n.parentNode && n.parentNode.className === 'artlink') continue;
+      re.lastIndex = 0;
+      if (re.test(n.nodeValue)) nodes.push(n);
+    }
+    for (var i = 0; i < nodes.length; i++){
+      var node = nodes[i], txt = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      re.lastIndex = 0;
+      while ((m = re.exec(txt))){
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var nums = (m[1].match(/\d+/g) || []);
+        var a = document.createElement('a');
+        a.className = 'artlink';
+        a.href = '#art-' + (nums[0] || '');
+        a.setAttribute('data-arts', nums.join(','));
+        a.setAttribute('aria-label', 'روح لنص ' + m[1] + ' في جدول القواعد القانونية');
+        a.textContent = m[1];
+        frag.appendChild(a);
+        last = m.index + m[1].length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    }
+  }
+
+  function findRuleRow(num){
+    var row = document.getElementById('art-' + num);
+    if (row || !ENGINE) return row;
+    var tb = document.querySelector('#in-rules tbody');
+    for (var k in ENGINE.ART){
+      var art = ENGINE.ART[k];
+      if (!art || !art.a) continue;
+      var nums = String(art.a).match(/\d+/g) || [];
+      if (nums.indexOf(String(num)) === -1) continue;
+      row = document.createElement('tr');
+      row.id = 'art-' + num;
+      row.innerHTML = '<td>' + esc(String(art.a).replace(/^م\s*/, '').replace(/\s*،\s*م\s*/g, '، ')) + '</td><td>' + esc(art.t) + '</td>';
+      if (tb) tb.appendChild(row);
+      break;
+    }
+    return row;
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a.artlink') : null;
+    if (!a) return;
+    e.preventDefault();
+    var nums = (a.getAttribute('data-arts') || '').split(',');
+    var target = null;
+    for (var i = 0; i < nums.length && !target; i++) if (nums[i]) target = findRuleRow(nums[i]);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('is-hl');
+    setTimeout(function(){ target.classList.remove('is-hl'); }, 1900);
+    if (history.replaceState) history.replaceState(null, '', '#art-' + nums[0]);
+  });
 
   function syncSticky(){
     var sticky = document.getElementById('in-sticky');
@@ -1902,7 +1985,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       var rows = '', msgRows = [];
       for (var i = 0; i < r.shares.length; i++){
         var sh = r.shares[i];
-        var nm = NAMES[sh.key] || sh.key;
+        var nm = nameOf(sh.key, sh.count);
         var fr = ENGINE.label(sh.frac);
         var perTxt = '';
         var amt = '';
@@ -1959,6 +2042,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     }
 
     out.innerHTML = html;
+    linkArticles(out);
     var wa = document.getElementById('in-wa');
     var waTa = document.getElementById('in-wa-txt');
     var waChk = document.getElementById('in-wa-noamount');
