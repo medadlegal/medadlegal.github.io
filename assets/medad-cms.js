@@ -5,7 +5,9 @@
 (function () {
   'use strict';
   var SB = { url: 'https://xwkyiuuxccdrnipveoto.supabase.co', key: 'sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR' };
-  var ALLOW = { P: 1, BR: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, UL: 1, OL: 1, LI: 1, H2: 1, H3: 1, H4: 1, A: 1, BLOCKQUOTE: 1, SPAN: 1, DIV: 1, SMALL: 1, HR: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1 };
+  var ALLOW = { P: 1, BR: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, UL: 1, OL: 1, LI: 1, H2: 1, H3: 1, H4: 1, A: 1, BLOCKQUOTE: 1, SPAN: 1, DIV: 1, SMALL: 1, HR: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1,
+    /* أيقونات الخدمات جاية من الداتابيز كـ SVG، فلازم تسمح بوسوم الـSVG */
+    SVG: 1, PATH: 1, G: 1, CIRCLE: 1, RECT: 1, LINE: 1, POLYLINE: 1, POLYGON: 1, ELLIPSE: 1, TITLE: 1, USE: 1, SYMBOL: 1, DEFS: 1 };
 
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function digits(v) { return String(v || '').replace(/\D/g, ''); }
@@ -16,7 +18,7 @@
     var box = document.createElement('div');
     box.innerHTML = String(html || '');
     $$('*', box).forEach(function (el) {
-      if (!ALLOW[el.tagName]) {
+      if (!ALLOW[String(el.tagName).toUpperCase()]) {
         var text = document.createTextNode(el.textContent || '');
         el.parentNode.replaceChild(text, el);
         return;
