@@ -561,7 +561,7 @@ def main():
 
     # فحص الفيديو النهائي قبل أي رفع
     if vout:
-        exp = sum((b.get("duration") or 0) for b in (script.get("beats") or [])) or None
+        exp = (sum((b.get("duration") or 0) for b in (script.get("beats") or [])) + 1.5) or None
         vc = videocheck.check_video_file(
             vout["mp4"], expected_seconds=exp,
             max_seconds=cfg.get("video", {}).get("max_seconds", 62),

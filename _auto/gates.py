@@ -218,8 +218,10 @@ def check_video(script, facts, cfg, article=None):
     beats = script.get("beats") or []
     if not 4 <= len(beats) <= 12:
         errors.append("عدد مشاهد الريل %d (المطلوب من 4 لـ 12)." % len(beats))
-    if beats and beats[0].get("type") != "hook":
-        errors.append("أول مشهد لازم يكون hook.")
+    if beats and beats[0].get("type") not in ("hook", "title"):
+        errors.append("أول مشهد لازم يكون كادر عنوان (title) أو hook.")
+    if beats and beats[0].get("type") == "title" and not (beats[0].get("card") or {}).get("title"):
+        errors.append("كادر العنوان في أول الفيديو مفيهوش عنوان.")
     fact_text = (_fact_texts(facts) + " "
                  + " ".join(lat("%s %s %s" % (f.get("article", ""), f.get("law_no", ""), f.get("law_year", "")))
                          for f in facts))
@@ -227,6 +229,10 @@ def check_video(script, facts, cfg, article=None):
     for i, b in enumerate(beats, 1):
         sent = b.get("sentence") or ""
         words = len(sent.split())
+        if b.get("type") == "title" and not sent:
+            b["duration"] = float(b.get("duration") or 1.5)
+            total += b["duration"]
+            continue
         if words < 4:
             errors.append("المشهد %d كلامه قصير جدًا." % i)
         if words > 26:

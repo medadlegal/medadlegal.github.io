@@ -119,8 +119,26 @@ def make_srt(script, work_dir, out_path, tail=0.6):
     return out_path
 
 
+def with_title_beat(script, article):
+    """أول ١.٥ ثانية كادر عنوان ثابت — يوتيوب بياخده كوفر، والناس تعرف الموضوع منه."""
+    t = (script.get("thumb") or {}).get("title") or article.get("thumb_title") or article.get("title") or ""
+    if not t:
+        return script
+    beats = list(script.get("beats") or [])
+    if beats and beats[0].get("type") == "title":
+        return script
+    title_beat = {
+        "type": "title", "duration": 1.5, "sentence": "",
+        "card": {"tone": "dark", "hero": True, "icon": "scale", "title": _mark_first(t)},
+    }
+    out = dict(script)
+    out["beats"] = [title_beat] + beats
+    return out
+
+
 def produce(script, article, cfg, slug):
     """بيرجع dict فيه مسارات الملفات اللي اتولدت."""
+    script = with_title_beat(script, article)
     out_dir = os.path.join(VIDEO_DIR, "out")
     content_dir = os.path.join(VIDEO_DIR, "content", "auto")
     voice_dir = os.path.join(VIDEO_DIR, "voice-auto", slug)
