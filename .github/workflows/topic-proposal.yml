@@ -1,0 +1,67 @@
+name: topic-proposal
+
+# المرحلة ٣.٥ — الخطوة أ: جمع المرشحين وتقييمهم (طلب Gemini واحد) وإرسال أعلى ٣
+# اقتراحات على تليجرام بأزرار. مفيش كتابة ولا نشر هنا.
+#
+# 05:00 القاهرة. الكرون بتوقيت UTC، ومصر بتبدّل بين +2 و+3 مع التوقيت الصيفي،
+# فالميعاد بيتزح ساعة في الصيف. عدّل السطر لو ده مهم.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medad-daily
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r _auto/requirements.txt
+
+      - name: Propose topics
+        env:
+          KILL_SWITCH: ${{ vars.KILL_SWITCH }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: PYTHONPATH=_auto python3 -m approval.cli propose
+
+      - name: Save proposals and tell the advisor when it fails
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          if [ -n "$(git status --porcelain _auto/state)" ]; then
+            git add _auto/state
+            git commit -m "discovery: proposals for $(date -u +%F)"
+            git push
+          fi
+          if [ "${{ job.status }}" != "success" ]; then
+            curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ مرحلة اكتشاف الموضوع فشلت. افتح صفحة الـ Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          fi

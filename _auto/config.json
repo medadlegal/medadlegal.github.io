@@ -147,5 +147,131 @@
    "ولاية": "ولاية",
    "وصاية": "وصاية"
   }
+ },
+ "discovery": {
+  "_note": "مرحلة «اكتشاف الموضوع». لو enabled = false الخط بيرجع للاختيار القديم من قائمة topics اللي تحت.",
+  "enabled": true,
+  "max_candidates_for_scoring": 40,
+  "weights": {
+   "demand": 0.35,
+   "gap": 0.25,
+   "freshness": 0.2,
+   "lead_value": 0.2
+  },
+  "mix": {
+   "evergreen": 0.7,
+   "trending": 0.3
+  },
+  "freshness_window_days": 30,
+  "facts_max_age_months": 12,
+  "max_fact_attempts": 5,
+  "quota": {
+   "min_remaining_for_scoring": 4,
+   "_note": "لو المتبقي من حصة Gemini أقل من كده، اختيار الموضوع يتأجل لبكرة بدل ما يفشل في النص."
+  },
+  "seeds": [
+   "عقوبة الشيك بدون رصيد",
+   "الطلاق للضرر",
+   "نفقة الزوجة",
+   "الحضانة بعد الطلاق",
+   "الخلع",
+   "رفع قضية تعويض",
+   "عقد إيجار شقة",
+   "التوكيل العام",
+   "الفصل التعسفي",
+   "مدة الاستئناف",
+   "الإرث والوصية",
+   "الابتزاز الإلكتروني",
+   "السب والقذف على فيسبوك",
+   "إيصال الأمانة",
+   "السجل التجاري والبطاقة الضريبية"
+  ],
+  "sources": {
+   "gsc": {
+    "enabled": true,
+    "days": 28,
+    "min_impressions": 30,
+    "max_ctr": 0.03,
+    "row_limit": 50,
+    "_note": "فرصة = استعلام ظهر كتير واتنقر قليل. محتاج GSC_SITE وواحد من GSC_SERVICE_ACCOUNT_JSON أو GSC_REFRESH_TOKEN."
+   },
+   "autocomplete": {
+    "enabled": true,
+    "max_seeds": 10,
+    "pause_seconds": 0.7,
+    "_note": "مصدر مساعد: الـ endpoint غير رسمي، ولو اتغير شكله المصدر بيفشل لوحده."
+   },
+   "youtube": {
+    "enabled": true,
+    "days": 30,
+    "max_queries": 3,
+    "max_results": 20,
+    "region": "EG",
+    "lang": "ar",
+    "queries": [
+     "عقوبة قانون مصر",
+     "حقوق قانونية في مصر",
+     "استشارة قانونية"
+    ],
+    "_note": "كل بحث = 100 وحدة من 10,000 في اليوم. ٣ استعلامات = 300 وحدة."
+   },
+   "rss": {
+    "enabled": true,
+    "max_items_per_feed": 30,
+    "feeds": [
+     {
+      "name": "نقابة المحامين المصرية",
+      "url": "https://www.egyls.com/feed/"
+     },
+     {
+      "name": "مدى مصر",
+      "url": "https://www.madamasr.com/feed/"
+     },
+     {
+      "name": "اليوم السابع — تقارير",
+      "url": "https://www.youm7.com/rss/SectionRss?SectionID=97"
+     },
+     {
+      "name": "أخبار جوجل — قانون",
+      "url": "https://news.google.com/rss/search?q=%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+     },
+     {
+      "name": "أخبار جوجل — تعديل قانون",
+      "url": "https://news.google.com/rss/search?q=%D8%AA%D8%B9%D8%AF%D9%8A%D9%84+%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+     },
+     {
+      "name": "أخبار جوجل — الجريدة الرسمية",
+      "url": "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9+%D9%82%D8%B1%D8%A7%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+     }
+    ]
+   },
+   "seasonal": {
+    "enabled": true,
+    "file": "seasonal_calendar.json"
+   },
+   "trends": {
+    "enabled": false,
+    "_note": "مفيش API رسمي متاح؛ الـ Adapter موجود فاضي."
+   }
+  }
+ },
+ "approval": {
+  "_note": "المرحلة ٣.٥: اختيار الموضوع بالموافقة. mode: daily_approval (اقتراح ٠٥:٠٠ + قرار ٠٦:٠٠) أو weekly_plan (خطة أسبوع كل جمعة) أو auto (من غير تليجرام).",
+  "mode": "daily_approval",
+  "proposal_time": "05:00",
+  "decision_deadline": "06:30",
+  "extra_wait_minutes": 20,
+  "proposals_shown": 3,
+  "proposals_more": 6,
+  "proposals_saved": 10,
+  "auto_pick_on_timeout": true,
+  "weekly": {
+   "day": "friday",
+   "per_week": 7
+  },
+  "telegram": {
+   "_note": "التوكن والـ chat_id في GitHub Secrets: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID. البوت بيقبل من الـ chat_id ده بس.",
+   "max_wait_minutes": 90
+  }
  }
 }

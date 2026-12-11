@@ -4,3 +4,6 @@ _video/node_modules/
 _video/assets/*.ttf
 _video/assets/*.woff2
 _video/assets/medad-logo.svg
+_auto/discovery/state/
+__pycache__/
+*.pyc

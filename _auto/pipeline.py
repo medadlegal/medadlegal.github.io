@@ -29,6 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import gates  # noqa: E402
+import killswitch  # noqa: E402
 import quota  # noqa: E402
 import videocheck  # noqa: E402
 import llm  # noqa: E402
@@ -124,7 +125,8 @@ def areas_with_facts(facts):
     return {f.get("area") for f in facts if f.get("area")}
 
 
-def stage_topic(cfg, facts):
+def stage_topic_legacy(cfg, facts):
+    """الاختيار القديم من قائمة topics في config.json — بيشتغل بس لو الاكتشاف متعطّل."""
     pending = [t for t in cfg["topics"]
                if not os.path.exists(os.path.join(ROOT, "articles", t["slug"], "index.html"))]
     if not pending:
@@ -159,6 +161,39 @@ def stage_topic(cfg, facts):
     return topic
 
 
+def _facts_for_topic(topic, facts):
+    """وقائع الموضوع: بالـ IDs اللي الاكتشاف اختارها، وإلا بمجال الموضوع."""
+    ids = set(topic.get("facts_ids") or [])
+    if ids:
+        picked = [f for f in facts if f["id"] in ids]
+        if picked:
+            return picked
+    return [f for f in facts if f.get("area") == topic.get("area")]
+
+
+def topic_from_file(path):
+    """موضوع مختار من مرحلة الموافقة (topic_decisions) أو من ملف يدوي."""
+    data = json.load(open(path, encoding="utf-8"))
+    topic = data.get("topic") or data
+    if not isinstance(topic, dict) or not topic.get("slug"):
+        raise SystemExit("ملف الموضوع مش فيه slug: %s" % path)
+    topic.setdefault("angle", topic.get("title_ar") or topic["slug"])
+    return topic
+
+
+def stage_topic(cfg, facts, today=None):
+    """الاختيار الجديد: مرحلة «اكتشاف الموضوع».
+
+    بيرجع (topic, discovery_result, تقرير نصي). لو مفيش موضوع بوقائع موثقة،
+    topic بيبقى None والتقرير بيقول السبب — ومفيش نشر.
+    """
+    import discovery
+    import discovery.report as discovery_report
+
+    topic, result = discovery.discover(cfg, facts, today=today)
+    return topic, result, discovery_report.section(result)
+
+
 def _script_rules():
     """قواعد برومبت السكريبت من غير بلوك المقال (لأن المقال بيتكتب في نفس النداء)."""
     s = prompt("04-video-script.md")
@@ -171,10 +206,11 @@ def _script_rules():
 
 def stage_article_and_script(cfg, topic, facts):
     """نداء واحد بيكتب المقال والسكريبت مع بعض — بيوفّر طلب كامل من حصة اليوم."""
-    area_facts = [f for f in facts if f.get("area") == topic.get("area")]
+    area_facts = _facts_for_topic(topic, facts)
     if not area_facts:
         raise SystemExit(
-            "مفيش وقائع موثقة لمجال %r — ممنوع نستخدم وقائع مجال تاني." % topic.get("area")
+            "مفيش وقائع موثقة للموضوع %r (ولا للمجال %r) — ممنوع نستخدم وقائع مجال تاني."
+            % (topic.get("title_ar") or topic.get("slug"), topic.get("area"))
         )
     fb = facts_block(area_facts)
     art_p = fill(prompt("02-article.md"), TOPIC="%s — %s" % (topic["slug"], topic["angle"]), FACTS=fb)
@@ -201,10 +237,11 @@ def stage_article_and_script(cfg, topic, facts):
 
 
 def stage_article(cfg, topic, facts):
-    area_facts = [f for f in facts if f.get("area") == topic.get("area")]
+    area_facts = _facts_for_topic(topic, facts)
     if not area_facts:
         raise SystemExit(
-            "مفيش وقائع موثقة لمجال %r — ممنوع نستخدم وقائع مجال تاني." % topic.get("area")
+            "مفيش وقائع موثقة للموضوع %r (ولا للمجال %r) — ممنوع نستخدم وقائع مجال تاني."
+            % (topic.get("title_ar") or topic.get("slug"), topic.get("area"))
         )
     p = fill(prompt("02-article.md"),
              TOPIC="%s — %s" % (topic["slug"], topic["angle"]),
@@ -359,11 +396,16 @@ def main():
                     help="المسار القديم: نداء منفصل لكل مرحلة (4-5 طلبات)")
     ap.add_argument("--no-audio", action="store_true",
                     help="يولّد ويحكم ويسجّل طلب التعليق الصوتي وينتظر WAVs — من غير TTS ولا رندر")
+    ap.add_argument("--topic-file", help="موضوع مختار من مرحلة الموافقة (JSON فيه topic أو الحقول)")
+    ap.add_argument("--no-discovery", action="store_true",
+                    help="تخطي الاكتشاف واستخدام القائمة القديمة في config.json")
     args = ap.parse_args()
 
+    killswitch.guard("بداية التشغيل")
     cfg = load_cfg()
     facts = load_facts()
     today = datetime.date.today().isoformat()
+    discovery_section = ""
 
     # بوابة الحصة: منبدأش شغل مش هنقدر نكمله
     MARGIN = 2
@@ -388,8 +430,31 @@ def main():
         facts = [f for f in facts if f["id"] in used_ids] or facts
         print("[offline] بنستخدم محتوى جاهز من %s" % args.offline)
     else:
-        topic = stage_topic(cfg, facts)
-        print("[1/8] الموضوع: %s" % topic["slug"])
+        if args.topic_file:
+            topic = topic_from_file(args.topic_file)
+            print("[1/8] الموضوع (مختار في مرحلة الموافقة): %s" % topic["slug"])
+            if topic.get("chosen_by"):
+                discovery_section = "## اكتشاف الموضوع\n- الموضوع المختار: %s\n- اختاره: %s" % (
+                    topic.get("title_ar") or topic["slug"], topic["chosen_by"])
+        elif (cfg.get("discovery") or {}).get("enabled") and not args.no_discovery:
+            topic, dres, discovery_section = stage_topic(cfg, facts, today=today)
+            if not topic:
+                print("[1/8] مفيش موضوع بوقائع موثقة — مفيش نشر النهاردة.")
+                print(discovery_section)
+                body = ("# تشغيل %s\n\n## مفيش نشر النهاردة\n- السبب: %s\n\n%s\n"
+                        % (today, dres.reason or "غير معروف", discovery_section))
+                if not args.dry_run:
+                    log = publish.write_run_log(today, body)
+                    print("سجل التشغيل: %s" % os.path.relpath(log, ROOT))
+                summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                if summary:
+                    with open(summary, "a", encoding="utf-8") as f:
+                        f.write(body)
+                raise SystemExit("مفيش نشر النهاردة: %s" % (dres.reason or "مفيش موضوع"))
+            print("[1/8] الموضوع: %s" % topic["slug"])
+        else:
+            topic = stage_topic_legacy(cfg, facts)
+            print("[1/8] الموضوع (القائمة القديمة): %s" % topic["slug"])
         if getattr(args, "legacy", False):
             art, facts = stage_article(cfg, topic, facts)
             print("[2/8] المقال اتكتب: %s" % art.get("title"))
@@ -513,6 +578,18 @@ def main():
     else:
         print("[8/8] يوتيوب: اتخطى")
 
+    # سجل المواضيع: الموضوع اتنشر وفين
+    if (cfg.get("discovery") or {}).get("enabled"):
+        try:
+            import discovery.store as dstore
+            fields = {"status": "published",
+                      "article_url": "%s/articles/%s/" % (cfg["site"]["base_url"], art["slug"])}
+            if yt:
+                fields["video_url"] = yt.get("url")
+            dstore.Store(log=print).update_topic(art["slug"], fields)
+        except Exception as e:
+            print("[topic_log] التحديث اتحطّ — %s" % e)
+
     # السجل والتقرير
     entry = ["## %s — مقال تلقائي" % publish.ar_date(today),
              "- مقال جديد: [%s](%s/articles/%s/) (%d كلمة)" % (art["title"], cfg["site"]["base_url"],
@@ -521,7 +598,7 @@ def main():
         entry.append("- ريل: %.1f ثانية، مرفوع على يوتيوب%s" %
                      (vout["duration"], (": " + yt["url"]) if yt else " (من غير رفع)"))
     publish.append_changes("\n".join(entry))
-    body = report(today, cfg, art, used, ga, gv, vout, yt)
+    body = report(today, cfg, art, used, ga, gv, vout, yt, extra=discovery_section)
     log = publish.write_run_log(today, body)
     print("\n" + body)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

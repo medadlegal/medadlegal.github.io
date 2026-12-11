@@ -1,0 +1,30 @@
+name: telegram-check
+
+# فحص إعداد تليجرام من غير ما يطبع التوكن:
+# بيعمل getMe ويطبع اسم البوت بس، وبيبعت رسالة اختبار لو الـ chat_id متظبط.
+# تشغيل يدوي بس — مش جزء من الخط اليومي.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r _auto/requirements.txt
+
+      - name: Check the bot token and chat id
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: PYTHONPATH=_auto python3 -m approval.cli verify
