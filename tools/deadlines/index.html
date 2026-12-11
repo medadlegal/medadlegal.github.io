@@ -391,6 +391,7 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 <style id="dl-css">
 .dl-hero{padding:52px 0 10px;text-align:center}
 .dl-scope{margin:10px auto 0;font-size:.9rem;color:var(--gold);font-weight:700}
+.dl-sat{margin:12px 0 0;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-assume{margin:10px 0 0;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-cal{margin-top:12px;font-size:.8rem;line-height:1.9;color:var(--ink-soft)}
 .dl-review{margin:12px 0 0;text-decoration:none}
@@ -555,6 +556,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     <ul class="dl-trail" id="dl-trail"></ul>
     <div id="dl-flags"></div>
     <div class="dl-cites" id="dl-cites"></div>
+    <p class="dl-sat">الحساب بيعتبر السبت يوم عمل.</p>
     <p class="dl-cal"><span id="dl-cal"></span> · <a id="dl-cal-link" href="https://www.presidency.eg/" target="_blank" rel="noopener">التقويم الرسمي</a></p>
     <a class="btn btn-o dl-review" id="dl-review" href="/book/" hidden>راجع مع المكتب</a>
     <a class="dl-wa" id="dl-wa" href="https://wa.me/201035718878" target="_blank" rel="noopener">
@@ -797,7 +799,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       return;
     }
 
-    if (moved) trail.push(['الامتداد', 'اتأخر ' + moved + ' يوم لأول يوم بعد العطلة (' + DOW[last.getUTCDay()] + ') — م 18']);
+    if (moved) trail.push(['الامتداد', 'اتأخر ' + moved + ' يوم لأول يوم عمل (' + DOW[last.getUTCDay()] + ') — م 18']);
     trail.push(['آخر ميعاد', fmt.format(last)]);
 
     var today = new Date();
@@ -809,7 +811,6 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     else status = 'آخر ميعاد محسوب: فات من ' + Math.abs(diff) + ' يوم';
 
     var flags = [];
-    if (last.getUTCDay() === 6) flags.push('آخر ميعاد وقع يوم سبت. الحاسبة مش بتمدّد للسبت، فلو المحكمة عندك مقفولة السبت، راجع المكتب.');
     if (holidaysHit.length) flags.push('الامتداد اتحصل بسبب عطلة رسمية: ' + holidaysHit.join('، ') + '.');
 
     document.getElementById('dl-big').textContent = fmt.format(last);
