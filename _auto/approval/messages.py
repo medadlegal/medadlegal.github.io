@@ -66,6 +66,19 @@ def keyboard(props, run_date, more=True, skip=True):
     return rows
 
 
+def whatsapp_message(props, run_date, header=None):
+    """نسخة واتساب: نفس المحتوى من غير أزرار، وتعليمات مكتوبة."""
+    day = ar_date(run_date)
+    head = header or "🗓️ اقتراحات موضوع %s" % day
+    body = [head, ""]
+    for i, p in enumerate(props, 1):
+        body.append(_line(p, i))
+        body.append("")
+    body.append("ابعت رقم: ١ أو ٢ أو ٣ — أو «غيّرهم» تشوف غيرهم — أو «تخطي النهاردة».")
+    body.append("لو مفيش رد لحد ٦:٣٠، الخط هيختار أعلى موضوع عليه ✅ لوحده.")
+    return "\n".join(body).strip()
+
+
 def weekly_message(props, start_date):
     body = ["🗓️ خطة الأسبوع من %s" % ar_date(start_date), ""]
     for i, p in enumerate(props, 1):

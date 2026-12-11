@@ -3,11 +3,12 @@ name: topic-decision
 # المرحلة ٣.٥ — الخطوة ب: قراءة رد المستشار من تليجرام (getUpdates، من غير webhook)
 # ثم تشغيل الخط اليومي على الموضوع المختار.
 #
-# 06:00 القاهرة (الكرون بتوقيت UTC).
-# لو مفيش رد لحد decision_deadline: اختيار تلقائي لأعلى موضوع عليه وقائع (auto_pick_on_timeout).
+# 11:10 القاهرة (الكرون بتوقيت UTC): بيبدأ يسأل عن القرار بعد الاقتراح،
+# ويفضل يستنى لحد decision_deadline (12:30)، وبعدها بينشر على طول.
+# لو مفيش قرار: اختيار تلقائي لأعلى موضوع عليه وقائع (auto_pick_on_timeout).
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "10 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,9 +42,20 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           set +e
+          # في وضع whatsapp_approval القرار بيوصل كملف في الريبو
+          # (_auto/state/decision-<date>.json) بعد ما المستشار يرد.
+          # بنسحب كل ٤٥ ثانية لحد الميعاد، وبعدها اختيار تلقائي.
+          deadline=$(python3 -c 'import json;print(json.load(open("_auto/config.json"))["approval"]["decision_deadline"])')
+          echo "الموعد النهائي للقرار: $deadline (القاهرة)"
+          while [ "$(TZ=Africa/Cairo date +%H:%M)" \< "$deadline" ]; do
+            git pull --rebase --autostash -q || true
+            PYTHONPATH=_auto python3 -m approval.cli decide --once
+            if [ "$?" = "0" ]; then echo "code=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 45
+          done
+          git pull --rebase --autostash -q || true
           PYTHONPATH=_auto python3 -m approval.cli decide
-          code=$?
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
       - name: Publish the chosen topic
@@ -82,6 +94,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ]; then echo "تليجرام مش متظبط — مفيش تنبيه."; exit 0; fi
           curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ خط مِداد اليومي وقف. افتح صفحة الـ Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

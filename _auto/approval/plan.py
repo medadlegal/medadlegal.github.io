@@ -90,6 +90,24 @@ def load_approval(run_date):
         return json.load(f)
 
 
+def save_message(run_date, text, kind="proposals"):
+    _, state = _paths()
+    os.makedirs(state, exist_ok=True)
+    path = os.path.join(state, "message-%s-%s.txt" % (kind, run_date))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return path
+
+
+def load_message(run_date, kind="proposals"):
+    _, state = _paths()
+    path = os.path.join(state, "message-%s-%s.txt" % (kind, run_date))
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
 def save_decision(run_date, decision):
     path = _state_path("decision", run_date)
     with open(path, "w", encoding="utf-8") as f:

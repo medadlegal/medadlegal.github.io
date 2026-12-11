@@ -145,6 +145,8 @@ def test_callback_from_other_message_ignored(handler):
 
 # ---------- ٧) مفيش رد ----------
 def test_wait_returns_none_then_auto_pick(cfg, facts, store, tmp_path, monkeypatch):
+    cfg = json.loads(json.dumps(cfg))
+    cfg["approval"]["mode"] = "daily_approval"
     monkeypatch.setenv("MEDAD_STATE_DIR", str(tmp_path))
     monkeypatch.setattr(cli, "Store", lambda *a, **k: store)
     plan.save_proposals(TODAY, PROPOSALS)
@@ -157,6 +159,8 @@ def test_wait_returns_none_then_auto_pick(cfg, facts, store, tmp_path, monkeypat
 
 
 def test_no_facts_ok_means_no_publish(cfg, facts, store, tmp_path, monkeypatch):
+    cfg = json.loads(json.dumps(cfg))
+    cfg["approval"]["mode"] = "daily_approval"
     monkeypatch.setenv("MEDAD_STATE_DIR", str(tmp_path))
     monkeypatch.setattr(cli, "Store", lambda *a, **k: store)
     only_missing = [proposal(1, "الطلاق للضرر", "missing")]
@@ -235,6 +239,21 @@ def test_auto_mode_sends_nothing(cfg, facts, store, tmp_path, monkeypatch):
     assert plan.load_proposals("2026-12-12")
 
 
+def test_auto_mode_decide_ignores_telegram(cfg, facts, store, tmp_path, monkeypatch):
+    import datetime
+    cfg = json.loads(json.dumps(cfg))
+    cfg["approval"]["mode"] = "auto"
+    monkeypatch.setenv("MEDAD_STATE_DIR", str(tmp_path))
+    monkeypatch.setattr(cli, "Store", lambda *a, **k: store)
+    plan.save_proposals("2026-12-12", PROPOSALS)
+    tg = FakeTg(updates=[callback(1, "d:2026-12-12:1")])
+    code = cli.cmd_decide(cfg, facts, datetime.date(2026, 12, 12), tg=tg, wait=False)
+    decision = plan.load_decision("2026-12-12")
+    assert code == 0
+    assert decision["chosen_by"] == "auto"
+    assert tg.answers == [] and tg.sent == []
+
+
 def test_weekly_mode_sends_only_on_friday(cfg, facts, store, tmp_path, monkeypatch):
     from conftest import FakeAdapter, FakeLlm
     from discovery.models import Candidate
@@ -253,6 +272,8 @@ def test_weekly_mode_sends_only_on_friday(cfg, facts, store, tmp_path, monkeypat
 
 def test_weekly_approved_topic_is_used_on_its_day(cfg, facts, store, tmp_path, monkeypatch):
     import datetime
+    cfg = json.loads(json.dumps(cfg))
+    cfg["approval"]["mode"] = "weekly_plan"
     monkeypatch.setenv("MEDAD_STATE_DIR", str(tmp_path))
     monkeypatch.setattr(cli, "Store", lambda *a, **k: store)
     plan.save_decision("2026-12-11", {"run_date": "2026-12-11", "chosen_by": "me",
@@ -317,6 +338,73 @@ def test_verify_bad_token(cfg):
             raise TelegramError("HTTP 401")
 
     assert cli.cmd_verify(cfg, tg=Bad()) == 2
+
+
+# ---------- وضع whatsapp_approval ----------
+@pytest.fixture
+def wa(cfg, facts, store, tmp_path, monkeypatch):
+    cfg = json.loads(json.dumps(cfg))
+    cfg["approval"]["mode"] = "whatsapp_approval"
+    monkeypatch.setenv("MEDAD_STATE_DIR", str(tmp_path))
+    monkeypatch.setattr(cli, "Store", lambda *a, **k: store)
+    plan.save_proposals("2026-12-12", PROPOSALS)
+    return cfg
+
+
+def test_whatsapp_propose_writes_message_no_telegram(wa, facts, store, tmp_path):
+    from conftest import FakeAdapter, FakeLlm
+    from discovery.models import Candidate
+    tg = FakeTg()
+    cli.cmd_propose(wa, facts, __import__("datetime").date(2026, 12, 12),
+                    adapters=[FakeAdapter("gsc", [Candidate("الصيغة التنفيذية", "gsc", rank=1)])],
+                    llm=FakeLlm(by_title={"الصيغة": {"demand": 9, "gap": 9, "freshness": 4,
+                                                     "lead_value": 8}}),
+                    store=store, tg=tg)
+    assert tg.sent == []
+    text = plan.load_message("2026-12-12")
+    assert text and "الصيغة التنفيذية" in text and "✅" in text
+    assert "ابعت رقم" in text
+
+
+def test_whatsapp_show_first_three(wa, capsys):
+    assert cli.cmd_show(wa, "2026-12-12") == 0
+    out = capsys.readouterr().out
+    assert "الصيغة التنفيذية" in out and "نفقة العدة" not in out
+
+
+def test_whatsapp_show_more(wa, capsys):
+    assert cli.cmd_show(wa, "2026-12-12", ranks="4-6") == 0
+    out = capsys.readouterr().out
+    assert "نفقة العدة" in out and "اقتراحات تانية" in out
+
+
+def test_whatsapp_answer_records_choice(wa):
+    assert cli.cmd_answer(wa, "2026-12-12", choice=1) == 0
+    decision = plan.load_decision("2026-12-12")
+    assert decision["chosen_by"] == "user"
+    assert decision["topic"]["title_ar"] == "الصيغة التنفيذية"
+
+
+def test_whatsapp_answer_refuses_missing_facts(wa):
+    assert cli.cmd_answer(wa, "2026-12-12", choice=2) == 3
+    assert plan.load_decision("2026-12-12") is None
+
+
+def test_whatsapp_answer_skip(wa):
+    assert cli.cmd_answer(wa, "2026-12-12", skip=True) == 0
+    assert plan.load_decision("2026-12-12")["skipped"] is True
+
+
+def test_whatsapp_decide_uses_the_file(wa, facts, store):
+    cli.cmd_answer(wa, "2026-12-12", choice=1)
+    assert cli.cmd_decide(wa, facts, "2026-12-12", once=True) == 0
+
+
+def test_whatsapp_decide_waits_then_auto(wa, facts, store):
+    assert cli.cmd_decide(wa, facts, "2026-12-12", once=True) == 3
+    assert cli.cmd_decide(wa, facts, "2026-12-12", once=False) == 0
+    decision = plan.load_decision("2026-12-12")
+    assert decision["chosen_by"] == "auto"
 
 
 # ---------- الأمان: التوكن ما يظهرش ----------
