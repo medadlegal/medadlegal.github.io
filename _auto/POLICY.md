@@ -1,5 +1,18 @@
 # سياسة مِداد — القرارات الثابتة
 
+## ١٢ ديسمبر ٢٠٢٦ — ١:٤٠ ص — تيك توك: الرابط اللي بيشتغل (تحديث للبند اللي فوق)
+
+**الرابط الصحيح للرفع من متصفح السحابة:** `https://www.tiktok.com/tiktokstudio/upload?from=upload`
+- `tiktok.com/tiktokstudio/upload` و`?lang=ar` بيرجعوا صفحة فاضية (bodyLen=0) و`tiktok.com/upload?lang=ar`
+  بيتحول لنفس الصفحة الفاضية.
+- `?from=upload` بيرسم المحرر، والملف بيتقرا فعلًا (consumed_by_page=true، والمحرر بيعرض المدة).
+- **الوصف:** `form-input` على محرر الوصف بيكسر الصفحة («Something went wrong»). الطريقة الشغالة:
+  `document.execCommand("selectAll")` بعدين `document.execCommand("insertText", false, CAPTION)` على الـcontenteditable.
+- **الغلاف:** زر «Edit cover» → «Upload cover» → `upload-file` بصورة ١٠٨٠×١٤٤٠ → Save قبل النشر.
+- نتيجة أول تشغيل: https://www.tiktok.com/@medadlegal/video/7718194619917356294 — ظهر «Content under review»
+  لحظات، وبعدها بقى «Everyone» تلقائيًا.
+- **لسه:** النشر على تيك توك بيحتاج كلمة «انشر» من المستشار — الرابط ده بيخلي التنفيذ ممكن، مش بيأتمته.
+
 ## ١٢ ديسمبر ٢٠٢٦ — ١:٠٠ ص — تيك توك: مفيش نشر من المتصفح
 
 **القرار:** تيك توك مش هيتنشر من متصفح السحابة تاني. لحد ما Content Posting API يتربط، الفيديو
