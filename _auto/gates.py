@@ -83,18 +83,36 @@ def _norm_quote(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+
+
+ART_REF_RE = re.compile(r"الماد[ةه]\s*\(?\s*[0-9]{1,3}\s*\)?\s*(مكرر[ًا]?)?")
+
+
+def _strip_art_refs(t):
+    """يشيل رقم المادة من النص عشان المقارنة تقبل الاقتباس سواء الرقم جوه أو بره."""
+    return re.sub(r"\s+", " ", ART_REF_RE.sub(" ", t or "")).strip()
+
+
 def check_quotes(article, facts):
     """كل نص بين «» لازم يطابق حرفيًا نص واقعة متحققة. كلمة واحدة مختلفة = الخط يقف."""
     body = plain(article.get("body_html") or "")
     faq = " ".join(((f.get("a") or "") + " " + (f.get("q") or "")) for f in (article.get("faq") or []))
     quotes = re.findall(r"«([^»]{25,})»", body + " " + faq)
-    corpus = [_norm_quote(f.get("text") or "") for f in facts]
+    corpus = []
+    for f in facts:
+        base = _norm_quote(f.get("text") or "")
+        if base:
+            corpus.append(base)
+            stripped = _strip_art_refs(base)
+            if stripped and stripped != base:
+                corpus.append(stripped)
     errors = []
     for q in quotes:
         nq = _norm_quote(q)
         if not nq:
             continue
-        if any(nq in t for t in corpus if t):
+        variants = [nq, _strip_art_refs(nq)]
+        if any(v and v in t for v in variants for t in corpus):
             continue
         qw = nq.split()
         best_ratio, best_t = 0.0, ""
