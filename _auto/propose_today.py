@@ -26,7 +26,10 @@ def main():
         area = t.get("area")
         area_facts = [f for f in facts if f.get("area") == area]
         dup, why = dedup.covered(t.get("title_ar") or t.get("angle") or t["slug"].replace("-", " "))
-        facts_ok = bool(area_facts) and t["slug"] not in recent and not dup
+        skip_why = dedup.skip_reason(t["slug"])
+        if skip_why is not None:
+            why = "متخطى بقرار: %s" % (skip_why or "بدون سبب مسجّل")
+        facts_ok = bool(area_facts) and t["slug"] not in recent and not dup and skip_why is None
         if area not in covered:
             continue
         score = len(area_facts) * 2
@@ -35,11 +38,12 @@ def main():
         else:
             score -= 15
         score += min(len((t.get("angle") or "").split()), 20) // 5
-        if dup:
+        if dup or skip_why is not None:
             score -= 20
         rows.append({
             "slug": t["slug"], "area": area, "angle": t.get("angle") or "",
-            "facts_count": len(area_facts), "facts_ok": facts_ok,
+            "facts_count": len(area_facts), "facts_ok": facts_ok, "skip": skip_why is not None,
+            "skip_reason": skip_why or "",
             "published_recently": t["slug"] in recent or dup, "dup_reason": why, "score": score,
             "mark": "✅" if facts_ok else "⚠️",
         })
@@ -51,7 +55,7 @@ def main():
     for i, r in enumerate(rows[:3], 1):
         print("%d) %s %s — %s" % (i, r["mark"], r["slug"], r["angle"]))
         print("   الدرجة: %d | وقائع: %d | %s" % (r["score"], r["facts_count"],
-              "اتنشر قبل كده" if r["published_recently"] else "مش منشور في آخر ٣٠ يوم"))
+              r["dup_reason"] or ("اتنشر قبل كده" if r["published_recently"] else "مش منشور في آخر ٣٠ يوم")))
     if not rows:
         print("مفيش مواضيع مؤهلة — محتاج مواضيع جديدة أو وقائع لمجال تاني.")
     return 0

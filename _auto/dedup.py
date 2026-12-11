@@ -94,18 +94,51 @@ def _recent(entry, days):
         return True
 
 
+STRONG_HITS = 2  # لازم كلمتين قويتين مشتركتين على الأقل، مش كلمة واحدة
+
+
 def covered(text, article_days=30, video_days=60, threshold=0.5):
-    """بيرجع (True, السبب) لو النص متغطي في مقال آخر ٣٠ يوم أو فيديو آخر ٦٠ يوم."""
+    """بيرجع (True, السبب) لو النص متغطي في مقال آخر ٣٠ يوم أو فيديو آخر ٦٠ يوم.
+
+    التغطية إما تشابه عالي (threshold+) أو كلمتين قويتين مشتركتين على الأقل.
+    كلمة واحدة مشتركة مش كفاية: «العمل» أو «الحقوق» بتتكرر في مواضيع مختلفة.
+    """
     head = tokens(" ".join((text or "").split()[:6]))
+    strong = {w for w in head if len(w) >= 5}
     for e in _article_titles():
         sc = similarity(text, e["title"])
-        strong = {w for w in head if len(w) >= 5}
-        if _recent(e, article_days) and (sc >= threshold or shared(strong, tokens(e["title"]))):
-            return True, "مقال منشور: %s (تشابه %.2f)" % (e["title"][:60], sc)
+        hits = shared(strong, tokens(e["title"]))
+        if _recent(e, article_days) and (sc >= threshold or len(hits) >= STRONG_HITS):
+            return True, "مقال منشور: %s (تشابه %.2f، كلمات %d)" % (e["title"][:60], sc, len(hits))
     for e in _videos():
         sc = similarity(text, e["title"])
-        strong = {w for w in head if len(w) >= 5}
-        if _recent(e, video_days) and (sc >= threshold or shared(strong, tokens(e["title"]))):
-            return True, "فيديو %s بتاريخ %s: %s (تشابه %.2f)" % (
-                e["kind"], e["date"], e["title"][:60], sc)
+        hits = shared(strong, tokens(e["title"]))
+        if _recent(e, video_days) and (sc >= threshold or len(hits) >= STRONG_HITS):
+            return True, "فيديو %s بتاريخ %s: %s (تشابه %.2f، كلمات %d)" % (
+                e["kind"], e["date"], e["title"][:60], sc, len(hits))
     return False, ""
+
+
+SKIPS = os.path.join(HERE, "skips.json")
+
+
+def skips(path=None):
+    """المواضيع المتخطاة بقرار، من ملف قابل للتعديل. بيرجع {slug: السبب}."""
+    p = path or os.environ.get("MEDAD_SKIPS") or SKIPS
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return {}
+    rows = d.get("skips") if isinstance(d, dict) else d
+    out = {}
+    for r in rows or []:
+        if isinstance(r, str):
+            out[r] = ""
+        elif isinstance(r, dict) and r.get("slug"):
+            out[r["slug"]] = r.get("reason") or ""
+    return out
+
+
+def skip_reason(slug, path=None):
+    """سبب التخطي لو الـslug متخطى، وإلا None."""
+    return skips(path).get(slug)
