@@ -603,13 +603,47 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       </fieldset>
 
       <fieldset class="dl-step">
-        <legend><span class="dl-num">8</span> ذوو الأرحام (الصنف الأول: أولاد البنات)</legend>
+        <legend><span class="dl-num">8</span> ذوو الأرحام (المواد 31 إلى 35)</legend>
         <p class="dl-note">المواد 31 و32 و38: لو مفيش وارث من أصحاب الفروض ولا من العصبة، التركة أو الباقي بعد نصيب الزوج أو الزوجة بيروح لأولاد البنات، والأقرب درجة أولى، وفيهم للذكر مثل حظ الأنثيين. اكتب أولاد البنات (أو أولاد بنات الابن لو مفيش أولاد بنات).</p>
         <div class="in-grid">
           <div class="in-row"><label for="in-dau-boys">أولاد البنات — ذكور<small>أبناء بنات المتوفى</small></label><input id="in-dau-boys" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-dau-girls">أولاد البنات — إناث<small>بنات بنات المتوفى</small></label><input id="in-dau-girls" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-daugs-boys">أولاد بنات الابن — ذكور<small>درجة أبعد، بتقدم عليهم أولاد البنات لو موجودين</small></label><input id="in-daugs-boys" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-daugs-girls">أولاد بنات الابن — إناث<small>درجة أبعد</small></label><input id="in-daugs-girls" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+        </div>
+
+        <p class="dl-note"><b>الصنف الثاني (م 33):</b> الجد غير الصحيح والجدة غير الصحيحة. الأقرب درجة يقدم، فلو الاتنين موجودين أب الأم بياخد الكل.</p>
+        <div class="in-grid">
+          <label class="in-chk"><input type="checkbox" id="in-a-gpa-mother"><span><b>أب الأم (جد غير صحيح)</b><small>درجة واحدة من الميت</small></span></label>
+          <label class="in-chk"><input type="checkbox" id="in-a-gma-great"><span><b>أم أبي الأم (جدة غير صحيحة)</b><small>درجة أبعد</small></span></label>
+        </div>
+
+        <p class="dl-note"><b>الصنف الثالث (م 34):</b> أولاد الإخوة والأخوات. ولد العاصب (أولاد الإخوة) مقدم على ولد ذي الرحم، وبعد كده الأقوى قرابة، وبعدها اشتراك للذكر مثل حظ الأنثيين. اكتب الأقرب درجة بس.</p>
+        <div class="in-grid">
+          <div class="in-row"><label for="in-s1m">أولاد الإخوة الأشقاء — ذكور<small>ولد عاصب، لأبوين</small></label><input id="in-s1m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-s1f">أولاد الإخوة الأشقاء — إناث<small>ولد عاصب، لأبوين</small></label><input id="in-s1f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-s2m">أولاد الإخوة لأب — ذكور<small>ولد عاصب، لأب</small></label><input id="in-s2m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-s2f">أولاد الإخوة لأب — إناث<small>ولد عاصب، لأب</small></label><input id="in-s2f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t1m">أولاد الأخوات الشقيقات — ذكور<small>ولد ذي رحم، لأبوين</small></label><input id="in-t1m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t1f">أولاد الأخوات الشقيقات — إناث<small>ولد ذي رحم، لأبوين</small></label><input id="in-t1f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t2m">أولاد الأخوات لأب — ذكور<small>ولد ذي رحم، لأب</small></label><input id="in-t2m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t2f">أولاد الأخوات لأب — إناث<small>ولد ذي رحم، لأب</small></label><input id="in-t2f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-s3m">أولاد الإخوة لأم — ذكور<small>ولد ذي رحم، لأم</small></label><input id="in-s3m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-s3f">أولاد الإخوة لأم — إناث<small>ولد ذي رحم، لأم</small></label><input id="in-s3f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t3m">أولاد الأخوات لأم — ذكور<small>ولد ذي رحم، لأم</small></label><input id="in-t3m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-t3f">أولاد الأخوات لأم — إناث<small>ولد ذي رحم، لأم</small></label><input id="in-t3f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+        </div>
+
+        <p class="dl-note"><b>الصنف الرابع — الطائفة الأولى (م 35):</b> الأعمام والعمات والأخوال والخالات. عند اجتماع الفريقين الثلثان لقرابة الأب والثلث لقرابة الأم، وداخل كل فريق الأقوى قرابة يقدم.</p>
+        <div class="in-grid">
+          <div class="in-row"><label for="in-u1m">أعمام — ذكور<small>فريق الأب</small></label><input id="in-u1m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-u1f">عمات — إناث<small>فريق الأب</small></label><input id="in-u1f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-u1rel">قرابة الأعمام والعمات<small>الأقوى يقدم</small></label>
+            <select id="in-u1rel" style="padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;min-height:44px"><option value="1">لأبوين</option><option value="2">لأب</option><option value="3">لأم</option></select></div>
+          <div class="in-row"><label for="in-c1m">أخوال — ذكور<small>فريق الأم</small></label><input id="in-c1m" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-c1f">خالات — إناث<small>فريق الأم</small></label><input id="in-c1f" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-c1rel">قرابة الأخوال والخالات<small>الأقوى يقدم</small></label>
+            <select id="in-c1rel" style="padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;min-height:44px"><option value="1">لأبوين</option><option value="2">لأب</option><option value="3">لأم</option></select></div>
         </div>
       </fieldset>
 
@@ -631,7 +665,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   <h2 class="dl-h2">حالات الحاسبة مش بتحسبها</h2>
   <p class="dl-p">النسخة دي من الحاسبة مبنية على النطاق المحدد اللي تحت. لو الحالة فيها واحد من دول، الحاسبة مش بتطلع رقم قاطع، وبتقول «مش قادر أحسب نتيجة موثوقة» وترجعك للمكتب:</p>
   <ul class="in-out-list">
-    <li><b>بقية أصناف ذوي الأرحام</b> — الحاسبة بتحسب الصنف الأول بس (أولاد البنات وأولاد بنات الابن، م 31 و32). الأصناف التانية (الجد والجدة غير الصحيحة، وأولاد الإخوة والأخوات، والأعمام والعمات والأخوال والخالات) ليهم ترتيب تاني في المواد 33 و34 و35 و36 ومحتاجين مراجعة المكتب.</li>
+    <li><b>الطوائف التانية للسادسة من الصنف الرابع</b> — الحاسبة بتحسب الطائفة الأولى بس (الأعمام والعمات والأخوال والخالات، م 35). أولادهم وأعمام الأب وأخواله وأعمام الجد وأولادهم ليهم ترتيب في المادة 36 ومحتاجين مراجعة المكتب.</li>
     <li><b>غير المسلمين</b> — ليهم توزيع خاص مش داخل في القانون ده.</li>
     <li><b>وارث مش في خانات الحاسبة</b> — زي ابن الأخ أو العم أو الخال، لأن وجوده بيغير القسمة.</li>
     <li><b>الغرقى والمفقود والحمل</b> — الحاسبة بتوقف وتقول «مش قادر أحسب نتيجة موثوقة» لحد ما تتحقق الحالة.</li>
@@ -643,6 +677,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     <li>مفيش وارث تاني غير اللي انت محدده. أي وارث مش مذكور مش داخل في القسمة.</li>
     <li>الإخوة المحجوبون (زي المحجوبين بالأب) ليهم أثر في حجب الأم من الثلث إلى السدس، وده اللي بيمشي عليه العمل.</li>
     <li>الوصية الواجبة بتتحسب على إن الولد المتوفى كان حيًا وقت الوفاة بنفس الورثة اللي فوق، وبتتقدم على الوصايا الاختيارية.</li>
+    <li>الديانات: القانون 77 لسنة 1943 بيحكم تركة كل المصريين، وغير المسلمين بيتوارثوا بنفس القواعد دي (م 6: «ويتوارث غير المسلمين بعضهم من بعض»). اللي بيمنع الإرث هو اختلاف الدين بين الميت والوارث: «لا توارث بين مسلم وغير مسلم».</li>
     <li>الأنصبة بتطلع بالكسر الدقيق، والنسبة المئوية للتقريب بس.</li>
   </ul>
 
@@ -765,6 +800,9 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     pregnant: { a: 'م 42، 43', t: 'إذا كان في حمل مستحق للإرث يوقف للحمل أوفر النصيبين على تقدير أنه ذكر أو أنثى، ولا تتم القسمة النهائية إلا بعد ولادته حيًا في المدة القانونية.' },
     missing: { a: 'م 45', t: 'الوارث المفقود يوقف نصيبه حتى تتحقق حياته أو وفاته، فتعطى الأنصبة على التقدير الأقل لكل وارث ويوقف الباقي لحين التحقق.' },
     religion: { a: 'م 6', t: 'لا توريث مع اختلاف الدين بين الميت والوارث. والقانون 77 لسنة 1943 هو اللي بيحكم التركة لكل المصريين، فمفيش قسمة مختلفة لغير المسلمين، والفرق بس في اختلاف الدين بين الوارث والميت.' },
+    arhamSecond: { a: 'م 33، 38', t: 'الصنف الثاني من ذوي الأرحام، وهم الجد غير الصحيح والجدة غير الصحيحة وإن علا، أولاهم بالميراث أقربهم إلى الميت درجة، فإن استووا في الدرجة قدم من كان يدلي بصاحب فرض، وإن اتحدوا في حيز القرابة اشتركوا، وإن اختلفوا في الحيز فالثلثان لقرابة الأب والثلث لقرابة الأم، وفيهم للذكر مثل حظ الأنثيين.' },
+    arhamThird: { a: 'م 34، 38', t: 'الصنف الثالث من ذوي الأرحام، وهم أولاد الإخوة والأخوات وبناتهم وإن نزلوا، أولاهم أقربهم درجة، فإن استووا وكان فيهم ولد عاصب فهو أولى من ولد ذي الرحم، وإلا قدم أقواهم قرابة للميت: فمن كان أصله لأبوين فهو أولى ممن كان أصله لأب، ومن كان أصله لأب فهو أولى ممن كان أصله لأم، فإن اتحدوا في الدرجة وقوة القرابة اشتركوا في الإرث، وفيهم للذكر مثل حظ الأنثيين.' },
+    arhamFourth: { a: 'م 35، 38', t: 'الطائفة الأولى من الصنف الرابع، وهم أعمام الميت وعماته وأخواله وخالاته، إذا انفرد فريق الأب أو فريق الأم قدم أقواهم قرابة، وعند اجتماع الفريقين يكون الثلثان لقرابة الأب والثلث لقرابة الأم، ويقسم نصيب كل فريق على النحو المتقدم، وفيهم للذكر مثل حظ الأنثيين.' },
     arham: { a: 'م 31، 32، 38', t: 'إذا لم يوجد أحد من العصبة بالنسب ولا أحد من ذوي الفروض النسبية كانت التركة أو الباقي منها لذوي الأرحام، وأولاهم الصنف الأول: أولاد البنات وإن نزلوا وأولاد بنات الابن وإن نزل، والأقرب درجة أولى فيهم، وفيهم للذكر مثل حظ الأنثيين.' },
     wasiyyaWajiba: { a: 'قانون الوصية 71/1946، م 76', t: 'إذا لم يوصِ الميت لفرع ولده الذي مات في حياته أو مات معه ولو حكمًا وجبت لفرعه وصية بقدر ما كان يستحقه هذا الولد ميراثًا في تركته في حدود الثلث، بشرط أن يكون الفرع غير وارث وألا يكون الميت قد أعطاه بغير عوض قدر ما يجب له. وتكون الوصية لأهل الطبقة الأولى من أولاد البنات ولأولاد الأبناء وإن نزلوا، ويحجب كل أصل فرعه دون فرع غيره، ويقسم نصيب كل أصل على فرعه قسمة الميراث.' },
     musharrika: { a: 'م 10', t: 'لأولاد الأم السدس للواحد والثلث للاثنين فأكثر، ذكورهم وإناثهم سواء. وإذا استغرقت الفروض التركة شارك أولاد الأم الأخ الشقيق أو الإخوة الأشقاء بالانفراد أو مع أخت شقيقة أو أكثر، ويقسم الثلث بينهم جميعًا بالتساوي.' },
@@ -783,6 +821,10 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       bSons: 0, bDaughters: 0, unclesP: 0, auntsP: 0, unclesM: 0, auntsM: 0,
       preSonSons: 0, preSonDaughters: 0, preDauSons: 0, preDauDaughters: 0,
       dauSons: 0, dauDaughters: 0, dauGSons: 0, dauGDaughters: 0,
+      aGpaMother: 0, aGmaGreat: 0,
+      s1m: 0, s1f: 0, s2m: 0, s2f: 0, s3m: 0, s3f: 0,
+      t1m: 0, t1f: 0, t2m: 0, t2f: 0, t3m: 0, t3f: 0,
+      u1m: 0, u1f: 0, c1m: 0, c1f: 0, u1rel: 1, c1rel: 1,
       estate: 0, debts: 0, bequest: 0,
       killer: 0, diffReligion: 0, pregnant: 0, missing: 0, otherRelatives: 0, missingType: 'son' };
   }
@@ -797,16 +839,21 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     if (h.husband && h.wives) return fail('تحقق من البيانات', 'الميت إما رجل له زوجة أو نساء، أو امرأة لها زوج. اختر واحدًا فقط.', 'م 11');
     var counts = ['sons', 'daughters', 'fullBrothers', 'fullSisters', 'paternalBrothers', 'paternalSisters', 'maternal', 'grandmaMother', 'grandmaFather', 'father', 'mother', 'grandfather',
       'gsons', 'gdaughters', 'ggsons', 'ggdaughters', 'dBSons', 'dBDaughters', 'sSons', 'sDaughters', 'bSons', 'bDaughters',
-      'unclesP', 'auntsP', 'unclesM', 'auntsM', 'preSonSons', 'preSonDaughters', 'preDauSons', 'preDauDaughters', 'dauSons', 'dauDaughters', 'dauGSons', 'dauGDaughters'];
+      'unclesP', 'auntsP', 'unclesM', 'auntsM', 'preSonSons', 'preSonDaughters', 'preDauSons', 'preDauDaughters', 'dauSons', 'dauDaughters', 'dauGSons', 'dauGDaughters',
+      'aGpaMother', 'aGmaGreat', 's1m', 's1f', 's2m', 's2f', 's3m', 's3f',
+      't1m', 't1f', 't2m', 't2f', 't3m', 't3f', 'u1m', 'u1f', 'c1m', 'c1f', 'u1rel', 'c1rel'];
     for (var i = 0; i < counts.length; i++) { if (h[counts[i]] < 0 || Math.floor(h[counts[i]]) !== h[counts[i]]) return fail('تحقق من البيانات', 'الأعداد لازم تكون صحيحة وغير سالبة.', ''); }
     var anyone = false;
-    for (k in h) { if (h[k] > 0) { anyone = true; break; } }
+    for (k in h) {
+      if (k === 'missingType' || k === 'u1rel' || k === 'c1rel') continue;
+      if (h[k] > 0) { anyone = true; break; }
+    }
     if (!anyone) return fail('مفيش ورثة', 'محتاج تحدد وارث واحد على الأقل.', '');
 
     // ---------- موانع الإرث (م 5 و6) ----------
     if (h.killer || h.diffReligion) {
       return fail('فيه مانع من موانع الإرث',
-        'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب.',
+        'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6: «لا توارث بين مسلم وغير مسلم»). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب. ولو الميت والورثة كلهم على نفس الدين — مسلمين أو غير مسلمين — القواعد زي ما هي، لأن القانون 77 لسنة 1943 بيحكم التركة لكل المصريين.',
         'م 5 و6');
     }
     // ---------- الحمل والمفقود: أنصبة موقوفة (م 42، 43، 45) ----------
@@ -886,7 +933,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     // ---------- موانع الإرث (م 5 و6) ----------
     if (h.killer || h.diffReligion) {
       return fail('فيه مانع من موانع الإرث',
-        'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب.',
+        'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6: «لا توارث بين مسلم وغير مسلم»). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب. ولو الميت والورثة كلهم على نفس الدين — مسلمين أو غير مسلمين — القواعد زي ما هي، لأن القانون 77 لسنة 1943 بيحكم التركة لكل المصريين.',
         'م 5 و6');
     }
     // ---------- الحمل والمفقود: أنصبة موقوفة (م 42، 43، 45) ----------
@@ -1273,6 +1320,9 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
 
     // ---------- ذوو الأرحام: الصنف الأول (م 31، 32، 38) ----------
     var arhamNear = h.dauSons + h.dauDaughters, arhamFar = h.dauGSons + h.dauGDaughters;
+    var arhamAny2 = h.aGpaMother + h.aGmaGreat;
+    var arhamAny3 = h.s1m + h.s1f + h.s2m + h.s2f + h.s3m + h.s3f + h.t1m + h.t1f + h.t2m + h.t2f + h.t3m + h.t3f;
+    var arhamAny4 = h.u1m + h.u1f + h.c1m + h.c1f;
     if (arhamNear + arhamFar > 0) {
       var nasabHeirs = h.father + h.mother + h.grandfather + h.grandmaMother + h.grandmaFather +
         h.sons + h.daughters + gsons + gdaughters +
@@ -1293,6 +1343,108 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           S = add(S, arhamRem);
           trail.push({ art: ART.arham.a, t: ART.arham.t,
             note: 'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي ' + label(arhamRem) + ' لأولاد البنات (الصنف الأول من ذوي الأرحام)' + (arhamNear > 0 ? '' : ' من نسل بنات الابن') + '، للأقرب درجة، وفيهم للذكر مثل حظ الأنثيين.' });
+        }
+      }
+    }
+
+    // ---------- ذوو الأرحام: الصنف الثاني والثالث والرابع (م 33، 34، 35) ----------
+    function arhamNasabHeirs() {
+      return h.father + h.mother + h.grandfather + h.grandmaMother + h.grandmaFather +
+        h.sons + h.daughters + gsons + gdaughters +
+        h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal;
+    }
+    function arhamGive(rem, members, artRef, note) {
+      var tw = 0, gi;
+      for (gi = 0; gi < members.length; gi++) tw += members[gi].count * members[gi].w;
+      if (tw <= 0) return false;
+      for (gi = 0; gi < members.length; gi++) {
+        var fr = mul(rem, F(members[gi].count * members[gi].w, tw));
+        shares.push({ key: members[gi].key, frac: fr, count: members[gi].count,
+          per: div(fr, F(members[gi].count)), art: artRef, why: members[gi].why, kind: 'ذوو الأرحام' });
+      }
+      S = add(S, rem);
+      trail.push({ art: artRef.a, t: artRef.t, note: note });
+      return true;
+    }
+    if (arhamNear + arhamFar === 0 && (arhamAny2 + arhamAny3 + arhamAny4) > 0) {
+      if (arhamNasabHeirs() > 0) {
+        trail.push({ art: ART.arhamSecond.a, t: ART.arhamSecond.t,
+          note: 'ذوو الأرحام اللي اتكتبوا مش بياخدوا حاجة لأن في وارث من أصحاب الفروض أو العصبة (م 31).' });
+      } else {
+        var remA = sub(F(1, 1), S);
+        if (cmp(remA, ZERO()) > 0) {
+          if (arhamAny2 > 0) {
+            // الصنف الثاني: الأقرب درجة يقدم (أب الأم قبل أم أبي الأم)
+            if (h.aGpaMother) {
+              arhamGive(remA, [{ key: 'aGpaMother', count: 1, w: 1, why: 'الصنف الثاني من ذوي الأرحام — الجد غير الصحيح، وهو الأقرب درجة' }], ART.arhamSecond,
+                'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي لأب الأم (الجد غير الصحيح) لأنه الأقرب درجة في الصنف الثاني من ذوي الأرحام.');
+            } else {
+              arhamGive(remA, [{ key: 'aGmaGreat', count: 1, w: 1, why: 'الصنف الثاني من ذوي الأرحام — الجدة غير الصحيحة' }], ART.arhamSecond,
+                'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي للجدة غير الصحيحة في الصنف الثاني من ذوي الأرحام.');
+            }
+          } else if (arhamAny3 > 0) {
+            // الصنف الثالث: ولد العاصب يقدم، ثم الأقوى قرابة، ثم اشتراك
+            var g3 = [
+              { key: 's1m', count: h.s1m, w: 2, asaba: 1, rel: 1, why: 'ابن أخ شقيق — ولد عاصب' },
+              { key: 's1f', count: h.s1f, w: 1, asaba: 1, rel: 1, why: 'بنت أخ شقيق — ولد عاصب' },
+              { key: 's2m', count: h.s2m, w: 2, asaba: 1, rel: 2, why: 'ابن أخ لأب — ولد عاصب' },
+              { key: 's2f', count: h.s2f, w: 1, asaba: 1, rel: 2, why: 'بنت أخ لأب — ولد عاصب' },
+              { key: 't1m', count: h.t1m, w: 2, asaba: 0, rel: 1, why: 'ابن أخت شقيقة' },
+              { key: 't1f', count: h.t1f, w: 1, asaba: 0, rel: 1, why: 'بنت أخت شقيقة' },
+              { key: 't2m', count: h.t2m, w: 2, asaba: 0, rel: 2, why: 'ابن أخت لأب' },
+              { key: 't2f', count: h.t2f, w: 1, asaba: 0, rel: 2, why: 'بنت أخت لأب' },
+              { key: 's3m', count: h.s3m, w: 2, asaba: 0, rel: 3, why: 'ابن أخ لأم' },
+              { key: 's3f', count: h.s3f, w: 1, asaba: 0, rel: 3, why: 'بنت أخ لأم' },
+              { key: 't3m', count: h.t3m, w: 2, asaba: 0, rel: 3, why: 'ابن أخت لأم' },
+              { key: 't3f', count: h.t3f, w: 1, asaba: 0, rel: 3, why: 'بنت أخت لأم' }
+            ];
+            var pick = [], bi;
+            var hasAsaba = false;
+            for (bi = 0; bi < g3.length; bi++) if (g3[bi].count > 0 && g3[bi].asaba) hasAsaba = true;
+            var bestRel = 9;
+            for (bi = 0; bi < g3.length; bi++) {
+              if (g3[bi].count <= 0) continue;
+              if (hasAsaba && !g3[bi].asaba) continue;
+              if (g3[bi].rel < bestRel) bestRel = g3[bi].rel;
+            }
+            for (bi = 0; bi < g3.length; bi++) {
+              if (g3[bi].count <= 0) continue;
+              if (hasAsaba && !g3[bi].asaba) continue;
+              if (g3[bi].rel !== bestRel) continue;
+              pick.push(g3[bi]);
+            }
+            arhamGive(remA, pick, ART.arhamThird,
+              'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي لأقرب ذوي الأرحام في الصنف الثالث' +
+              (hasAsaba ? '، وولد العاصب مقدم على ولد ذي الرحم' : '') +
+              (bestRel === 1 ? '، والأشقاء أصلًا مقدمون على غيرهم' : bestRel === 2 ? '، وأصلهم لأب مقدم على أصلهم لأم' : '') +
+              '، وفيهم للذكر مثل حظ الأنثيين.');
+          } else if (arhamAny4 > 0) {
+            // الصنف الرابع — الطائفة الأولى: الثلثان لفريق الأب والثلث لفريق الأم عند الاجتماع
+            var teamF = [{ key: 'u1m', count: h.u1m, w: 2, rel: h.u1rel, why: 'عم — فريق الأب' },
+                         { key: 'u1f', count: h.u1f, w: 1, rel: h.u1rel, why: 'عمة — فريق الأب' }];
+            var teamM = [{ key: 'c1m', count: h.c1m, w: 2, rel: h.c1rel, why: 'خال — فريق الأم' },
+                         { key: 'c1f', count: h.c1f, w: 1, rel: h.c1rel, why: 'خالة — فريق الأم' }];
+            function strongest(team) {
+              var bestR = 9, out = [], ti;
+              for (ti = 0; ti < team.length; ti++) if (team[ti].count > 0 && team[ti].rel < bestR) bestR = team[ti].rel;
+              for (ti = 0; ti < team.length; ti++) if (team[ti].count > 0 && team[ti].rel === bestR) out.push(team[ti]);
+              return out;
+            }
+            var fPick = strongest(teamF), mPick = strongest(teamM);
+            var fAny = h.u1m + h.u1f > 0, mAny = h.c1m + h.c1f > 0;
+            if (fAny && mAny) {
+              arhamGive(mul(remA, F(2, 3)), fPick, ART.arhamFourth,
+                'مفيش وارث من أصحاب الفروض ولا من العصبة، فاتقسم الباقي في الطائفة الأولى من الصنف الرابع: الثلثان لقرابة الأب والثلث لقرابة الأم، وداخل كل فريق الأقوى قرابة يقدم.');
+              arhamGive(mul(remA, F(1, 3)), mPick, ART.arhamFourth,
+                'الثلث لقرابة الأم في الطائفة الأولى من الصنف الرابع، وفيه للذكر مثل حظ الأنثيين.');
+            } else if (fAny) {
+              arhamGive(remA, fPick, ART.arhamFourth,
+                'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي لقرابة الأب في الطائفة الأولى من الصنف الرابع، والأقوى قرابة يقدم.');
+            } else {
+              arhamGive(remA, mPick, ART.arhamFourth,
+                'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي لقرابة الأم في الطائفة الأولى من الصنف الرابع، والأقوى قرابة يقدم.');
+            }
+          }
         }
       }
     }
@@ -1362,12 +1514,20 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     father: 'الأب', mother: 'الأم', grandfather: 'الجد', grandmothers: 'الجدات',
     fullBrothers: 'الإخوة الأشقاء', fullSisters: 'الأخوات الشقيقات',
     paternalBrothers: 'الإخوة لأب', paternalSisters: 'الأخوات لأب', maternal: 'أولاد الأم',
+    aGpaMother: 'أب الأم (جد غير صحيح)', aGmaGreat: 'أم أبي الأم (جدة غير صحيحة)',
+    s1m: 'أولاد الإخوة الأشقاء (ذكور)', s1f: 'أولاد الإخوة الأشقاء (إناث)',
+    s2m: 'أولاد الإخوة لأب (ذكور)', s2f: 'أولاد الإخوة لأب (إناث)',
+    s3m: 'أولاد الإخوة لأم (ذكور)', s3f: 'أولاد الإخوة لأم (إناث)',
+    t1m: 'أولاد الأخوات الشقيقات (ذكور)', t1f: 'أولاد الأخوات الشقيقات (إناث)',
+    t2m: 'أولاد الأخوات لأب (ذكور)', t2f: 'أولاد الأخوات لأب (إناث)',
+    t3m: 'أولاد الأخوات لأم (ذكور)', t3f: 'أولاد الأخوات لأم (إناث)',
+    u1m: 'الأعمام', u1f: 'العمات', c1m: 'الأخوال', c1f: 'الخالات',
     dauSons: 'أولاد البنات (ذكور)', dauDaughters: 'أولاد البنات (إناث)',
     dauGSons: 'أولاد بنات الابن (ذكور)', dauGDaughters: 'أولاد بنات الابن (إناث)'
   };
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
-    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','arham','fullSisters','paternalSisters',
+    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','arham','arhamSecond','arhamThird','arhamFourth','fullSisters','paternalSisters',
     'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
@@ -1430,6 +1590,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other'),
       pregnant: chk('in-pregnant'), missing: chk('in-missing'),
       missingType: (document.getElementById('in-missing-type') || {}).value || 'son',
+      aGpaMother: chk('in-a-gpa-mother'), aGmaGreat: chk('in-a-gma-great'),
+      s1m: num('in-s1m'), s1f: num('in-s1f'), s2m: num('in-s2m'), s2f: num('in-s2f'),
+      s3m: num('in-s3m'), s3f: num('in-s3f'),
+      t1m: num('in-t1m'), t1f: num('in-t1f'), t2m: num('in-t2m'), t2f: num('in-t2f'),
+      t3m: num('in-t3m'), t3f: num('in-t3f'),
+      u1m: num('in-u1m'), u1f: num('in-u1f'), c1m: num('in-c1m'), c1f: num('in-c1f'),
+      u1rel: num('in-u1rel') || 1, c1rel: num('in-c1rel') || 1,
       dauSons: num('in-dau-boys'), dauDaughters: num('in-dau-girls'),
       dauGSons: num('in-daugs-boys'), dauGDaughters: num('in-daugs-girls'),
       ww: readWw()
