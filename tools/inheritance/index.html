@@ -562,13 +562,13 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
       <fieldset class="dl-step">
         <legend><span class="dl-num">1</span> المتوفى</legend>
         <div class="dl-opts two">
-          <label class="dl-opt"><input type="radio" name="sex" value="m" checked><span><b>راجل</b><small>يسيب زوجة أو زوجات</small></span></label>
-          <label class="dl-opt"><input type="radio" name="sex" value="f"><span><b>ست</b><small>تسيب زوج</small></span></label>
+          <label class="dl-opt"><input type="radio" name="sex" value="m" checked><span><b>راجل</b></span></label>
+          <label class="dl-opt"><input type="radio" name="sex" value="f"><span><b>ست</b></span></label>
         </div>
-        <div id="in-wives-wrap" style="margin-top:12px">
+        <div id="in-spouse-wrap" style="margin-top:12px">
           <div class="in-row">
-            <label for="in-wives">عدد الزوجات<small>الزوجة أو الزوجات: الربع لو مفيش فرع وارث، والثمن لو في</small></label>
-            <input id="in-wives" type="number" min="1" max="4" value="1" inputmode="numeric">
+            <label for="in-spouse" id="in-spouse-lbl">عدد الزوجات<small id="in-spouse-hint">0 يعني مفيش زوجة. الربع لو مفيش فرع وارث، والثمن لو في.</small></label>
+            <input id="in-spouse" type="number" min="0" max="4" value="1" inputmode="numeric" aria-describedby="in-spouse-hint">
           </div>
         </div>
       </fieldset>
@@ -1689,8 +1689,8 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
   function collect(){
     var m = isMale();
     return {
-      husband: m ? 0 : 1,
-      wives: m ? num('in-wives') : 0,
+      husband: (!m && num('in-spouse') > 0) ? 1 : 0,
+      wives: m ? num('in-spouse') : 0,
       sons: num('in-sons'),
       daughters: num('in-daughters'),
       gsons: num('in-gsons') + wwSum('son', 'boys'), gdaughters: num('in-gdaughters') + wwSum('son', 'girls'),
@@ -2094,8 +2094,19 @@ a.artlink:hover,a.artlink:focus-visible{background:color-mix(in srgb,var(--gold)
       var c = chks[k].querySelector('input');
       chks[k].classList.toggle('is-sel', !!(c && c.checked));
     }
-    var wrap = document.getElementById('in-wives-wrap');
-    if (wrap) wrap.hidden = !isMale();
+    var spLbl = document.getElementById('in-spouse-lbl');
+    var spHint = document.getElementById('in-spouse-hint');
+    var spIn = document.getElementById('in-spouse');
+    var male = isMale();
+    if (spLbl) spLbl.firstChild.nodeValue = male ? 'عدد الزوجات' : 'الزوج';
+    if (spHint) spHint.textContent = male
+      ? '0 يعني مفيش زوجة. الربع لو مفيش فرع وارث، والثمن لو في.'
+      : '0 يعني مفيش زوج. النصف لو مفيش فرع وارث، والربع لو في فرع وارث.';
+    if (spIn){
+      spIn.max = male ? '4' : '1';
+      spIn.min = '0';
+      if (!male && Number(spIn.value) > 1) spIn.value = '1';
+    }
     var mw = document.getElementById('in-missing-wrap');
     if (mw) mw.hidden = !chk('in-missing');
   }
