@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""يقترح أعلى ٣ مواضيع مؤهلة للموافقة الصباحية (بدون شبكة، بدون موديل)."""
+"""يقترح أعلى ٣ مواضيع مؤهلة للموافقة الصباحية (بدون شبكة، بدون موديل).
+
+«مؤهل» هنا معناه قابل للشغل فعلًا: نفس بوابة الوقائع بتتشغّل على عنوان الموضوع،
+فمفيش موضوع بيتعرض كاقتراح وهو هيتوقف عند بوابة الوقائع.
+"""
 import datetime
 import json
 import os
@@ -12,52 +16,73 @@ sys.path.insert(0, HERE)
 import pipeline as P  # noqa: E402
 import quota  # noqa: E402
 import dedup  # noqa: E402
+from discovery import facts_gate  # noqa: E402
 
 
-def main():
-    cfg = P.load_cfg()
-    facts = P.load_facts()
+def build(cfg, facts, recent, root=ROOT, today=None):
+    """بيرجع dict فيه top (المؤهل فعلًا) وblocked (اللي هيتوقف وسببه)."""
     covered = P.areas_with_facts(facts)
-    recent = P.recently_published(30)
-    pending = [t for t in cfg["topics"]
-               if not os.path.exists(os.path.join(ROOT, "articles", t["slug"], "index.html"))]
+    today = today or datetime.date.today()
     rows = []
-    for t in pending:
+    for t in cfg["topics"]:
+        if os.path.exists(os.path.join(root, "articles", t["slug"], "index.html")):
+            continue
         area = t.get("area")
-        area_facts = [f for f in facts if f.get("area") == area]
-        dup, why = dedup.covered(t.get("title_ar") or t.get("angle") or t["slug"].replace("-", " "))
-        skip_why = dedup.skip_reason(t["slug"])
-        if skip_why is not None:
-            why = "متخطى بقرار: %s" % (skip_why or "بدون سبب مسجّل")
-        facts_ok = bool(area_facts) and t["slug"] not in recent and not dup and skip_why is None
         if area not in covered:
             continue
-        score = len(area_facts) * 2
+        text = t.get("title_ar") or t.get("angle") or t["slug"].replace("-", " ")
+        ok_facts, matched, facts_why = facts_gate.find_facts(text, area, facts, today=today)
+        dup, why = dedup.covered(text)
+        skip_why = dedup.skip_reason(t["slug"])
+        reasons = []
+        if not ok_facts:
+            reasons.append(facts_why or "مفيش وقائع مطابقة للموضوع")
+        if dup:
+            reasons.append(why)
+        if skip_why is not None:
+            reasons.append("متخطى بقرار: %s" % (skip_why or "بدون سبب مسجّل"))
+        if t["slug"] in recent:
+            reasons.append("اتنشر في آخر ٣٠ يوم")
+        facts_ok = not reasons
+        score = len(matched) * 2
         if t["slug"] not in recent:
             score += 10
         else:
             score -= 15
         score += min(len((t.get("angle") or "").split()), 20) // 5
-        if dup or skip_why is not None:
+        if not facts_ok:
             score -= 20
         rows.append({
             "slug": t["slug"], "area": area, "angle": t.get("angle") or "",
-            "facts_count": len(area_facts), "facts_ok": facts_ok, "skip": skip_why is not None,
-            "skip_reason": skip_why or "",
-            "published_recently": t["slug"] in recent or dup, "dup_reason": why, "score": score,
+            "facts_count": len(matched), "facts_ok": facts_ok,
+            "skip": skip_why is not None, "skip_reason": skip_why or "",
+            "published_recently": t["slug"] in recent or dup,
+            "dup_reason": "؛ ".join(reasons), "score": score,
             "mark": "✅" if facts_ok else "⚠️",
         })
     rows.sort(key=lambda r: (-r["score"], r["slug"]))
-    out = {"date": datetime.date.today().isoformat(), "top": rows[:3], "eligible": len(rows),
-           "quota": quota.summary()}
+    eligible = [r for r in rows if r["facts_ok"]]
+    blocked = [r for r in rows if not r["facts_ok"]]
+    return {"date": today.isoformat(), "top": eligible[:3], "eligible": len(eligible),
+            "blocked": blocked, "quota": quota.summary()}
+
+
+def main():
+    cfg = P.load_cfg()
+    facts = P.load_facts()
+    recent = P.recently_published(30)
+    out = build(cfg, facts, recent)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("\n--- رسالة جاهزة ---")
-    for i, r in enumerate(rows[:3], 1):
+    if not out["top"]:
+        print("مفيش مواضيع مؤهلة — كل المواضيع المتاحة هتتوقف عند بوابة الوقائع أو منع التكرار. محتاج وقائع جديدة أو موضوع جديد.")
+    for i, r in enumerate(out["top"], 1):
         print("%d) %s %s — %s" % (i, r["mark"], r["slug"], r["angle"]))
-        print("   الدرجة: %d | وقائع: %d | %s" % (r["score"], r["facts_count"],
-              r["dup_reason"] or ("اتنشر قبل كده" if r["published_recently"] else "مش منشور في آخر ٣٠ يوم")))
-    if not rows:
-        print("مفيش مواضيع مؤهلة — محتاج مواضيع جديدة أو وقائع لمجال تاني.")
+        print("   الدرجة: %d | وقائع مطابقة: %d | جاهز للنشر" % (r["score"], r["facts_count"]))
+    if out["blocked"]:
+        print("\n--- مش هيتعرض كاقتراح (هيتوقف عند البوابة) ---")
+        for r in out["blocked"]:
+            print("- %s: %s" % (r["slug"], r["dup_reason"]))
     return 0
 
 
