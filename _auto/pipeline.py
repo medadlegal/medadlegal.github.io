@@ -82,6 +82,41 @@ def topic_for_area(cfg, area):
     return [t for t in cfg["topics"] if t.get("area") == area] or cfg["topics"]
 
 
+PUBLISHED = os.path.join(HERE, "published.json")
+
+
+def recently_published(days=30):
+    """slugs اللي اتنشرت في آخر N يوم — ممنوع تتكرر."""
+    try:
+        data = json.load(open(PUBLISHED, encoding="utf-8"))
+    except Exception:
+        return set()
+    cutoff = datetime.date.today() - datetime.timedelta(days=days)
+    out = set()
+    for t in data.get("topics") or []:
+        d = (t.get("date") or "").strip()
+        if not d:
+            continue
+        try:
+            when = datetime.date.fromisoformat(d)
+        except ValueError:
+            continue
+        if when >= cutoff:
+            out.add(t.get("slug") or "")
+    return {x for x in out if x}
+
+
+def record_published(slug, url, day=None):
+    day = day or datetime.date.today().isoformat()
+    try:
+        data = json.load(open(PUBLISHED, encoding="utf-8"))
+    except Exception:
+        data = {"topics": []}
+    data["topics"] = [t for t in (data.get("topics") or []) if t.get("slug") != slug]
+    data["topics"].append({"slug": slug, "date": day, "url": url})
+    json.dump(data, open(PUBLISHED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def areas_with_facts(facts):
     """المجالات اللي عندنا فيها وقائع موثقة — ممنوع نبني موضوع على وقائع مجال تاني."""
     return {f.get("area") for f in facts if f.get("area")}
@@ -94,6 +129,14 @@ def stage_topic(cfg, facts):
         raise SystemExit("كل المواضيع في القائمة اتكتبت — ضيف مواضيع جديدة في config.json")
     covered = areas_with_facts(facts)
     topics = [t for t in pending if t.get("area") in covered]
+    recent = recently_published(30)
+    if recent:
+        topics = [t for t in topics if t["slug"] not in recent]
+    if not topics:
+        raise SystemExit(
+            "كل المواضيع المتاحة في المجالات المغطاة اتنشرت في آخر ٣٠ يوم — مفيش تكرار. "
+            "ضيف مواضيع جديدة في config.json أو وقائع لمجال تاني."
+        )
     if not topics:
         raise SystemExit(
             "مفيش موضوع متاح في مجال عنده وقائع موثقة. المجالات المغطاة: %s — ضيف وقائع أو مواضيع فيها."
@@ -369,6 +412,7 @@ def main():
     publish.touch_articles_index_date(today)
     publish.update_sitemap(art, today)
     print("[7/8] الموقع: %s" % os.path.relpath(page, ROOT))
+    record_published(art["slug"], "%s/articles/%s/" % (cfg["site"]["base_url"], art["slug"]), today)
 
     # الريل
     vout = None
