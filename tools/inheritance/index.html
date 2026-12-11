@@ -591,6 +591,17 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         <button type="button" class="btn in-ww-add" id="in-ww-add">أضف ولد متوفى</button>
       </fieldset>
 
+      <fieldset class="dl-step">
+        <legend><span class="dl-num">8</span> ذوو الأرحام (الصنف الأول: أولاد البنات)</legend>
+        <p class="dl-note">المواد 31 و32 و38: لو مفيش وارث من أصحاب الفروض ولا من العصبة، التركة أو الباقي بعد نصيب الزوج أو الزوجة بيروح لأولاد البنات، والأقرب درجة أولى، وفيهم للذكر مثل حظ الأنثيين. اكتب أولاد البنات (أو أولاد بنات الابن لو مفيش أولاد بنات).</p>
+        <div class="in-grid">
+          <div class="in-row"><label for="in-dau-boys">أولاد البنات — ذكور<small>أبناء بنات المتوفى</small></label><input id="in-dau-boys" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-dau-girls">أولاد البنات — إناث<small>بنات بنات المتوفى</small></label><input id="in-dau-girls" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-daugs-boys">أولاد بنات الابن — ذكور<small>درجة أبعد، بتقدم عليهم أولاد البنات لو موجودين</small></label><input id="in-daugs-boys" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-daugs-girls">أولاد بنات الابن — إناث<small>درجة أبعد</small></label><input id="in-daugs-girls" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
       <button class="btn btn-g dl-go" type="submit">احسب الأنصبة</button>
       <p class="dl-note">الحاسبة بتشتغل بالكامل جوه المتصفح، ومفيش بيانات بتتبعت لأي مكان إلا لو انت بعت النتيجة للمكتب على واتساب بنفسك.</p>
     </form>
@@ -609,7 +620,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   <h2 class="dl-h2">حالات الحاسبة مش بتحسبها</h2>
   <p class="dl-p">النسخة دي من الحاسبة مبنية على النطاق المحدد اللي تحت. لو الحالة فيها واحد من دول، الحاسبة مش بتطلع رقم قاطع، وبتقول «مش قادر أحسب نتيجة موثوقة» وترجعك للمكتب:</p>
   <ul class="in-out-list">
-    <li><b>ذوو الأرحام</b> — الأقارب اللي مش أصحاب فرض ولا عصبة، ولهم ترتيب خاص.</li>
+    <li><b>بقية أصناف ذوي الأرحام</b> — الحاسبة بتحسب الصنف الأول بس (أولاد البنات وأولاد بنات الابن، م 31 و32). الأصناف التانية (الجد والجدة غير الصحيحة، وأولاد الإخوة والأخوات، والأعمام والعمات والأخوال والخالات) ليهم ترتيب تاني في المواد 33 و34 و35 و36 ومحتاجين مراجعة المكتب.</li>
     <li><b>غير المسلمين</b> — ليهم توزيع خاص مش داخل في القانون ده.</li>
     <li><b>وارث مش في خانات الحاسبة</b> — زي ابن الأخ أو العم أو الخال، لأن وجوده بيغير القسمة.</li>
     <li><b>الغرقى والمفقود والحمل</b> — الحاسبة بتوقف وتقول «مش قادر أحسب نتيجة موثوقة» لحد ما تتحقق الحالة.</li>
@@ -738,6 +749,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     grandDaughtersSix: { a: 'م 12', t: 'ولبنات الابن واحدة أو أكثر السدس مع البنت أو بنت الابن الأعلى درجة.' },
     hijbGrandDaughter: { a: 'م 27', t: 'يحجب كل من الابن وابن الابن وإن نزل بنت الابن التي تكون أنزل منه درجة، ويحجبها أيضًا بنتان أو بنتا ابن أعلى منهما درجة ما لم يكن معها من يعصبها طبقًا للمادة 19.' },
     asabaGrandSons: { a: 'م 19', t: 'بنات الابن وإن نزل مع أبناء الابن وإن نزل عصبة بالغير، ويكون الإرث بينهم للذكر مثل حظ الأنثيين.' },
+    arham: { a: 'م 31، 32، 38', t: 'إذا لم يوجد أحد من العصبة بالنسب ولا أحد من ذوي الفروض النسبية كانت التركة أو الباقي منها لذوي الأرحام، وأولاهم الصنف الأول: أولاد البنات وإن نزلوا وأولاد بنات الابن وإن نزل، والأقرب درجة أولى فيهم، وفيهم للذكر مثل حظ الأنثيين.' },
     wasiyyaWajiba: { a: 'قانون الوصية 71/1946، م 76', t: 'إذا لم يوصِ الميت لفرع ولده الذي مات في حياته أو مات معه ولو حكمًا وجبت لفرعه وصية بقدر ما كان يستحقه هذا الولد ميراثًا في تركته في حدود الثلث، بشرط أن يكون الفرع غير وارث وألا يكون الميت قد أعطاه بغير عوض قدر ما يجب له. وتكون الوصية لأهل الطبقة الأولى من أولاد البنات ولأولاد الأبناء وإن نزلوا، ويحجب كل أصل فرعه دون فرع غيره، ويقسم نصيب كل أصل على فرعه قسمة الميراث.' },
     musharrika: { a: 'م 10', t: 'لأولاد الأم السدس للواحد والثلث للاثنين فأكثر، ذكورهم وإناثهم سواء. وإذا استغرقت الفروض التركة شارك أولاد الأم الأخ الشقيق أو الإخوة الأشقاء بالانفراد أو مع أخت شقيقة أو أكثر، ويقسم الثلث بينهم جميعًا بالتساوي.' },
     jadWithSiblings: { a: 'م 22', t: 'إذا اجتمع الجد مع الإخوة والأخوات لأبوين أو لأب قاسمهم كأخ إن كانوا ذكورًا أو ذكورًا وإناثًا أو إناثًا عصبن مع الفرع الوارث، وإلا أخذ الباقي بعد أصحاب الفروض بطريق التعصيب. وإذا كانت المقاسمة أو التعصيب تحرمه أو تنقصه عن السدس اعتبر صاحب فرض بالسدس. ولا يعتبر في المقاسمة من كان محجوبًا من الإخوة أو الأخوات لأب.' },
@@ -754,6 +766,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       dBSons: 0, dBDaughters: 0, sSons: 0, sDaughters: 0,
       bSons: 0, bDaughters: 0, unclesP: 0, auntsP: 0, unclesM: 0, auntsM: 0,
       preSonSons: 0, preSonDaughters: 0, preDauSons: 0, preDauDaughters: 0,
+      dauSons: 0, dauDaughters: 0, dauGSons: 0, dauGDaughters: 0,
       estate: 0, debts: 0, bequest: 0,
       killer: 0, diffReligion: 0, pregnant: 0, missing: 0, otherRelatives: 0 };
   }
@@ -768,7 +781,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     if (h.husband && h.wives) return fail('تحقق من البيانات', 'الميت إما رجل له زوجة أو نساء، أو امرأة لها زوج. اختر واحدًا فقط.', 'م 11');
     var counts = ['sons', 'daughters', 'fullBrothers', 'fullSisters', 'paternalBrothers', 'paternalSisters', 'maternal', 'grandmaMother', 'grandmaFather', 'father', 'mother', 'grandfather',
       'gsons', 'gdaughters', 'ggsons', 'ggdaughters', 'dBSons', 'dBDaughters', 'sSons', 'sDaughters', 'bSons', 'bDaughters',
-      'unclesP', 'auntsP', 'unclesM', 'auntsM', 'preSonSons', 'preSonDaughters', 'preDauSons', 'preDauDaughters'];
+      'unclesP', 'auntsP', 'unclesM', 'auntsM', 'preSonSons', 'preSonDaughters', 'preDauSons', 'preDauDaughters', 'dauSons', 'dauDaughters', 'dauGSons', 'dauGDaughters'];
     for (var i = 0; i < counts.length; i++) { if (h[counts[i]] < 0 || Math.floor(h[counts[i]]) !== h[counts[i]]) return fail('تحقق من البيانات', 'الأعداد لازم تكون صحيحة وغير سالبة.', ''); }
     var anyone = false;
     for (k in h) { if (h[k] > 0) { anyone = true; break; } }
@@ -1114,6 +1127,32 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       }
     }
 
+    // ---------- ذوو الأرحام: الصنف الأول (م 31، 32، 38) ----------
+    var arhamNear = h.dauSons + h.dauDaughters, arhamFar = h.dauGSons + h.dauGDaughters;
+    if (arhamNear + arhamFar > 0) {
+      var nasabHeirs = h.father + h.mother + h.grandfather + h.grandmaMother + h.grandmaFather +
+        h.sons + h.daughters + gsons + gdaughters +
+        h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal;
+      if (nasabHeirs > 0) {
+        trail.push({ art: ART.arham.a, t: ART.arham.t,
+          note: 'أولاد البنات اللي اتكتبوا مش بياخدوا حاجة لأن في وارث من أصحاب الفروض أو العصبة، وذوو الأرحام بياخدوا بس لما مفيش وارث منهم (م 31).' });
+      } else {
+        var arhamMales = arhamNear > 0 ? h.dauSons : h.dauGSons;
+        var arhamFemales = arhamNear > 0 ? h.dauDaughters : h.dauGDaughters;
+        var arhamParts = arhamMales * 2 + arhamFemales;
+        var arhamRem = sub(F(1, 1), S);
+        if (arhamParts > 0 && cmp(arhamRem, ZERO()) > 0) {
+          var mKey = arhamNear > 0 ? 'dauSons' : 'dauGSons';
+          var fKey = arhamNear > 0 ? 'dauDaughters' : 'dauGDaughters';
+          if (arhamMales) give(mKey, mul(arhamRem, F(arhamMales * 2, arhamParts)), arhamMales, ART.arham, 'الباقي لذوي الأرحام للذكر مثل حظ الأنثيين', 'ذوو الأرحام');
+          if (arhamFemales) give(fKey, mul(arhamRem, F(arhamFemales, arhamParts)), arhamFemales, ART.arham, 'الباقي لذوي الأرحام للذكر مثل حظ الأنثيين', 'ذوو الأرحام');
+          S = add(S, arhamRem);
+          trail.push({ art: ART.arham.a, t: ART.arham.t,
+            note: 'مفيش وارث من أصحاب الفروض ولا من العصبة، فالباقي ' + label(arhamRem) + ' لأولاد البنات (الصنف الأول من ذوي الأرحام)' + (arhamNear > 0 ? '' : ' من نسل بنات الابن') + '، للأقرب درجة، وفيهم للذكر مثل حظ الأنثيين.' });
+        }
+      }
+    }
+
     // ---------- العول ----------
     var awl = false, total = F(0, 1);
     for (i = 0; i < shares.length; i++) total = add(total, shares[i].frac);
@@ -1178,11 +1217,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     gsons: 'أبناء الابن', gdaughters: 'بنات الابن',
     father: 'الأب', mother: 'الأم', grandfather: 'الجد', grandmothers: 'الجدات',
     fullBrothers: 'الإخوة الأشقاء', fullSisters: 'الأخوات الشقيقات',
-    paternalBrothers: 'الإخوة لأب', paternalSisters: 'الأخوات لأب', maternal: 'أولاد الأم'
+    paternalBrothers: 'الإخوة لأب', paternalSisters: 'الأخوات لأب', maternal: 'أولاد الأم',
+    dauSons: 'أولاد البنات (ذكور)', dauDaughters: 'أولاد البنات (إناث)',
+    dauGSons: 'أولاد بنات الابن (ذكور)', dauGDaughters: 'أولاد بنات الابن (إناث)'
   };
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
-    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','fullSisters','paternalSisters',
+    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','musharrika','wasiyyaWajiba','arham','fullSisters','paternalSisters',
     'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
@@ -1244,6 +1285,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest'),
       killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other'),
       pregnant: chk('in-pregnant'), missing: chk('in-missing'),
+      dauSons: num('in-dau-boys'), dauDaughters: num('in-dau-girls'),
+      dauGSons: num('in-daugs-boys'), dauGDaughters: num('in-daugs-girls'),
       ww: readWw()
     };
   }
