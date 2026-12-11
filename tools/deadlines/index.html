@@ -391,6 +391,7 @@ h1,h2,h3,h4,h5{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-se
 <style id="dl-css">
 .dl-hero{padding:52px 0 10px;text-align:center}
 .dl-scope{margin:10px auto 0;font-size:.9rem;color:var(--gold);font-weight:700}
+.dl-est{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-sat{margin:12px 0 0;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-assume{margin:10px 0 0;font-size:.85rem;line-height:1.9;color:var(--ink-soft)}
 .dl-cal{margin-top:12px;font-size:.8rem;line-height:1.9;color:var(--ink-soft)}
@@ -477,7 +478,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       <legend><span class="dl-num">1</span>نوع القضية؟</legend>
       <div class="dl-opts two">
         <label class="dl-opt" for="c-civil">
-          <input type="radio" id="c-civil" name="case" value="civil">
+          <input type="radio" id="c-civil" name="case" value="civil" checked>
           <span><b>مدني وتجاري</b><small>الاستئناف والنقض في المواد المدنية والتجارية.</small></span>
         </label>
         <label class="dl-opt" for="c-crim">
@@ -557,6 +558,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     <div id="dl-flags"></div>
     <div class="dl-cites" id="dl-cites"></div>
     <p class="dl-sat">الحساب بيعتبر السبت يوم عمل.</p>
+    <p class="dl-est" id="dl-est" hidden></p>
     <p class="dl-cal"><span id="dl-cal"></span> · <a id="dl-cal-link" href="https://www.presidency.eg/" target="_blank" rel="noopener">التقويم الرسمي</a></p>
     <a class="btn btn-o dl-review" id="dl-review" href="/book/" hidden>راجع مع المكتب</a>
     <a class="dl-wa" id="dl-wa" href="https://wa.me/201035718878" target="_blank" rel="noopener">
@@ -648,7 +650,19 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 (function(){
   /* التقويم الرسمي للعطلات — رئاسة الجمهورية «العطلات الرسمية لعام ٢٠٢٦».
      التواريخ زي ما أعلنتها الحكومة (بالترحيل للخميس والأيام المتصلة)، مش تواريخ الأعياد الأساسية. */
-  var HOL_META = {years:['2026'], source:'رئاسة الجمهورية — العطلات الرسمية لعام ٢٠٢٦', url:'https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/', updated:'ديسمبر 2026'};
+  var HOL_META = {
+    official:['2026'],
+    estimated:['2027'],
+    years:['2026','2027'],
+    source:'رئاسة الجمهورية — العطلات الرسمية لعام ٢٠٢٦، وتقديرات فلكية لسنة ٢٠٢٧',
+    url:'https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/',
+    updated:'ديسمبر 2026'
+  };
+  /* ٢٠٢٧ تقديرية: التواريخ الوطنية الثابتة (٧ يناير، ٢٥ يناير، ٢٥ أبريل، ١ مايو، ٣٠ يونيو، ٢٣ يوليو، ٦ أكتوبر)
+     مؤكدة قانونًا؛ والأعياد الدينية تقدير فلكي لحد ما قرار الإجازات الرسمية لسنة ٢٠٢٧ ينزل.
+     لو تاريخ وطني ثابت وقع يوم جمعة، بيتحسب الترحيل للخميس اللي قبله زي ما القرارات بتعمل.
+     القرار الرسمي لـ٢٠٢٧ ممكن كمان يضيف أيام راحة إضافية مش داخلة هنا. */
+  var EST_NOTICE = 'سنة ٢٠٢٧ تقديرية: التواريخ الوطنية الثابتة مؤكدة قانونًا، والأعياد الدينية تقدير فلكي لحد ما القرار الرسمي ينزل.';
   var HOL = {"2026":[
     ["2026-01-07","عيد الميلاد المجيد"],
     ["2026-01-29","ثورة ٢٥ يناير وعيد الشرطة"],
@@ -663,6 +677,25 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     ["2026-07-23","ثورة ٢٣ يوليو"],
     ["2026-08-27","المولد النبوي الشريف"],
     ["2026-10-06","عيد القوات المسلحة"]
+  ],"2027":[
+    ["2027-01-07","عيد الميلاد المجيد"],
+    ["2027-01-25","ثورة ٢٥ يناير وعيد الشرطة"],
+    ["2027-03-10","عيد الفطر المبارك (تقديري)"],
+    ["2027-03-11","عيد الفطر المبارك (تقديري)"],
+    ["2027-03-12","عيد الفطر المبارك (تقديري)"],
+    ["2027-04-25","عيد تحرير سيناء"],
+    ["2027-05-01","عيد العمال"],
+    ["2027-05-03","عيد شم النسيم (تقديري)"],
+    ["2027-05-16","وقفة عيد الأضحى (تقديري)"],
+    ["2027-05-17","عيد الأضحى المبارك (تقديري)"],
+    ["2027-05-18","عيد الأضحى المبارك (تقديري)"],
+    ["2027-05-19","عيد الأضحى المبارك (تقديري)"],
+    ["2027-06-07","رأس السنة الهجرية (تقديري)"],
+    ["2027-06-30","ثورة ٣٠ يونيو"],
+    ["2027-07-22","ترحيل عيد ثورة ٢٣ يوليو (الجمعة ٢٣ يوليو)"],
+    ["2027-07-23","ثورة ٢٣ يوليو"],
+    ["2027-08-15","المولد النبوي الشريف (تقديري)"],
+    ["2027-10-06","عيد القوات المسلحة"]
   ]};
   var WA_NUMBER = '201035718878';
   /* TODO(مراجعة قانونية) — الحاسبة مش معتمدة، وكل تاريخ بتطلعها استرشادي:
@@ -710,6 +743,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     document.getElementById('dl-trail').innerHTML = '';
     document.getElementById('dl-assume').textContent = '';
     document.getElementById('dl-cal').textContent = '';
+    var est = document.getElementById('dl-est'); if (est) { est.textContent = ''; est.hidden = true; }
     var cl = document.getElementById('dl-cal-link'); if (cl) { cl.style.display = 'none'; }
     document.getElementById('dl-flags').innerHTML = '<div class="dl-flag">' + reason + '</div>';
     document.getElementById('dl-cites').innerHTML = citeHtml || '';
@@ -776,7 +810,8 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     var start = addDays(eventDate, 1);
     var last = addDays(start, rule.days - 1);
     var moved = 0, holidaysHit = [];
-    var covered = HOL_META.years.join('، ');
+    var covered = HOL_META.official.map(function(y){ return y + ' (رسمي)'; })
+      .concat(HOL_META.estimated.map(function(y){ return y + ' (تقديري)'; })).join(' · ');
 
     trail.push(['تاريخ ' + (kind === 'ghy' ? 'الإعلان' : 'الحكم'), fmt.format(eventDate) + ' — اليوم مش محسوب (م 15)']);
     trail.push(['بداية العد', fmt.format(start)]);
@@ -815,7 +850,12 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 
     document.getElementById('dl-big').textContent = fmt.format(last);
     document.getElementById('dl-status').textContent = status;
-    document.getElementById('dl-assume').textContent = 'بافتراض ' + KINDS[kind] + ' و' + rule.label + '، ومن غير وقف أو انقطاع في الخصومة أو ميعاد مسافة، ومحسوب على التقويم الرسمي للعطلات.';
+    document.getElementById('dl-assume').textContent = 'بافتراض ' + KINDS[kind] + ' و' + rule.label + '، ومن غير وقف أو انقطاع في الخصومة أو ميعاد مسافة، ومحسوب على تقويم العطلات (' +
+      HOL_META.official.join('، ') + ' رسمي' + (HOL_META.estimated.length ? '، و' + HOL_META.estimated.join('، ') + ' تقديري' : '') + ').';
+    var estEl = document.getElementById('dl-est');
+    if (HOL_META.estimated.indexOf(String(last.getUTCFullYear())) > -1) {
+      estEl.textContent = EST_NOTICE; estEl.hidden = false;
+    } else { estEl.textContent = ''; estEl.hidden = true; }
     document.getElementById('dl-cal').textContent = 'السنين المغطاة: ' + covered + ' · المصدر: ' + HOL_META.source + ' · آخر تحديث: ' + HOL_META.updated;
     document.getElementById('dl-cal-link').href = HOL_META.url;
     document.getElementById('dl-review').hidden = true;
