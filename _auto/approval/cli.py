@@ -81,7 +81,14 @@ def cmd_propose(cfg, facts, today, dry_run=False, adapters=None, llm=None, store
         print(messages.proposals_message(proposals[:3], today))
         return 0
     if acfg.get("mode") == "auto":
-        print("[propose] الوضع auto: مفيش رسالة تليجرام. الاختيار هيتم تلقائي في topic-decision.")
+        print("[propose] الوضع auto: مفيش رسالة. الاختيار هيتم تلقائي في topic-decision.")
+        return 0
+    if acfg.get("mode") == "whatsapp_approval":
+        shown = proposals[: int(acfg.get("proposals_shown", 3))]
+        text = messages.whatsapp_message(shown, today)
+        path = plan.save_message(today, text)
+        print("[propose] الوضع whatsapp_approval: الرسالة جاهزة في %s" % path)
+        print(text)
         return 0
     if acfg.get("mode") == "weekly_plan" and today.weekday() != 4:
         print("[propose] الوضع weekly_plan: الرسالة بتتبعت يوم الجمعة بس. الاقتراحات اتحفظت للاحتياطي.")
@@ -142,9 +149,112 @@ def _decide_auto(cfg, facts, today, proposals, reason):
     return 0 if decision["topic"] else 3
 
 
-def cmd_decide(cfg, facts, today, poll_seconds=15, sleep=time.sleep, clock=None, tg=None,
-               wait=True):
+def _decide_whatsapp(cfg, facts, today, once=False):
+    """قرار جه من بره (الوكيل/المستشار) في ملف، أو اختيار تلقائي عند عدم الرد."""
+    decision = plan.load_decision(today)
+    if decision and decision.get("topic"):
+        store = Store()
+        store.record_topic({"topic": decision["topic"].get("title_ar"),
+                            "slug": decision["topic"].get("slug"),
+                            "area": decision["topic"].get("area"),
+                            "score": decision["topic"].get("score"),
+                            "scores": decision["topic"].get("scores") or {},
+                            "sources": decision["topic"].get("sources") or [],
+                            "bucket": decision["topic"].get("bucket"),
+                            "status": "chosen",
+                            "chosen_by": decision.get("chosen_by") or "user"})
+        print("[decide] قرار محفوظ: %s (%s)" % (decision["topic"].get("title_ar"),
+                                                 decision.get("chosen_by")))
+        return 0
+    if decision and decision.get("skipped"):
+        print("[decide] المستشار اختار تخطي النهاردة.")
+        return 3
+    if once:
+        print("[decide] مفيش قرار لسه.")
+        return 3
     acfg = _acfg(cfg)
+    if acfg.get("auto_pick_on_timeout", True):
+        print("[decide] مفيش قرار لحد الميعاد — اختيار تلقائي.")
+        return cmd_pick(cfg, facts, today)
+    decision = {"run_date": str(today), "chosen_by": "auto", "topic": None,
+                "reason": "مفيش قرار والاختيار التلقائي متوقف (auto_pick_on_timeout = false)",
+                "needs_facts": []}
+    plan.save_decision(today, decision)
+    print("[decide] مفيش قرار ومفيش اختيار تلقائي — مفيش نشر النهاردة.")
+    return 3
+
+
+def cmd_show(cfg, today, ranks=None):
+    """يطبع رسالة الاقتراحات جاهزة للواتساب (١–٣ أو ٤–٦)."""
+    data = plan.load_proposals(today)
+    if not data or not data.get("proposals"):
+        print("[show] مفيش اقتراحات محفوظة لليوم.")
+        return 2
+    proposals = data["proposals"]
+    if ranks:
+        wanted = set()
+        for part in str(ranks).replace("،", ",").split(","):
+            part = part.strip()
+            if "-" in part:
+                a, b = part.split("-", 1)
+                wanted.update(range(int(a), int(b) + 1))
+            elif part.isdigit():
+                wanted.add(int(part))
+        picked = [p for p in proposals if int(p.get("rank") or 0) in wanted]
+        header = "🔁 اقتراحات تانية"
+    else:
+        n = int(_acfg(cfg).get("proposals_shown", 3))
+        picked = proposals[:n]
+        header = None
+    if not picked:
+        print("[show] مفيش اقتراحات بالأرقام دي.")
+        return 2
+    print(messages.whatsapp_message(picked, today, header=header))
+    return 0
+
+
+def cmd_answer(cfg, today, choice=None, skip=False):
+    """يسجّل قرار المستشار في ملف القرار اللي الخط بيقراه."""
+    data = plan.load_proposals(today)
+    proposals = (data or {}).get("proposals") or []
+    if skip:
+        plan.save_decision(today, {"run_date": str(today), "chosen_by": "user",
+                                   "topic": None, "skipped": True,
+                                   "reason": "المستشار اختار تخطي النهاردة",
+                                   "needs_facts": []})
+        print("[answer] اتسجل: تخطي النهاردة.")
+        return 0
+    prop = next((p for p in proposals if int(p.get("rank") or 0) == int(choice)), None)
+    if not prop:
+        print("[answer] مفيش اقتراح بالرقم %s." % choice)
+        return 2
+    if prop.get("facts_status") != "ok":
+        print("[answer] الاقتراح %s مالوش وقائع موثقة: %s" % (choice, prop.get("facts_reason")))
+        Store().record_needs_facts({"topic": prop["topic"], "area": prop.get("area"),
+                                    "score": prop.get("score"),
+                                    "reason": prop.get("facts_reason"),
+                                    "sources": prop.get("sources") or []})
+        return 3
+    topic = {"slug": make_slug(prop["topic"]), "area": prop.get("area"),
+             "angle": prop.get("angle") or prop["topic"], "title_ar": prop["topic"],
+             "bucket": prop.get("bucket"), "scores": prop.get("scores") or {},
+             "score": prop.get("score"), "sources": prop.get("sources") or [],
+             "facts_ids": prop.get("facts_ids") or [], "chosen_by": "user",
+             "run_date": str(today)}
+    plan.save_decision(today, {"run_date": str(today), "chosen_by": "user",
+                               "topic": topic, "reason": "", "needs_facts": []})
+    print("[answer] اتسجل: %s" % prop["topic"])
+    return 0
+
+
+def cmd_decide(cfg, facts, today, poll_seconds=15, sleep=time.sleep, clock=None, tg=None,
+               wait=True, once=False):
+    acfg = _acfg(cfg)
+    if acfg.get("mode") == "auto":
+        print("[decide] الوضع auto: اختيار تلقائي من غير تليجرام.")
+        return cmd_pick(cfg, facts, today)
+    if acfg.get("mode") == "whatsapp_approval":
+        return _decide_whatsapp(cfg, facts, today, once=once)
     data = plan.load_proposals(today)
     if not data or not data.get("proposals"):
         print("[decide] مفيش اقتراحات محفوظة لليوم — لازم الأمر propose يشتغل الأول.")
@@ -321,7 +431,11 @@ def cmd_pick(cfg, facts, today):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["propose", "decide", "pick", "chatid", "verify"])
+    ap.add_argument("command",
+                    choices=["propose", "decide", "pick", "chatid", "verify", "show", "answer"])
+    ap.add_argument("--ranks", help="أرقام الاقتراحات للأمر show (مثال 1-3 أو 4-6)")
+    ap.add_argument("--choice", type=int, help="رقم الاقتراح المختار للأمر answer")
+    ap.add_argument("--skip", action="store_true", help="تخطي النهاردة (أمر answer)")
     ap.add_argument("--today", help="YYYY-MM-DD (افتراضي: النهاردة)")
     ap.add_argument("--dry-run", action="store_true", help="من غير رسالة تليجرام")
     ap.add_argument("--once", action="store_true", help="قراءة واحدة بس من تليجرام")
@@ -337,10 +451,15 @@ def main(argv=None):
         return cmd_chatid(cfg)
     if args.command == "verify":
         return cmd_verify(cfg)
+    if args.command == "show":
+        return cmd_show(cfg, today, ranks=args.ranks)
+    if args.command == "answer":
+        return cmd_answer(cfg, today, choice=args.choice, skip=args.skip)
     if args.command == "propose":
         return cmd_propose(cfg, facts, today, dry_run=args.dry_run)
     if args.command == "decide":
-        return cmd_decide(cfg, facts, today, poll_seconds=args.poll_seconds, wait=not args.once)
+        return cmd_decide(cfg, facts, today, poll_seconds=args.poll_seconds,
+                          wait=not args.once, once=args.once)
     return cmd_pick(cfg, facts, today)
 
 

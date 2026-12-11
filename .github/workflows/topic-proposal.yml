@@ -3,11 +3,11 @@ name: topic-proposal
 # المرحلة ٣.٥ — الخطوة أ: جمع المرشحين وتقييمهم (طلب Gemini واحد) وإرسال أعلى ٣
 # اقتراحات على تليجرام بأزرار. مفيش كتابة ولا نشر هنا.
 #
-# 05:00 القاهرة. الكرون بتوقيت UTC، ومصر بتبدّل بين +2 و+3 مع التوقيت الصيفي،
+# 11:00 القاهرة. الكرون بتوقيت UTC، ومصر بتبدّل بين +2 و+3 مع التوقيت الصيفي،
 # فالميعاد بيتزح ساعة في الصيف. عدّل السطر لو ده مهم.
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -60,7 +60,7 @@ jobs:
             git commit -m "discovery: proposals for $(date -u +%F)"
             git push
           fi
-          if [ "${{ job.status }}" != "success" ]; then
+          if [ "${{ job.status }}" != "success" ] && [ -n "${TELEGRAM_BOT_TOKEN}" ]; then
             curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
               -d "chat_id=${TELEGRAM_CHAT_ID}" \
               --data-urlencode "text=⚠️ مرحلة اكتشاف الموضوع فشلت. افتح صفحة الـ Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

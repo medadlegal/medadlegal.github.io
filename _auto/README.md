@@ -56,7 +56,28 @@
 
 - **`topic-proposal.yml`** الساعة 05:00: بيجمع ويقيّم، بيحفظ أعلى ١٠ في `_auto/state/proposals-<التاريخ>.json` (و`topic_proposals` في Supabase)، وبيبعت أعلى ٣ على تليجرام بأزرار: [١] [٢] [٣] [غيّرهم] [تخطي النهاردة].
 - **`topic-decision.yml`** الساعة 06:00: بيقرا الرد بـ `getUpdates` (من غير webhook ولا سيرفر)، وبيقرر، وبعدها بيشغّل `pipeline.py --topic-file`.
-- الأوضاع في `config.json` → `approval.mode`: `daily_approval` (الافتراضي)، `weekly_plan` (خطة أسبوع كل جمعة)، `auto` (من غير تليجرام).
+### الأوضاع (`config.json` → `approval.mode`)
+
+| الوضع | إيه اللي بيحصل |
+|---|---|
+| **`whatsapp_approval`** (الحالي) | ١١:٠٠: الاقتراحات بتتحفظ وتتكتب رسالة جاهزة في `_auto/state/message-proposals-<التاريخ>.txt`، والوكيل (main) بيقراها ويعرضها على المستشار على واتساب. ١١:١٠: الخط بيسحب القرار من `_auto/state/decision-<التاريخ>.json` كل ٤٥ ثانية لحد ١٢:٣٠، وبعدها اختيار تلقائي. |
+| `auto` | من غير أي موافقة: الخط بيختار أعلى موضوع عليه وقائع لوحده. |
+| `daily_approval` | تليجرام: اقتراح ٠٥:٠٠ بأزرار وقرار ٠٦:٠٠. الكود جاهز ومش متفعّل. |
+| `weekly_plan` | خطة أسبوع كل جمعة، وكل يوم بياخد المعتمد ليه. |
+
+**أوامر وضع whatsapp_approval** (بيستخدمها الوكيل بعد رد المستشار):
+
+```bash
+PYTHONPATH=_auto python3 -m approval.cli show              # رسالة أعلى ٣ جاهزة للواتساب
+PYTHONPATH=_auto python3 -m approval.cli show --ranks 4-6  # «غيّرهم» — من غير أي طلب Gemini
+PYTHONPATH=_auto python3 -m approval.cli answer --choice 2 # المستشار اختار ٢
+PYTHONPATH=_auto python3 -m approval.cli answer --skip     # تخطي النهاردة
+```
+
+**مهم**: الخطوة الوحيدة الناقصة في الوضع ده إن ملف القرار لازم يوصل للريبو. الوكيل بيقرا
+الاقتراحات من الريبو (عام، قراءة بس)، لكن كتابة `decision-<date>.json` محتاجة مسار
+كتابة على المستودع. من غير المسار ده، الخط بيكمّل بالاختيار التلقائي عند ٠٦:٣٠ وبيقول
+في التقرير إن مفيش قرار وصل.
 - **فحص الإعداد**: `PYTHONPATH=_auto python3 -m approval.cli verify` — بيعمل getMe ويطبع اسم البوت بس (مش التوكن)، وبيبعت رسالة اختبار لو الـ chat_id متظبط. شغّله من Actions بعد ما تحط الـ Secrets.
 - **chat_id**: أسهل طريقة إن المستشار يبعته لـ **@userinfobot** على تليجرام ويرد عليه. البديل: `TELEGRAM_BOT_TOKEN=... python3 -m approval.cli chatid` بعد ما يبعت /start للبوت — الأمر ده محلي بس، ومتشغّلوش من Actions في مستودع عام لأن اللوج بيتنشر.
 - الأمان: البوت بيقبل من `TELEGRAM_CHAT_ID` بس، وأي ضغطة مربوطة بتاريخ اليوم و`message_id` الرسالة، وأي ضغطة على رسالة قديمة بتتجاهل. التوكن والـ chat_id في Secrets ومش بيتطبعوا في أي لوج.

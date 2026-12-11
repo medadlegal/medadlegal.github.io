@@ -256,10 +256,10 @@
   }
  },
  "approval": {
-  "_note": "المرحلة ٣.٥: اختيار الموضوع بالموافقة. mode: daily_approval (اقتراح ٠٥:٠٠ + قرار ٠٦:٠٠) أو weekly_plan (خطة أسبوع كل جمعة) أو auto (من غير تليجرام).",
-  "mode": "daily_approval",
-  "proposal_time": "05:00",
-  "decision_deadline": "06:30",
+  "_note": "وضع اختيار الموضوع. whatsapp_approval = الاقتراحات بتروح للوكيل (main) اللي بيعرضها على المستشار على واتساب، والقرار بيتكتب في _auto/state/decision-<date>.json. auto = من غير أي موافقة. daily_approval = تليجرام (كود جاهز ومش متفعّل). weekly_plan = خطة أسبوع.",
+  "mode": "whatsapp_approval",
+  "proposal_time": "11:00",
+  "decision_deadline": "12:30",
   "extra_wait_minutes": 20,
   "proposals_shown": 3,
   "proposals_more": 6,
