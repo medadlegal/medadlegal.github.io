@@ -59,8 +59,10 @@ def test_legacy_verified_on_counts_as_review(facts):
 
 
 def test_audit_reports_missing_fields(facts):
-    report = facts_gate.audit(facts)
-    assert report["total"] == len(facts)
+    broken = copy.deepcopy(facts)
+    broken[0].pop("source_date", None)
+    report = facts_gate.audit(broken)
+    assert report["total"] == len(broken)
     assert any("source_date" in m["fields"] for m in report["missing_fields"])
 
 
