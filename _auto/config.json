@@ -4,6 +4,7 @@
  "_mode_note": "auto = ينشر لوحده. review = يجهّز كل حاجة ويفتح Pull Request بس ومينشرش.",
  "models": {
   "text": "gemini-3.5-flash",
+  "tts": "gemini-3.8-flash-tts",
   "_voice_note": "Charon هو الصوت الرسمي المعتمد للقناة. غيّره بس لو المستشار طلب صوت تاني.",
   "_note": "اتأكدت 10 ديسمبر 2026: gemini-2.5-flash اتقفل للحسابات الجديدة. النص = gemini-3.5-flash، الصوت = gemini-3.8-flash-tts بصوت Charon."
  },

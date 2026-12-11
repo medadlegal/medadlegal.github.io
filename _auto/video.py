@@ -76,7 +76,7 @@ def narrate(script, cfg, slug, work_dir):
         if not text:
             continue
         path = os.path.join(work_dir, "b%02d.wav" % (i + 1))
-        llm.speak(text, path, cfg["models"]["tts"], cfg["models"]["voice"])
+        llm.speak(text, path, cfg["models"]["tts"], cfg["voice"]["name"])
         entries.append({"at": i, "file": os.path.relpath(path, VIDEO_DIR), "tail": 0.3})
     return entries
 
