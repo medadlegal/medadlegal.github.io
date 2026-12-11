@@ -728,6 +728,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     grandDaughtersSix: { a: 'م 12', t: 'ولبنات الابن واحدة أو أكثر السدس مع البنت أو بنت الابن الأعلى درجة.' },
     hijbGrandDaughter: { a: 'م 27', t: 'يحجب كل من الابن وابن الابن وإن نزل بنت الابن التي تكون أنزل منه درجة، ويحجبها أيضًا بنتان أو بنتا ابن أعلى منهما درجة ما لم يكن معها من يعصبها طبقًا للمادة 19.' },
     asabaGrandSons: { a: 'م 19', t: 'بنات الابن وإن نزل مع أبناء الابن وإن نزل عصبة بالغير، ويكون الإرث بينهم للذكر مثل حظ الأنثيين.' },
+    jadWithSiblings: { a: 'م 22', t: 'إذا اجتمع الجد مع الإخوة والأخوات لأبوين أو لأب قاسمهم كأخ إن كانوا ذكورًا أو ذكورًا وإناثًا أو إناثًا عصبن مع الفرع الوارث، وإلا أخذ الباقي بعد أصحاب الفروض بطريق التعصيب. وإذا كانت المقاسمة أو التعصيب تحرمه أو تنقصه عن السدس اعتبر صاحب فرض بالسدس. ولا يعتبر في المقاسمة من كان محجوبًا من الإخوة أو الأخوات لأب.' },
     grandfatherSix: { a: 'م 9', t: 'الجد الصحيح الذي لا يدخل في نسبته إلى الميت أنثى له فرض السدس إذا وجد للميت ولد أو ولد ابن وإن نزل.' },
     bequest: { a: 'قانون الوصية', t: 'الوصية تنفذ في حدود ثلث التركة بعد الديون، وما زاد على الثلث موقوف على إجازة الورثة.' },
     hijbGrandma: { a: 'م 25', t: 'تحجب الأم الجدة الصحيحة مطلقًا، ويحجب الأب الجدة لأب.' }
@@ -805,11 +806,6 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
 
     var gpa = (h.grandfather && !h.father) ? 1 : 0;   // الجد الصحيح محجوب بالأب
     var sibTotal = h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal;
-    if (gpa && sibTotal > 0) {
-      return fail('الحالة فيها جد مع إخوة',
-        'المادة 22 بتنظم حالة الجد مع الإخوة والأخوات (المقاسمة أو التعصيب أو السدس، وأخذ الأفضل له)، ودي حالة محتاجة مقارنة بين ثلاث نتائج. النسخة دي مش بتحسبها، والمكتب يحسبها على الورق.',
-        'م 22');
-    }
 
     // ---------- الفرع الوارث: الأولاد ثم أولاد الابن (الأقرب درجة يحجب الأبعد) ----------
     var hasChildren = (h.sons + h.daughters) > 0;
@@ -839,6 +835,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       else if (h.fullSisters >= 2 && h.paternalBrothers === 0) paternalEligible = false;
     }
     var maternalEligible = !ex.maternal;
+    var sibLive = (fullEligible ? h.fullBrothers + h.fullSisters : 0) + (paternalEligible ? h.paternalBrothers + h.paternalSisters : 0);
     var sibEligible = (fullEligible ? h.fullBrothers + h.fullSisters : 0) + (paternalEligible ? h.paternalBrothers + h.paternalSisters : 0) + (maternalEligible ? h.maternal : 0);
 
     // ---------- الفروض ----------
@@ -875,7 +872,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     }
 
     // الجد الصحيح (م 9 و21)
-    if (gpa && hasDesc) give('grandfather', F(1, 6), 1, ART.grandfatherSix, 'السدس فرضًا لوجود الفرع الوارث');
+    if (gpa && hasDesc && !sibLive) give('grandfather', F(1, 6), 1, ART.grandfatherSix, 'السدس فرضًا لوجود الفرع الوارث');
 
     // الأم
     if (h.mother) {
@@ -930,6 +927,44 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     var residue = sub(F(1, 1), S);
     if (cmp(residue, ZERO()) < 0) residue = ZERO();
 
+    // ---------- م 22: الجد مع الإخوة والأخوات ----------
+    if (gpa && sibLive > 0 && h.sons === 0 && gsons === 0) {
+      var bF = fullEligible ? h.fullBrothers : 0, sF = fullEligible ? h.fullSisters : 0;
+      var bP = paternalEligible ? h.paternalBrothers : 0, sP = paternalEligible ? h.paternalSisters : 0;
+      var bros = bF + bP, siss = sF + sP;
+      var femaleDesc = (h.daughters > 0) || (hasGrand && gdaughters > 0);
+      var muq = (bros > 0) || (bros === 0 && siss > 0 && femaleDesc);
+      var gHave = ZERO();
+      for (var gi = 0; gi < shares.length; gi++) { if (shares[gi].key === 'grandfather') gHave = shares[gi].frac; }
+      var gShare;
+      if (muq) {
+        var parts = 2 * (bros + 1) + siss;
+        gShare = mul(residue, F(2, parts));
+        if (cmp(gShare, F(1, 6)) < 0) gShare = F(1, 6);
+        if (cmp(gShare, residue) > 0) gShare = residue;
+      } else {
+        gShare = residue;
+        if (cmp(gShare, F(1, 6)) < 0) gShare = F(1, 6);
+      }
+      var gAdd = sub(gShare, gHave);
+      if (cmp(gAdd, ZERO()) > 0) {
+        merge('grandfather', gAdd, 1, ART.jadWithSiblings,
+          muq ? 'المقاسمة مع الإخوة والأخوات كأخ (م 22)' : 'الباقي بعد الفروض، وله السدس على الأقل (م 22)', 'تعصيب');
+      }
+      var rest2 = sub(residue, gAdd);
+      if (cmp(rest2, ZERO()) > 0) {
+        var tot2 = 2 * bros + siss;
+        if (bros > 0) {
+          if (bF) give('fullBrothers', mul(rest2, F(2 * bF, tot2)), bF, ART.asabaBrothers, 'الباقي تعصيبًا مع الجد', 'تعصيب');
+          if (bP) give('paternalBrothers', mul(rest2, F(2 * bP, tot2)), bP, ART.asabaBrothers, 'الباقي تعصيبًا مع الجد', 'تعصيب');
+          if (siss) give('fullSisters', mul(rest2, F(sF, tot2)), sF || 1, ART.asabaBrothers, 'الباقي تعصيبًا مع الإخوة والجد', 'تعصيب');
+        } else {
+          give('fullSisters', mul(rest2, F(sF, tot2)), sF || 1, ART.asabaSistersWithDaughter, 'الباقي عصبة مع الغير مع الفرع الوارث، ومقاسمة مع الجد', 'تعصيب');
+        }
+      }
+      residue = ZERO();
+    }
+
     if (cmp(residue, ZERO()) > 0) {
       if (h.sons > 0) {
         var males = h.sons, females = h.daughters, parts = males * 2 + females;
@@ -943,13 +978,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         shares.push({ key: 'gsons', frac: mul(residue, F(gm * 2, gp)), count: gm, per: mul(residue, F(2, gp)), art: ART.asabaGrandSons, why: 'الباقي تعصيبًا لأولاد الابن، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
         if (gf) shares.push({ key: 'gdaughters', frac: mul(residue, F(gf, gp)), count: gf, per: mul(residue, F(1, gp)), art: ART.asabaGrandSons, why: 'الباقي تعصيبًا مع ابن الابن، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
         S = add(S, residue); residue = ZERO();
-      } else if (h.father) {
-        merge('father', residue, 1, h.daughters > 0 ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
-        S = add(S, residue); residue = ZERO();
       } else if (gpa) {
         merge('grandfather', residue, 1, hasDesc ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
         S = add(S, residue); residue = ZERO();
-      } else if (fullEligible && h.fullBrothers > 0) {
+      } else if (h.father) {
+        merge('father', residue, 1, h.daughters > 0 ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
+        S = add(S, residue); residue = ZERO();
+            } else if (fullEligible && h.fullBrothers > 0) {
         var fm = h.fullBrothers, ff = h.fullSisters, fp = fm * 2 + ff;
         shares.push({ key: 'fullBrothers', frac: mul(residue, F(fm * 2, fp)), count: fm, per: mul(residue, F(2, fp)), art: ART.asabaBrothers, why: 'الباقي تعصيبًا، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
         if (ff) shares.push({ key: 'fullSisters', frac: mul(residue, F(ff, fp)), count: ff, per: mul(residue, F(1, fp)), art: ART.asabaBrothers, why: 'الباقي تعصيبًا مع الأخ الشقيق', kind: 'تعصيب' });
@@ -1036,7 +1071,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   };
   var RULE_KEYS = ['order','husband','wife','fatherSix','fatherWithDaughter','fatherResidue',
     'motherSix','motherThird','motherUmar','grandmother','daughters','grandDaughters','grandDaughtersSix',
-    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','fullSisters','paternalSisters',
+    'hijbGrandDaughter','asabaGrandSons','grandfatherSix','jadWithSiblings','fullSisters','paternalSisters',
     'maternal','asabaSons','asabaBrothers','asabaSistersWithDaughter','awl','radd','raddSpouse',
     'hijbGrandma','hijbMaternal','hijbFullSister','hijbPaternal'];
 
