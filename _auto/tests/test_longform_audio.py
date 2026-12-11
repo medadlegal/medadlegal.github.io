@@ -192,3 +192,16 @@ def test_join_gate_flags_a_hard_join_and_accepts_a_faded_one(tmp_path):
     soft_err, soft_checks = audiogate.check_join_jumps(soft, [1.0], _cfg())
     assert hard_err, hard_checks
     assert soft_err == [], soft_checks
+
+
+def test_music_is_on_by_default_and_can_be_switched_off_per_video():
+    """الموسيقى مفعّلة افتراضيًا (البيد المرجعي)، ومفتاح الإطفاء لكل فيديو من السكريبت."""
+    from longform import render
+    cfg = json.load(open(os.path.join(AUTO, "longform", "video_config.json"), encoding="utf-8"))
+    assert cfg["audio"]["music"], "الموسيقى لازم تبقى مفعّلة افتراضيًا"
+    assert render._music_for({"sections": []}) is render.MUSIC_DEFAULT
+    assert render._audio_block(cfg)["music"] == cfg["audio"]["music"]
+    off = render._music_for({"sections": [], "audio": {"music": None}})
+    assert render._audio_block(cfg, off)["music"] is None
+    other = render._music_for({"sections": [], "audio": {"music": "assets/other.m4a"}})
+    assert render._audio_block(cfg, other)["music"] == "assets/other.m4a"

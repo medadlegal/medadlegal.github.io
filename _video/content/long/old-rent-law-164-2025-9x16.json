@@ -14,7 +14,7 @@
   }
  },
  "audio": {
-  "music": null,
+  "music": "assets/music-bed-long.m4a",
   "tail": 0.6,
   "underVoiceDb": 8,
   "duckDb": 20,

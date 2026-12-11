@@ -7,9 +7,15 @@ import subprocess
 from . import config as config_mod
 
 
-def _audio_block(cfg):
+MUSIC_DEFAULT = object()
+
+
+def _audio_block(cfg, music=MUSIC_DEFAULT):
+    """music: None معناها الفيديو ده من غير موسيقى، ومسار معناها بيد تاني،
+    وMUSIC_DEFAULT معناها الافتراضي من video_config.json."""
     a = cfg["audio"]
-    return {"music": a["music"], "tail": a["tail"], "underVoiceDb": a["underVoiceDb"],
+    bed = a["music"] if music is MUSIC_DEFAULT else music
+    return {"music": bed, "tail": a["tail"], "underVoiceDb": a["underVoiceDb"],
             "duckDb": a["duckDb"], "targetLufs": a["targetLufs"], "truePeak": a["truePeak"],
             "levelLines": a["levelLines"]}
 
@@ -34,6 +40,14 @@ def _rel(path):
     """مسار نسبي لمجلد _video — render.mjs بيقرا منه."""
     video_dir = config_mod.video_dir()
     return os.path.relpath(path, video_dir)
+
+
+def _music_for(script):
+    """مفتاح إطفاء الموسيقى لكل فيديو: audio.music = null في السكريبت يخلي الفيديو ده من غير موسيقى."""
+    block = script.get("audio") if isinstance(script, dict) else None
+    if isinstance(block, dict) and "music" in block:
+        return block["music"]
+    return MUSIC_DEFAULT
 
 
 def build_content(script, narration, cfg, kind="long", beat_picks=None):
@@ -74,7 +88,7 @@ def build_content(script, narration, cfg, kind="long", beat_picks=None):
         "layout": "long" if kind == "long" else None,
         "meta": {"width": width, "height": height, "fps": spec["fps"], "name": script.get("slug", "video")},
         "brand": {"logo": "../assets/medad-logo.svg", "wordmark": {"ar": "مِداد", "en": "MEDAD"}},
-        "audio": dict(_audio_block(cfg), narration=entries),
+        "audio": dict(_audio_block(cfg, _music_for(script)), narration=entries),
         "beats": beats,
         "end": _end_block(cfg, short=(kind == "short")),
     }
