@@ -11,6 +11,7 @@ import datetime
 from .normalize import similarity, token_set
 
 MIN_KEYWORD_HITS = 2
+TOPIC_HITS = 2  # كلمتين من موضوع الواقعة نفسها على الأقل، مش كلمة واحدة
 
 # كلمات قانونية عامة بتتكرر في كل واقعة تقريبًا، فمش دليل على إن الواقعة عن نفس
 # الموضوع. بنشيلها من المقارنة عشان «مجلس النواب يناقش تعديل قانون» ميتحسبش
@@ -104,8 +105,9 @@ def _matches(title, fact, strict=False):
     topic_similarity, topic_hits, all_hits = _score(title, fact)
     if topic_similarity >= 0.5:
         return True
-    # لازم تشابه في الموضوع نفسه، مش مجرد كلمة مشتركة في نص المادة.
-    if topic_hits < 1:
+    # لازم كلمتين على الأقل من الموضوع نفسه (أو تشابه ٠.٥+). كلمة واحدة مش كفاية:
+    # «قانون العمل» في العنوان بتخلي «عمل» تتطابق مع أي مادة فيها كلمة عمل.
+    if topic_hits < TOPIC_HITS:
         return False
     return all_hits >= (MIN_KEYWORD_HITS + 1 if strict else MIN_KEYWORD_HITS)
 

@@ -95,3 +95,45 @@ def test_closest_fact_comes_first():
     ok, matched, _ = facts_gate.find_facts("أجر ساعات التشغيل الإضافية", "labour",
                                            _labour_library(), today="2026-12-11")
     assert ok and matched[0]["id"] == "labour-overtime-121"
+
+
+def test_overtime_pay_has_no_facts_until_the_library_has_121(facts):
+    """مادة 121 و123 مش في المكتبة لسه — البوابة لازم تقول «مفيش وقائع» مش تستشهد بمادة تانية.
+
+    لما الورقة بتاعة الأجر تدخل المكتبة، الاختبار ده يتحدّث ويطلب 121 و123.
+    """
+    ok, matched, why = facts_gate.find_facts("الأجر الإضافي في قانون العمل الجديد", "labour",
+                                             facts, today="2026-12-11")
+    assert ok is False
+    assert matched == []
+    assert "مفيش وقائع" in why
+
+
+def test_unfair_dismissal_has_no_facts_until_the_library_has_165(facts):
+    """مادة 165 مش في المكتبة لسه — مفيش استشهاد بمادة 55 عن إجازة الوضع بدالها."""
+    ok, matched, why = facts_gate.find_facts("التعويض عن الفصل التعسفي", "labour",
+                                             facts, today="2026-12-11")
+    assert ok is False
+    assert matched == []
+
+
+def test_notice_before_termination_still_matches_157(facts):
+    ok, matched, _ = facts_gate.find_facts("مدة الإخطار قبل إنهاء عقد العمل", "labour",
+                                           facts, today="2026-12-11")
+    assert ok and matched[0]["article"] == "157"
+
+
+def test_probation_still_matches_90(facts):
+    ok, matched, _ = facts_gate.find_facts("فترة الاختبار", "labour", facts, today="2026-12-11")
+    assert ok and matched[0]["article"] == "90"
+
+
+def test_single_topic_word_is_not_a_match():
+    """كلمة واحدة من الموضوع (زي «عمل» من «قانون العمل») مش دليل مطابقة."""
+    base = {"area": "labour", "law": "قانون العمل 14/2025", "source": "الجريدة الرسمية",
+            "source_date": "2025-05-03", "last_reviewed": "2026-12-11"}
+    lib = [dict(base, id="labour-remote-96", article="96", topic="أنماط العمل الجديدة ومنها العمل عن بعد",
+                text="يعتبر نمطا جديدا من أنماط العمل كل عمل يقوم به العامل بطريقة غير تقليدية.")]
+    ok, matched, _ = facts_gate.find_facts("الأجر الإضافي في قانون العمل الجديد", "labour",
+                                           lib, today="2026-12-11")
+    assert ok is False and matched == []
