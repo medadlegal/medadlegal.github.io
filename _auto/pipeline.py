@@ -487,8 +487,10 @@ def main():
     # فحص الفيديو النهائي قبل أي رفع
     if vout:
         exp = sum((b.get("duration") or 0) for b in (script.get("beats") or [])) or None
-        vc = videocheck.check_video_file(vout["mp4"], expected_seconds=exp,
-                                         max_seconds=cfg.get("video", {}).get("max_seconds", 62))
+        vc = videocheck.check_video_file(
+            vout["mp4"], expected_seconds=exp,
+            max_seconds=cfg.get("video", {}).get("max_seconds", 62),
+            endcard_reference=os.path.join(ROOT, "_video", "assets", "endcard-reference.png"))
         print("[فحص الفيديو] %s %s" % ("نجح" if vc["ok"] else "فشل", vc["checks"]))
         if not vc["ok"]:
             raise SystemExit("فحص الفيديو النهائي فشل — مفيش رفع: " + " | ".join(vc["errors"]))

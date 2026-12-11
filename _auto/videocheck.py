@@ -66,7 +66,7 @@ def last_frame_rgb(path):
 
 
 def check_video_file(path, expected_seconds=None, max_seconds=62, end_card_rgb=(251, 246, 236),
-                     rgb_tolerance=55):
+                     rgb_tolerance=55, endcard_reference=None, min_ssim=0.90):
     """بيرجع dict فيه ok/errors/checks. أي فشل = ممنوع رفع."""
     errors, checks = [], {}
     if not os.path.exists(path):
@@ -116,4 +116,26 @@ def check_video_file(path, expected_seconds=None, max_seconds=62, end_card_rgb=(
         if diff > rgb_tolerance:
             errors.append("آخر إطار مش كارت النهاية (لون %s، الفرق %d)." % (str(rgb), diff))
 
+    if endcard_reference:
+        ssim = endcard_ssim(path, endcard_reference)
+        checks["endcard_ssim"] = ssim
+        if ssim is None:
+            errors.append("مقارنة الكارت الختامي بالقالب فشلت (الصورة المرجعية مش موجودة أو ffmpeg رفض).")
+        elif ssim < min_ssim:
+            errors.append("آخر إطار مش مطابق لقالب الكارت الختامي (SSIM %.3f أقل من %.2f)." % (ssim, min_ssim))
+
     return {"ok": not errors, "errors": errors, "checks": checks}
+
+def endcard_ssim(path, reference):
+    """يقارن آخر إطار في الفيديو بصورة الكارت الختامي المتوقعة (SSIM)."""
+    if not os.path.exists(reference):
+        return None
+    last = "/tmp/_lastframe_cmp.png"
+    r = _run(["ffmpeg", "-hide_banner", "-y", "-sseof", "-0.3", "-i", path,
+              "-frames:v", "1", "-update", "1", last])
+    if r.returncode != 0 or not os.path.exists(last):
+        return None
+    r2 = _run(["ffmpeg", "-hide_banner", "-i", last, "-i", reference, "-lavfi", "ssim",
+               "-f", "null", "-"])
+    m = re.search(r"All:([0-9.]+)", r2.stderr or "")
+    return float(m.group(1)) if m else None
