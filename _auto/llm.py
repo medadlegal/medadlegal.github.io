@@ -22,13 +22,38 @@ SAFETY = [
 ]
 
 
+_KEYS = None
+_KEY_IDX = 0
+
+
+def api_keys():
+    """قائمة المفاتيح بالترتيب: GEMINI_API_KEY ثم GEMINI_API_KEY_2 ثم GEMINI_API_KEY_3."""
+    global _KEYS
+    if _KEYS is None:
+        found = []
+        for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+            v = (os.environ.get(name) or "").strip()
+            if v:
+                found.append((name, v))
+        if not found:
+            raise SystemExit(
+                "GEMINI_API_KEY مش موجود. ضيفه في GitHub Secrets (Settings > Secrets and variables > Actions)."
+            )
+        _KEYS = found
+    return _KEYS
+
+
 def api_key():
-    key = (os.environ.get("GEMINI_API_KEY") or "").strip()
-    if not key:
-        raise SystemExit(
-            "GEMINI_API_KEY مش موجود. ضيفه في GitHub Secrets (Settings > Secrets and variables > Actions)."
-        )
-    return key
+    return api_keys()[_KEY_IDX][1]
+
+
+def _next_key():
+    """ينقل للمفتاح اللي بعده. بيرجع True لو فيه مفتاح تاني، False لو كلهم خلصوا."""
+    global _KEY_IDX
+    if _KEY_IDX + 1 < len(api_keys()):
+        _KEY_IDX += 1
+        return True
+    return False
 
 
 def _post(path, body, timeout=180):
@@ -43,19 +68,32 @@ def _post(path, body, timeout=180):
 
 def _post_with_retry(path, body, tries=3, timeout=180):
     last = None
-    for i in range(tries):
+    i = 0
+    switched = 0
+    while i < tries:
+        i += 1
         try:
             return _post(path, body, timeout=timeout)
         except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:600]
+            detail = e.read().decode("utf-8", "replace")[:400]
             last = "HTTP %s: %s" % (e.code, detail)
-            if e.code in (429, 500, 502, 503, 504):
-                time.sleep(5 * (i + 1))
+            if e.code == 429:
+                if _next_key():
+                    switched += 1
+                    print("[keys] حصة المفتاح %d خلصت — بنحوّل للمفتاح %d من %d"
+                          % (_KEY_IDX, _KEY_IDX + 1, len(api_keys())), flush=True)
+                    i -= 1  # التحويل مش محاولة فاشلة
+                    continue
+                raise SystemExit(
+                    "حصص كل مفاتيح Gemini خلصت (%d مفتاح) — %s" % (len(api_keys()), last)
+                )
+            if e.code in (500, 502, 503, 504):
+                time.sleep(5 * i)
                 continue
             raise SystemExit("Gemini رفض الطلب — %s" % last)
         except urllib.error.URLError as e:
             last = str(e)
-            time.sleep(5 * (i + 1))
+            time.sleep(5 * i)
     raise SystemExit("Gemini مش رادّ بعد %d محاولات — %s" % (tries, last))
 
 
