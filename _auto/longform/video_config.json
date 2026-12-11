@@ -67,7 +67,7 @@
   "underVoiceDb": 8,
   "duckDb": 20,
   "targetLufs": -14,
-  "truePeak": -1,
+  "truePeak": -1.5,
   "levelLines": true,
   "tail": 0.6,
   "music_note": "الموسيقى مفعّلة افتراضيًا (البيد المرجعي: 8 dB تحت الصوت، دك 20، −14 LUFS، true peak −1.5). لإطفائها لفيديو واحد: audio.music = null في سكريبت/محتوى الفيديو. الصوت اللي بيتبعت للمراجعة يفضل صوت بس."

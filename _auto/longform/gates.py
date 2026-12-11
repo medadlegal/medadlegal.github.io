@@ -159,7 +159,15 @@ def check_blocklist(script, phrases):
     norm = numbers.normalize(numbers.to_latin_digits(haystack))
     for phrase, category in phrases:
         needle = numbers.normalize(numbers.to_latin_digits(phrase))
-        if needle and needle in norm:
+        if not needle:
+            continue
+        if category == "filler_words":
+            # كلمة كاملة بس: «بص» ممنوعة، «بصراحة» مش ممنوعة، و«بيبقى» مسموحة
+            # رغم إنها جواها «بقى».
+            pattern = r"(?<![\w\u0600-\u06FF])%s(?![\w\u0600-\u06FF])" % re.escape(needle)
+            if re.search(pattern, norm):
+                errors.append("كلمة حشو ممنوعة (%s): «%s»." % (category, phrase))
+        elif needle in norm:
             errors.append("عبارة ممنوعة (%s): «%s»." % (category, phrase))
     return errors, {}
 
