@@ -716,6 +716,24 @@
       sn.el.style.visibility = 'visible';
     }
 
+    /* ---- captions: 3 lines max, type shrinks instead of growing into the card ---- */
+    const capMaxH = Math.round(px(3) * 1.4 * parseFloat(getComputedStyle(sentences[0] ? sentences[0].el : document.body).fontSize || 62) || px(3 * 1.4 * 62));
+    for (const sn of sentences) {
+      sn.el.style.display = 'block';
+      sn.el.style.visibility = 'hidden';
+      sn.el.style.opacity = '0';
+      const base = parseFloat(getComputedStyle(sn.el).fontSize);
+      let f = 1;
+      while (sn.el.offsetHeight > capMaxH && f > 0.7) {
+        f -= 0.04;
+        sn.el.style.fontSize = (base * f).toFixed(2) + 'px';
+        sn.h = sn.el.offsetHeight;
+      }
+      sn.h = sn.el.offsetHeight;
+      sn.el.style.display = 'none';
+      sn.el.style.visibility = 'visible';
+    }
+
     /* ---- fit: a card never enters the caption zone and never gets cut off ----
        The caption area is reserved (per card: the tallest caption shown while it is up).
        If the card is too tall, its type shrinks step by step until it fits. */
@@ -745,6 +763,34 @@
     }
     window.__fit = fitLog;
 
+    /* ---- layout boxes: بوكسات النص الحقيقية من الرندر نفسه ----
+       البوابة بتقارنها: كارت فوق، ترجمة تحت، مسافة أمان بينهم، وكل حاجة جوه المنطقة الآمنة. */
+    const stageEl = document.getElementById('stage');
+    const sr = stageEl.getBoundingClientRect();
+    const boxOf = (el) => {
+      const r = el.getBoundingClientRect();
+      return {top: Math.round(r.top - sr.top), bottom: Math.round(r.bottom - sr.top),
+              left: Math.round(r.left - sr.left), right: Math.round(r.right - sr.left)};
+    };
+    const layout = [];
+    for (const c of cards) {
+      const b = c.beat;
+      const endT = c.spec.keepUntil != null ? beats[c.spec.keepUntil].end : b.end;
+      c.el.style.display = 'block'; c.el.style.opacity = '0'; c.el.style.transform = 'none';
+      const cardBox = boxOf(c.el);
+      const caps = [];
+      for (const sn of sentences) {
+        if (sn.start >= b.start - 0.001 && sn.start < endT - 0.001) {
+          sn.el.style.display = 'block'; sn.el.style.visibility = 'visible'; sn.el.style.opacity = '1';
+          caps.push(boxOf(sn.el));
+          sn.el.style.display = 'none';
+        }
+      }
+      c.el.style.display = 'none'; c.el.style.opacity = '';
+      layout.push({beat: beats.indexOf(b), card: cardBox, captions: caps});
+    }
+    window.__layout = layout;
+
     window.__info = {
       fontReady: document.fonts.check('700 60px Cairo'),
       plexReady: document.fonts.check('600 60px PlexAr'),
@@ -755,6 +801,7 @@
       width: W,
       height: H,
       sentences: sentences.map(sn => sn.h),
+      layout: window.__layout,
       fit: window.__fit,
       logoLoaded: logo.naturalWidth > 0,
       logoNatural: logo.naturalWidth + 'x' + logo.naturalHeight

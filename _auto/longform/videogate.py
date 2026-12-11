@@ -2,6 +2,8 @@
 import json
 import os
 import re
+
+from . import layoutgate
 import subprocess
 
 
@@ -152,6 +154,10 @@ def check_file(path, kind, cfg, expected_seconds=None):
 
     ref_key = "endcard_reference_%s" % kind
     ref_rel = g.get(ref_key) or g["endcard_reference"]
+    layout_errors, layout_checks = layoutgate.check(path, want[0], want[1])
+    checks.update(layout_checks)
+    errors.extend(layout_errors)
+
     reference = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__)))), "_video", ref_rel)
     ssim = endcard_ssim(path, reference)

@@ -1,0 +1,40 @@
+{
+ "theme": "spec",
+ "meta": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "name": "cover-short"
+ },
+ "brand": {
+  "logo": "../assets/medad-logo.svg",
+  "wordmark": {
+   "ar": "مِداد",
+   "en": "MEDAD"
+  }
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "duration": 3.0,
+   "audience": "الإيجار القديم",
+   "card": {
+    "tone": "dark",
+    "hero": true,
+    "icon": "scale",
+    "title": "[[إيجارك]] القديم ليه مدة؟ اعرف القانون الجديد",
+    "y": 130
+   }
+  }
+ ],
+ "end": {
+  "duration": 3.0,
+  "tagline": "اسأل قبل ما تقرر",
+  "button": "احجز استشارة",
+  "name": "الأستاذ محمود هشام — المحامي",
+  "lines": [
+   "واتساب: 01035718878",
+   "medadlegal.github.io"
+  ]
+ }
+}

@@ -153,6 +153,11 @@ if (onlyArg) {
 const total = info.frames;
 console.log(`rendering ${total} frames at ${W}x${H} ${FPS}fps (${info.total.toFixed(2)}s)`);
 
+if (info.layout) {
+  fs.writeFileSync(outPath.replace(/\.mp4$/, '.layout.json'), JSON.stringify(info.layout, null, 1));
+  console.log('layout ->', outPath.replace(/\.mp4$/, '.layout.json'));
+}
+
 const audioOnly = flags.has('--audio-only');
 const encodeOnly = flags.has('--encode-only');
 const frameRange = argVal('--frames');            // "0-1100": dump only this slice, encode later

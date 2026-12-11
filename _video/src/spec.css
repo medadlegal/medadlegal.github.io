@@ -91,7 +91,7 @@ body.spec .sentence { color: var(--ink); font-weight: 700; }
 body.spec .sentence .w.em { color: var(--ink); }
 body.spec .sentence.prev, body.spec .sentence.prev .w.em { color: var(--grey); }
 /* reels safe zones (vertical only): nothing important in the top 8% or the bottom 14% */
-body.spec:not(.h) #lower { bottom: calc(var(--s) * 300px); }
+body.spec:not(.h) #lower { bottom: calc(var(--s) * 300px); max-height: calc(var(--s) * 480px); }
 
 /* end card */
 body.spec #endcard .brandmark .en { color: var(--gold-txt); }
@@ -125,7 +125,7 @@ body.spec:not(.h) .card.step .ctitle { font-size: calc(var(--s) * 48px); }
 body.spec:not(.h) .card .csrc { font-size: calc(var(--s) * 36px); }
 body.spec:not(.h) .card .cicon { margin-bottom: calc(var(--s) * 18px); }
 body.spec:not(.h) .audience-pill { font-size: calc(var(--s) * 40px); }
-body.spec:not(.h) #cardZone { top: calc(var(--s) * 380px); height: calc(var(--s) * 900px); }
+body.spec:not(.h) #cardZone { top: calc(var(--s) * 260px); height: calc(var(--s) * 600px); }
 /* vertical end card: tagline is the biggest element, name smaller with side margins */
 body.spec:not(.h) #endcard { padding: 0 calc(var(--s) * 90px); }
 body.spec:not(.h) #endcard .tagline { font-size: calc(var(--s) * 104px); margin-top: calc(var(--s) * 44px); }

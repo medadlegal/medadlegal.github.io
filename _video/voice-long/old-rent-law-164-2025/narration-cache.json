@@ -1,0 +1,167 @@
+{
+ "hook": {
+  "duration": 15.141667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/hook-b01.wav",
+    "duration": 5.4923125,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/hook-b02.wav",
+    "duration": 9.649354500000001,
+    "start": 5.4923125
+   }
+  ]
+ },
+ "context": {
+  "duration": 16.531667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/context-b01.wav",
+    "duration": 6.2977779047619045,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/context-b02.wav",
+    "duration": 10.233889095238094,
+    "start": 6.2977779047619045
+   }
+  ]
+ },
+ "point-1": {
+  "duration": 27.551667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-1-b01.wav",
+    "duration": 5.8085830000000005,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-1-b02.wav",
+    "duration": 5.056863140845069,
+    "start": 5.8085830000000005
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-1-b03.wav",
+    "duration": 8.59267885915493,
+    "start": 10.86544614084507
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-1-b04.wav",
+    "duration": 8.093542,
+    "start": 19.458125
+   }
+  ]
+ },
+ "point-2": {
+  "duration": 25.361667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-2-b01.wav",
+    "duration": 4.8619585,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-2-b02.wav",
+    "duration": 6.409893499999999,
+    "start": 4.8619585
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-2-b03.wav",
+    "duration": 8.767627000000001,
+    "start": 11.271851999999999
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-2-b04.wav",
+    "duration": 5.322188000000001,
+    "start": 20.039479
+   }
+  ]
+ },
+ "point-3": {
+  "duration": 28.791667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-3-b01.wav",
+    "duration": 6.036962435483871,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-3-b02.wav",
+    "duration": 7.412079064516129,
+    "start": 6.036962435483871
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-3-b03.wav",
+    "duration": 9.770044790322583,
+    "start": 13.4490415
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-3-b04.wav",
+    "duration": 5.572580709677418,
+    "start": 23.219086290322583
+   }
+  ]
+ },
+ "point-4": {
+  "duration": 25.451667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-4-b01.wav",
+    "duration": 6.0380835,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-4-b02.wav",
+    "duration": 5.397708000000001,
+    "start": 6.0380835
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-4-b03.wav",
+    "duration": 6.555904137931034,
+    "start": 11.4357915
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/point-4-b04.wav",
+    "duration": 7.459971362068966,
+    "start": 17.991695637931034
+   }
+  ]
+ },
+ "steps": {
+  "duration": 16.071667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/steps-b01.wav",
+    "duration": 4.819875,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/steps-b02.wav",
+    "duration": 6.1793955,
+    "start": 4.819875
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/steps-b03.wav",
+    "duration": 5.072396500000002,
+    "start": 10.9992705
+   }
+  ]
+ },
+ "disclaimer": {
+  "duration": 12.291667,
+  "pieces": [
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/disclaimer-b01.wav",
+    "duration": 7.318479,
+    "start": 0.0
+   },
+   {
+    "file": "/tmp/medad-daily/_video/voice-long/old-rent-law-164-2025/disclaimer-b02.wav",
+    "duration": 4.973188,
+    "start": 7.318479
+   }
+  ]
+ }
+}
