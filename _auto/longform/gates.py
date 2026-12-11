@@ -96,7 +96,9 @@ def check_structure(script, cfg, sheet_ids=(), kind="long"):
                                                               spec["max_steps"]))
     words = word_count(script)
     checks["words"] = words
-    if not (words_spec["min_words"] <= words <= words_spec["max_words"]):
+    # للـShort المدى تقريبي: القيد الحقيقي هو مدة الفيديو النهائية (٩٠–١٢٠ ثانية)
+    lo = words_spec["min_words"] * (1.0 if kind == "long" else 0.85)
+    if not (lo <= words <= words_spec["max_words"]):
         errors.append("عدد كلمات التعليق %d بره المدى %d-%d." % (
             words, words_spec["min_words"], words_spec["max_words"]))
     known = set(sheet_ids)

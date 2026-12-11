@@ -72,9 +72,20 @@ def endcard_ssim(path, reference):
     if not reference or not os.path.exists(reference):
         return None
     last = "/tmp/_longform_lastframe_cmp.png"
-    r = _run(["ffmpeg", "-hide_banner", "-y", "-sseof", "-0.35", "-i", path, "-frames:v", "1",
-              "-update", "1", last])
-    if r.returncode != 0 or not os.path.exists(last):
+    attempts = [["-sseof", "-0.35"], ["-sseof", "-1"], ["-sseof", "-2"]]
+    dur = duration(path)
+    if dur and dur > 1:
+        attempts.append(["-ss", "%.2f" % (dur - 0.2)])
+    ok = False
+    for seek in attempts:
+        if os.path.exists(last):
+            os.remove(last)
+        r = _run(["ffmpeg", "-hide_banner", "-y"] + seek + ["-i", path, "-frames:v", "1",
+                                                           "-update", "1", last])
+        if r.returncode == 0 and os.path.exists(last) and os.path.getsize(last) > 1000:
+            ok = True
+            break
+    if not ok:
         return None
     r2 = _run(["ffmpeg", "-hide_banner", "-i", last, "-i", reference, "-lavfi", "ssim", "-f", "null", "-"])
     m = re.search(r"All:([0-9.]+)", r2.stderr or "")

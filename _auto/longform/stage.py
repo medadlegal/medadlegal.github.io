@@ -177,9 +177,12 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
         "excluded_facts": sheet.excluded,
         "sections": [{"id": s["id"], "kind": s["kind"], "beats": len(s.get("beats") or []),
                       "fact_ids": s.get("fact_ids") or [],
-                      "seconds": durations.get(s["id"]),
-                      "in_short": s["id"] in {b["section"] for b in pick["beats"]}}
+                      "seconds": {x["id"]: x["duration"] for x in narr["sections"]}.get(s["id"])}
                      for s in script["sections"]],
+        "short_sections": [{"id": s["id"], "kind": s["kind"], "beats": len(s.get("beats") or []),
+                            "fact_ids": s.get("fact_ids") or [],
+                            "seconds": {x["id"]: x["duration"] for x in short_narr["sections"]}.get(s["id"])}
+                           for s in short_script["sections"]],
         "assets": {"voice": [s["file"] for s in narr["sections"]],
                    "music": cfg["audio"]["music"], "logo": "assets/medad-logo.svg"},
         "content": {"long": long_content_path, "short": short_content_path},

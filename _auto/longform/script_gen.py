@@ -137,7 +137,26 @@ SHORT_PROMPT = """# الدور
 
 # الرد
 
-JSON واحد بس بنفس شكل السكريبت الطويل: slug، title، audience، sections، thumb.
+JSON واحد بس، بالشكل ده بالظبط، وكل قسم لازم يكون فيه `beats` وكل بيت فيه `sentence` و`card`:
+
+```json
+{
+  "slug": "slug-الموضوع",
+  "title": "عنوان الفيديو حتى ٧٠ حرف",
+  "audience": "التصنيف القصير",
+  "sections": [
+    {"id": "hook", "kind": "hook", "heading": "عنوان القسم", "fact_ids": ["id-واقعة"],
+     "beats": [{"sentence": "جملة منطوقة", "card": {"tone": "dark", "hero": true, "icon": "document", "title": "العنوان"}}]},
+    {"id": "point-1", "kind": "point", "heading": "الفكرة", "fact_ids": ["id-واقعة"],
+     "beats": [{"sentence": "جملة منطوقة", "card": {"tone": "fact", "icon": "document", "title": "العنوان", "lines": ["سطر"]}}]},
+    {"id": "steps", "kind": "steps", "heading": "اعمل إيه دلوقتي؟", "fact_ids": ["id-واقعة"],
+     "beats": [{"sentence": "خطوة عملية", "card": {"tone": "fact", "icon": "pen", "title": "الخطوة"}}]},
+    {"id": "disclaimer", "kind": "disclaimer", "heading": "قبل ما تقرر", "fact_ids": ["id-واقعة"],
+     "beats": [{"sentence": "جملة المسؤولية", "card": {"tone": "fact", "icon": "warn", "title": "تنبيه"}}]}
+  ],
+  "thumb": {"title": "عنوان الصورة المصغرة", "audience": "التصنيف"}
+}
+```
 """
 
 
