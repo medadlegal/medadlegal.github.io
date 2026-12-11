@@ -30,7 +30,8 @@ def test_produce_long_then_short(tmp_path):
                             encoding="utf-8"))
 
     result = stage.produce("مدة الإخطار قبل إنهاء العقد", sheet, cfg=cfg, script=script,
-                           speak=narration.silent_speak, out_root=str(tmp_path), date="2026-12-11")
+                           speak=narration.silent_speak, out_root=str(tmp_path), date="2026-12-11",
+                           generate_json=lambda *a, **k: {"notes": []})
 
     assert result["status"] == "ok", result["errors"]
     for key in ("long", "short"):
@@ -50,7 +51,8 @@ def test_bad_number_stops_before_any_render(tmp_path):
     script["sections"][2]["beats"][0]["sentence"] = "المادة مية وتسعة وسبعين بتقول كده."
 
     result = stage.produce("موضوع", sheet, cfg=cfg, script=script,
-                           speak=narration.silent_speak, out_root=str(tmp_path), date="2026-12-11")
+                           speak=narration.silent_speak, out_root=str(tmp_path), date="2026-12-11",
+                           generate_json=lambda *a, **k: {"notes": []})
     assert result["status"] == "failed"
     assert any("مش في الوقائع" in e for e in result["errors"])
     assert not any(p.endswith(".mp4") for p in os.listdir(result["out_dir"]))

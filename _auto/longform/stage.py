@@ -7,7 +7,7 @@ import datetime
 import json
 import os
 
-from . import audiogate, captions, config as config_mod, covers, gates, metadata, narration as narration_mod, spelling
+from . import arabic_review, audiogate, captions, config as config_mod, covers, gates, metadata, narration as narration_mod, spelling
 from . import render, script_gen, videogate
 
 KIND_DIR = "out"
@@ -67,6 +67,27 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
         _write_json(os.path.join(out_dir, "report.json"), result)
         return result
 
+    # ٢.٥ المراجعة العربية (نحو وإعراب ومعاجم) — قبل أي TTS، وأي ملاحظة مفتوحة بتوقف المرحلة
+    if (cfg.get("arabic_review") or {}).get("enabled", True):
+        try:
+            review = arabic_review.review(script, cfg, generate_json)
+        except arabic_review.ReviewUnavailable as exc:
+            result["status"] = "deferred"
+            result["errors"].append("المراجعة العربية مش قادرة تشتغل — مفيش صوت من غيرها: %s" % exc)
+            _write_json(os.path.join(out_dir, "report.json"), result)
+            return result
+        script, notes = arabic_review.apply_fixes(script, review["notes"])
+        _write_json(os.path.join(out_dir, "arabic-review.json"),
+                    {"checked": review["checked"], "notes": notes})
+        ar_errors, ar_checks = arabic_review.check(notes, cfg)
+        result["gates"]["arabic_review"] = {"ok": not ar_errors, "errors": ar_errors,
+                                            "checks": ar_checks}
+        if ar_errors:
+            result["errors"].extend(ar_errors)
+            result["status"] = "failed"
+            _write_json(os.path.join(out_dir, "report.json"), result)
+            return result
+
     # ٣. الصوت
     try:
         narr = narration_mod.narrate(script, cfg, os.path.join(config_mod.video_dir(),
@@ -123,6 +144,29 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
         result["status"] = "long_ok_short_failed"
         _write_json(os.path.join(out_dir, "report.json"), result)
         return result
+
+    # ٥.١ المراجعة العربية للـShort كمان — قبل أي TTS بتاعه
+    if (cfg.get("arabic_review") or {}).get("enabled", True):
+        try:
+            short_review = arabic_review.review(short_script, cfg, generate_json)
+        except arabic_review.ReviewUnavailable as exc:
+            result["status"] = "long_ok_short_deferred"
+            result["errors"].append("المراجعة العربية للـShort مش قادرة تشتغل: %s" % exc)
+            _write_json(os.path.join(out_dir, "report.json"), result)
+            return result
+        short_script, short_notes = arabic_review.apply_fixes(short_script, short_review["notes"])
+        _write_json(os.path.join(out_dir, "arabic-review-short.json"),
+                    {"checked": short_review["checked"], "notes": short_notes})
+        ar_short_errors, ar_short_checks = arabic_review.check(short_notes, cfg)
+        result["gates"]["short_arabic_review"] = {"ok": not ar_short_errors,
+                                                  "errors": ar_short_errors,
+                                                  "checks": ar_short_checks}
+        if ar_short_errors:
+            result["errors"].extend(ar_short_errors)
+            result["status"] = "long_ok_short_failed"
+            _write_json(os.path.join(out_dir, "report.json"), result)
+            return result
+
     _write_json(os.path.join(out_dir, "short_script.json"), short_script)
 
     try:

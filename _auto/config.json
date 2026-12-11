@@ -274,5 +274,11 @@
    "_note": "التوكن والـ chat_id في GitHub Secrets: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID. البوت بيقبل من الـ chat_id ده بس.",
    "max_wait_minutes": 90
   }
+ },
+ "arabic_review": {
+  "enabled": true,
+  "model": "gemini-3.5-flash",
+  "block_on_suggestions": false,
+  "_note": "مراجعة عربية (نحو وإعراب ومعاجم) قبل أي TTS للطويل والـShort. أي ملاحظة «خطأ» لسه مفتوحة = مفيش رندر. الاستبدالات الواضحة (from ← to) بتتطبق أوتوماتيك. الحصة: طلب نص واحد لكل سكريبت (اتنين لكل فيديو). لو الموديل مش رادّ المرحلة تتأجل مش تعدي بالسكوت."
  }
 }
