@@ -547,22 +547,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           <div class="in-row"><label for="in-sons">أبناء<small>ذكور</small></label><input id="in-sons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-daughters">بنات<small>إناث</small></label><input id="in-daughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
         </div>
-        <details class="in-adv">
-          <summary>حالات متقدمة: أولاد الابن والجيل الأبعد (اختياري)</summary>
-          <p class="dl-note">مش محتاج تفتحها لو كتبت الولد المتوفى وسابته في الخانة اللي تحت. افتحها بس لو أولاد الابن مش من ولد متوفى مسجل، أو لو في جيل أبعد.</p>
-          <div class="in-grid">
-            <div class="in-row"><label for="in-gsons">أبناء الابن<small>ذكور — غير المسجلين تحت</small></label><input id="in-gsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-            <div class="in-row"><label for="in-gdaughters">بنات الابن<small>إناث</small></label><input id="in-gdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-            <div class="in-row"><label for="in-ggsons">أبناء ابن الابن<small>الجيل الأبعد — ينزل منزلة أولاد الابن لو مفيش أقرب</small></label><input id="in-ggsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-            <div class="in-row"><label for="in-ggdaughters">بنات ابن الابن<small>إناث</small></label><input id="in-ggdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-          </div>
-        </details>
       </fieldset>
 
       <details class="in-adv in-adv-main" id="in-advanced">
         <summary>حالات متقدمة (الجد، الإخوة، ذوو الأرحام، وصية، حمل/مفقود) — اختياري</summary>
         <p class="dl-note">الحاسبة بتحسب كل دول. اختار الحالة اللي عندك وهتظهر خاناتها بس.</p>
         <div class="in-picks" id="in-adv-picks">
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-grandkids"> أولاد الابن والجيل الأبعد</label>
           <label class="in-pick"><input type="checkbox" data-target="in-fs-grand"> الجد والجدات</label>
           <label class="in-pick"><input type="checkbox" data-target="in-fs-sib"> الإخوة والأخوات</label>
           <label class="in-pick"><input type="checkbox" data-target="in-fs-ww"> ولد مات قبل المتوفى / وصية واجبة</label>
@@ -570,6 +561,17 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           <label class="in-pick"><input type="checkbox" data-target="in-fs-money"> الديون والوصية</label>
           <label class="in-pick"><input type="checkbox" data-target="in-fs-special"> موانع أو حمل أو مفقود</label>
         </div>
+      <fieldset class="dl-step" id="in-fs-grandkids" hidden>
+        <legend>أولاد الابن والجيل الأبعد</legend>
+        <p class="dl-note">لو أولاد الابن مش من ولد متوفى مسجل في «ولد مات قبل المتوفى»، أو لو في جيل أبعد.</p>
+        <div class="in-grid">
+          <div class="in-row"><label for="in-gsons">أبناء الابن<small>ذكور — غير المسجلين في «ولد مات قبل المتوفى»</small></label><input id="in-gsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-gdaughters">بنات الابن<small>إناث</small></label><input id="in-gdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-ggsons">أبناء ابن الابن<small>الجيل الأبعد — ينزل منزلة أولاد الابن لو مفيش أقرب</small></label><input id="in-ggsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-ggdaughters">بنات ابن الابن<small>إناث</small></label><input id="in-ggdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
       <fieldset class="dl-step" id="in-fs-ww" hidden>
         <legend>حد من ولادك مات قبلك؟</legend>
         <p class="dl-note">لو في ابن أو بنت مات قبل المتوفى، زوّد سطر لكل واحد فيهم واكتب ساب كام ولد وكام بنت. أولادهم بيدخلوا في القسمة (أولاد الابن) أو في ذوي الأرحام (أولاد البنات)، وليهم وصية واجبة بقدر نصيب أبوهم في حدود الثلث (قانون الوصية 71/1946، م 76).</p>
