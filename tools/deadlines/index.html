@@ -694,11 +694,6 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     for (var i=0;i<list.length;i++){ if(list[i][0]===s) return list[i][1]; }
     return null;
   }
-  function isHijriHoliday(d){
-    var y = d.getUTCFullYear(), list = HOL[y] || [], s = iso(d);
-    for (var i=0;i<list.length;i++){ if(list[i][0]===s) return /عيد|المولد|رأس السنة الهجرية|عرفة/.test(list[i][1]) && !/ثورة|العمال|سيناء|القوات|الميلاد المجيد|شم النسيم/.test(list[i][1]); }
-    return false;
-  }
   function markOptions(){
     var opts = document.querySelectorAll('.dl-opt');
     for (var i=0;i<opts.length;i++){
@@ -743,7 +738,7 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     var caseType = caseEl.value;
     if (caseType !== 'civil') {
       refuse('الحاسبة ما بتغطيش النوع ده', 'النوع ده مش مغطى',
-        'الحاسبة ما بتغطيش النوع ده، وما حسبناش أي ميعاد. قواعد ميعاد الطعن في «' + CASE_LABELS[caseType] + '» مختلفة ولسه ما اتراجعتش، فراجع مع المكتب.', '');
+        'الحاسبة دي للقضايا المدنية والتجارية فقط، وميعاد ' + CASE_LABELS[caseType] + ' مختلف. راجع المكتب.', '');
       return;
     }
 
@@ -781,12 +776,6 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     var moved = 0, holidaysHit = [];
     var covered = HOL_META.years.join('، ');
 
-    if (!HOL[String(last.getUTCFullYear())]) {
-      refuse('مش قادر أطلع تاريخ', 'التقويم الرسمي للسنة دي مش متاح',
-        'التقويم الرسمي للعطلات عندنا مغطي سنة ' + covered + ' بس، والميعاد بيقع في سنة مش مغطاة. مش هنعرض تاريخ من غير تقويم رسمي.', '');
-      return;
-    }
-
     trail.push(['تاريخ ' + (kind === 'ghy' ? 'الإعلان' : 'الحكم'), fmt.format(eventDate) + ' — اليوم مش محسوب (م 15)']);
     trail.push(['بداية العد', fmt.format(start)]);
     trail.push(['المدة', rule.days + ' يومًا (' + rule.cite + ')']);
@@ -804,11 +793,11 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 
     if (!HOL[String(last.getUTCFullYear())]) {
       refuse('مش قادر أطلع تاريخ', 'التقويم الرسمي للسنة دي مش متاح',
-        'الامتداد بيطلّع الميعاد لسنة مش مغطاة بالتقويم الرسمي (' + covered + ' بس). مش هنعرض تاريخ من غير تقويم رسمي.', '');
+        'التقويم الرسمي للعطلات عندنا مغطي سنة ' + covered + ' بس، والميعاد بيقع في سنة مش مغطاة. مش هنعرض تاريخ من غير تقويم رسمي.', '');
       return;
     }
 
-    if (moved) trail.push(['الامتداد', 'اتأخر ' + moved + ' يوم لأول يوم عمل (' + DOW[last.getUTCDay()] + ') — م 18']);
+    if (moved) trail.push(['الامتداد', 'اتأخر ' + moved + ' يوم لأول يوم بعد العطلة (' + DOW[last.getUTCDay()] + ') — م 18']);
     trail.push(['آخر ميعاد', fmt.format(last)]);
 
     var today = new Date();
