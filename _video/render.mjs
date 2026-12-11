@@ -196,7 +196,7 @@ const vol = (content.audio && content.audio.volume != null) ? content.audio.volu
 const args = ['-y', '-framerate', String(FPS), '-i', path.join(frameDir, 'f%05d.png')];
 let audioPath = null;
 
-if (NARR && useMusic) {
+if (NARR) {
   const UNDER = content.audio.underVoiceDb != null ? content.audio.underVoiceDb : 18;
   const DUCK = content.audio.duckDb != null ? content.audio.duckDb : 7;
   const TARGET = content.audio.targetLufs != null ? content.audio.targetLufs : -14;
@@ -220,13 +220,36 @@ if (NARR && useMusic) {
   NARR.forEach((n, i) => {
     vIn.push('-i', path.join(ROOT, n.file));
     const ms = Math.round(n.start * 1000);
-    vFilt.push(`[${i}:a]volume=${n.gain.toFixed(2)}dB,alimiter=limit=0.891:level=disabled,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`);
+    // fade قصير على طرفي كل مقطع: بيقتل الكليك عند نقط الوصل (زي فصل الجاك)
+    const fade = 0.015;
+    const segDur = n.dur || 0;
+    const fadeOut = segDur > fade * 2 ? `,afade=t=out:st=${(segDur - fade).toFixed(3)}:d=${fade}` : '';
+    vFilt.push(`[${i}:a]volume=${n.gain.toFixed(2)}dB,alimiter=limit=0.891:level=disabled,afade=t=in:st=0:d=${fade}${fadeOut},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`);
   });
   const vMix = NARR.map((_, i) => `[v${i}]`).join('');
   await run('ffmpeg', ['-y', ...vIn, '-filter_complex',
     `${vFilt.join(';')};${vMix}amix=inputs=${NARR.length}:normalize=0:duration=longest,apad=whole_dur=${dur.toFixed(3)}[v]`,
     '-map', '[v]', '-t', dur.toFixed(3), '-c:a', 'pcm_s24le', voice]);
 
+  // 2b. بدون موسيقى: الصوت لوحده بيتظبط على نفس المستوى وبنفس سقف القمة
+  if (!useMusic) {
+    const lim = Math.pow(10, (TPMAX - 1.2) / 20);
+    audioPath = path.join(tmpAudio, 'final.wav');
+    let gain = TARGET - (await measureLoudness(voice)).I;
+    let fin;
+    for (let pass = 0; pass < 2; pass++) {
+      await run('ffmpeg', ['-y', '-i', voice, '-af',
+        `volume=${gain.toFixed(2)}dB,alimiter=limit=${lim.toFixed(4)}:level=disabled`,
+        '-c:a', 'pcm_s24le', audioPath]);
+      fin = await measureLoudness(audioPath);
+      const fix = Math.min(TARGET - fin.I, (TPMAX - 0.4) - fin.TP);
+      if (Math.abs(fix) < 0.12) break;
+      gain += fix;
+    }
+    console.log(`audio: voice only ${fin.I.toFixed(2)} LUFS, true peak ${fin.TP.toFixed(2)} dBTP`);
+  }
+
+  if (useMusic) {
   // 3. music bed trimmed to the video, faded at both ends
   await run('ffmpeg', ['-y', '-i', musicPath, '-t', dur.toFixed(3), '-af',
     `afade=t=in:st=0:d=1.2,afade=t=out:st=${Math.max(0, dur - 2).toFixed(2)}:d=2,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo`,
@@ -267,6 +290,8 @@ if (NARR && useMusic) {
   }
   console.log(`audio: speech ${speech.toFixed(1)} LUFS | bed ${bedL.I.toFixed(1)} -> ${(bedL.I + bedGain).toFixed(1)} LUFS (${UNDER} dB under voice) | mix ${mixL.I.toFixed(1)} -> ${fin.I.toFixed(2)} LUFS, true peak ${fin.TP.toFixed(2)} dBTP`);
 }
+
+  }  // end of music bed block
 
 if (audioOnly) {
   if (audioPath) {

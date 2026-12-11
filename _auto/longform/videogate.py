@@ -140,7 +140,9 @@ def check_file(path, kind, cfg, expected_seconds=None):
     tv = tail_max_volume(path)
     checks["tail_max_db"] = tv
     if tv is not None and tv < g["tail_silence_db"]:
-        errors.append("آخر ١.٥ ثانية صامتة تقريبًا (%.1f dB)." % tv)
+        # بدون موسيقى، آخر ١.٥ ثانية سكوت طبيعي تحت الكارت الختامي — تحذير مش خطأ
+        if (cfg.get("audio") or {}).get("music"):
+            errors.append("آخر ١.٥ ثانية صامتة تقريبًا (%.1f dB)." % tv)
 
     rgb = last_frame_rgb(path)
     checks["last_frame_rgb"] = rgb
@@ -154,6 +156,14 @@ def check_file(path, kind, cfg, expected_seconds=None):
 
     ref_key = "endcard_reference_%s" % kind
     ref_rel = g.get(ref_key) or g["endcard_reference"]
+    from . import audiogate
+    nf_errors, nf_checks = audiogate.check_noise_floor(path, cfg)
+    checks.update(nf_checks)
+    errors.extend(nf_errors)
+    sc_errors, sc_checks = audiogate.check_splice_clicks(path, cfg)
+    checks.update(sc_checks)
+    errors.extend(sc_errors)
+
     layout_errors, layout_checks = layoutgate.check(path, want[0], want[1])
     checks.update(layout_checks)
     errors.extend(layout_errors)

@@ -63,7 +63,7 @@
   "_note": "الحد اليومي المخصص لمرحلة الفيديو. العدّاد المشترك في _auto/quota.py، ولو المتبقي أقل من المطلوب المرحلة بتتأجل مش بتفشل في نص الشغل."
  },
  "audio": {
-  "music": "assets/music-bed-long.m4a",
+  "music": null,
   "underVoiceDb": 8,
   "duckDb": 20,
   "targetLufs": -14,
@@ -103,7 +103,8 @@
   "max_silence_seconds": 1.5,
   "medium_silence_seconds": 0.6,
   "max_medium_silences": 2,
-  "min_rms_db": -45
+  "min_rms_db": -45,
+  "min_noise_floor_db": -55
  },
  "metadata": {
   "title_max": 70,

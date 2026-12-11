@@ -63,3 +63,167 @@ def check_sections(sections, cfg):
         if rms is not None and rms < min_rms:
             errors.append("القسم %s مستواه واطي جدًا (%.1f dB)." % (sid, rms))
     return {"ok": not errors, "errors": errors, "checks": checks}
+
+
+RMS_FRAME_RE = re.compile(r"lavfi\.astats\.Overall\.RMS_level=(-?[0-9.]+|-inf)")
+
+
+def noise_floor(path, percentile=10):
+    """أرضية الضوضاء: المستوى في أهدأ ١٠٪ من الفريمات.
+
+    بيرجع (dB, عدد الفريمات). -inf بيتحسب كـ -120.
+    """
+    r = _run(["ffmpeg", "-hide_banner", "-i", path, "-af",
+              "astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-",
+              "-f", "null", "-"])
+    values = []
+    for m in RMS_FRAME_RE.finditer(r.stdout or ""):
+        v = m.group(1)
+        values.append(-120.0 if v == "-inf" else float(v))
+    if not values:
+        return None, 0
+    values.sort()
+    idx = max(0, int(len(values) * percentile / 100.0) - 1)
+    return round(values[idx], 1), len(values)
+
+
+def check_noise_floor(path, cfg):
+    """بوابة: أرضية الضوضاء في أهدأ ١٠٪ لازم تبقى -55dB أو أهدى."""
+    limit = float((cfg.get("gates") or {}).get("min_noise_floor_db", -55))
+    floor, frames = noise_floor(path)
+    if floor is None:
+        return ["مش قادر أقيس أرضية الضوضاء."], {}
+    checks = {"noise_floor_db": floor, "noise_floor_frames": frames, "noise_floor_limit": limit}
+    if floor > limit:
+        return ["أرضية الضوضاء %.1f dB أعلى من الحد %.1f — فيه دوشة في السكتات." % (floor, limit)], checks
+    return [], checks
+
+
+def clicks(path, threshold=0.35, sample_rate=48000):
+    """كاشف كليك: قفزات عينة-لعينة أكبر من الحد. بيرجع (عدد الكليكات، أكبر قفزة)."""
+    import array
+    import subprocess as _sp
+    r = _sp.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sample_rate),
+                 "-f", "s16le", "-"], capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return None, None
+    pcm = array.array("h")
+    pcm.frombytes(r.stdout[: len(r.stdout) // 2 * 2])
+    limit = int(threshold * 32767)
+    count, biggest, prev = 0, 0, None
+    for v in pcm:
+        if prev is not None:
+            d = abs(v - prev)
+            if d > biggest:
+                biggest = d
+            if d > limit:
+                count += 1
+        prev = v
+    return count, round(biggest / 32767.0, 3)
+
+
+def check_clicks(path, cfg):
+    """بوابة: صفر كليكات في الصوت."""
+    g = cfg.get("gates") or {}
+    threshold = float(g.get("click_threshold", 0.35))
+    allowed = int(g.get("max_clicks", 0))
+    count, biggest = clicks(path, threshold)
+    if count is None:
+        return ["مش قادر أقرا الصوت لكشف الكليكات."], {}
+    checks = {"clicks": count, "max_sample_jump": biggest, "click_threshold": threshold}
+    if count > allowed:
+        return ["فيه %d كليك في الصوت (أكبر قفزة %.2f) — لازم صفر." % (count, biggest)], checks
+    return [], checks
+
+
+def check_joins(path, boundaries, cfg, window=0.04):
+    """بوابة الكليك عند نقاط الوصل بس: قفزة عينة-لعينة كبيرة قرب بداية/نهاية مقطع = كليك.
+
+    الكلام الطبيعي فيه قفزات كتير، فمش بنعد كل قفزة في الفيديو؛ بنبص على اللحظات
+    اللي بتتلزق فيها ملفات الصوت ورا بعضها.
+    """
+    import array
+    import subprocess as _sp
+    g = cfg.get("gates") or {}
+    threshold = float(g.get("click_threshold", 0.25))
+    sr = 48000
+    r = _sp.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return ["مش قادر أقرا صوت الفيديو لكشف الكليكات."], {}
+    pcm = array.array("h")
+    pcm.frombytes(r.stdout[: len(r.stdout) // 2 * 2])
+    limit = int(threshold * 32767)
+    span = int(window * sr)
+    found = []
+    for b in boundaries:
+        center = int(float(b) * sr)
+        lo, hi = max(1, center - span), min(len(pcm) - 1, center + span)
+        biggest = 0
+        for i in range(lo, hi):
+            d = abs(pcm[i] - pcm[i - 1])
+            if d > biggest:
+                biggest = d
+        if biggest > limit:
+            found.append({"at": round(float(b), 3), "jump": round(biggest / 32767.0, 3)})
+    checks = {"join_points": len(boundaries), "join_clicks": len(found),
+              "worst_join_jump": max([f["jump"] for f in found], default=0.0)}
+    if found:
+        return ["فيه %d كليك عند نقاط الوصل (أوحش قفزة %.2f عند %.2f ثانية)."
+                % (len(found), checks["worst_join_jump"], found[0]["at"])], checks
+    return [], checks
+
+
+def join_boundaries(content):
+    """لحظات بداية ونهاية كل مقطع صوت في الفيديو، من محتوى الرندر نفسه."""
+    out, t = [], 0.0
+    entries = (content.get("audio") or {}).get("narration") or []
+    beats = content.get("beats") or []
+    by_at = {e["at"]: e for e in entries}
+    for i, beat in enumerate(beats):
+        if i in by_at:
+            out.append(round(t, 3))
+        t += float(beat.get("duration") or 0)
+        if i in by_at:
+            out.append(round(t, 3))
+        t += float(by_at[i].get("tail") or 0) if i in by_at else 0.0
+    return out
+
+
+def check_splice_clicks(path, cfg, silence_window=0.05, silent_level=0.02):
+    """كليك الوصل = قفزة عينة-لعينة كبيرة بعد سكوت قصير. الكلام العادي مش كده.
+
+    بيدور على أي قفزة أكبر من الحد وبتبقى الخمسين مللي اللي قبلها ساكتة تقريبًا —
+    دي بالظبط لحظة ما ملف صوت بيتلزق في التالي.
+    """
+    import array
+    import subprocess as _sp
+    g = cfg.get("gates") or {}
+    threshold = float(g.get("click_threshold", 0.25))
+    sr = 48000
+    r = _sp.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return ["مش قادر أقرا صوت الفيديو لكشف الكليكات."], {}
+    pcm = array.array("h")
+    pcm.frombytes(r.stdout[: len(r.stdout) // 2 * 2])
+    limit = int(threshold * 32767)
+    win = int(silence_window * sr)
+    quiet = int(silent_level * 32767)
+    hits = []
+    prev = pcm[0] if pcm else 0
+    for i in range(1, len(pcm)):
+        cur = pcm[i]
+        d = cur - prev
+        if d > limit or -d > limit:
+            lo = max(0, i - win)
+            window = pcm[lo:i]
+            if window and max(abs(v) for v in window) <= quiet:
+                hits.append({"at": round(i / sr, 3), "jump": round(abs(d) / 32767.0, 3)})
+        prev = cur
+    checks = {"splice_clicks": len(hits),
+              "worst_splice_jump": max([h["jump"] for h in hits], default=0.0)}
+    if hits:
+        return ["فيه %d كليك عند نقاط الوصل (أوحش قفزة %.2f عند %.2f ثانية)."
+                % (len(hits), checks["worst_splice_jump"], hits[0]["at"])], checks
+    return [], checks
