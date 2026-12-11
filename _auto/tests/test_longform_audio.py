@@ -84,11 +84,11 @@ def test_long_silence_inside_a_section_is_rejected(tmp_path):
 
 def test_spelling_fix_and_check():
     script = {"sections": [{"heading": "الإيجار القديم", "beats": [
-        {"sentence": "الأماكن المؤجرة لغرض السكنى", "card": {"title": "غير سكنى", "lines": []}}]}],
-        "thumb": {"title": "سكنى"}}
+        {"sentence": "الأماكن المؤجرة لغرض السكني", "card": {"title": "غير سكني", "lines": []}}]}],
+        "thumb": {"title": "سكني"}}
     fixed = spelling.fix_script(script)
     assert spelling.check(fixed)[0] == []
-    assert "سكني" in fixed["sections"][0]["beats"][0]["sentence"]
+    assert "سكنى" in fixed["sections"][0]["beats"][0]["sentence"]
     assert spelling.check(script)[0]
 
 
@@ -97,3 +97,98 @@ def test_short_is_independent_and_90_to_120_seconds():
     assert cfg["short"]["min_seconds"] == 90 and cfg["short"]["max_seconds"] == 120
     assert cfg["short"].get("independent") is True
     assert cfg["short_script"]["max_words"] <= 340
+
+
+# ===== القطع على مستوى العيّنة: المزوّد بيرجّع WAV فيه C2PA، والبوابة لازم تمسكه =====
+
+def _wav_with_metadata(path, seconds=1.0, rate=24000):
+    """WAV زي اللي المزوّد بيرجّعه: fmt + data + C2PA (ميتاداتا مش صوت)."""
+    import math
+    import struct
+    n = int(seconds * rate)
+    pcm = b"".join(struct.pack("<h", int(8000 * math.sin(2 * math.pi * 220 * i / rate)))
+                   for i in range(n))
+    meta = bytes(range(256)) * 4
+    fmt = struct.pack("<HHIIHH", 1, 1, rate, rate * 2, 2, 16)
+    body = b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt
+    body += b"data" + struct.pack("<I", len(pcm)) + pcm
+    body += b"C2PA" + struct.pack("<I", len(meta)) + meta
+    open(path, "wb").write(b"RIFF" + struct.pack("<I", len(body)) + body)
+    return pcm
+
+
+def test_wav_payload_drops_metadata_and_keeps_only_audio(tmp_path):
+    import llm
+    p = str(tmp_path / "provider.wav")
+    pcm = _wav_with_metadata(p)
+    blob = open(p, "rb").read()
+    payload, rate, channels, width = llm.wav_payload(blob)
+    assert payload == pcm                      # الميتاداتا والهيدر مش داخلين في الصوت
+    assert (rate, channels, width) == (24000, 1, 2)
+
+
+def test_wav_payload_passes_raw_pcm_through():
+    import llm
+    raw = b"\x00\x01" * 100
+    payload, rate, _, _ = llm.wav_payload(raw)
+    assert payload == raw and rate == 24000
+
+
+def test_sample_jump_gate_passes_clean_audio(tmp_path):
+    p = str(tmp_path / "clean.wav")
+    _wav(p, "sine=frequency=220:duration=2")
+    errors, checks = audiogate.check_sample_jumps(p, _cfg())
+    assert errors == [], (errors, checks)
+    assert checks["discontinuities"] == 0
+
+
+def _pcm_wav(path, samples, rate=48000):
+    """WAV من عيّنات جاهزة، عشان القطع يبقى محسوب مش متروك لفلتر."""
+    import struct
+    pcm = b"".join(struct.pack("<h", max(-32768, min(32767, int(v)))) for v in samples)
+    fmt = struct.pack("<HHIIHH", 1, 1, rate, rate * 2, 2, 16)
+    body = b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt
+    body += b"data" + struct.pack("<I", len(pcm)) + pcm
+    open(path, "wb").write(b"RIFF" + struct.pack("<I", len(body)) + body)
+
+
+def _flip_samples(rate=48000, seconds=2.0, amp=12000, fade=0):
+    """نص موجة +amp ونصها -amp: من غير fade ده قطع كامل، ومع fade وصلة نضيفة."""
+    n = int(rate * seconds)
+    half = n // 2
+    fade_n = int(rate * fade)
+    out = []
+    for i in range(n):
+        v = amp if i < half else -amp
+        if fade_n and half - fade_n <= i < half:
+            v = amp * (half - i) / float(fade_n)
+        elif fade_n and half <= i < half + fade_n:
+            v = -amp * (i - half) / float(fade_n)
+        out.append(v)
+    return out
+
+
+def test_sample_jump_gate_rejects_a_cut(tmp_path):
+    p = str(tmp_path / "cut.wav")
+    _pcm_wav(p, _flip_samples())
+    errors, checks = audiogate.check_sample_jumps(p, _cfg())
+    assert errors, checks
+    assert checks["max_sample_jump"] >= 15000
+
+
+def test_sample_jump_gate_counts_a_discontinuity(tmp_path):
+    p = str(tmp_path / "bigcut.wav")
+    _pcm_wav(p, _flip_samples(amp=16000))     # القفزة 32000 = فوق حد القطع
+    errors, checks = audiogate.check_sample_jumps(p, _cfg())
+    assert errors and checks["discontinuities"] >= 1
+
+
+def test_join_gate_flags_a_hard_join_and_accepts_a_faded_one(tmp_path):
+    hard = str(tmp_path / "hard.wav")
+    soft = str(tmp_path / "soft.wav")
+    _pcm_wav(hard, _flip_samples())
+    _pcm_wav(soft, _flip_samples(fade=0.02))
+    hard_err, hard_checks = audiogate.check_join_jumps(hard, [1.0], _cfg())
+    soft_err, soft_checks = audiogate.check_join_jumps(soft, [1.0], _cfg())
+    assert hard_err, hard_checks
+    assert soft_err == [], soft_checks

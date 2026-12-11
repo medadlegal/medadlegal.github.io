@@ -104,7 +104,12 @@
   "medium_silence_seconds": 0.6,
   "max_medium_silences": 2,
   "min_rms_db": -45,
-  "min_noise_floor_db": -55
+  "min_noise_floor_db": -55,
+  "max_sample_jump": 15000,
+  "discontinuity_threshold": 27000,
+  "max_discontinuities": 0,
+  "join_jump_ratio": 8.0,
+  "join_jump_min": 1500
  },
  "metadata": {
   "title_max": 70,

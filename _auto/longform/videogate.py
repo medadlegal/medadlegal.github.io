@@ -94,7 +94,7 @@ def endcard_ssim(path, reference):
     return float(m.group(1)) if m else None
 
 
-def check_file(path, kind, cfg, expected_seconds=None):
+def check_file(path, kind, cfg, expected_seconds=None, content=None):
     """kind: long أو short. بيرجع {ok, errors, checks}."""
     errors, checks = [], {}
     g = cfg["gates"]
@@ -163,6 +163,14 @@ def check_file(path, kind, cfg, expected_seconds=None):
     sc_errors, sc_checks = audiogate.check_splice_clicks(path, cfg)
     checks.update(sc_checks)
     errors.extend(sc_errors)
+    sj_errors, sj_checks = audiogate.check_sample_jumps(path, cfg)
+    checks.update(sj_checks)
+    errors.extend(sj_errors)
+    if content is not None:
+        bounds = audiogate.join_boundaries(content)
+        jj_errors, jj_checks = audiogate.check_join_jumps(path, bounds, cfg)
+        checks.update(jj_checks)
+        errors.extend(jj_errors)
 
     layout_errors, layout_checks = layoutgate.check(path, want[0], want[1])
     checks.update(layout_checks)

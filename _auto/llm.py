@@ -136,6 +136,31 @@ def generate_json(prompt, model, temperature=0.7, tries=2):
     raise SystemExit("رد الموديل مش JSON")
 
 
+def wav_payload(blob):
+    """بيرجّع (pcm, rate, channels, width) من رد TTS.
+
+    المزوّد بيرجّع WAV كامل: fmt + data + C2PA (٧٧٠٨ بايت ميتاداتا). لو لفّينا
+    البايتات كلها في WAV تاني، الميتاداتا بتتقرا كصوت — ٠.١٦ ثانية ضوضاء في آخر
+    كل مقطع، وده اللي كان بيعمل «القطع» عند المستشار. فبناخد الـdata chunk بس.
+    لو الرد PCM خام من غير هيدر، بنرجّعه زي ما هو.
+    """
+    if blob[:4] != b"RIFF" or blob[8:12] != b"WAVE":
+        return blob, 24000, 1, 2
+    rate, channels, width = 24000, 1, 2
+    i = 12
+    while i + 8 <= len(blob):
+        cid = blob[i:i + 4]
+        size = struct.unpack("<I", blob[i + 4:i + 8])[0]
+        body = blob[i + 8:i + 8 + size]
+        if cid == b"fmt " and size >= 16:
+            _, channels, rate = struct.unpack("<HHI", body[:8])
+            width = max(1, struct.unpack("<H", body[14:16])[0] // 8)
+        elif cid == b"data":
+            return body, rate, channels, width
+        i += 8 + size + (size & 1)
+    return blob, rate, channels, width
+
+
 def _pcm_to_wav(pcm, path, rate=24000, channels=1, width=2):
     with open(path, "wb") as f:
         f.write(b"RIFF")
@@ -172,6 +197,7 @@ def speak(text, out_path, model, voice):
             break
     if not inline or not inline.get("data"):
         raise SystemExit("TTS رجع رد من غير صوت: %s" % text[:60])
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    _pcm_to_wav(base64.b64decode(inline["data"]), out_path)
+    pcm, rate, channels, width = wav_payload(base64.b64decode(inline["data"]))
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    _pcm_to_wav(pcm, out_path, rate=rate, channels=channels, width=width)
     return out_path

@@ -93,7 +93,8 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
     if not skip_render:
         render_fn(long_content_path, long_mp4)
     expected = render.expected_seconds(long_content)
-    long_gate = videogate.check_file(long_mp4, "long", cfg, expected_seconds=expected)
+    long_gate = videogate.check_file(long_mp4, "long", cfg, expected_seconds=expected,
+                                              content=long_content)
     max_chars = cfg["gates"].get("max_caption_chars", 95)
     long_srt = captions.build(_srt_beats(script, narr), os.path.join(out_dir, "long_16x9.srt"), max_chars=max_chars)
     srt_errors, srt_checks = captions.check(long_srt, len(_srt_beats(script, narr)), cfg)
@@ -149,7 +150,8 @@ def produce(topic, sheet, cfg=None, slug=None, script=None, speak=None, generate
     if not skip_render:
         render_fn(short_content_path, short_mp4)
     short_expected = render.expected_seconds(short_content)
-    short_gate = videogate.check_file(short_mp4, "short", cfg, expected_seconds=short_expected)
+    short_gate = videogate.check_file(short_mp4, "short", cfg, expected_seconds=short_expected,
+                                              content=short_content)
     short_beats = _srt_beats(short_script, short_narr)
     short_srt = captions.build(short_beats, os.path.join(out_dir, "short_9x16.srt"), max_chars=max_chars)
     srt_errors, srt_checks = captions.check(short_srt, len(short_beats), cfg)

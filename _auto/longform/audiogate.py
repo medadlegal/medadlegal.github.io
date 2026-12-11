@@ -227,3 +227,82 @@ def check_splice_clicks(path, cfg, silence_window=0.05, silent_level=0.02):
         return ["فيه %d كليك عند نقاط الوصل (أوحش قفزة %.2f عند %.2f ثانية)."
                 % (len(hits), checks["worst_splice_jump"], hits[0]["at"])], checks
     return [], checks
+
+
+def _s16(path, sr=48000):
+    """عيّنات s16 أحادية القناة بمعدل sr، أو None لو الملف مقروءش."""
+    import array
+    import subprocess as _sp
+    r = _sp.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return None
+    pcm = array.array("h")
+    pcm.frombytes(r.stdout[: len(r.stdout) // 2 * 2])
+    return pcm
+
+
+def check_sample_jumps(path, cfg, sr=48000):
+    """بوابة القطع على مستوى العيّنة: أقصى فرق بين عيّنتين متتاليتين + عدّاد الفروق الشاذة.
+
+    ده الفحص اللي بيقيس اللي المستشار بيسمعه. الفحص القديم (كليك بعد سكوت) كان
+    أعمى عن الضوضاء اللي بتيجي جوه الكلام، زي ميتاداتا C2PA اللي كانت بتتقرا كصوت.
+    """
+    g = cfg.get("gates") or {}
+    max_allowed = int(g.get("max_sample_jump", 15000))
+    disc = int(g.get("discontinuity_threshold", 27000))
+    allowed = int(g.get("max_discontinuities", 0))
+    pcm = _s16(path, sr)
+    if pcm is None:
+        return ["مش قادر أقرا الصوت لفحص القطع."], {}
+    biggest, at, over = 0, 0.0, 0
+    for i in range(1, len(pcm)):
+        d = abs(pcm[i] - pcm[i - 1])
+        if d > biggest:
+            biggest, at = d, i / float(sr)
+        if d > disc:
+            over += 1
+    checks = {"max_sample_jump": biggest, "max_sample_jump_at": round(at, 3),
+              "max_sample_jump_limit": max_allowed, "discontinuities": over,
+              "discontinuity_threshold": disc}
+    if over > allowed:
+        return ["فيه %d قطع في الصوت (فرق أكبر من %d، أوحشها %d عند %.2f ثانية)."
+                % (over, disc, biggest, at)], checks
+    if biggest > max_allowed:
+        return ["أقصى فرق بين عيّنتين %d عند %.2f ثانية (الحد %d)."
+                % (biggest, at, max_allowed)], checks
+    return [], checks
+
+
+def check_join_jumps(path, boundaries, cfg, sr=48000, join_window=0.025, local_window=0.3):
+    """بوابة نقاط الوصل: فرق شاذ عند الوصلة مقارنة بمتوسط الفرق في نفس المنطقة.
+
+    مش بنعدّ كليكات، بنقارن: لو الفرق عند الوصلة أكبر من متوسط الفرق حواليها
+    بـjoin_jump_ratio مرة، يبقى الوصلة بايظة.
+    """
+    g = cfg.get("gates") or {}
+    limit = float(g.get("join_jump_ratio", 8.0))
+    min_jump = int(g.get("join_jump_min", 1500))
+    pcm = _s16(path, sr)
+    if pcm is None:
+        return ["مش قادر أقرا الصوت لفحص نقاط الوصل."], {}
+    jw = max(2, int(join_window * sr))
+    lw = max(jw + 1, int(local_window * sr))
+    rows, errors = [], []
+    for b in boundaries:
+        i = int(float(b) * sr)
+        lo, hi = max(1, i - jw), min(len(pcm), i + jw)
+        if hi - lo < 2:
+            continue
+        join_max = max(abs(pcm[k] - pcm[k - 1]) for k in range(lo, hi))
+        alo, ahi = max(1, i - lw), min(len(pcm), i + lw)
+        local = sorted(abs(pcm[k] - pcm[k - 1]) for k in range(alo, ahi)
+                       if k < lo or k >= hi)
+        med = local[len(local) // 2] if local else 0
+        ratio = round(join_max / float(med or 1), 1)
+        rows.append({"at": round(float(b), 3), "join_max": join_max,
+                     "local_median": med, "ratio": ratio})
+        if ratio > limit and join_max > min_jump:
+            errors.append("الوصلة عند %.2f ثانية فيها فرق شاذ (%d مقابل متوسط %d، النسبة %.1f)."
+                          % (float(b), join_max, med, ratio))
+    return errors, {"joins": rows, "join_jump_ratio_limit": limit}
