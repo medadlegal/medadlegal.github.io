@@ -1,0 +1,37 @@
+{
+ "theme": "spec",
+ "meta": {
+  "width": 1080,
+  "height": 1440,
+  "fps": 30,
+  "name": "tiktok-cover"
+ },
+ "brand": {
+  "logo": "../assets/medad-logo.svg",
+  "wordmark": {
+   "ar": "مِداد",
+   "en": "MEDAD"
+  }
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "duration": 3.0,
+   "audience": "قانون الميراث",
+   "card": {
+    "tone": "dark",
+    "hero": true,
+    "icon": "scale",
+    "title": "[[حاسبة]] الميراث: نصيب كل وارث بالمادة",
+    "y": 430
+   }
+  }
+ ],
+ "end": {
+  "duration": 3.0,
+  "tagline": "اسأل قبل ما تقرر",
+  "button": "احجز استشارة",
+  "name": "الأستاذ محمود هشام — المحامي",
+  "lines": []
+ }
+}
