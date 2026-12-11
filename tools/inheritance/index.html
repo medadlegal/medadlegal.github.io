@@ -557,6 +557,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         <div class="in-grid">
           <label class="in-chk"><input type="checkbox" id="in-killer"><span><b>في وارث قتل الميت عمدًا</b><small>مانع إرث (م 5) — الحاسبة هتوقف وتشرح</small></span></label>
           <label class="in-chk"><input type="checkbox" id="in-religion"><span><b>في وارث مختلف الدين</b><small>مانع إرث (م 6) — الحاسبة هتوقف وتشرح</small></span></label>
+          <label class="in-chk"><input type="checkbox" id="in-pregnant"><span><b>في حمل مستحق للإرث</b><small>يوقف أوفر النصيبين (م 42)</small></span></label>
+          <label class="in-chk"><input type="checkbox" id="in-missing"><span><b>في وارث مفقود</b><small>يوقف نصيبه (م 45)</small></span></label>
           <label class="in-chk in-wide"><input type="checkbox" id="in-other"><span><b>في وارث تاني مش في الخانات اللي فوق</b><small>زي ابن أخ أو عم أو خال — القسمة بتتغير بوجوده</small></span></label>
         </div>
       </fieldset>
@@ -759,6 +761,16 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       return fail('فيه مانع من موانع الإرث',
         'الموانع بتشيل الوارث من القسمة كلها: القتل العمد للمورث (م 5)، واختلاف الدين (م 6). الحاسبة مش بتعرف مين الوارث الممنوع، فشيله من العدادات وارجع احسب، أو ابعتها للمكتب.',
         'م 5 و6');
+    }
+    if (h.pregnant) {
+      return fail('في حمل مستحق للإرث',
+        'يوقف للحمل أوفر النصيبين على تقدير أنه ذكر أو أنثى (م 42)، والقسمة النهائية بتتأجل لحد ما يولد حيًا في المدة القانونية (م 43). الحاسبة مش بتطلع رقم قاطع في الحالة دي.',
+        'م 42 و43');
+    }
+    if (h.missing) {
+      return fail('في وارث مفقود',
+        'المفقود بيوقف نصيبه لحد ما تتحقق حياته أو وفاته (م 45)، والقسمة بتتأجل أو بتتم على التحفظ. الحاسبة مش بتطلع رقم قاطع في الحالة دي.',
+        'م 45');
     }
     if (h.otherRelatives) {
       return fail('في وارث تاني مش في القايمة',
@@ -1039,7 +1051,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       paternalSisters: num('in-ps'),
       maternal: num('in-mat'),
       estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest'),
-      killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other')
+      killer: chk('in-killer'), diffReligion: chk('in-religion'), otherRelatives: chk('in-other'),
+      pregnant: chk('in-pregnant'), missing: chk('in-missing')
     };
   }
 
