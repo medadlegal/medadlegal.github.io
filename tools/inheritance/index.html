@@ -553,11 +553,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       </fieldset>
 
       <fieldset class="dl-step">
-        <legend><span class="dl-num">5</span> قيمة التركة (اختياري)</legend>
-        <div class="in-row">
-          <label for="in-total">قيمة التركة الصافية<small>اكتب الصافي بعد تجهيز الميت وديونه والوصية. الحاسبة مش بتحسب الديون ولا الوصية، فهي بتقسم الصافي اللي بتكتبه بس. ولو كتبت رقم، يظهر مع كل وارث مبلغه بالجنيه</small></label>
-          <input id="in-total" type="number" min="0" step="any" placeholder="500000" inputmode="numeric">
+        <legend><span class="dl-num">5</span> المال: التركة والديون والوصية (اختياري)</legend>
+        <div class="in-grid">
+          <div class="in-row"><label for="in-estate">قيمة التركة<small>كل اللي سابه الميت قبل أي خصم</small></label><input id="in-estate" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
+          <div class="in-row"><label for="in-debts">الديون<small>اللي عليه من ديون مؤكدة</small></label><input id="in-debts" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
+          <div class="in-row in-wide"><label for="in-bequest">الوصية<small>تنفذ في حدود ثلث التركة بعد الديون، والزيادة موقوفة على إجازة الورثة</small></label><input id="in-bequest" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
         </div>
+        <p class="dl-note">لو مليت الخانات دي، الحاسبة تخصم الديون والوصية الأول وتقسم الباقي، ويظهر مع كل وارث مبلغه بالجنيه.</p>
       </fieldset>
 
       <button class="btn btn-g dl-go" type="submit">احسب الأنصبة</button>
@@ -658,9 +660,13 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
 <script src="/assets/medad-bar.js?v=7" defer></script><script defer src="../../assets/medad-cms.js?v=5"></script>
 
 <script id="faraid-engine">
-/* ===== محرك الفرائض — قانون المواريث المصري 77 لسنة 1943 =====
-   نطاق النسخة الأولى: الزوج/الزوجات، الأبناء والبنات، الأب، الأم، الجد (بدون إخوة)،
-   الجدات، الإخوة الأشقاء ولأب ولأم. أي حالة خارج النطاق ترجع {ok:false} مع سبب واضح. */
+/* ============================================================
+   حاسبة الميراث — مِداد للمحاماة (medadlegal.github.io)
+   حقوق النشر © 2026 مِداد للمحاماة — محمود هشام محمود أبو الفضل.
+   كل الحقوق محفوظة. الكود ده مكتوب لصفحات مِداد ومش مبني على كود
+   أي مكتبة تانية، ولا يجوز نسخه أو إعادة توزيعه بدون إذن كتابي.
+   المرجع: قانون المواريث المصري 77 لسنة 1943 والقانون 71 لسنة 1962.
+   ============================================================ */
 (function (root) {
   'use strict';
 
@@ -703,13 +709,24 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     hijbFullSister: { a: 'م 28', t: 'يحجب الأخت لأبوين كل من الابن وابن الابن وإن نزل والأب.' },
     hijbPaternal: { a: 'م 29', t: 'يحجب الأخت لأب كل من الأب والابن وابن الابن وإن نزل، كما يحجبها الأخ لأبوين والأخت لأبوين إذا كانت عصبة مع غيرها، والأختان لأبوين إذا لم يوجد أخ لأب.' },
     hijbMaternal: { a: 'م 26', t: 'يحجب أولاد الأم كل من الأب والجد الصحيح وإن علا وولد الابن وإن نزل.' },
+    grandDaughters: { a: 'م 12', t: 'لبنات الابن الفرض المتقدم ذكره (النصف للواحدة والثلثان للاثنتين فأكثر) عند عدم وجود بنت أو بنت ابن أعلى منهن درجة.' },
+    grandDaughtersSix: { a: 'م 12', t: 'ولبنات الابن واحدة أو أكثر السدس مع البنت أو بنت الابن الأعلى درجة.' },
+    hijbGrandDaughter: { a: 'م 27', t: 'يحجب كل من الابن وابن الابن وإن نزل بنت الابن التي تكون أنزل منه درجة، ويحجبها أيضًا بنتان أو بنتا ابن أعلى منهما درجة ما لم يكن معها من يعصبها طبقًا للمادة 19.' },
+    asabaGrandSons: { a: 'م 19', t: 'بنات الابن وإن نزل مع أبناء الابن وإن نزل عصبة بالغير، ويكون الإرث بينهم للذكر مثل حظ الأنثيين.' },
+    bequest: { a: 'قانون الوصية', t: 'الوصية تنفذ في حدود ثلث التركة بعد الديون، وما زاد على الثلث موقوف على إجازة الورثة.' },
     hijbGrandma: { a: 'م 25', t: 'تحجب الأم الجدة الصحيحة مطلقًا، ويحجب الأب الجدة لأب.' }
   };
 
   function empty() {
     return { husband: 0, wives: 0, sons: 0, daughters: 0, father: 0, mother: 0,
       grandfather: 0, grandmaMother: 0, grandmaFather: 0,
-      fullBrothers: 0, fullSisters: 0, paternalBrothers: 0, paternalSisters: 0, maternal: 0 };
+      fullBrothers: 0, fullSisters: 0, paternalBrothers: 0, paternalSisters: 0, maternal: 0,
+      gsons: 0, gdaughters: 0, ggsons: 0, ggdaughters: 0,
+      dBSons: 0, dBDaughters: 0, sSons: 0, sDaughters: 0,
+      bSons: 0, bDaughters: 0, unclesP: 0, auntsP: 0, unclesM: 0, auntsM: 0,
+      preSonSons: 0, preSonDaughters: 0, preDauSons: 0, preDauDaughters: 0,
+      estate: 0, debts: 0, bequest: 0,
+      killer: 0, diffReligion: 0, pregnant: 0, missing: 0, otherRelatives: 0 };
   }
 
   function solve(input) {
@@ -720,11 +737,33 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     // ---------- تحقق الإدخال ----------
     if (h.husband > 1 || h.wives > 4) return fail('تحقق من البيانات', 'عدد الزوجات لا يزيد على أربع، والزوج واحد.', '');
     if (h.husband && h.wives) return fail('تحقق من البيانات', 'الميت إما رجل له زوجة أو نساء، أو امرأة لها زوج. اختر واحدًا فقط.', 'م 11');
-    var counts = ['sons', 'daughters', 'fullBrothers', 'fullSisters', 'paternalBrothers', 'paternalSisters', 'maternal', 'grandmaMother', 'grandmaFather', 'father', 'mother', 'grandfather'];
+    var counts = ['sons', 'daughters', 'fullBrothers', 'fullSisters', 'paternalBrothers', 'paternalSisters', 'maternal', 'grandmaMother', 'grandmaFather', 'father', 'mother', 'grandfather',
+      'gsons', 'gdaughters', 'ggsons', 'ggdaughters', 'dBSons', 'dBDaughters', 'sSons', 'sDaughters', 'bSons', 'bDaughters',
+      'unclesP', 'auntsP', 'unclesM', 'auntsM', 'preSonSons', 'preSonDaughters', 'preDauSons', 'preDauDaughters'];
     for (var i = 0; i < counts.length; i++) { if (h[counts[i]] < 0 || Math.floor(h[counts[i]]) !== h[counts[i]]) return fail('تحقق من البيانات', 'الأعداد لازم تكون صحيحة وغير سالبة.', ''); }
     var anyone = false;
     for (k in h) { if (h[k] > 0) { anyone = true; break; } }
     if (!anyone) return fail('مفيش ورثة', 'محتاج تحدد وارث واحد على الأقل.', '');
+
+    // ---------- المال: التركة والديون والوصية ----------
+    var money = null;
+    if (h.estate > 0) {
+      var netEstate = h.estate - h.debts;
+      if (netEstate < 0) netEstate = 0;
+      var cap = netEstate / 3;
+      var beq = h.bequest > 0 ? h.bequest : 0;
+      var allowed = Math.min(beq, cap);
+      var capped = beq > cap + 0.005;
+      money = { estate: h.estate, debts: h.debts, bequest: beq, allowed: Math.round(allowed * 100) / 100,
+                capped: capped, base: Math.round((netEstate - allowed) * 100) / 100 };
+      if (capped) {
+        trail.push({ art: ART.bequest.a, t: ART.bequest.t,
+          note: 'الوصية المكتوبة ' + Math.round(beq) + ' والمسموح بها في حدود الثلث ' + Math.round(cap) + '، فحسبت على الثلث والباقي موقوف على إجازة الورثة.' });
+      } else if (beq > 0) {
+        trail.push({ art: ART.bequest.a, t: ART.bequest.t,
+          note: 'الوصية ' + Math.round(beq) + ' جوه حدود الثلث، فاتخصمت من التركة قبل القسمة.' });
+      }
+    }
 
     var sibTotal = h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal;
     if (h.grandfather && sibTotal > 0) {
@@ -733,12 +772,21 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         'م 22');
     }
 
-    var hasDesc = h.sons + h.daughters > 0;
+    // ---------- الفرع الوارث: الأولاد ثم أولاد الابن (الأقرب درجة يحجب الأبعد) ----------
+    var hasChildren = (h.sons + h.daughters) > 0;
+    var g1 = h.gsons + h.gdaughters;
+    var gsons = 0, gdaughters = 0;
+    if (h.sons > 0) { gsons = 0; gdaughters = 0; }               // الأبناء يحجبون أولاد الابن
+    else if (g1 > 0) { gsons = h.gsons; gdaughters = h.gdaughters; }
+    else { gsons = h.ggsons; gdaughters = h.ggdaughters; }        // أولاد ابن الابن ينزلون منزلتهم
+    var hasGrand = (gsons + gdaughters) > 0;
+    var hasMaleDesc = (h.sons > 0) || (gsons > 0);                 // ابن أو ابن ابن
+    var hasDesc = hasChildren || hasGrand;
 
     // ---------- من هو محجوب ----------
     var ex = {
-      fullSisters: (h.sons > 0 || h.father > 0),
-      paternalSisters: (h.sons > 0 || h.father > 0),
+      fullSisters: (hasMaleDesc || h.father > 0),
+      paternalSisters: (hasMaleDesc || h.father > 0),
       maternal: (hasDesc || h.father > 0 || h.grandfather > 0),
       grandmaMother: (h.mother > 0),
       grandmaFather: (h.mother > 0 || h.father > 0)
@@ -804,6 +852,17 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     // البنات
     if (h.daughters > 0 && h.sons === 0) give('daughters', h.daughters === 1 ? F(1, 2) : F(2, 3), h.daughters, ART.daughters, h.daughters === 1 ? 'النصف للبنت الواحدة' : 'الثلثان للبنتين فأكثر');
 
+    // بنات الابن (م 12/ب وم 27): فرضًا، أو عصبة بالغير مع ابن الابن (م 19)
+    if (hasGrand && gsons === 0 && gdaughters > 0) {
+      if (h.daughters === 0) {
+        give('gdaughters', gdaughters === 1 ? F(1, 2) : F(2, 3), gdaughters, ART.grandDaughters,
+          gdaughters === 1 ? 'النصف لبنت الابن الواحدة' : 'الثلثان لبنتين من أولاد الابن فأكثر');
+      } else if (h.daughters === 1) {
+        give('gdaughters', F(1, 6), gdaughters, ART.grandDaughtersSix, 'السدس لبنت الابن (أو بنات الابن) تكملة للثلثين مع البنت');
+      }
+      // مع بنتين فأكثر: بنات الابن محجوبات (م 27) إلا لو معهن ابن ابن يعصبهن
+    }
+
     // الأخوات الشقيقات (فرضًا فقط لو مفيش أخ شقيق ومفيش بنت)
     if (fullEligible && h.fullBrothers === 0 && h.daughters === 0 && h.fullSisters > 0) {
       give('fullSisters', h.fullSisters === 1 ? F(1, 2) : F(2, 3), h.fullSisters, ART.fullSisters, h.fullSisters === 1 ? 'النصف للأخت الشقيقة الواحدة' : 'الثلثان للأختين الشقيقتين فأكثر');
@@ -837,6 +896,11 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           if (females) shares.push({ key: 'daughters', frac: mul(residue, F(females, parts)), count: females, per: mul(residue, F(1, parts)), art: ART.asabaSons, why: 'الباقي تعصيبًا مع الإخوة، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
           S = add(S, residue); residue = ZERO();
         }
+      } else if (gsons > 0) {
+        var gm = gsons, gf = gdaughters, gp = gm * 2 + gf;
+        shares.push({ key: 'gsons', frac: mul(residue, F(gm * 2, gp)), count: gm, per: mul(residue, F(2, gp)), art: ART.asabaGrandSons, why: 'الباقي تعصيبًا لأولاد الابن، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
+        if (gf) shares.push({ key: 'gdaughters', frac: mul(residue, F(gf, gp)), count: gf, per: mul(residue, F(1, gp)), art: ART.asabaGrandSons, why: 'الباقي تعصيبًا مع ابن الابن، للذكر مثل حظ الأنثيين', kind: 'تعصيب' });
+        S = add(S, residue); residue = ZERO();
       } else if (h.father) {
         merge('father', residue, 1, h.daughters > 0 ? ART.fatherWithDaughter : ART.fatherResidue, 'الباقي تعصيبًا', 'تعصيب');
         S = add(S, residue); residue = ZERO();
@@ -904,7 +968,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     if (cmp(check, F(1, 1)) !== 0) {
       return fail('مش قادر أحسب نتيجة موثوقة', 'مجموع الأنصبة طلع ' + label(check) + ' مش 1، وده معناه إن الحالة فيها تفصيلة مش مغطاة في النسخة دي. المكتب يحسبها على الورق.', '');
     }
-    return { ok: true, shares: shares, trail: trail, awl: awl, total: total, label: label, pct: pct, heirs: h };
+    return { ok: true, shares: shares, trail: trail, awl: awl, total: total, label: label, pct: pct, heirs: h, money: money };
   }
 
   function fail(title, detail, art) { return { ok: false, title: title, detail: detail, art: art }; }
@@ -952,7 +1016,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       fullSisters: num('in-fs'),
       paternalBrothers: num('in-pb'),
       paternalSisters: num('in-ps'),
-      maternal: num('in-mat')
+      maternal: num('in-mat'),
+      estate: num('in-estate'), debts: num('in-debts'), bequest: num('in-bequest')
     };
   }
 
@@ -996,7 +1061,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     return String(a || '').replace(/م\s+(?=\d)/g, 'المادة ');
   }
 
-  function render(r, h, total){
+  function render(r, h){
+    var total = (r.money && r.money.base) ? r.money.base : 0;
     var out = document.getElementById('in-out');
     var html = '<span class="dl-kicker">النتيجة</span>';
     var head = 'السلام عليكم، استخدمت حاسبة الميراث على موقع مِداد.\nالحالة: ' + describe(h) + '\n';
@@ -1020,6 +1086,12 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       html += '<div class="dl-big">تقدير استرشادي للأنصبة</div>';
       html += '<p class="dl-status">' + n + (n === 1 ? ' نصيب' : ' أنصبة') +
         (r.awl ? ' · وفيها عول (المادة 15)' : '') + '</p>';
+      if (r.money){
+        html += '<p class="dl-note">التركة ' + money(r.money.estate) +
+          (r.money.debts ? ' − ديون ' + money(r.money.debts) : '') +
+          (r.money.allowed ? ' − وصية ' + money(r.money.allowed) : '') +
+          ' = ' + money(r.money.base) + ' هي اللي اتقسمت.</p>';
+      }
       var rows = '', msgRows = [];
       for (var i = 0; i < r.shares.length; i++){
         var sh = r.shares[i];
@@ -1046,7 +1118,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       html += '<div class="in-scroll"><table class="dl-table in-tbl"><thead><tr><th>الوارث</th><th>النصيب</th><th>النسبة</th>' +
         (total ? '<th>المبلغ لكل وارث</th>' : '') + '<th>السند</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
       if (total){
-        html += '<p class="dl-note">المبالغ دي محسوبة على المبلغ الصافي اللي كتبته، بعد الديون والوصية. الحاسبة مش بتحسب الديون ولا الوصية، فهي بتقسم الصافي اللي انت بيدخله بس.</p>';
+        html += '<p class="dl-note">المبالغ دي محسوبة على الصافي بعد الديون والوصية اللي كتبتهم انت. الحاسبة مش بتتحقق من صحة الديون ولا من عدالة الوصية، والمكتب هو اللي يراجعهم.</p>';
       }
       if (r.trail && r.trail.length){
         html += '<ul class="dl-trail">';
@@ -1084,11 +1156,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   function calc(ev){
     ev.preventDefault();
     var h = collect();
-    var totalEl = document.getElementById('in-total');
-    var total = totalEl ? parseFloat(totalEl.value) : 0;
-    if (!isFinite(total) || total <= 0) total = 0;
     var r = ENGINE.solve(h);
-    render(r, h, total);
+    render(r, h);
   }
 
   function markOptions(){
