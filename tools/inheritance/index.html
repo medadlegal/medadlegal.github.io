@@ -518,6 +518,23 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   .in-tbl td.pct{grid-column:2;grid-row:2;text-align:left;color:var(--ink-soft);font-size:.8rem}
   .in-tbl td.sub{grid-column:1/-1;grid-row:3;margin-top:5px;font-size:.76rem}
   .in-tbl .kind{display:inline}
+  /* الوصية الواجبة: كروت على الموبايل بدل السحب الأفقي */
+  .in-scroll>.in-ww-tbl{min-width:0}
+  .in-ww-tbl{display:block;background:transparent;border:0;border-radius:0;margin-top:10px}
+  .in-ww-tbl thead{display:none}
+  .in-ww-tbl tbody{display:block}
+  .in-ww-tbl tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .in-ww-tbl tr:last-child{margin-bottom:0}
+  .in-ww-tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border:0;font-size:.9rem}
+  .in-ww-tbl td.nm{display:block;font-weight:700;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:5px}
+  .in-ww-tbl td.nm .sub{display:block;font-size:.76rem;color:var(--ink-soft);font-weight:400;margin-top:3px}
+  .in-ww-tbl td::before{content:'';font-size:.8rem;color:var(--ink-soft)}
+  .in-ww-tbl td.nm::before{content:none}
+  .in-ww-tbl td:nth-child(2)::before{content:'عدد أولاده'}
+  .in-ww-tbl td:nth-child(3)::before{content:'النصيب'}
+  .in-ww-tbl td:nth-child(4)::before{content:'المبلغ'}
+  .in-ww-tbl td:nth-child(5)::before{content:'المبلغ للفرد'}
+  .in-ww-tbl td.fr,.in-ww-tbl td.amt,.in-ww-tbl td.pct{white-space:normal;font-variant-numeric:tabular-nums}
   .in-tbl .artref{display:inline;margin-inline-start:6px}
 }
 .in-rules td:first-child{white-space:nowrap;font-weight:700;color:var(--gold)}
