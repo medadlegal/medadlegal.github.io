@@ -460,6 +460,16 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
 .in-chk input{margin-top:4px;accent-color:var(--gold);width:19px;height:19px;flex:0 0 auto}
 .in-chk b{display:block;font-size:.93rem;line-height:1.6;color:var(--ink)}
 .in-chk small{display:block;font-size:.78rem;color:var(--ink-soft);line-height:1.7}
+.in-adv{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.in-adv summary{cursor:pointer;font-size:.88rem;color:var(--ink-soft);min-height:32px;display:flex;align-items:center}
+.in-picks{display:grid;gap:8px;grid-template-columns:1fr;margin:10px 0 14px}
+@media(min-width:600px){.in-picks{grid-template-columns:1fr 1fr}}
+.in-pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:.92rem;cursor:pointer;min-height:48px}
+.in-pick input{accent-color:var(--gold);width:19px;height:19px;flex:none}
+.in-pick.is-sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:color-mix(in srgb,var(--gold) 11%,var(--bg))}
+.in-adv-main{margin:14px 0;border-style:solid}
+.in-adv-main summary{font-size:.95rem;color:var(--ink);font-weight:600;line-height:1.7}
+.in-adv[open] summary{color:var(--ink);margin-bottom:6px}
 .in-ww-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);margin:8px 0}
 .in-ww-row select,.in-ww-row input[type=number]{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;min-height:44px}
 .in-ww-row input[type=number]{width:86px;text-align:center}
@@ -530,30 +540,54 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       </fieldset>
 
       <fieldset class="dl-step">
-        <legend><span class="dl-num">2</span> الفرع الوارث (الأولاد)</legend>
+        <legend><span class="dl-num">2</span> اللي عايش: الأصول والفرع</legend>
         <div class="in-grid">
+          <label class="in-chk"><input type="checkbox" id="in-father"><span><b>الأب</b><small>حي وقت الوفاة</small></span></label>
+          <label class="in-chk"><input type="checkbox" id="in-mother"><span><b>الأم</b><small>حية وقت الوفاة</small></span></label>
           <div class="in-row"><label for="in-sons">أبناء<small>ذكور</small></label><input id="in-sons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-daughters">بنات<small>إناث</small></label><input id="in-daughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-          <div class="in-row"><label for="in-gsons">أبناء الابن<small>ذكور — أولاد الابن</small></label><input id="in-gsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-          <div class="in-row"><label for="in-gdaughters">بنات الابن<small>إناث</small></label><input id="in-gdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-          <div class="in-row"><label for="in-ggsons">أبناء ابن الابن<small>الجيل الأبعد — ينزل منزلة أولاد الابن لو مفيش أقرب</small></label><input id="in-ggsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
-          <div class="in-row"><label for="in-ggdaughters">بنات ابن الابن<small>إناث</small></label><input id="in-ggdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
         </div>
+        <details class="in-adv">
+          <summary>حالات متقدمة: أولاد الابن والجيل الأبعد (اختياري)</summary>
+          <p class="dl-note">مش محتاج تفتحها لو كتبت الولد المتوفى وسابته في الخانة اللي تحت. افتحها بس لو أولاد الابن مش من ولد متوفى مسجل، أو لو في جيل أبعد.</p>
+          <div class="in-grid">
+            <div class="in-row"><label for="in-gsons">أبناء الابن<small>ذكور — غير المسجلين تحت</small></label><input id="in-gsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+            <div class="in-row"><label for="in-gdaughters">بنات الابن<small>إناث</small></label><input id="in-gdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+            <div class="in-row"><label for="in-ggsons">أبناء ابن الابن<small>الجيل الأبعد — ينزل منزلة أولاد الابن لو مفيش أقرب</small></label><input id="in-ggsons" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+            <div class="in-row"><label for="in-ggdaughters">بنات ابن الابن<small>إناث</small></label><input id="in-ggdaughters" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+          </div>
+        </details>
       </fieldset>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">3</span> الأصول</legend>
+      <details class="in-adv in-adv-main" id="in-advanced">
+        <summary>حالات متقدمة: الجد والجدات، الإخوة والأخوات، ولد مات قبل المتوفى، الوصية الواجبة، ذوو الأرحام، الديون والوصية، الحمل والمفقود</summary>
+        <p class="dl-note">الحاسبة بتحسب كل دول. اختار الحالة اللي عندك وهتظهر خاناتها بس.</p>
+        <div class="in-picks" id="in-adv-picks">
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-grand"> الجد والجدات</label>
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-sib"> الإخوة والأخوات</label>
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-ww"> ولد مات قبل المتوفى / وصية واجبة</label>
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-arham"> ذوو الأرحام</label>
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-money"> الديون والوصية</label>
+          <label class="in-pick"><input type="checkbox" data-target="in-fs-special"> موانع أو حمل أو مفقود</label>
+        </div>
+      <fieldset class="dl-step" id="in-fs-ww" hidden>
+        <legend>حد من ولادك مات قبلك؟</legend>
+        <p class="dl-note">لو في ابن أو بنت مات قبل المتوفى، زوّد سطر لكل واحد فيهم واكتب ساب كام ولد وكام بنت. أولادهم بيدخلوا في القسمة (أولاد الابن) أو في ذوي الأرحام (أولاد البنات)، وليهم وصية واجبة بقدر نصيب أبوهم في حدود الثلث (قانون الوصية 71/1946، م 76).</p>
+        <div id="in-ww-rows"></div>
+        <button type="button" class="btn in-ww-add" id="in-ww-add">أضف ولد متوفى</button>
+      </fieldset>
+
+      <fieldset class="dl-step" id="in-fs-grand" hidden>
+        <legend>الجد والجدات</legend>
         <div class="in-grid">
-          <label class="in-chk"><input type="checkbox" id="in-father"><span><b>الأب</b><small>السدس مع الابن، والسدس والباقي مع البنت، والباقي لوحده</small></span></label>
-          <label class="in-chk"><input type="checkbox" id="in-mother"><span><b>الأم</b><small>السدس مع الفرع أو مع إخوة، والثلث في غير كده</small></span></label>
           <label class="in-chk"><input type="checkbox" id="in-grandfather"><span><b>الجد (أب الأب)</b><small>لو معاه إخوة أو أخوات، الحاسبة بترجع الحالة للمكتب</small></span></label>
           <label class="in-chk"><input type="checkbox" id="in-gma-f"><span><b>الجدة أم الأب</b><small>بتحجبها الأم والأب</small></span></label>
           <label class="in-chk"><input type="checkbox" id="in-gma-m"><span><b>الجدة أم الأم</b><small>بتحجبها الأم</small></span></label>
         </div>
       </fieldset>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">4</span> الإخوة والأخوات</legend>
+      <fieldset class="dl-step" id="in-fs-sib" hidden>
+        <legend>الإخوة والأخوات</legend>
         <div class="in-grid">
           <div class="in-row"><label for="in-fb">إخوة أشقاء<small>ذكور</small></label><input id="in-fb" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-fs">أخوات شقيقات<small>إناث</small></label><input id="in-fs" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
@@ -563,8 +597,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         </div>
       </fieldset>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">5</span> حالات خاصة</legend>
+      <fieldset class="dl-step" id="in-fs-special" hidden>
+        <legend>حالات خاصة: موانع وحمل ومفقود</legend>
         <div class="in-grid">
           <label class="in-chk"><input type="checkbox" id="in-killer"><span><b>في وارث قتل الميت عمدًا</b><small>مانع إرث (م 5) — الحاسبة هتوقف وتشرح</small></span></label>
           <label class="in-chk"><input type="checkbox" id="in-religion"><span><b>في وارث مختلف الدين</b><small>مانع إرث (م 6) — الحاسبة هتوقف وتشرح</small></span></label>
@@ -585,8 +619,8 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         </div>
       </fieldset>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">6</span> المال: التركة والديون والوصية (اختياري)</legend>
+      <fieldset class="dl-step" id="in-fs-money" hidden>
+        <legend>المال: التركة والديون والوصية</legend>
         <div class="in-grid">
           <div class="in-row"><label for="in-estate">قيمة التركة<small>كل اللي سابه الميت قبل أي خصم</small></label><input id="in-estate" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
           <div class="in-row"><label for="in-debts">الديون<small>اللي عليه من ديون مؤكدة</small></label><input id="in-debts" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
@@ -595,15 +629,12 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         <p class="dl-note">لو مليت الخانات دي، الحاسبة تخصم الديون والوصية الأول وتقسم الباقي، ويظهر مع كل وارث مبلغه بالجنيه.</p>
       </fieldset>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">7</span> الوصية الواجبة (لو في ولد مات في حياة المتوفى)</legend>
-        <p class="dl-note">قانون الوصية 71 لسنة 1946، المادة 76: لو ولد من أولاد المتوفى مات في حياته أو معه، أولاده ليهم وصية واجبة بقدر نصيب أبوهم لو كان حيًا، في حدود ثلث التركة، بشرط إنهم مش وارثين. زوّد سطر لكل ولد متوفى.</p>
-        <div id="in-ww-rows"></div>
-        <button type="button" class="btn in-ww-add" id="in-ww-add">أضف ولد متوفى</button>
-      </fieldset>
+      <fieldset class="dl-step" id="in-fs-arham" hidden>
+        <legend>ذوو الأرحام (المواد 31 إلى 35)</legend>
+        <p class="dl-note">الخانات دي للحالة اللي مفيش فيها وارث من أصحاب الفروض ولا من العصبة، والتركة بتروح للأقارب البعيدين. مش محتاجها في الحالة العادية.</p>
+        <details class="in-adv">
+          <summary>افتح خانات ذوي الأرحام (اختياري)</summary>
 
-      <fieldset class="dl-step">
-        <legend><span class="dl-num">8</span> ذوو الأرحام (المواد 31 إلى 35)</legend>
         <p class="dl-note">المواد 31 و32 و38: لو مفيش وارث من أصحاب الفروض ولا من العصبة، التركة أو الباقي بعد نصيب الزوج أو الزوجة بيروح لأولاد البنات، والأقرب درجة أولى، وفيهم للذكر مثل حظ الأنثيين. اكتب أولاد البنات (أو أولاد بنات الابن لو مفيش أولاد بنات).</p>
         <div class="in-grid">
           <div class="in-row"><label for="in-dau-boys">أولاد البنات — ذكور<small>أبناء بنات المتوفى</small></label><input id="in-dau-boys" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
@@ -645,7 +676,10 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
           <div class="in-row"><label for="in-c1rel">قرابة الأخوال والخالات<small>الأقوى يقدم</small></label>
             <select id="in-c1rel" style="padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;min-height:44px"><option value="1">لأبوين</option><option value="2">لأب</option><option value="3">لأم</option></select></div>
         </div>
+
+        </details>
       </fieldset>
+      </details>
 
       <button class="btn btn-g dl-go" type="submit">احسب الأنصبة</button>
       <p class="dl-note">الحاسبة بتشتغل بالكامل جوه المتصفح، ومفيش بيانات بتتبعت لأي مكان إلا لو انت بعت النتيجة للمكتب على واتساب بنفسك.</p>
@@ -1033,6 +1067,12 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
         var br = wwIn[wi], num = wi + 1;
         if (br.gave) { wwNotes.push('فرع الولد المتوفى ' + num + ': الميت كان أوصى له أو أعطاه بغير عوض، فمافيش وصية واجبة له (م 76).'); continue; }
         if (br.type === 'son' && h.sons === 0) { wwNotes.push('فرع الابن المتوفى ' + num + ': أولاده وارثون فعلًا لأن مفيش ابن حي، وشرط الوصية الواجبة إن الفرع يكون غير وارث (م 76).'); continue; }
+        var noNasab = (h.father + h.mother + h.grandfather + h.grandmaMother + h.grandmaFather +
+          h.sons + h.daughters + h.fullBrothers + h.fullSisters + h.paternalBrothers + h.paternalSisters + h.maternal) === 0;
+        if (br.type === 'daughter' && noNasab && (h.gsons + h.gdaughters + h.ggsons + h.ggdaughters) === 0) {
+          wwNotes.push('فرع البنت المتوفاة ' + num + ': أولادها وارثون بالرحم لأن مفيش وارث من أصحاب الفروض النسبية ولا من العصبة، فمافيش وصية واجبة لهم (م 31، م 76).');
+          continue;
+        }
         var per = br.type === 'daughter' ? perDau : perSon;
         if (cmp(per, ZERO()) <= 0) { wwNotes.push('فرع الولد المتوفى ' + num + ': نصيبه لو كان حيًا صفر، فمافيش وصية واجبة له.'); continue; }
         wwBranches.push({ type: br.type, boys: br.boys, girls: br.girls, frac: per, amount: 0 });
@@ -1553,6 +1593,11 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
     var del = row.querySelector('.in-ww-del');
     del.addEventListener('click', function(){ row.parentNode.removeChild(row); });
   }
+  function wwSum(type, field){
+    var rows = readWw(), total = 0;
+    for (var i = 0; i < rows.length; i++){ if (rows[i].type === type) total += rows[i][field]; }
+    return total;
+  }
   function readWw(){
     var rows = wwRows(), out = [];
     for (var i = 0; i < rows.length; i++){
@@ -1574,7 +1619,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       wives: m ? num('in-wives') : 0,
       sons: num('in-sons'),
       daughters: num('in-daughters'),
-      gsons: num('in-gsons'), gdaughters: num('in-gdaughters'),
+      gsons: num('in-gsons') + wwSum('son', 'boys'), gdaughters: num('in-gdaughters') + wwSum('son', 'girls'),
       ggsons: num('in-ggsons'), ggdaughters: num('in-ggdaughters'),
       father: chk('in-father'),
       mother: chk('in-mother'),
@@ -1597,7 +1642,7 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
       t3m: num('in-t3m'), t3f: num('in-t3f'),
       u1m: num('in-u1m'), u1f: num('in-u1f'), c1m: num('in-c1m'), c1f: num('in-c1f'),
       u1rel: num('in-u1rel') || 1, c1rel: num('in-c1rel') || 1,
-      dauSons: num('in-dau-boys'), dauDaughters: num('in-dau-girls'),
+      dauSons: num('in-dau-boys') + wwSum('daughter', 'boys'), dauDaughters: num('in-dau-girls') + wwSum('daughter', 'girls'),
       dauGSons: num('in-daugs-boys'), dauGDaughters: num('in-daugs-girls'),
       ww: readWw()
     };
@@ -1841,6 +1886,16 @@ html[data-theme="dark"] .in-tbl .fr{color:var(--gold)}
   document.addEventListener('DOMContentLoaded', function(){
     buildRules();
     markOptions();
+    var picks = document.querySelectorAll('#in-adv-picks input[data-target]');
+    for (var pi = 0; pi < picks.length; pi++){
+      picks[pi].addEventListener('change', function(){
+        var t = document.getElementById(this.getAttribute('data-target'));
+        if (t){ t.hidden = !this.checked;
+          if (this.checked){ var ds = t.querySelectorAll('details'); for (var dk = 0; dk < ds.length; dk++) ds[dk].open = true; } }
+        this.parentNode.classList.toggle('is-sel', this.checked);
+        clearOut();
+      });
+    }
     var addBtn = document.getElementById('in-ww-add');
     if (addBtn) addBtn.addEventListener('click', function(){ addWwRow(); clearOut(); });
     var form = document.getElementById('in-form');
