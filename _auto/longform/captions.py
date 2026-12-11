@@ -13,14 +13,31 @@ def stamp(seconds):
     return "%02d:%02d:%06.3f" % (int(h), int(m), s)
 
 
-def build(beats, path):
+def wrap(text, max_chars=95):
+    """تقسيم السطر الطويل عند أقرب مسافة، كل سطر في حدود max_chars."""
+    words = str(text or "").split()
+    if not words:
+        return ""
+    lines, cur = [], words[0]
+    for word in words[1:]:
+        if len(cur) + 1 + len(word) <= max_chars:
+            cur += " " + word
+        else:
+            lines.append(cur)
+            cur = word
+    lines.append(cur)
+    return "\n".join(lines)
+
+
+def build(beats, path, max_chars=95):
     """beats: [{'text':..., 'start':..., 'duration':...}]"""
     blocks = []
     for i, beat in enumerate(beats, 1):
         start = beat["start"]
         end = start + max(0.4, beat["duration"] - 0.08)
         blocks.append("%d\n%s --> %s\n%s\n" % (i, stamp(start).replace(".", ","),
-                                               stamp(end).replace(".", ","), beat["text"]))
+                                               stamp(end).replace(".", ","),
+                                               wrap(beat["text"], max_chars)))
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(blocks))
     return path
@@ -55,8 +72,9 @@ def check(path, expected_cues=None, cfg=None):
             errors.append("السطر %d مدته صفر." % i)
         if cue["start"] < prev_end - 0.05:
             errors.append("السطر %d بيتداخل مع اللي قبله." % i)
-        if len(cue["text"]) > max_chars:
-            errors.append("السطر %d أطول من %d حرف." % (i, max_chars))
+        for line in cue["text"].split("\n"):
+            if len(line) > max_chars:
+                errors.append("السطر %d أطول من %d حرف (%d)." % (i, max_chars, len(line)))
         if not cue["text"].strip():
             errors.append("السطر %d فاضي." % i)
         prev_end = cue["end"]

@@ -89,6 +89,7 @@
   ],
   "rgb_tolerance": 55,
   "endcard_reference": "assets/endcard-reference.png",
+  "endcard_reference_long": "assets/endcard-reference-16x9.png",
   "min_endcard_ssim": 0.9,
   "max_caption_chars": 95,
   "min_words_per_second": 1.6,

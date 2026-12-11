@@ -68,6 +68,16 @@ def build_content(script, narration, cfg, kind="long", beat_picks=None):
     return content
 
 
+def expected_seconds(content):
+    """المدة اللي الرندر هيطلعها: مدد البيوت + الـtail لكل بيت + الكارت الختامي."""
+    beats = content.get("beats") or []
+    total = sum(float(b.get("duration") or 0) for b in beats)
+    for entry in (content.get("audio") or {}).get("narration") or []:
+        total += float(entry.get("tail") or 0)
+    total += float((content.get("end") or {}).get("duration") or 0)
+    return round(total, 3)
+
+
 def _section_file(narration, sid):
     for section in narration["sections"]:
         if section["id"] == sid:

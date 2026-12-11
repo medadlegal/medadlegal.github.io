@@ -139,8 +139,10 @@ def check_file(path, kind, cfg, expected_seconds=None):
         if diff > g["rgb_tolerance"]:
             errors.append("آخر إطار مش كارت النهاية (لون %s، الفرق %d)." % (str(rgb), diff))
 
+    ref_key = "endcard_reference_%s" % kind
+    ref_rel = g.get(ref_key) or g["endcard_reference"]
     reference = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__)))), "_video", g["endcard_reference"])
+        os.path.abspath(__file__)))), "_video", ref_rel)
     ssim = endcard_ssim(path, reference)
     checks["endcard_ssim"] = ssim
     if ssim is None:

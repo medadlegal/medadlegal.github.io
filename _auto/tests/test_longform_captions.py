@@ -28,10 +28,21 @@ def test_missing_file_is_reported(tmp_path):
     assert errors and "مش موجود" in errors[0]
 
 
-def test_too_long_line_is_reported(tmp_path):
+def test_long_line_is_wrapped_at_build(tmp_path):
     long_line = "كلمة " * 40
-    path = captions.build([{"text": long_line, "start": 0.0, "duration": 5.0}], str(tmp_path / "l.srt"))
-    errors, _ = captions.check(path)
+    path = captions.build([{"text": long_line, "start": 0.0, "duration": 5.0}],
+                          str(tmp_path / "l.srt"), max_chars=40)
+    cues = captions.parse(path)
+    assert len(cues) == 1
+    assert all(len(line) <= 40 for line in cues[0]["text"].split("\n"))
+    assert len(cues[0]["text"].split("\n")) > 1
+
+
+def test_single_word_longer_than_limit_is_reported(tmp_path):
+    word = "ا" * 30
+    path = captions.build([{"text": word, "start": 0.0, "duration": 5.0}],
+                          str(tmp_path / "l.srt"), max_chars=20)
+    errors, _ = captions.check(path, cfg={"gates": {"max_caption_chars": 20}})
     assert any("أطول" in e for e in errors)
 
 
