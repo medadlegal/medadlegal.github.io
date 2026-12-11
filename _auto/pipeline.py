@@ -82,11 +82,23 @@ def topic_for_area(cfg, area):
     return [t for t in cfg["topics"] if t.get("area") == area] or cfg["topics"]
 
 
-def stage_topic(cfg):
-    topics = [t for t in cfg["topics"]
-              if not os.path.exists(os.path.join(ROOT, "articles", t["slug"], "index.html"))]
-    if not topics:
+def areas_with_facts(facts):
+    """المجالات اللي عندنا فيها وقائع موثقة — ممنوع نبني موضوع على وقائع مجال تاني."""
+    return {f.get("area") for f in facts if f.get("area")}
+
+
+def stage_topic(cfg, facts):
+    pending = [t for t in cfg["topics"]
+               if not os.path.exists(os.path.join(ROOT, "articles", t["slug"], "index.html"))]
+    if not pending:
         raise SystemExit("كل المواضيع في القائمة اتكتبت — ضيف مواضيع جديدة في config.json")
+    covered = areas_with_facts(facts)
+    topics = [t for t in pending if t.get("area") in covered]
+    if not topics:
+        raise SystemExit(
+            "مفيش موضوع متاح في مجال عنده وقائع موثقة. المجالات المغطاة: %s — ضيف وقائع أو مواضيع فيها."
+            % ", ".join(sorted(covered))
+        )
     p = fill(prompt("01-topic.md"),
              TOPICS="\n".join("- %s | %s | %s" % (t["slug"], t["area"], t["angle"]) for t in topics),
              EXISTING=existing_articles())
@@ -103,7 +115,11 @@ def stage_topic(cfg):
 
 
 def stage_article(cfg, topic, facts):
-    area_facts = [f for f in facts if f.get("area") == topic.get("area")] or facts
+    area_facts = [f for f in facts if f.get("area") == topic.get("area")]
+    if not area_facts:
+        raise SystemExit(
+            "مفيش وقائع موثقة لمجال %r — ممنوع نستخدم وقائع مجال تاني." % topic.get("area")
+        )
     p = fill(prompt("02-article.md"),
              TOPIC="%s — %s" % (topic["slug"], topic["angle"]),
              FACTS=facts_block(area_facts))
@@ -190,7 +206,7 @@ def main():
         facts = [f for f in facts if f["id"] in used_ids] or facts
         print("[offline] بنستخدم محتوى جاهز من %s" % args.offline)
     else:
-        topic = stage_topic(cfg)
+        topic = stage_topic(cfg, facts)
         print("[1/8] الموضوع: %s" % topic["slug"])
         art, facts = stage_article(cfg, topic, facts)
         print("[2/8] المقال اتكتب: %s" % art.get("title"))
