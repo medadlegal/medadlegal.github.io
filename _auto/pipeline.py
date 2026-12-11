@@ -114,6 +114,47 @@ def stage_topic(cfg, facts):
     return topic
 
 
+def _script_rules():
+    """قواعد برومبت السكريبت من غير بلوك المقال (لأن المقال بيتكتب في نفس النداء)."""
+    s = prompt("04-video-script.md")
+    i = s.find("## المقال اللي الريل مبني عليه")
+    j = s.find("## الوقائع المتحققة")
+    if i != -1 and j != -1 and j > i:
+        s = s[:i] + s[j:]
+    return s
+
+
+def stage_article_and_script(cfg, topic, facts):
+    """نداء واحد بيكتب المقال والسكريبت مع بعض — بيوفّر طلب كامل من حصة اليوم."""
+    area_facts = [f for f in facts if f.get("area") == topic.get("area")]
+    if not area_facts:
+        raise SystemExit(
+            "مفيش وقائع موثقة لمجال %r — ممنوع نستخدم وقائع مجال تاني." % topic.get("area")
+        )
+    fb = facts_block(area_facts)
+    art_p = fill(prompt("02-article.md"), TOPIC="%s — %s" % (topic["slug"], topic["angle"]), FACTS=fb)
+    script_p = _script_rules().replace("{{FACTS}}", fb)
+    p = (
+        art_p
+        + "\n\n---\n\n"
+        + script_p
+        + "\n\n## الرد المطلوب\n"
+        + "ارجع JSON واحد فيه المقال والسكريبت مع بعض، بالشكل ده بالحرف:\n"
+        + '{"article": { ...نفس شكل رد برومبت المقال بالحرف... }, '
+        + '"script": { ...نفس شكل رد برومبت السكريبت بالحرف... }}\n'
+        + "السكريبت يكون لنفس المقال اللي كتبته فوق، وبنفس الـ slug.\n"
+        + "مفيش أي كلام بره الـ JSON.\n"
+    )
+    out = llm.generate_json(p, cfg["models"]["text"], cfg["article"].get("temperature", 0.75))
+    art = out.get("article") or {}
+    script = out.get("script") or {}
+    if not art.get("body_html") or not (script.get("beats") or []):
+        raise SystemExit("الرد المدمج ناقص (article/script) — شغّل بالمسار القديم --legacy.")
+    art.setdefault("slug", topic["slug"])
+    script.setdefault("slug", art.get("slug") or topic["slug"])
+    return art, script, area_facts
+
+
 def stage_article(cfg, topic, facts):
     area_facts = [f for f in facts if f.get("area") == topic.get("area")]
     if not area_facts:
@@ -191,6 +232,8 @@ def main():
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="كل حاجة ما عدا الكتابة على الموقع")
+    ap.add_argument("--legacy", action="store_true",
+                    help="المسار القديم: نداء منفصل لكل مرحلة (4-5 طلبات)")
     ap.add_argument("--no-audio", action="store_true",
                     help="يولّد ويحكم ويسجّل طلب التعليق الصوتي وينتظر WAVs — من غير TTS ولا رندر")
     args = ap.parse_args()
@@ -208,12 +251,19 @@ def main():
     else:
         topic = stage_topic(cfg, facts)
         print("[1/8] الموضوع: %s" % topic["slug"])
-        art, facts = stage_article(cfg, topic, facts)
-        print("[2/8] المقال اتكتب: %s" % art.get("title"))
-        art, issues = stage_review(cfg, art, facts)
-        print("[3/8] المراجعة: %d ملاحظة" % len(issues))
-        script = stage_video(cfg, art, facts)
-        print("[4/8] سكريبت الريل: %d مشهد" % len(script.get("beats") or []))
+        if getattr(args, "legacy", False):
+            art, facts = stage_article(cfg, topic, facts)
+            print("[2/8] المقال اتكتب: %s" % art.get("title"))
+            art, issues = stage_review(cfg, art, facts)
+            print("[3/8] المراجعة: %d ملاحظة" % len(issues))
+            script = stage_video(cfg, art, facts)
+            print("[4/8] سكريبت الريل: %d مشهد" % len(script.get("beats") or []))
+        else:
+            art, script, facts = stage_article_and_script(cfg, topic, facts)
+            print("[2/8] المقال والسكريبت في نداء واحد: %s (%d مشهد)"
+                  % (art.get("title"), len(script.get("beats") or [])))
+            art, issues = stage_review(cfg, art, facts)
+            print("[3/8] المراجعة: %d ملاحظة" % len(issues))
 
     if not publish.slugify_ok(art.get("slug")):
         raise SystemExit("slug مش صالح: %r" % art.get("slug"))
