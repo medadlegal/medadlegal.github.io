@@ -26,6 +26,49 @@ def _key_tokens(text):
     return {t for t in token_set(text) if t not in GENERIC}
 
 
+def _stem(token):
+    """جذع خفيف: بيوحّد إضافي/إضافية وساعة/ساعات من غير ما يلمس المعنى."""
+    return token.rstrip("ةهىي")
+
+
+def _same_word(a, b):
+    """نفس الكلمة أو صيغة قريبة منها (إضافي/الإضافية، أجر/أجور مش مطلوبة)."""
+    if a == b:
+        return True
+    if _stem(a) == _stem(b):
+        return True
+    short, long = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= 3 and long.startswith(short) and len(long) - len(short) <= 2
+
+
+def _shared(left, right):
+    """كلمات مشتركة مع السماح بصيغ قريبة من نفس الكلمة."""
+    return {a for a in left if any(_same_word(a, b) for b in right)}
+
+
+def _topic_similarity(title_tokens, topic_tokens):
+    """تشابه الموضوع بعد استبعاد الكلمات العامة (قانون، حكم، جديد...)."""
+    if not title_tokens or not topic_tokens:
+        return 0.0
+    shared = _shared(title_tokens, topic_tokens)
+    if not shared:
+        return 0.0
+    jaccard = len(shared) / float(len(title_tokens | topic_tokens))
+    contain = len(shared) / float(min(len(title_tokens), len(topic_tokens)))
+    return max(jaccard, contain * 0.95)
+
+
+def _score(title, fact):
+    """(تشابه الموضوع، كلمات مشتركة مع الموضوع، إجمالي الكلمات المشتركة)."""
+    topic_tokens = _key_tokens(fact.get("topic") or "")
+    text_tokens = _key_tokens(fact.get("text") or "")
+    title_tokens = _key_tokens(title)
+    shared_topic = _shared(title_tokens, topic_tokens)
+    shared_text = _shared(title_tokens, text_tokens)
+    return (_topic_similarity(title_tokens, topic_tokens),
+            len(shared_topic), len(shared_topic | shared_text))
+
+
 def _date(value):
     if not value:
         return None
@@ -58,11 +101,13 @@ def _matches(title, fact, strict=False):
     بحث جوجل مثلًا) بنشدّد: تشابه واضح في عنوان الواقعة أو ٣ كلمات مشتركة،
     عشان مفيش واقعة مجال تاني تتحسب للموضوع بالغلط.
     """
-    topic = fact.get("topic") or ""
-    if topic and similarity(title, topic) >= 0.5:
+    topic_similarity, topic_hits, all_hits = _score(title, fact)
+    if topic_similarity >= 0.5:
         return True
-    shared = _key_tokens(title) & (_key_tokens(topic) | _key_tokens(fact.get("text") or ""))
-    return len(shared) >= (3 if strict else MIN_KEYWORD_HITS)
+    # لازم تشابه في الموضوع نفسه، مش مجرد كلمة مشتركة في نص المادة.
+    if topic_hits < 1:
+        return False
+    return all_hits >= (MIN_KEYWORD_HITS + 1 if strict else MIN_KEYWORD_HITS)
 
 
 def find_facts(title, area, facts, max_age_months=12, today=None):
@@ -79,6 +124,8 @@ def find_facts(title, area, facts, max_age_months=12, today=None):
         if area:
             return False, [], "المجال متاح (%s) بس مفيش وقائع عن الموضوع نفسه" % area
         return False, [], "مفيش وقائع موثقة عن الموضوع ده في facts.json"
+    # الأقرب للموضوع الأول، عشان الكاتب ياخد أنسب وقائع مش أول وقائع في المكتبة.
+    matched.sort(key=lambda f: _score(title, f), reverse=True)
     fresh, stale = [], []
     for f in matched:
         reviewed = fact_last_reviewed(f)

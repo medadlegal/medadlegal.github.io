@@ -68,3 +68,28 @@ def test_months_between():
     a = datetime.date(2025, 1, 15)
     assert facts_gate.months_between(a, datetime.date(2026, 1, 15)) == 12
     assert facts_gate.months_between(a, datetime.date(2025, 6, 1)) == 5
+
+
+def _labour_library():
+    base = {"area": "labour", "law": "قانون العمل 14/2025", "source": "الجريدة الرسمية",
+            "source_date": "2025-05-03", "last_reviewed": "2026-12-11"}
+    return [
+        dict(base, id="labour-maternity-54", article="54", topic="إجازة الوضع",
+             text="للعاملة الحق فى إجازة وضع أربعة أشهر، ولا يجوز إلزامها بساعات عمل إضافية."),
+        dict(base, id="labour-overtime-121", article="121", topic="أجر ساعات التشغيل الإضافية",
+             text="يستحق العامل أجرا عن ساعات التشغيل الإضافية لا يقل عن 35% للنهار و70% لليل."),
+    ]
+
+
+def test_topic_must_match_not_just_shared_words():
+    """كلمة «إضافية» في مادة إجازة الوضع مش دليل إن المادة عن الأجر الإضافي."""
+    ok, matched, _ = facts_gate.find_facts("الأجر الإضافي في قانون العمل الجديد", "labour",
+                                           _labour_library(), today="2026-12-11")
+    assert ok
+    assert "labour-maternity-54" not in [f["id"] for f in matched]
+
+
+def test_closest_fact_comes_first():
+    ok, matched, _ = facts_gate.find_facts("أجر ساعات التشغيل الإضافية", "labour",
+                                           _labour_library(), today="2026-12-11")
+    assert ok and matched[0]["id"] == "labour-overtime-121"
