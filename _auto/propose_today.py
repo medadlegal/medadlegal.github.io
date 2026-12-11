@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 
 import pipeline as P  # noqa: E402
 import quota  # noqa: E402
+import dedup  # noqa: E402
 
 
 def main():
@@ -24,7 +25,8 @@ def main():
     for t in pending:
         area = t.get("area")
         area_facts = [f for f in facts if f.get("area") == area]
-        facts_ok = bool(area_facts) and t["slug"] not in recent
+        dup, why = dedup.covered(t.get("title_ar") or t.get("angle") or t["slug"].replace("-", " "))
+        facts_ok = bool(area_facts) and t["slug"] not in recent and not dup
         if area not in covered:
             continue
         score = len(area_facts) * 2
@@ -33,10 +35,12 @@ def main():
         else:
             score -= 15
         score += min(len((t.get("angle") or "").split()), 20) // 5
+        if dup:
+            score -= 20
         rows.append({
             "slug": t["slug"], "area": area, "angle": t.get("angle") or "",
             "facts_count": len(area_facts), "facts_ok": facts_ok,
-            "published_recently": t["slug"] in recent, "score": score,
+            "published_recently": t["slug"] in recent or dup, "dup_reason": why, "score": score,
             "mark": "✅" if facts_ok else "⚠️",
         })
     rows.sort(key=lambda r: (-r["score"], r["slug"]))

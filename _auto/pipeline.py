@@ -31,6 +31,7 @@ sys.path.insert(0, HERE)
 import gates  # noqa: E402
 import killswitch  # noqa: E402
 import quota  # noqa: E402
+import dedup  # noqa: E402
 import videocheck  # noqa: E402
 import llm  # noqa: E402
 import publish  # noqa: E402
@@ -136,6 +137,15 @@ def stage_topic_legacy(cfg, facts):
     recent = recently_published(30)
     if recent:
         topics = [t for t in topics if t["slug"] not in recent]
+    kept = []
+    for t in topics:
+        text = t.get("title_ar") or t.get("angle") or t["slug"].replace("-", " ")
+        dup, why = dedup.covered(text)
+        if dup:
+            print("[منع التكرار] %s اتشال: %s" % (t["slug"], why))
+            continue
+        kept.append(t)
+    topics = kept
     if not topics:
         raise SystemExit(
             "كل المواضيع المتاحة في المجالات المغطاة اتنشرت في آخر ٣٠ يوم — مفيش تكرار. "
