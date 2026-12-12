@@ -7,7 +7,7 @@
 بيقرا نص المواد من _data.json (اللي اتعمل من النص الرسمي واتطابق عليه)،
 وبيستخدم هيدر/فوتر الموقع نفسه من library/index.html عشان الشكل يفضل واحد.
 """
-import json, os, html
+import json, os, re, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -44,7 +44,8 @@ CSS = """<style>
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 24px}
 .numc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
 .numc b{display:block;color:var(--gold-text);font-size:1.12rem;line-height:1.5}
-.numc span{font-size:.78rem;color:var(--ink-soft)}
+.numc span{font-size:.84rem;color:var(--ink-soft);line-height:1.7}
+.numc span a{color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
 .box{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:14px;padding:15px 18px;margin:0 0 24px}
 .box h2{font-size:1rem;margin:0 0 8px;color:var(--gold-text)}
 .box p,.box li{font-size:.94rem;color:var(--ink-soft);line-height:1.9}
@@ -110,6 +111,22 @@ def head(title, desc, url, extra_ld):
         '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
         '<link rel="icon" href="/assets/medad-mark.svg" type="image/svg+xml">' + CSS + '</head>\n')
 
+
+AR2 = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+def fixrefs(text, link=True):
+    """أرقام المواد في نص الصفحة (مش نص القانون): أرقام لاتينية + لينك للمادة."""
+    def repl(m):
+        n = m.group(1).translate(AR2)
+        if not link:
+            return 'المادة ' + n
+        return '<a href="#m' + n + '">المادة ' + n + '</a>'
+    text = re.sub(r'المادة\s*([٠-٩]+)', repl, text)
+    def repl2(m):
+        return '(' + ('<a href="#m' + m.group(1).translate(AR2) + '">' + m.group(1).translate(AR2) + '</a>' if link else m.group(1).translate(AR2)) + ')'
+    text = re.sub(r'\(م\.\s*([٠-٩]+)\)', repl2, text)
+    return text
+
 LAW = D['law']
 ARTS = D['articles']
 
@@ -152,13 +169,14 @@ FAQ = [
 def faq_html():
     out = []
     for q, a in FAQ:
-        out.append('<details class="faq"><summary>' + E(q) + '</summary><p>' + E(a) + '</p></details>')
+        out.append('<details class="faq"><summary>' + E(q) + '</summary><p>'
+                   + fixrefs(E(a), link=False) + '</p></details>')
     return '\n'.join(out)
 
 def faq_ld():
     return {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q,
-         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'([٠-٩]+)', lambda m: m.group(1).translate(AR2), a)}} for q, a in FAQ]}
 
 def law_page():
     url = SITE + '/library/laws/cheque/'
@@ -203,22 +221,24 @@ def law_page():
         '<li class="chip">آخر تعديل: <b>قانون ١٥٦ لسنة ٢٠٠٤</b></li>'
         '<li class="chip">آخر مطابقة: <b>' + LAW['checked'] + '</b></li></ul>\n'
         '<div class="nums">'
-        '<div class="numc"><b>٦ أشهر</b><span>ميعاد تقديم الشيك المسحوب في مصر (م. ٥٠٤)</span></div>'
-        '<div class="numc"><b>٨ أشهر</b><span>شيك مسحوب خارج مصر ومستحق الوفاء فيها (م. ٥٠٤)</span></div>'
-        '<div class="numc"><b>سنة</b><span>تقادم رجوع الحامل على الساحب (م. ٥٣١)</span></div>'
-        '<div class="numc"><b>٥٠ ألف</b><span>أقصى غرامة في المادة ٥٣٤</span></div></div>\n'
+        '<div class="numc"><b>٦ أشهر</b><span>الشيك المسحوب في مصر — البند ١ من <a href="#m504">المادة 504</a></span></div>'
+        '<div class="numc"><b>٨ أشهر</b><span>شيك مسحوب خارج مصر — البند ٢ من <a href="#m504">المادة 504</a></span></div>'
+        '<div class="numc"><b>سنة</b><span>تقادم رجوع الحامل على الساحب — البند ١ من <a href="#m531">المادة 531</a></span></div>'
+        '<div class="numc"><b>50 ألف</b><span>أقصى غرامة في <a href="#m534">المادة 534</a></span></div></div>\n'
         '<div class="box"><h2>قبل ما تقرا المواد</h2><p>ده الفصل الخاص بالشيك من قانون التجارة. '
-        'الشيك اللي بيتحرر في مصر لازم يكون على نموذج البنك المسحوب عليه (م. ٤٧٥)، والبيانات الأساسية في م. ٤٧٣. '
-        'لو الشيك ارتد لعدم كفاية الرصيد، المواد اللي بتخصك هي <a href="#m504">٥٠٤</a> (الميعاد) و'
-        '<a href="#m531">٥٣١</a> (التقادم) و<a href="#m534">٥٣٤</a> (العقوبة والصلح). '
+        'الشيك اللي بيتحرر في مصر لازم يكون على نموذج البنك المسحوب عليه (<a href="#m475">المادة 475</a>)، والبيانات الأساسية في <a href="#m473">المادة 473</a>. '
+        'لو الشيك ارتد لعدم كفاية الرصيد، المواد اللي بتخصك هي <a href="#m504">المادة 504</a> (الميعاد) و'
+        '<a href="#m531">المادة 531</a> (التقادم) و<a href="#m534">المادة 534</a> (العقوبة والصلح). '
         'وفي مقالات مِداد: <a href="/articles/bounced-cheque-egypt/">الشيك المرتد في مصر</a>.</p></div>\n'
         '<div class="box"><h2>فهرس المواد</h2><ul class="toc">' + toc + '</ul></div>\n'
         + ''.join(body) +
         '<section class="sec" id="faq"><h2>أسئلة شائعة عن قانون الشيك</h2>\n' + faq_html() + '</section>\n'
         '<div class="box" id="amend"><h2>التعديلات على الفصل</h2><ul>'
         '<li>قانون رقم ١٥٨ لسنة ٢٠٠٣ (ج.ر العدد ٢٧، ٣ يوليو ٢٠٠٣) — عدّل نصوص مواد الإصدار المتعلقة بالعمل بأحكام الشيك.</li>'
-        '<li>قانون رقم ١٥٦ لسنة ٢٠٠٤ (ج.ر العدد ٢٨ مكرر (أ)، ١٤ يوليو ٢٠٠٤) — استبدل ميعاد تقديم الشيك (م. ٥٠٤) '
-        'ومدة التقادم (م. ٥٣١)، وأضاف بندًا للمادة ٤٨٢ واستبدل الفقرة ٢ من المادة ٥٠٣ والبند ١ من المادة ٥٣٧.</li>'
+        '<li>قانون رقم ١٥٦ لسنة ٢٠٠٤ (ج.ر العدد ٢٨ مكرر (أ)، ١٤ يوليو ٢٠٠٤) — استبدل ميعاد تقديم الشيك '
+        '(<a href="#m504">المادة 504</a>) ومدة التقادم (<a href="#m531">المادة 531</a>)، وأضاف بندًا لـ'
+        '<a href="#m482">المادة 482</a> واستبدل الفقرة ٢ من <a href="#m503">المادة 503</a> والبند ١ من '
+        '<a href="#m537">المادة 537</a>.</li>'
         '<li>سجل تعديلات القانون على منصة «منشورات قانونية»: '
         '<a href="' + RELS + '" target="_blank" rel="noopener">آخر تعديل مسجّل للقانون ١٧ لسنة ١٩٩٩ هو ١٥٦ لسنة ٢٠٠٤</a>.</li>'
         '</ul></div>\n'
