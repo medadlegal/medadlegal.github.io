@@ -13,6 +13,13 @@ def stamp(seconds):
     return "%02d:%02d:%06.3f" % (int(h), int(m), s)
 
 
+MARK = re.compile(r"\[+|\]+")
+
+
+def strip_marks(text):
+    return MARK.sub("", text)
+
+
 def wrap(text, max_chars=95):
     """تقسيم السطر الطويل عند أقرب مسافة، كل سطر في حدود max_chars."""
     words = str(text or "").split()
@@ -38,7 +45,10 @@ def _chunk(times, words, max_words=CHUNK_MAX):
     for i, w in enumerate(words):
         cur.append(i)
         at_break = bool(re.search(r"[.،؟!:؛]$", w))
-        if len(cur) >= max_words or (at_break and len(cur) >= 3) or i == len(words) - 1:
+        # نفس قاعدة الرندر: ممنوع نقطع قبل بداية عبارة مميزة ([[...]])
+        nxt_em = i + 1 < len(words) and words[i + 1].startswith("[") and not w.startswith("[")
+        in_em = w.startswith("[") and not w.endswith("]")
+        if (len(cur) >= max_words and not nxt_em and not in_em) or (at_break and len(cur) >= 3) or i == len(words) - 1:
             out.append(cur)
             cur = []
     if cur:
@@ -75,7 +85,7 @@ def build(beats, path, max_chars=95):
                 blocks.append("%d\n%s --> %s\n%s\n" % (len(blocks) + 1,
                                                        stamp(start).replace(".", ","),
                                                        stamp(end).replace(".", ","),
-                                                       wrap(" ".join(words[i] for i in idxs), max_chars)))
+                                                       wrap(strip_marks(" ".join(words[i] for i in idxs)), max_chars)))
             continue
         start = beat["start"]
         end = start + max(0.4, beat["duration"] - 0.08)

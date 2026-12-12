@@ -398,7 +398,10 @@
          على مقطعين ويطلع كابشن ناقص زي «الفيديو عندك.» (١٢ ديسمبر) */
       const emEnd = words[i].em && !(words[i + 1] && words[i + 1].em);
       const atBreak = /[.،؟!:؛]$/.test(words[i].t) || emEnd;
-      if (cur.length >= CHUNK_MAX || (atBreak && cur.length >= 3) || i === words.length - 1) {
+      /* ممنوع نقطع قبل بداية عبارة مميزة: «… من المستأجر مش» بيخلي «مش» معلّقة (١٢ ديسمبر) */
+      const nextStartsEm = words[i + 1] && words[i + 1].em && !words[i].em;
+      const insideEm = words[i].em && words[i + 1] && words[i + 1].em;
+      if ((cur.length >= CHUNK_MAX && !nextStartsEm && !insideEm) || (atBreak && cur.length >= 3) || i === words.length - 1) {
         chunks.push(cur); cur = [];
       }
     }

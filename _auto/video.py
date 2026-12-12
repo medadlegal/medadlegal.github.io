@@ -140,7 +140,8 @@ def _scaled_durations(content):
         except Exception:
             continue
         have = sum(durs[at:to])
-        if have > 0 and need > 0:
+        # الرندر بيمدّد بس لما البيوت أقصر من الصوت، ومش بيقصّر لو أطول — نفس الشرط بالظبط
+        if have > 0 and need > 0 and have < need:
             k = need / have
             for j in range(at, min(to, len(durs))):
                 durs[j] *= k
