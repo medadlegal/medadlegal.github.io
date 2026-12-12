@@ -43,6 +43,11 @@ def _chunk(times, words, max_words=CHUNK_MAX):
             cur = []
     if cur:
         out.append(cur)
+    # مقطع بكلمة واحدة ضعيف — بندمجه في اللي قبله
+    for i in range(len(out) - 1, 0, -1):
+        if len(out[i]) < 2:
+            out[i - 1] = out[i - 1] + out[i]
+            out.pop(i)
     return out
 
 

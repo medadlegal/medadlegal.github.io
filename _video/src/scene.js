@@ -58,7 +58,7 @@
 
   function wordsOf(str) {
     const words = [];
-    const re = /\[\[(.+?)\]\]/g;
+    const re = /\[{2,3}(.+?)\]{2,3}/g;
     let last = 0, m;
     const push = (txt, em) => {
       /* punctuation glued to the previous bracketed phrase stays with it */
@@ -394,12 +394,19 @@
     let cur = [];
     for (let i = 0; i < words.length; i++) {
       cur.push(i);
-      const atBreak = /[.،؟!:؛]$/.test(words[i].t) || words[i].em;
+      /* قطع عند نهاية العبارة المميزة بس — مش عند أول كلمة فيها، وإلا العبارة تتقسم
+         على مقطعين ويطلع كابشن ناقص زي «الفيديو عندك.» (١٢ ديسمبر) */
+      const emEnd = words[i].em && !(words[i + 1] && words[i + 1].em);
+      const atBreak = /[.،؟!:؛]$/.test(words[i].t) || emEnd;
       if (cur.length >= CHUNK_MAX || (atBreak && cur.length >= 3) || i === words.length - 1) {
         chunks.push(cur); cur = [];
       }
     }
     if (cur.length) chunks.push(cur);
+    /* مقطع بكلمة واحدة شكله ضعيف على الشاشة — بندمجه في اللي قبله (قرار ١٢ ديسمبر) */
+    for (let i = chunks.length - 1; i > 0; i--) {
+      if (chunks[i].length < 2) { chunks[i - 1] = chunks[i - 1].concat(chunks[i]); chunks.splice(i, 1); }
+    }
     const chunkInfo = chunks.map((idxs, ci) => {
       const start = wt[idxs[0]];
       const nextStart = ci + 1 < chunks.length ? wt[chunks[ci + 1][0]] : speakStart + speakDur;
