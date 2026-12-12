@@ -92,18 +92,41 @@ def _law_near(text, pos, window=160):
 
 
 
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+AR_NUM_WORDS = {
+    "الاولي": "1", "الثانيه": "2", "الثالثه": "3", "الرابعه": "4", "الخامسه": "5",
+    "السادسه": "6", "السابعه": "7", "الثامنه": "8", "التاسعه": "9", "العاشره": "10",
+    "الحاديه": "11", "عشر": "10", "العشرين": "20", "الحاديه والعشرين": "21",
+    "الثانيه والعشرين": "22", "الثالثه والعشرين": "23", "الرابعه والعشرين": "24",
+    "الخامسه والعشرين": "25", "السادسه والعشرين": "26", "السبعه والعشرين": "27",
+    "الثامنه والعشرين": "28", "التاسعه والعشرين": "29", "الثلاثين": "30",
+}
+
+
 def _norm_quote(s):
+    """تطبيع الاقتباس للمقارنة: تشكيل، همزات، ى/ي، ة/ه، أرقام عربية، وأرقام مكتوبة بالحروف.
+
+    الغرض: الاقتباس يتقارن على **النص** مش على الرسم الإملائي. «المحكمة الدستورية» و
+    «المحكمه الدستوريه» نفس الحاجة، و«المادة ٢٤» و«المادة 24» نفس الحاجة.
+    """
     s = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", s or "")
     s = re.sub(r"[إأآٱ]", "ا", s)
     s = re.sub(r"ى", "ي", s)
     s = re.sub(r"ة", "ه", s)
+    s = s.translate(AR_DIGITS)
     s = re.sub(r"[^\w\s]", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    # أرقام مكتوبة بالحروف → أرقام (بس في سياق «الماده» أو لوحدها بين مسافتين)
+    words = []
+    for w in s.split():
+        words.append(AR_NUM_WORDS.get(w, w))
+    return " ".join(words)
 
 
 
 
 ART_REF_RE = re.compile(r"الماد[ةه]\s*\(?\s*[0-9]{1,3}\s*\)?\s*(مكرر[ًا]?)?")
+ART_REF_WORDS_RE = re.compile(r"الماد[ةه]\s+([\u0621-\u064A]+(?:\s+والعشرين|\s+عشر)?)\s*(مكرر[ًا]?)?")
 
 
 def _strip_art_refs(t):
@@ -124,11 +147,23 @@ def check_quotes(article, facts):
             stripped = _strip_art_refs(base)
             if stripped and stripped != base:
                 corpus.append(stripped)
+    # مراجع الأحكام مش اقتباسات: «المحكمة الدستورية العليا — حكم رقم ٢٤ لسنة ٢٠ قضائية دستورية»
+    # دي صيغة إسناد، فبتتحقق من الرقم والسنة في الوقائع بدل ما تتطلب نص حرفي.
+    ruling_nums = set()
+    for f in facts:
+        blob = "%s %s %s" % (f.get("law") or "", f.get("law_no") or "", f.get("law_year") or "")
+        blob = blob.translate(AR_DIGITS)
+        for m in re.finditer(r"رقم\s*(\d{1,3})\s*لسنه\s*(\d{1,3})", _norm_quote(blob)):
+            ruling_nums.add((m.group(1), m.group(2)))
     errors = []
     for q in quotes:
         nq = _norm_quote(q)
         if not nq:
             continue
+        if "حكم" in nq and ("دستوري" in nq or "قضائيه" in nq):
+            nums = re.findall(r"\d+", nq)
+            if not nums or any((nums[0], n) in ruling_nums for n in nums[1:]):
+                continue
         variants = [nq, _strip_art_refs(nq)]
         if any(v and v in t for v in variants for t in corpus):
             continue

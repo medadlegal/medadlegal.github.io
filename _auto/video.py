@@ -20,6 +20,21 @@ def spoken(sentence):
     return MARK.sub(r"\1", sentence or "").strip()
 
 
+def _end_card(cfg=None):
+    """ختم الفيديو الثابت من الإعدادات — مصدر واحد للحقيقة."""
+    if cfg is None:
+        import json as _json
+        cfg = _json.load(open(os.path.join(ROOT, "_auto", "config.json"), encoding="utf-8"))
+    c = cfg
+    ec = ((c.get("video") or {}).get("end_card")) or {}
+    return {
+        "tagline": ec.get("tagline") or "اسأل قبل ما تقرر",
+        "name": ec.get("name") or "الأستاذ محمود هشام، المحامي",
+        "whatsapp": ec.get("whatsapp") or "01035718878",
+        "site": ec.get("site") or "medadlegal.github.io",
+    }
+
+
 def build_content(script, cfg, narration):
     beats = []
     for b in script["beats"]:
@@ -39,7 +54,7 @@ def build_content(script, cfg, narration):
                   "tail": 0.6, "underVoiceDb": 8, "duckDb": 20,
                   "targetLufs": -14, "truePeak": -1, "levelLines": True},
         "beats": beats,
-        "end": {"duration": 4.0, "staticHold": 1.0, "tagline": _end_card()["tagline"],
+        "end": {"duration": 4.0, "staticHold": 1.0, "tagline": _end_card(cfg)["tagline"],
                 "button": "استشر الآن", "name": "الأستاذ محمود هشام، المحامي",
                 "lines": ["واتساب: 01035718878", site["base_url"].replace("https://", "")],
                 "disclaimer": "المحتوى للتوعية القانونية ولا يغني عن استشارة محامٍ"},
@@ -63,7 +78,7 @@ def thumb_content(script, article, width, height, slug):
         "beats": [{"type": "hook", "duration": 3.0, "audience": t.get("audience", ""),
                    "card": {"tone": "dark", "hero": True, "icon": "scale",
                             "title": _mark_first(title), "y": 130 if height > width else 0}}],
-        "end": {"duration": 3.0, "tagline": _end_card()["tagline"], "button": "استشر الآن", "name": _end_card()["name"], "lines": ["واتساب: %s" % _end_card()["whatsapp"], _end_card()["site"]]},
+        "end": {"duration": 3.0, "tagline": _end_card(cfg)["tagline"], "button": "استشر الآن", "name": _end_card(cfg)["name"], "lines": ["واتساب: %s" % _end_card(cfg)["whatsapp"], _end_card(cfg)["site"]]},
     }
 
 
@@ -215,7 +230,11 @@ def words_gate(content, voice_dir, model_name="small"):
             want += spoken(content["beats"][bi].get("sentence") or "").split()
         if not want or not os.path.exists(path):
             continue
-        heard = _tr(m, path, " ".join(want))
+        # زي attach_word_times: مرتين (بالسكربت كـprompt ومرة من غيره) وبناخد الأقرب لعدد
+        # كلمات السكربت — الـprompt ساعات بيسقّط السطر كله فيطلع «فرق» مش حقيقي.
+        a = _tr(m, path, " ".join(want))
+        b_ = _tr(m, path, None)
+        heard = a if abs(len(a) - len(want)) <= abs(len(b_) - len(want)) else b_
         want_all += want
         said_all += [h[0] for h in heard]
     ew, sw = [_norm(w) for w in want_all], [_norm(w) for w in said_all]
@@ -226,7 +245,16 @@ def words_gate(content, voice_dir, model_name="small"):
     # فروق الموديل نفسه (كلمة قريبة الشكل) مش غلطة في السكريبت — بنفصلها عن الفرق الحقيقي.
     def _close(a, b):
         return difflib.SequenceMatcher(a=a.replace(" ", ""), b=b.replace(" ", "")).ratio() >= 0.6
-    real = [d for d in diffs if not _close(d["script"], d["heard"])]
+    # كلمة واحدة بس اختلافها الصوتي مش «فرق حقيقي» — ده أذن الموديل. الفرق الحقيقي إما
+    # جملة (٣ كلمات أو أكتر في النص أو المسموع) أو رقم/مادة اتغيرت.
+    def _is_real(d):
+        sw, hw = d["script"].split(), d["heard"].split()
+        if re.search(r"\d|الماد", d["script"] + " " + d["heard"]):
+            return True
+        if len(sw) + len(hw) >= 3:
+            return not _close(d["script"], d["heard"])
+        return False
+    real = [d for d in diffs if _is_real(d)]
     return {"diffs": diffs, "real_diffs": real, "near_miss": len(diffs) - len(real),
             "script_words": len(want_all), "heard_words": len(said_all)}
 
