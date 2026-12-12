@@ -6,7 +6,7 @@
 """
 import base64
 import json
-import os
+import math
 import os
 import struct
 import time
@@ -202,3 +202,35 @@ def speak(text, out_path, model, voice):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     _pcm_to_wav(pcm, out_path, rate=rate, channels=channels, width=width)
     return out_path
+
+def process_wav(path, proc, dst=None):
+    """سلسلة معالجة الصوت المعتمدة (atempo + lowpass + fades + peak + resample).
+
+    نفس ترتيب gen_v4.py اللي أنتج الملف اللي المستشار اعتمده. بتشتغل على الملف نفسه
+    أو على dst. القيم كلها من cfg["voice"]["processing"] — مفيش قيم مكتوبة هنا.
+    """
+    import subprocess
+    if not proc:
+        return path
+    dst = dst or path
+    tmp = dst + ".tmp.wav"
+    # الذروة المقاسة → جين لحد peak_target
+    import array
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-f", "s16le", "-"],
+                       capture_output=True)
+    a = array.array("h")
+    a.frombytes(r.stdout[:len(r.stdout) // 2 * 2])
+    peak = max((abs(v) for v in a), default=0) or 1
+    target = float(proc.get("peak_target", 0.75))
+    gain_db = 20.0 * math.log10(target * 32767.0 / peak)
+    fi = float(proc.get("fade_in_seconds", 0.02))
+    fo = float(proc.get("fade_out_seconds", 0.02))
+    chain = ("lowpass=f=%d:poles=%d,afade=t=in:st=0:d=%.3f,areverse,afade=t=in:st=0:d=%.3f,areverse,"
+             "volume=%.2fdB,atempo=%.4f,aresample=%d" % (
+                 int(proc.get("lowpass_hz", 10000)), int(proc.get("lowpass_poles", 2)), fi, fo,
+                 gain_db, float(proc.get("atempo", 1.0)), int(proc.get("resample_hz", 48000))))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-af", chain,
+                    "-ac", "1", "-ar", str(int(proc.get("resample_hz", 48000))),
+                    "-c:a", "pcm_s16le", tmp], check=True)
+    os.replace(tmp, dst)
+    return dst

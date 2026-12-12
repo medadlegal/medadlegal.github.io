@@ -142,6 +142,7 @@ def narrate(script, cfg, work_dir, speak=None, probe=None, quota_remaining=None)
         text = section_text(section)
         path = os.path.join(work_dir, "%s.wav" % sid)
         speak(text, path, model, voice)
+        _apply_voice_processing(path)
         duration = probe(path)
         if not duration or duration <= 0:
             raise SystemExit("الصوت بتاع القسم %s طوله صفر — TTS مردّش صوت." % sid)
@@ -168,3 +169,11 @@ def narrate(script, cfg, work_dir, speak=None, probe=None, quota_remaining=None)
 def _default_speak():
     import llm
     return llm.speak
+
+def _apply_voice_processing(path):
+    """نفس سلسلة الصوت المعتمدة المستخدمة في الشورت — إعداد واحد في video_config.json."""
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import llm
+    from .config import load
+    return llm.process_wav(path, (load().get("voice") or {}).get("processing"))

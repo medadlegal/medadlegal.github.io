@@ -1,284 +1,295 @@
 {
- "_comment": "إعدادات خط الإنتاج اليومي. عدّل من هنا، من غير ما تلمس الكود.",
- "mode": "auto",
- "_mode_note": "auto = ينشر لوحده. review = يجهّز كل حاجة ويفتح Pull Request بس ومينشرش.",
- "models": {
-  "text": "gemini-3.5-flash",
-  "tts": "gemini-3.8-flash-tts",
-  "_voice_note": "Charon هو الصوت الرسمي المعتمد للقناة. غيّره بس لو المستشار طلب صوت تاني.",
-  "_note": "اتأكدت 10 ديسمبر 2026: gemini-2.5-flash اتقفل للحسابات الجديدة. النص = gemini-3.5-flash، الصوت = gemini-3.8-flash-tts بصوت Charon."
- },
- "article": {
-  "min_words": 850,
-  "max_words": 1900,
-  "temperature": 0.75
- },
- "video": {
-  "max_seconds": 80,
-  "fps": 30,
-  "publish_local_time": "18:00",
-  "privacy": "private",
-  "_privacy_note": "private + publishAt = يوتيوب بينشر الفيديو لوحده في المعاد المحدد. public = ينشر فورًا وقت التشغيل.",
-  "category_id": "27",
-  "language": "ar",
-  "post_comment": true,
-  "min_seconds": 40,
-  "target_seconds": 45,
-  "end_card": {
-   "tagline": "اسأل قبل ما تقرر",
-   "name": "الأستاذ محمود هشام، المحامي",
-   "whatsapp": "01035718878",
-   "site": "medadlegal.github.io"
-  }
- },
- "site": {
-  "base_url": "https://medadlegal.github.io",
-  "name": "مِداد للمحاماة",
-  "author": "محمود هشام محمود أبو الفضل"
- },
- "topics": [
-  {
-   "slug": "alimony-enforcement-egypt",
-   "area": "family",
-   "angle": "الحكم بالنفقة طلع وبعدين: الصيغة التنفيذية، وبنك ناصر، والخصم من المرتب، والحبس"
+  "_comment": "إعدادات خط الإنتاج اليومي. عدّل من هنا، من غير ما تلمس الكود.",
+  "mode": "auto",
+  "_mode_note": "auto = ينشر لوحده. review = يجهّز كل حاجة ويفتح Pull Request بس ومينشرش.",
+  "models": {
+    "text": "gemini-3.5-flash",
+    "tts": "gemini-3.8-flash-tts",
+    "_voice_note": "Charon هو الصوت الرسمي المعتمد للقناة. غيّره بس لو المستشار طلب صوت تاني.",
+    "_note": "اتأكدت 10 ديسمبر 2026: gemini-2.5-flash اتقفل للحسابات الجديدة. النص = gemini-3.5-flash، الصوت = gemini-3.8-flash-tts بصوت Charon."
   },
-  {
-   "slug": "darrar-divorce-egypt",
-   "area": "family",
-   "angle": "الطلاق للضرر: إيه اللي لازم يتثبت وإزاي"
+  "article": {
+    "min_words": 850,
+    "max_words": 1900,
+    "temperature": 0.75
   },
-  {
-   "slug": "rent-contract-before-signing-egypt",
-   "area": "realestate",
-   "angle": "عقد الإيجار قبل ما تمضي: البنود اللي بتحمي المستأجر والمالك"
+  "video": {
+    "max_seconds": 80,
+    "fps": 30,
+    "publish_local_time": "18:00",
+    "privacy": "private",
+    "_privacy_note": "private + publishAt = يوتيوب بينشر الفيديو لوحده في المعاد المحدد. public = ينشر فورًا وقت التشغيل.",
+    "category_id": "27",
+    "language": "ar",
+    "post_comment": true,
+    "min_seconds": 40,
+    "target_seconds": 45,
+    "end_card": {
+      "tagline": "اسأل قبل ما تقرر",
+      "name": "الأستاذ محمود هشام، المحامي",
+      "whatsapp": "01035718878",
+      "site": "medadlegal.github.io"
+    }
   },
-  {
-   "slug": "how-to-file-lawsuit-egypt",
-   "area": "civil",
-   "angle": "عايز ترفع دعوى: من الإنذار لحد أول جلسة"
+  "site": {
+    "base_url": "https://medadlegal.github.io",
+    "name": "مِداد للمحاماة",
+    "author": "محمود هشام محمود أبو الفضل"
   },
-  {
-   "slug": "inheritance-basics-egypt",
-   "area": "family",
-   "angle": "الإرث في مصر: إعلان الوراثة، وقائمة الجرد، وإيه اللي بيتقسم"
-  },
-  {
-   "slug": "power-of-attorney-egypt",
-   "area": "civil",
-   "angle": "التوكيل العام والخاص: إيه اللي بيفتحه وإيه اللي بيقفله"
-  },
-  {
-   "slug": "fraud-complaint-egypt",
-   "area": "criminal",
-   "angle": "النصب: إمتى يبقى جريمة وإمتى يبقى دين مدني"
-  },
-  {
-   "slug": "labor-contract-fixed-term-egypt",
-   "area": "labour",
-   "angle": "عقد العمل محدد المدة: الحقوق لما ينتهي أو يتجدد"
-  },
-  {
-   "slug": "commercial-register-egypt",
-   "area": "business",
-   "angle": "السجل التجاري والبطاقة الضريبية: أول خطوة لأي شركة"
-  },
-  {
-   "slug": "cheque-criminal-vs-civil-egypt",
-   "area": "commercial",
-   "angle": "الشيك في القانون الجديد: الفرق بين الجنائي والمدني بعد التعديلات"
-  }
- ],
- "voice": {
-  "provider": "gemini",
-  "name": "Charon",
-  "speed": 1.0,
-  "atempo": false,
-  "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
-  "max_beats": 8,
-  "_note": "مقفول بموافقة المستشار 10 ديسمبر. الحصة المجانية 10 طلبات TTS في اليوم، فالريل 8 مشاهد بالكتير. مفيش أي تسريع أو معالجة إضافية.",
-  "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals"
- },
- "thumbnail": {
-  "template": "_cms/thumb/template-image.html",
-  "with_scene": true
- },
- "pronunciation": {
-  "_note": "watch = مصطلحات قانونية لازم يكون لها نطق معتمد في terms. أي مصطلح في watch مش في terms = البوابة بتوقف.",
-  "watch": [
-   "نفقة",
-   "عدة",
-   "متعة",
-   "خلع",
-   "طلاق",
-   "حبس",
-   "حجز",
-   "دعوى",
-   "استئناف",
-   "نقض",
-   "تنفيذ",
-   "حكم",
-   "مادة",
-   "قانون",
-   "إثبات",
-   "تبديد",
-   "امتناع",
-   "نشوز",
-   "ولاية",
-   "وصاية"
+  "topics": [
+    {
+      "slug": "alimony-enforcement-egypt",
+      "area": "family",
+      "angle": "الحكم بالنفقة طلع وبعدين: الصيغة التنفيذية، وبنك ناصر، والخصم من المرتب، والحبس"
+    },
+    {
+      "slug": "darrar-divorce-egypt",
+      "area": "family",
+      "angle": "الطلاق للضرر: إيه اللي لازم يتثبت وإزاي"
+    },
+    {
+      "slug": "rent-contract-before-signing-egypt",
+      "area": "realestate",
+      "angle": "عقد الإيجار قبل ما تمضي: البنود اللي بتحمي المستأجر والمالك"
+    },
+    {
+      "slug": "how-to-file-lawsuit-egypt",
+      "area": "civil",
+      "angle": "عايز ترفع دعوى: من الإنذار لحد أول جلسة"
+    },
+    {
+      "slug": "inheritance-basics-egypt",
+      "area": "family",
+      "angle": "الإرث في مصر: إعلان الوراثة، وقائمة الجرد، وإيه اللي بيتقسم"
+    },
+    {
+      "slug": "power-of-attorney-egypt",
+      "area": "civil",
+      "angle": "التوكيل العام والخاص: إيه اللي بيفتحه وإيه اللي بيقفله"
+    },
+    {
+      "slug": "fraud-complaint-egypt",
+      "area": "criminal",
+      "angle": "النصب: إمتى يبقى جريمة وإمتى يبقى دين مدني"
+    },
+    {
+      "slug": "labor-contract-fixed-term-egypt",
+      "area": "labour",
+      "angle": "عقد العمل محدد المدة: الحقوق لما ينتهي أو يتجدد"
+    },
+    {
+      "slug": "commercial-register-egypt",
+      "area": "business",
+      "angle": "السجل التجاري والبطاقة الضريبية: أول خطوة لأي شركة"
+    },
+    {
+      "slug": "cheque-criminal-vs-civil-egypt",
+      "area": "commercial",
+      "angle": "الشيك في القانون الجديد: الفرق بين الجنائي والمدني بعد التعديلات"
+    }
   ],
-  "terms": {
-   "نفقة": "نفقة",
-   "عدة": "عدة",
-   "متعة": "متعة",
-   "خلع": "خلع",
-   "طلاق": "طلاق",
-   "حبس": "حبس",
-   "حجز": "حجز",
-   "دعوى": "دعوى",
-   "استئناف": "استئناف",
-   "نقض": "نقض",
-   "تنفيذ": "تنفيذ",
-   "حكم": "حكم",
-   "مادة": "مادة",
-   "قانون": "قانون",
-   "إثبات": "إثبات",
-   "تبديد": "تبديد",
-   "امتناع": "امتناع",
-   "نشوز": "نشوز",
-   "ولاية": "ولاية",
-   "وصاية": "وصاية"
-  }
- },
- "discovery": {
-  "_note": "مرحلة «اكتشاف الموضوع». لو enabled = false الخط بيرجع للاختيار القديم من قائمة topics اللي تحت.",
-  "enabled": true,
-  "max_candidates_for_scoring": 40,
-  "weights": {
-   "demand": 0.35,
-   "gap": 0.25,
-   "freshness": 0.2,
-   "lead_value": 0.2
+  "voice": {
+    "provider": "gemini",
+    "name": "Charon",
+    "speed": 1.0,
+    "atempo": 0.85,
+    "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
+    "max_beats": 8,
+    "_note": "مقفول بموافقة المستشار 10 ديسمبر. الحصة المجانية 10 طلبات TTS في اليوم، فالريل 8 مشاهد بالكتير. مفيش أي تسريع أو معالجة إضافية.",
+    "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals",
+    "processing": {
+      "atempo": 0.85,
+      "lowpass_hz": 10000,
+      "lowpass_poles": 2,
+      "fade_in_seconds": 0.02,
+      "fade_out_seconds": 0.02,
+      "peak_target": 0.75,
+      "resample_hz": 48000,
+      "_note": "سلسلة الصوت المعتمدة من المستشار ١٢ ديسمبر (نفس gen_v4.py اللي أنتج medad-short-eg-v4-voice). ممنوع تغييرها من غير أمره، وبوابة الصوت بتتحقق منها."
+    },
+    "_atempo_note": "القيمة الفعلية للسرعة بقت في processing.atempo — الخانة دي للتوافق بس."
   },
-  "mix": {
-   "evergreen": 0.7,
-   "trending": 0.3
+  "thumbnail": {
+    "template": "_cms/thumb/template-image.html",
+    "with_scene": true
   },
-  "freshness_window_days": 30,
-  "facts_max_age_months": 12,
-  "max_fact_attempts": 5,
-  "quota": {
-   "min_remaining_for_scoring": 4,
-   "_note": "لو المتبقي من حصة Gemini أقل من كده، اختيار الموضوع يتأجل لبكرة بدل ما يفشل في النص."
-  },
-  "seeds": [
-   "عقوبة الشيك بدون رصيد",
-   "الطلاق للضرر",
-   "نفقة الزوجة",
-   "الحضانة بعد الطلاق",
-   "الخلع",
-   "رفع قضية تعويض",
-   "عقد إيجار شقة",
-   "التوكيل العام",
-   "الفصل التعسفي",
-   "مدة الاستئناف",
-   "الإرث والوصية",
-   "الابتزاز الإلكتروني",
-   "السب والقذف على فيسبوك",
-   "إيصال الأمانة",
-   "السجل التجاري والبطاقة الضريبية"
-  ],
-  "sources": {
-   "gsc": {
-    "enabled": true,
-    "days": 28,
-    "min_impressions": 30,
-    "max_ctr": 0.03,
-    "row_limit": 50,
-    "_note": "فرصة = استعلام ظهر كتير واتنقر قليل. محتاج GSC_SITE وواحد من GSC_SERVICE_ACCOUNT_JSON أو GSC_REFRESH_TOKEN."
-   },
-   "autocomplete": {
-    "enabled": true,
-    "max_seeds": 10,
-    "pause_seconds": 0.7,
-    "_note": "مصدر مساعد: الـ endpoint غير رسمي، ولو اتغير شكله المصدر بيفشل لوحده."
-   },
-   "youtube": {
-    "enabled": true,
-    "days": 30,
-    "max_queries": 3,
-    "max_results": 20,
-    "region": "EG",
-    "lang": "ar",
-    "queries": [
-     "عقوبة قانون مصر",
-     "حقوق قانونية في مصر",
-     "استشارة قانونية"
+  "pronunciation": {
+    "_note": "watch = مصطلحات قانونية لازم يكون لها نطق معتمد في terms. أي مصطلح في watch مش في terms = البوابة بتوقف.",
+    "watch": [
+      "نفقة",
+      "عدة",
+      "متعة",
+      "خلع",
+      "طلاق",
+      "حبس",
+      "حجز",
+      "دعوى",
+      "استئناف",
+      "نقض",
+      "تنفيذ",
+      "حكم",
+      "مادة",
+      "قانون",
+      "إثبات",
+      "تبديد",
+      "امتناع",
+      "نشوز",
+      "ولاية",
+      "وصاية"
     ],
-    "_note": "كل بحث = 100 وحدة من 10,000 في اليوم. ٣ استعلامات = 300 وحدة."
-   },
-   "rss": {
-    "enabled": true,
-    "max_items_per_feed": 30,
-    "feeds": [
-     {
-      "name": "نقابة المحامين المصرية",
-      "url": "https://www.egyls.com/feed/"
-     },
-     {
-      "name": "مدى مصر",
-      "url": "https://www.madamasr.com/feed/"
-     },
-     {
-      "name": "اليوم السابع — تقارير",
-      "url": "https://www.youm7.com/rss/SectionRss?SectionID=97"
-     },
-     {
-      "name": "أخبار جوجل — قانون",
-      "url": "https://news.google.com/rss/search?q=%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
-     },
-     {
-      "name": "أخبار جوجل — تعديل قانون",
-      "url": "https://news.google.com/rss/search?q=%D8%AA%D8%B9%D8%AF%D9%8A%D9%84+%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
-     },
-     {
-      "name": "أخبار جوجل — الجريدة الرسمية",
-      "url": "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9+%D9%82%D8%B1%D8%A7%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
-     }
-    ]
-   },
-   "seasonal": {
-    "enabled": true,
-    "file": "seasonal_calendar.json"
-   },
-   "trends": {
-    "enabled": false,
-    "_note": "مفيش API رسمي متاح؛ الـ Adapter موجود فاضي."
-   }
-  }
- },
- "approval": {
-  "_note": "وضع اختيار الموضوع. whatsapp_approval = الاقتراحات بتروح للوكيل (main) اللي بيعرضها على المستشار على واتساب، والقرار بيتكتب في _auto/state/decision-<date>.json. auto = من غير أي موافقة. daily_approval = تليجرام (كود جاهز ومش متفعّل). weekly_plan = خطة أسبوع.",
-  "mode": "whatsapp_approval",
-  "proposal_time": "11:00",
-  "decision_deadline": "12:30",
-  "extra_wait_minutes": 20,
-  "proposals_shown": 3,
-  "proposals_more": 6,
-  "proposals_saved": 10,
-  "auto_pick_on_timeout": true,
-  "weekly": {
-   "day": "friday",
-   "per_week": 7
+    "terms": {
+      "نفقة": "نفقة",
+      "عدة": "عدة",
+      "متعة": "متعة",
+      "خلع": "خلع",
+      "طلاق": "طلاق",
+      "حبس": "حبس",
+      "حجز": "حجز",
+      "دعوى": "دعوى",
+      "استئناف": "استئناف",
+      "نقض": "نقض",
+      "تنفيذ": "تنفيذ",
+      "حكم": "حكم",
+      "مادة": "مادة",
+      "قانون": "قانون",
+      "إثبات": "إثبات",
+      "تبديد": "تبديد",
+      "امتناع": "امتناع",
+      "نشوز": "نشوز",
+      "ولاية": "ولاية",
+      "وصاية": "وصاية"
+    }
   },
-  "telegram": {
-   "_note": "التوكن والـ chat_id في GitHub Secrets: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID. البوت بيقبل من الـ chat_id ده بس.",
-   "max_wait_minutes": 90
+  "discovery": {
+    "_note": "مرحلة «اكتشاف الموضوع». لو enabled = false الخط بيرجع للاختيار القديم من قائمة topics اللي تحت.",
+    "enabled": true,
+    "max_candidates_for_scoring": 40,
+    "weights": {
+      "demand": 0.35,
+      "gap": 0.25,
+      "freshness": 0.2,
+      "lead_value": 0.2
+    },
+    "mix": {
+      "evergreen": 0.7,
+      "trending": 0.3
+    },
+    "freshness_window_days": 30,
+    "facts_max_age_months": 12,
+    "max_fact_attempts": 5,
+    "quota": {
+      "min_remaining_for_scoring": 4,
+      "_note": "لو المتبقي من حصة Gemini أقل من كده، اختيار الموضوع يتأجل لبكرة بدل ما يفشل في النص."
+    },
+    "seeds": [
+      "عقوبة الشيك بدون رصيد",
+      "الطلاق للضرر",
+      "نفقة الزوجة",
+      "الحضانة بعد الطلاق",
+      "الخلع",
+      "رفع قضية تعويض",
+      "عقد إيجار شقة",
+      "التوكيل العام",
+      "الفصل التعسفي",
+      "مدة الاستئناف",
+      "الإرث والوصية",
+      "الابتزاز الإلكتروني",
+      "السب والقذف على فيسبوك",
+      "إيصال الأمانة",
+      "السجل التجاري والبطاقة الضريبية"
+    ],
+    "sources": {
+      "gsc": {
+        "enabled": true,
+        "days": 28,
+        "min_impressions": 30,
+        "max_ctr": 0.03,
+        "row_limit": 50,
+        "_note": "فرصة = استعلام ظهر كتير واتنقر قليل. محتاج GSC_SITE وواحد من GSC_SERVICE_ACCOUNT_JSON أو GSC_REFRESH_TOKEN."
+      },
+      "autocomplete": {
+        "enabled": true,
+        "max_seeds": 10,
+        "pause_seconds": 0.7,
+        "_note": "مصدر مساعد: الـ endpoint غير رسمي، ولو اتغير شكله المصدر بيفشل لوحده."
+      },
+      "youtube": {
+        "enabled": true,
+        "days": 30,
+        "max_queries": 3,
+        "max_results": 20,
+        "region": "EG",
+        "lang": "ar",
+        "queries": [
+          "عقوبة قانون مصر",
+          "حقوق قانونية في مصر",
+          "استشارة قانونية"
+        ],
+        "_note": "كل بحث = 100 وحدة من 10,000 في اليوم. ٣ استعلامات = 300 وحدة."
+      },
+      "rss": {
+        "enabled": true,
+        "max_items_per_feed": 30,
+        "feeds": [
+          {
+            "name": "نقابة المحامين المصرية",
+            "url": "https://www.egyls.com/feed/"
+          },
+          {
+            "name": "مدى مصر",
+            "url": "https://www.madamasr.com/feed/"
+          },
+          {
+            "name": "اليوم السابع — تقارير",
+            "url": "https://www.youm7.com/rss/SectionRss?SectionID=97"
+          },
+          {
+            "name": "أخبار جوجل — قانون",
+            "url": "https://news.google.com/rss/search?q=%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+          },
+          {
+            "name": "أخبار جوجل — تعديل قانون",
+            "url": "https://news.google.com/rss/search?q=%D8%AA%D8%B9%D8%AF%D9%8A%D9%84+%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+          },
+          {
+            "name": "أخبار جوجل — الجريدة الرسمية",
+            "url": "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D8%AF%D8%A9+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9+%D9%82%D8%B1%D8%A7%D8%B1&hl=ar&gl=EG&ceid=EG:ar"
+          }
+        ]
+      },
+      "seasonal": {
+        "enabled": true,
+        "file": "seasonal_calendar.json"
+      },
+      "trends": {
+        "enabled": false,
+        "_note": "مفيش API رسمي متاح؛ الـ Adapter موجود فاضي."
+      }
+    }
+  },
+  "approval": {
+    "_note": "وضع اختيار الموضوع. whatsapp_approval = الاقتراحات بتروح للوكيل (main) اللي بيعرضها على المستشار على واتساب، والقرار بيتكتب في _auto/state/decision-<date>.json. auto = من غير أي موافقة. daily_approval = تليجرام (كود جاهز ومش متفعّل). weekly_plan = خطة أسبوع.",
+    "mode": "whatsapp_approval",
+    "proposal_time": "11:00",
+    "decision_deadline": "12:30",
+    "extra_wait_minutes": 20,
+    "proposals_shown": 3,
+    "proposals_more": 6,
+    "proposals_saved": 10,
+    "auto_pick_on_timeout": true,
+    "weekly": {
+      "day": "friday",
+      "per_week": 7
+    },
+    "telegram": {
+      "_note": "التوكن والـ chat_id في GitHub Secrets: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID. البوت بيقبل من الـ chat_id ده بس.",
+      "max_wait_minutes": 90
+    }
+  },
+  "arabic_review": {
+    "enabled": true,
+    "model": "gemini-3.5-flash",
+    "block_on_suggestions": false,
+    "_note": "مراجعة عربية (نحو وإعراب ومعاجم) قبل أي TTS للطويل والـShort. أي ملاحظة «خطأ» لسه مفتوحة = مفيش رندر. الاستبدالات الواضحة (from ← to) بتتطبق أوتوماتيك. الحصة: طلب نص واحد لكل سكريبت (اتنين لكل فيديو). لو الموديل مش رادّ المرحلة تتأجل مش تعدي بالسكوت."
   }
- },
- "arabic_review": {
-  "enabled": true,
-  "model": "gemini-3.5-flash",
-  "block_on_suggestions": false,
-  "_note": "مراجعة عربية (نحو وإعراب ومعاجم) قبل أي TTS للطويل والـShort. أي ملاحظة «خطأ» لسه مفتوحة = مفيش رندر. الاستبدالات الواضحة (from ← to) بتتطبق أوتوماتيك. الحصة: طلب نص واحد لكل سكريبت (اتنين لكل فيديو). لو الموديل مش رادّ المرحلة تتأجل مش تعدي بالسكوت."
- }
 }

@@ -92,6 +92,8 @@ def narrate(script, cfg, slug, work_dir):
             continue
         path = os.path.join(work_dir, "b%02d.wav" % (i + 1))
         llm.speak(text, path, cfg["models"]["tts"], cfg["voice"]["name"])
+        # سلسلة الصوت المعتمدة (atempo/lowpass/fades/peak/resample) — إعداد واحد للخط كله
+        llm.process_wav(path, (cfg.get("voice") or {}).get("processing"))
         entries.append({"at": i, "file": os.path.relpath(path, VIDEO_DIR), "tail": 0.3})
     return entries
 
@@ -365,7 +367,8 @@ def produce(script, article, cfg, slug):
     for d in (out_dir, content_dir):
         os.makedirs(d, exist_ok=True)
 
-    narration = narrate(script, cfg, slug, voice_dir)
+    # الافتراضي: نداء واحد للفيديو كله (إيقاع متصل). البيت المنفرد استثناء تلقائي عند النقص.
+    narration = narrate_continuous(script, cfg, slug, voice_dir)
     content = build_content(script, cfg, narration)
     words_rep = words_gate(content, voice_dir)
     if words_rep.get("real_diffs"):
@@ -401,3 +404,153 @@ def produce(script, article, cfg, slug):
     return {"mp4": mp4, "thumb_vertical": thumbs["vertical"], "thumb_wide": thumbs["wide"],
             "srt": srt, "content": content_path, "duration": probe(mp4),
             "word_times": wt_report, "audio_gate": audio_detail}
+
+def _transcribe_words(path, model_name="small"):
+    """كلمات الملف الصوتي بتوقيتاتها المطلقة (بداية، نهاية)."""
+    m = _whisper_model(model_name)
+    if m is None:
+        return None
+    segs, _ = m.transcribe(path, language="ar", word_timestamps=True, beam_size=1, vad_filter=True)
+    out = []
+    for s in segs:
+        for w in (s.words or []):
+            if w.word.strip():
+                out.append((w.word.strip(), float(w.start), float(w.end)))
+    return out
+
+
+def _align(expected, heard):
+    """خريطة كلمة متوقعة → كلمة مسموعة (أو None) بنفس منطق attach_word_times."""
+    import difflib
+    ea = [_norm(w) for w in expected]
+    ha = [_norm(h[0]) for h in heard]
+    mapping = [None] * len(expected)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ea, b=ha).get_opcodes():
+        if tag in ("equal", "replace"):
+            for k in range(min(i2 - i1, j2 - j1)):
+                mapping[i1 + k] = j1 + k
+    return mapping
+
+
+def _cut(src, start, end, dst):
+    import subprocess
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % max(0.0, start),
+                    "-to", "%.3f" % max(start + 0.05, end), "-i", src, "-ar", "48000", "-ac", "1",
+                    "-c:a", "pcm_s16le", dst], check=True)
+    return dst
+
+
+def narrate_continuous(script, cfg, slug, work_dir, model_name="small", log=print, reuse_full=False):
+    """تعليق نداء واحد للفيديو كله (إيقاع متصل)، وبعدين تأمين: أي بيت ناقص يتولّد لوحده ويتلحم.
+
+    الخطوة الأساسية نداء واحد. البيت المنفرد استثناء لما qa_words يقول إن كلمات البيت ناقصة.
+    الملف النهائي واحد، والبيوت بتتقطع منه عند حدود الكلمات المقاسة، فالصوت يفضل متصل.
+    """
+    import subprocess
+    os.makedirs(work_dir, exist_ok=True)
+    beats = script["beats"]
+    proc = (cfg.get("voice") or {}).get("processing")
+    texts = [spoken(b.get("sentence") or "") for b in beats]
+    voiced = [i for i, t in enumerate(texts) if t]
+    if not voiced:
+        return []
+
+    full = os.path.join(work_dir, "full.wav")
+    if not (os.path.exists(full) and reuse_full):
+        llm.speak(" ".join(texts[i] for i in voiced), full, cfg["models"]["tts"], cfg["voice"]["name"])
+        llm.process_wav(full, proc)
+    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                  "-of", "csv=p=0", full], capture_output=True, text=True).stdout.strip())
+
+    heard = _transcribe_words(full, model_name) or []
+    if not heard:
+        raise SystemExit("التفريغ رجع صفر كلمات — ممنوع نولّد بيوت منفردة على عمى (حماية حصة).")
+    expected = [(i, w) for i in voiced for w in texts[i].split()]
+    mapping = _align([w for _, w in expected], heard) if heard else [None] * len(expected)
+
+    # تقسيم الكلمات على البيوت + كشف النقص
+    per_beat = {}
+    pos = 0
+    missing = []
+    for i in voiced:
+        ws = texts[i].split()
+        idxs = mapping[pos:pos + len(ws)]
+        pos += len(ws)
+        matched = [(k, j) for k, j in enumerate(idxs) if j is not None]
+        per_beat[i] = {"words": ws, "map": idxs, "matched": matched}
+        if len(matched) < len(ws):
+            missing.append(i)
+    log("continuous: %.2fs, words %d/%d, beats missing: %s" % (total, len(expected), len(heard), missing))
+
+    # استثناء: البيت الناقص يتولّد لوحده
+    patched = {}
+    for i in missing:
+        solo = os.path.join(work_dir, "b%02d.wav" % (i + 1))
+        llm.speak(texts[i], solo, cfg["models"]["tts"], cfg["voice"]["name"])
+        llm.process_wav(solo, proc)
+        patched[i] = solo
+        log("patched beat %d alone -> %s" % (i, os.path.basename(solo)))
+
+    # حدود كل بيت من التوقيت المقاس (البيت المتلحم بياخد ملفه كامل)
+    starts = {}
+    for i in voiced:
+        m = per_beat[i]["matched"]
+        if i in patched:
+            starts[i] = None
+        elif m:
+            starts[i] = max(0.0, heard[m[0][1]][1] - 0.10)
+        else:
+            starts[i] = None
+    # البيت اللي مفيش له توقيت (مش متلحم) ياخد حدود جيرانه
+    known = [i for i in voiced if starts[i] is not None]
+    for n, i in enumerate(voiced):
+        if starts[i] is None and i not in patched:
+            prev = next((j for j in reversed(voiced[:n]) if starts[j] is not None), None)
+            nxt = next((j for j in voiced[n + 1:] if starts[j] is not None), None)
+            starts[i] = starts[prev] if prev is not None else (starts[nxt] if nxt is not None else 0.0)
+
+    seg_dir = os.path.join(work_dir, "seg")
+    os.makedirs(seg_dir, exist_ok=True)
+    segs, entries, rel_times = [], [], {}
+    order = list(voiced)
+    for n, i in enumerate(order):
+        nxt = order[n + 1] if n + 1 < len(order) else None
+        if i in patched:
+            seg = patched[i]
+        else:
+            end = starts[nxt] if (nxt is not None and nxt not in patched) else total
+            seg = _cut(full, starts[i], end, os.path.join(seg_dir, "s%02d.wav" % n))
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                    "-of", "csv=p=0", seg], capture_output=True, text=True).stdout.strip())
+        segs.append(seg)
+        beats[i]["duration"] = round(dur, 3)
+        base = starts[i] if i not in patched else 0.0
+        if i in patched:
+            rel = [round(0.02 + k * (max(0.2, dur - 0.1) / max(1, len(texts[i].split()))), 3)
+                   for k in range(len(texts[i].split()))]
+        else:
+            rel = []
+            for k, w in enumerate(texts[i].split()):
+                j = per_beat[i]["map"][k]
+                rel.append(round(max(0.0, heard[j][1] - base), 3) if j is not None else None)
+            # ملء الفراغات بين المتطابق
+            for k in range(len(rel)):
+                if rel[k] is None:
+                    prev = next((q for q in range(k - 1, -1, -1) if rel[q] is not None), None)
+                    nx = next((q for q in range(k + 1, len(rel)) if rel[q] is not None), None)
+                    if prev is not None and nx is not None:
+                        rel[k] = round(rel[prev] + (rel[nx] - rel[prev]) * (k - prev) / (nx - prev), 3)
+                    elif prev is not None:
+                        rel[k] = round(rel[prev] + 0.18 * (k - prev), 3)
+                    else:
+                        rel[k] = round(max(0.0, (rel[nx] or 0.0) - 0.18 * (nx - k)), 3)
+        beats[i]["wordTimes"] = rel
+
+    final = os.path.join(work_dir, "narration.wav")
+    lst = os.path.join(work_dir, "seg", "list.txt")
+    with open(lst, "w") as f:
+        for s in segs:
+            f.write("file '%s'\n" % os.path.abspath(s))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
+                    "-i", lst, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", final], check=True)
+    return [{"at": voiced[0], "file": os.path.relpath(final, VIDEO_DIR), "tail": 0.0}]

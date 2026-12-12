@@ -1,157 +1,167 @@
 {
- "_comment": "إعدادات مرحلة إنتاج الفيديو (فيديو طويل 16:9 ثم Short مشتق). كل الأرقام والتواريخ والألوان والنصوص هنا، مش في الكود. عدّل من هنا وشغّل الاختبارات.",
- "version": 1,
- "theme": {
-  "name": "spec",
-  "_note": "القالب الرسمي المقفول بموافقة المستشار ١٠ ديسمبر (_video/SPEC.md): صفحة كريمي وكروت، مفيش رسوم مشاهد. الألوان في _video/src/spec.css. لتغيير الاتجاه البصري عدّل هنا + spec.css، من غير كود."
- },
- "long": {
-  "width": 1920,
-  "height": 1080,
-  "fps": 30,
-  "min_seconds": 150,
-  "max_seconds": 210,
-  "target_seconds": 160,
-  "min_points": 3,
-  "max_points": 5,
-  "min_steps": 2,
-  "max_steps": 3,
-  "beats_per_section_min": 2,
-  "beats_per_section_max": 4,
-  "end_card_seconds": 8.5,
-  "title_beat_seconds": 1.5
- },
- "short": {
-  "width": 1080,
-  "height": 1920,
-  "fps": 30,
-  "min_seconds": 90,
-  "max_seconds": 120,
-  "target_seconds": 105,
-  "min_points": 3,
-  "max_points": 4,
-  "hook_max_seconds": 10,
-  "end_card_seconds": 4.5,
-  "independent": true,
-  "beats_per_section_min": 1,
-  "beats_per_section_max": 2,
-  "min_steps": 1,
-  "max_steps": 2
- },
- "script": {
-  "target_words": 430,
-  "min_words": 370,
-  "max_words": 560,
-  "words_per_second": 2.7,
-  "temperature": 0.7
- },
- "voice": {
-  "provider": "gemini",
-  "model": "gemini-3.8-flash-tts",
-  "name": "Charon",
-  "speed": 1.0,
-  "atempo": false,
-  "max_requests_per_run": 10,
-  "tail_seconds": 0.3,
-  "section_gap_seconds": 0.4,
-  "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
-  "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals",
-  "_note": "مقفول بموافقة المستشار ١٠ ديسمبر. الحصة المجانية ١٠ طلبات TTS في اليوم لكل مفتاح، فالمرحلة كلها بتولّد الصوت مرة واحدة لكل قسم (section) وبس، والـShort بيعيد استخدام نفس الملفات من غير أي طلب جديد."
- },
- "gemini": {
-  "daily_request_limit": 20,
-  "_note": "الحد اليومي المخصص لمرحلة الفيديو. العدّاد المشترك في _auto/quota.py، ولو المتبقي أقل من المطلوب المرحلة بتتأجل مش بتفشل في نص الشغل."
- },
- "audio": {
-  "music": "assets/music-bed-long.m4a",
-  "underVoiceDb": 8,
-  "duckDb": 20,
-  "targetLufs": -14,
-  "truePeak": -1.5,
-  "levelLines": true,
-  "tail": 0.6,
-  "music_note": "الموسيقى مفعّلة افتراضيًا (البيد المرجعي: 8 dB تحت الصوت، دك 20، −14 LUFS، true peak −1.5). لإطفائها لفيديو واحد: audio.music = null في سكريبت/محتوى الفيديو. الصوت اللي بيتبعت للمراجعة يفضل صوت بس."
- },
- "end_card": {
-  "tagline": "اسأل قبل ما تقرر",
-  "name": "الأستاذ محمود هشام — المحامي",
-  "whatsapp": "01035718878",
-  "site": "medadlegal.github.io",
-  "button": "احجز استشارة",
-  "disclaimer": "المعلومات دي عامة وليست استشارة لحالة بعينها"
- },
- "as_of": {
-  "screen_template": "الوقائع حتى {as_of}",
-  "voice_template": "المعلومات دي صح لحد تاريخ {as_of_words}",
-  "require_voice_line": true
- },
- "gates": {
-  "min_size_mb": 1.0,
-  "min_mean_volume_db": -40,
-  "tail_silence_db": -45,
-  "end_card_rgb": [
-   251,
-   246,
-   236
-  ],
-  "rgb_tolerance": 55,
-  "endcard_reference": "assets/endcard-reference.png",
-  "endcard_reference_long": "assets/endcard-reference-16x9.png",
-  "min_endcard_ssim": 0.9,
-  "max_caption_chars": 95,
-  "min_words_per_second": 1.6,
-  "max_words_per_second": 6.0,
-  "max_silence_seconds": 1.5,
-  "medium_silence_seconds": 0.6,
-  "max_medium_silences": 2,
-  "min_rms_db": -45,
-  "min_noise_floor_db": -55,
-  "max_sample_jump": 15000,
-  "discontinuity_threshold": 27000,
-  "max_discontinuities": 0,
-  "join_jump_ratio": 8.0,
-  "join_jump_min": 1500
- },
- "metadata": {
-  "title_max": 70,
-  "contact_line": "واتساب: 01035718878 · medadlegal.github.io",
-  "long_tags": [
-   "قانون العمل",
-   "مِداد للمحاماة",
-   "حقوق العمال",
-   "قانون العمل الجديد",
-   "استشارة قانونية"
-  ],
-  "short_hashtags": [
-   "#مداد_للمحاماة",
-   "#القانون_المصري",
-   "#حقك_بسنده"
-  ],
-  "short_full_video_line": "الفيديو الكامل على القناة"
- },
- "blocklist_file": "blocklist_phrases.json",
- "paths": {
-  "out_root": "out",
-  "voice_dir": "voice-long",
-  "content_dir": "content/long"
- },
- "facts": {
-  "require_usable": true,
-  "exclude_status": [
-   "ملغى",
-   "ملغي",
-   "تاريخي",
-   "منسوخ",
-   "يحتاج تحقق",
-   "repealed",
-   "historical"
-  ],
-  "_note": "أي واقعة usable=false أو حالتها من دول بتتشال قبل بناء السكريبت، وأرقامها مش بتدخل قائمة الأرقام المسموحة."
- },
- "short_script": {
-  "target_words": 280,
-  "min_words": 240,
-  "max_words": 320,
-  "temperature": 0.7
- }
+  "_comment": "إعدادات مرحلة إنتاج الفيديو (فيديو طويل 16:9 ثم Short مشتق). كل الأرقام والتواريخ والألوان والنصوص هنا، مش في الكود. عدّل من هنا وشغّل الاختبارات.",
+  "version": 1,
+  "theme": {
+    "name": "spec",
+    "_note": "القالب الرسمي المقفول بموافقة المستشار ١٠ ديسمبر (_video/SPEC.md): صفحة كريمي وكروت، مفيش رسوم مشاهد. الألوان في _video/src/spec.css. لتغيير الاتجاه البصري عدّل هنا + spec.css، من غير كود."
+  },
+  "long": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "min_seconds": 150,
+    "max_seconds": 210,
+    "target_seconds": 160,
+    "min_points": 3,
+    "max_points": 5,
+    "min_steps": 2,
+    "max_steps": 3,
+    "beats_per_section_min": 2,
+    "beats_per_section_max": 4,
+    "end_card_seconds": 8.5,
+    "title_beat_seconds": 1.5
+  },
+  "short": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_seconds": 90,
+    "max_seconds": 120,
+    "target_seconds": 105,
+    "min_points": 3,
+    "max_points": 4,
+    "hook_max_seconds": 10,
+    "end_card_seconds": 4.5,
+    "independent": true,
+    "beats_per_section_min": 1,
+    "beats_per_section_max": 2,
+    "min_steps": 1,
+    "max_steps": 2
+  },
+  "script": {
+    "target_words": 430,
+    "min_words": 370,
+    "max_words": 560,
+    "words_per_second": 2.7,
+    "temperature": 0.7
+  },
+  "voice": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "name": "Charon",
+    "speed": 1.0,
+    "atempo": false,
+    "max_requests_per_run": 10,
+    "tail_seconds": 0.3,
+    "section_gap_seconds": 0.4,
+    "instructions": "Egyptian Arabic male lawyer who knows his subject cold and is sure of it: confident and grounded, speaks with quiet authority, direct and unhurried, no hesitation and no filler, warm but certain.",
+    "numbers_style": "spoken colloquial Egyptian: «خمستاشر سنة»، «خمسين في المية»، «ألفين» — never read digits as MSA ordinals",
+    "_note": "مقفول بموافقة المستشار ١٠ ديسمبر. الحصة المجانية ١٠ طلبات TTS في اليوم لكل مفتاح، فالمرحلة كلها بتولّد الصوت مرة واحدة لكل قسم (section) وبس، والـShort بيعيد استخدام نفس الملفات من غير أي طلب جديد.",
+    "processing": {
+      "atempo": 0.85,
+      "lowpass_hz": 10000,
+      "lowpass_poles": 2,
+      "fade_in_seconds": 0.02,
+      "fade_out_seconds": 0.02,
+      "peak_target": 0.75,
+      "resample_hz": 48000,
+      "_note": "سلسلة الصوت المعتمدة من المستشار ١٢ ديسمبر — نفس القيم في _auto/config.json، وممنوع تغييرها من غير أمره."
+    }
+  },
+  "gemini": {
+    "daily_request_limit": 20,
+    "_note": "الحد اليومي المخصص لمرحلة الفيديو. العدّاد المشترك في _auto/quota.py، ولو المتبقي أقل من المطلوب المرحلة بتتأجل مش بتفشل في نص الشغل."
+  },
+  "audio": {
+    "music": "assets/music-bed-long.m4a",
+    "underVoiceDb": 8,
+    "duckDb": 20,
+    "targetLufs": -14,
+    "truePeak": -1.5,
+    "levelLines": true,
+    "tail": 0.6,
+    "music_note": "الموسيقى مفعّلة افتراضيًا (البيد المرجعي: 8 dB تحت الصوت، دك 20، −14 LUFS، true peak −1.5). لإطفائها لفيديو واحد: audio.music = null في سكريبت/محتوى الفيديو. الصوت اللي بيتبعت للمراجعة يفضل صوت بس."
+  },
+  "end_card": {
+    "tagline": "اسأل قبل ما تقرر",
+    "name": "الأستاذ محمود هشام — المحامي",
+    "whatsapp": "01035718878",
+    "site": "medadlegal.github.io",
+    "button": "احجز استشارة",
+    "disclaimer": "المعلومات دي عامة وليست استشارة لحالة بعينها"
+  },
+  "as_of": {
+    "screen_template": "الوقائع حتى {as_of}",
+    "voice_template": "المعلومات دي صح لحد تاريخ {as_of_words}",
+    "require_voice_line": true
+  },
+  "gates": {
+    "min_size_mb": 1.0,
+    "min_mean_volume_db": -40,
+    "tail_silence_db": -45,
+    "end_card_rgb": [
+      251,
+      246,
+      236
+    ],
+    "rgb_tolerance": 55,
+    "endcard_reference": "assets/endcard-reference.png",
+    "endcard_reference_long": "assets/endcard-reference-16x9.png",
+    "min_endcard_ssim": 0.9,
+    "max_caption_chars": 95,
+    "min_words_per_second": 1.6,
+    "max_words_per_second": 6.0,
+    "max_silence_seconds": 1.5,
+    "medium_silence_seconds": 0.6,
+    "max_medium_silences": 2,
+    "min_rms_db": -45,
+    "min_noise_floor_db": -55,
+    "max_sample_jump": 15000,
+    "discontinuity_threshold": 27000,
+    "max_discontinuities": 0,
+    "join_jump_ratio": 8.0,
+    "join_jump_min": 1500
+  },
+  "metadata": {
+    "title_max": 70,
+    "contact_line": "واتساب: 01035718878 · medadlegal.github.io",
+    "long_tags": [
+      "قانون العمل",
+      "مِداد للمحاماة",
+      "حقوق العمال",
+      "قانون العمل الجديد",
+      "استشارة قانونية"
+    ],
+    "short_hashtags": [
+      "#مداد_للمحاماة",
+      "#القانون_المصري",
+      "#حقك_بسنده"
+    ],
+    "short_full_video_line": "الفيديو الكامل على القناة"
+  },
+  "blocklist_file": "blocklist_phrases.json",
+  "paths": {
+    "out_root": "out",
+    "voice_dir": "voice-long",
+    "content_dir": "content/long"
+  },
+  "facts": {
+    "require_usable": true,
+    "exclude_status": [
+      "ملغى",
+      "ملغي",
+      "تاريخي",
+      "منسوخ",
+      "يحتاج تحقق",
+      "repealed",
+      "historical"
+    ],
+    "_note": "أي واقعة usable=false أو حالتها من دول بتتشال قبل بناء السكريبت، وأرقامها مش بتدخل قائمة الأرقام المسموحة."
+  },
+  "short_script": {
+    "target_words": 280,
+    "min_words": 240,
+    "max_words": 320,
+    "temperature": 0.7
+  }
 }
