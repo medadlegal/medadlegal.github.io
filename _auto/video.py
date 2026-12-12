@@ -119,13 +119,41 @@ def _norm(w):
     return _re.sub(r"[\u064B-\u0652\u0670\u0640]", "", _re.sub(r"[^\w\u0600-\u06FF]", "", w or ""))
 
 
+def _scaled_durations(content):
+    """مدد البيوت زي ما `render.mjs` بيحسبها: كل سطر تعليق بيمدّد بيوته لمدة الـwav + tail."""
+    beats = content["beats"]
+    durs = [float(b.get("duration") or 0) for b in beats]
+    lines = ((content.get("audio") or {}).get("narration")) or []
+    for i, line in enumerate(lines):
+        at = line.get("at")
+        if not isinstance(at, int):
+            continue
+        nxt = lines[i + 1].get("at") if i + 1 < len(lines) else None
+        to = len(beats) if (nxt in (None, "end") or not isinstance(nxt, int)) else int(nxt)
+        path = os.path.join(VIDEO_DIR, line["file"])
+        if not os.path.exists(path):
+            continue
+        try:
+            out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                  "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+            need = float(out) + float(line.get("tail", 0.3))
+        except Exception:
+            continue
+        have = sum(durs[at:to])
+        if have > 0 and need > 0:
+            k = need / have
+            for j in range(at, min(to, len(durs))):
+                durs[j] *= k
+    return durs
+
+
 def _beat_spans(content):
-    """(at, [بيوت], بداية كل بيت بالثواني) — نفس منطق رندر: السطر يغطي من `at` للي بعده."""
+    """(at, [بيوت], بداية كل بيت بالثواني) — بنفس منطق الرندر بعد تمديد كل سطر لصوته."""
     beats = content["beats"]
     starts, t = [], 0.0
-    for b in beats:
+    for d in _scaled_durations(content):
         starts.append(t)
-        t += float(b.get("duration") or 0)
+        t += d
     lines = ((content.get("audio") or {}).get("narration")) or []
     out = []
     for i, line in enumerate(lines):
@@ -153,6 +181,7 @@ def attach_word_times(content, voice_dir, model_name="small"):
         return {"skipped": "faster-whisper مش متاح"}
     spans, starts = _beat_spans(content)
     filled, missed, modes = 0, [], []
+    raw = []
     for line, beat_idxs in spans:
         path = os.path.join(VIDEO_DIR, line["file"])
         if not os.path.exists(path):
@@ -175,13 +204,15 @@ def attach_word_times(content, voice_dir, model_name="small"):
             if tag in ("equal", "replace"):
                 for k in range(min(i2 - i1, j2 - j1)):
                     mapping[i1 + k] = j1 + k
+        line_beat_start = beat_idxs[0]
         for (bi, s0, e0) in offs:
             idxs = mapping[s0:e0]
             matched = [x for x in idxs if x is not None]
             if not idxs or not matched:
                 missed.append({"beat": bi, "matched": 0, "of": e0 - s0})
                 continue
-            base = starts[bi]
+            # الإزاحة داخل ملف السطر نفسه، مش من بداية الفيديو: تفريغ whisper نسبي للـwav
+            base = starts[bi] - starts[line_beat_start]
             # الكلمة اللي الموديل ما طابقهاش بتتقدّر بالتناسب بين جيرانها المتطابقين
             # بدل ما نرمي البيت كله. أول وآخر بيت بيتاخدوا من أقرب متطابق.
             times = [None] * len(idxs)
@@ -200,6 +231,9 @@ def attach_word_times(content, voice_dir, model_name="small"):
                     times[k] = times[prev_k] + 0.18 * (k - prev_k)
                 else:
                     times[k] = max(0.0, times[next_k] - 0.18 * (next_k - k))
+            raw.append({"beat": bi, "base": round(base, 2),
+                        "heard_raw": [round(heard[j][1], 2) for j in matched[:4]],
+                        "first_t": round(times[0] or 0, 2) if times else None})
             times = [round(max(0.0, t), 3) for t in times]
             for k in range(1, len(times)):
                 if times[k] <= times[k - 1]:
@@ -207,7 +241,7 @@ def attach_word_times(content, voice_dir, model_name="small"):
             content["beats"][bi]["wordTimes"] = times
             filled += 1
     return {"beats_filled": filled, "beats_total": len(content["beats"]),
-            "unfilled": missed, "modes": modes}
+            "unfilled": missed, "modes": modes, "raw": raw}
 
 
 def words_gate(content, voice_dir, model_name="small"):
