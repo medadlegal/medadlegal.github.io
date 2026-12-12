@@ -13,7 +13,8 @@ def test_config_has_tts_model_and_voice_name():
     assert cfg["models"]["tts"] == "gemini-3.8-flash-tts"
     assert cfg["voice"]["name"] == "Charon"
     assert cfg["voice"]["speed"] == 1
-    assert cfg["voice"]["atempo"] is False
+    proc = cfg["voice"]["processing"]
+    assert proc["atempo"] == 0.85 and proc["lowpass_hz"] == 10000 and proc["peak_target"] == 0.75
 
 
 def test_narrate_passes_configured_model_and_voice(tmp_path, monkeypatch):

@@ -220,9 +220,12 @@ def process_wav(path, proc, dst=None):
                        capture_output=True)
     a = array.array("h")
     a.frombytes(r.stdout[:len(r.stdout) // 2 * 2])
-    peak = max((abs(v) for v in a), default=0) or 1
+    peak = max((abs(v) for v in a), default=0)
+    if peak < 200:          # ملف صامت أو تجريبي — مفيش معنى لتطبيع ذروته
+        return path
     target = float(proc.get("peak_target", 0.75))
     gain_db = 20.0 * math.log10(target * 32767.0 / peak)
+    gain_db = max(-12.0, min(24.0, gain_db))   # حارس: ممنوع جين يحرق الملف
     fi = float(proc.get("fade_in_seconds", 0.02))
     fo = float(proc.get("fade_out_seconds", 0.02))
     chain = ("lowpass=f=%d:poles=%d,afade=t=in:st=0:d=%.3f,areverse,afade=t=in:st=0:d=%.3f,areverse,"
