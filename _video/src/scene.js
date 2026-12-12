@@ -376,7 +376,17 @@
     const speakStart = b.start + (b.speakStart != null ? b.speakStart : 0.2);
     const speakDur = b.voice != null ? b.voice : Math.max(0.6, b.duration - 0.6);
     let acc = 0;
-    const wt = wl.map(l => { const x = speakStart + (acc / totW) * speakDur; acc += l; return x; });
+    let wt;
+    if (Array.isArray(b.wordTimes) && b.wordTimes.length === words.length) {
+      /* توقيت مقاس من الصوت (qa_words/word_times) — ثواني من بداية البيت.
+         ضمان تصاعدية صارمة: توقيتين متساويين بيخلّوا كلمتين يولّعوا مع بعض. */
+      wt = b.wordTimes.map(t => b.start + Math.max(0, Number(t) || 0));
+      for (let i = 1; i < wt.length; i++) {
+        if (wt[i] <= wt[i - 1]) wt[i] = wt[i - 1] + 0.02;
+      }
+    } else {
+      wt = wl.map(l => { const x = speakStart + (acc / totW) * speakDur; acc += l; return x; });
+    }
 
     /* ---- مقاطع جمل بدل كلمة كلمة: ٢–٤ مقاطع للبيت، ٦–٨ كلمات للمقطع ---- */
     const CHUNK_MAX = 7;

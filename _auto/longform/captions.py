@@ -29,13 +29,52 @@ def wrap(text, max_chars=95):
     return "\n".join(lines)
 
 
+CHUNK_MAX = 7
+
+
+def _chunk(times, words, max_words=CHUNK_MAX):
+    """تجميع الكلمات في مقاطع ٦–٨ كلمات بنفس منطق الرندر (CHUNK_MAX في scene.js)."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        at_break = bool(re.search(r"[.،؟!:؛]$", w))
+        if len(cur) >= max_words or (at_break and len(cur) >= 3) or i == len(words) - 1:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
 def build(beats, path, max_chars=95):
-    """beats: [{'text':..., 'start':..., 'duration':...}]"""
+    """beats: [{'text':..., 'start':..., 'duration':...}]
+
+    لو البيت فيه `wordTimes` (توقيت مقاس من الصوت، ثواني من بداية البيت) بنبني المقطع
+    من توقيت الكلمات نفسه بدل مدد البيتس. من غيره السلوك زي ما هو بالظبط.
+    """
     blocks = []
-    for i, beat in enumerate(beats, 1):
+    for beat in beats:
+        words = str(beat.get("text") or "").split()
+        times = beat.get("wordTimes")
+        if times and len(times) == len(words):
+            base = float(beat["start"])
+            chunks = _chunk(times, words)
+            for ci, idxs in enumerate(chunks):
+                start = base + max(0.0, float(times[idxs[0]]))
+                nxt = chunks[ci + 1][0] if ci + 1 < len(chunks) else None
+                if nxt is not None:
+                    end = base + max(0.0, float(times[nxt])) - 0.02
+                else:
+                    end = base + max(0.0, float(times[idxs[-1]])) + 0.6
+                end = max(start + 0.4, end)
+                blocks.append("%d\n%s --> %s\n%s\n" % (len(blocks) + 1,
+                                                       stamp(start).replace(".", ","),
+                                                       stamp(end).replace(".", ","),
+                                                       wrap(" ".join(words[i] for i in idxs), max_chars)))
+            continue
         start = beat["start"]
         end = start + max(0.4, beat["duration"] - 0.08)
-        blocks.append("%d\n%s --> %s\n%s\n" % (i, stamp(start).replace(".", ","),
+        blocks.append("%d\n%s --> %s\n%s\n" % (len(blocks) + 1, stamp(start).replace(".", ","),
                                                stamp(end).replace(".", ","),
                                                wrap(beat["text"], max_chars)))
     with open(path, "w", encoding="utf-8") as f:

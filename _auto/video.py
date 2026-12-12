@@ -81,6 +81,163 @@ def narrate(script, cfg, slug, work_dir):
     return entries
 
 
+def _whisper_model(name="small"):
+    """موديل faster-whisper لو متاح. مش موجود = البوابة بتتخطى بصوت عالي، مش بتفشل."""
+    try:
+        from faster_whisper import WhisperModel
+    except Exception:
+        return None
+    try:
+        return WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=1)
+    except Exception:
+        return None
+
+
+def _tr(m, path, prompt):
+    segs, _ = m.transcribe(path, language="ar", word_timestamps=True, beam_size=1,
+                           vad_filter=True, initial_prompt=prompt or None)
+    return [(w.word.strip(), float(w.start)) for s in segs for w in (s.words or []) if w.word.strip()]
+
+
+def _norm(w):
+    import re as _re
+    return _re.sub(r"[\u064B-\u0652\u0670\u0640]", "", _re.sub(r"[^\w\u0600-\u06FF]", "", w or ""))
+
+
+def _beat_spans(content):
+    """(at, [بيوت], بداية كل بيت بالثواني) — نفس منطق رندر: السطر يغطي من `at` للي بعده."""
+    beats = content["beats"]
+    starts, t = [], 0.0
+    for b in beats:
+        starts.append(t)
+        t += float(b.get("duration") or 0)
+    lines = ((content.get("audio") or {}).get("narration")) or []
+    out = []
+    for i, line in enumerate(lines):
+        at = line.get("at")
+        if at == "end" or not isinstance(at, int):
+            continue
+        nxt = lines[i + 1].get("at") if i + 1 < len(lines) else None
+        to = len(beats) if (nxt in (None, "end")) else int(nxt)
+        out.append((line, list(range(at, min(to, len(beats))))))
+    return out, starts
+
+
+def attach_word_times(content, voice_dir, model_name="small"):
+    """يحسب wordTimes لكل بيت من ملف التعليق اللي بيغطيه (ثواني من بداية البيت).
+
+    السطر بيتفرّغ مرتين — بالسكربت كـinitial_prompt ومرة من غيره — وبناخد اللي عدد كلماته
+    أقرب للسكربت، لأن الـprompt ساعات بيسقّط أول الجملة. السطر ممكن يغطي أكتر من بيت،
+    فبنطرح بداية كل بيت. البيت اللي ما اتطابقش بيسيب من غير wordTimes والرندر يقدّر.
+    """
+    import difflib
+    if not ((content.get("audio") or {}).get("narration")):
+        return {"skipped": "مفيش narration"}
+    m = _whisper_model(model_name)
+    if m is None:
+        return {"skipped": "faster-whisper مش متاح"}
+    spans, starts = _beat_spans(content)
+    filled, missed, modes = 0, [], []
+    for line, beat_idxs in spans:
+        path = os.path.join(VIDEO_DIR, line["file"])
+        if not os.path.exists(path):
+            missed.append({"file": line["file"], "error": "ملف مش موجود"})
+            continue
+        expected, offs = [], []
+        for b in beat_idxs:
+            w = spoken(content["beats"][b].get("sentence") or "").split()
+            offs.append((b, len(expected), len(expected) + len(w)))
+            expected += w
+        if not expected:
+            continue
+        a = _tr(m, path, " ".join(expected))
+        b_ = _tr(m, path, None)
+        heard = a if abs(len(a) - len(expected)) <= abs(len(b_) - len(expected)) else b_
+        modes.append("prompt" if heard is a else "no-prompt")
+        ea, ha = [_norm(w) for w in expected], [_norm(h[0]) for h in heard]
+        mapping = [None] * len(expected)
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ea, b=ha).get_opcodes():
+            if tag in ("equal", "replace"):
+                for k in range(min(i2 - i1, j2 - j1)):
+                    mapping[i1 + k] = j1 + k
+        for (bi, s0, e0) in offs:
+            idxs = mapping[s0:e0]
+            matched = [x for x in idxs if x is not None]
+            if not idxs or not matched:
+                missed.append({"beat": bi, "matched": 0, "of": e0 - s0})
+                continue
+            base = starts[bi]
+            # الكلمة اللي الموديل ما طابقهاش بتتقدّر بالتناسب بين جيرانها المتطابقين
+            # بدل ما نرمي البيت كله. أول وآخر بيت بيتاخدوا من أقرب متطابق.
+            times = [None] * len(idxs)
+            for k, j in enumerate(idxs):
+                if j is not None:
+                    times[k] = max(0.0, heard[j][1] - base)
+            for k in range(len(times)):
+                if times[k] is not None:
+                    continue
+                prev_k = next((q for q in range(k - 1, -1, -1) if times[q] is not None), None)
+                next_k = next((q for q in range(k + 1, len(times)) if times[q] is not None), None)
+                if prev_k is not None and next_k is not None:
+                    step = (times[next_k] - times[prev_k]) / float(next_k - prev_k)
+                    times[k] = times[prev_k] + step * (k - prev_k)
+                elif prev_k is not None:
+                    times[k] = times[prev_k] + 0.18 * (k - prev_k)
+                else:
+                    times[k] = max(0.0, times[next_k] - 0.18 * (next_k - k))
+            times = [round(max(0.0, t), 3) for t in times]
+            for k in range(1, len(times)):
+                if times[k] <= times[k - 1]:
+                    times[k] = round(times[k - 1] + 0.02, 3)
+            content["beats"][bi]["wordTimes"] = times
+            filled += 1
+    return {"beats_filled": filled, "beats_total": len(content["beats"]),
+            "unfilled": missed, "modes": modes}
+
+
+def words_gate(content, voice_dir, model_name="small"):
+    """بوابة الكلمات: بتقارن اللي اتقال فعلاً بالسكربت. لو فيه فرق بتوقف التسليم وترجّع الفرق.
+
+    مش بتصلّح حاجة ومش بتعدّي على فرق. موديل مش متاح = تتخطى بصوت عالي (skipped).
+    """
+    import difflib
+    if not ((content.get("audio") or {}).get("narration")):
+        return {"skipped": "مفيش narration", "diffs": []}
+    m = _whisper_model(model_name)
+    if m is None:
+        return {"skipped": "faster-whisper مش متاح", "diffs": []}
+    spans, _starts = _beat_spans(content)
+    want_all, said_all = [], []
+    for line, beat_idxs in spans:
+        path = os.path.join(VIDEO_DIR, line["file"])
+        want = []
+        for bi in beat_idxs:
+            want += spoken(content["beats"][bi].get("sentence") or "").split()
+        if not want or not os.path.exists(path):
+            continue
+        heard = _tr(m, path, " ".join(want))
+        want_all += want
+        said_all += [h[0] for h in heard]
+    ew, sw = [_norm(w) for w in want_all], [_norm(w) for w in said_all]
+    diffs = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ew, b=sw).get_opcodes():
+        if tag != "equal":
+            diffs.append({"script": " ".join(want_all[i1:i2]), "heard": " ".join(said_all[j1:j2])})
+    # فروق الموديل نفسه (كلمة قريبة الشكل) مش غلطة في السكريبت — بنفصلها عن الفرق الحقيقي.
+    def _close(a, b):
+        return difflib.SequenceMatcher(a=a.replace(" ", ""), b=b.replace(" ", "")).ratio() >= 0.6
+    real = [d for d in diffs if not _close(d["script"], d["heard"])]
+    return {"diffs": diffs, "real_diffs": real, "near_miss": len(diffs) - len(real),
+            "script_words": len(want_all), "heard_words": len(said_all)}
+
+
+def audio_gate(path, max_silence=1.5):
+    """بوابة السكوت على الريل قبل التسليم — نفس منطق longform."""
+    import qa_audio
+    ok, detail = qa_audio.check(path, max_silence=max_silence)
+    return ok, detail
+
+
 def run_render(content_path, out_path, extra=None):
     cmd = ["node", "render.mjs", content_path, out_path] + (extra or [])
     r = subprocess.run(cmd, cwd=VIDEO_DIR, capture_output=True, text=True)
@@ -147,11 +304,19 @@ def produce(script, article, cfg, slug):
 
     narration = narrate(script, cfg, slug, voice_dir)
     content = build_content(script, cfg, narration)
+    words_rep = words_gate(content, voice_dir)
+    if words_rep.get("real_diffs"):
+        raise SystemExit("بوابة الكلمات: فيه فرق بين السكربت واللي اتقال:\n%s"
+                         % json.dumps(words_rep["real_diffs"], ensure_ascii=False, indent=1))
+    wt_report = attach_word_times(content, voice_dir)
     content_path = os.path.join(content_dir, "%s-vertical.json" % slug)
     json.dump(content, open(content_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     mp4 = os.path.join(out_dir, "%s-vertical-1080x1920.mp4" % slug)
     run_render(os.path.relpath(content_path, VIDEO_DIR), os.path.relpath(mp4, VIDEO_DIR))
+    ok_audio, audio_detail = audio_gate(mp4)
+    if not ok_audio:
+        raise SystemExit("بوابة الصوت راسبة على %s:\n%s" % (mp4, json.dumps(audio_detail, ensure_ascii=False)))
 
     thumbs = {}
     for label, (w, h) in {"vertical": (1080, 1920), "wide": (1280, 720)}.items():
@@ -171,4 +336,5 @@ def produce(script, article, cfg, slug):
 
     srt = make_srt(script, voice_dir, os.path.join(out_dir, "%s.srt" % slug))
     return {"mp4": mp4, "thumb_vertical": thumbs["vertical"], "thumb_wide": thumbs["wide"],
-            "srt": srt, "content": content_path, "duration": probe(mp4)}
+            "srt": srt, "content": content_path, "duration": probe(mp4),
+            "word_times": wt_report, "audio_gate": audio_detail}
