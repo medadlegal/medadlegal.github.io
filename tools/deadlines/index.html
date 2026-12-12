@@ -759,6 +759,9 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     document.getElementById('dl-trail').innerHTML = '';
     document.getElementById('dl-assume').textContent = '';
     document.getElementById('dl-cal').textContent = '';
+    /* مفيش نتيجة، فمفيش «آخر ميعاد — استرشادي» ولا سطر تقويم فاضي. */
+    var kickR = document.querySelector('.dl-kicker'); if (kickR) { kickR.textContent = 'ميعاد مش محسوب'; }
+    var calP = document.getElementById('dl-cal'); if (calP && calP.parentElement) { calP.parentElement.style.display = 'none'; }
     var est = document.getElementById('dl-est'); if (est) { est.textContent = ''; est.hidden = true; }
     var cl = document.getElementById('dl-cal-link'); if (cl) { cl.style.display = 'none'; }
     document.getElementById('dl-flags').innerHTML = '<div class="dl-flag">' + reason + '</div>';
@@ -782,16 +785,12 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       dateEl.focus();
       return;
     }
+    /* لو الزائر مااختارش نوع القضية، الافتراضي «مدني وتجاري» من غير ما نوقفه عشان يختار. */
     var caseEl = document.querySelector('input[name="case"]:checked');
-    if (!caseEl) {
-      refuse('اختار نوع القضية الأول', 'نوع القضية مطلوب',
-        'اختار نوع القضية عشان الحاسبة تعرف تطبق القواعد الصح. الحاسبة بتغطي القضايا المدنية والتجارية بس.', '');
-      return;
-    }
-    var caseType = caseEl.value;
+    var caseType = caseEl ? caseEl.value : 'civil';
     if (caseType !== 'civil') {
-      refuse('الحاسبة ما بتغطيش النوع ده', 'النوع ده مش مغطى',
-        'الحاسبة دي للقضايا المدنية والتجارية فقط، وميعاد ' + CASE_LABELS[caseType] + ' مختلف. راجع المكتب.', '');
+      refuse('الحاسبة ما بتغطيش النوع ده', 'ما حسبناش ميعاد',
+        'الحاسبة ما بتغطيش النوع ده، وما حسبناش أي ميعاد. الحاسبة بتغطي القضايا المدنية والتجارية بس، وقواعد ميعاد الطعن في «' + CASE_LABELS[caseType] + '» مختلفة. راجع المدخلات لو فيها خطأ، أو راجع مع المكتب.', '');
       return;
     }
 
@@ -869,8 +868,8 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
     }
 
     if (!HOL[String(last.getUTCFullYear())]) {
-      refuse('مش قادر أطلع تاريخ', 'التقويم الرسمي للسنة دي مش متاح',
-        'التقويم الرسمي للعطلات عندنا مغطي سنة ' + covered + ' بس، والميعاد بيقع في سنة مش مغطاة. مش هنعرض تاريخ من غير تقويم رسمي.', '');
+      refuse('ما حسبناش ميعاد', 'تقويم السنة دي لسه مش متاح',
+        'ما حسبناش ميعاد: تقويم العطلات الرسمي للفترة دي لسه مش متاح. المغطى عندنا ' + covered + '، والميعاد بيقع في سنة برّه التغطية. راجع مع المكتب.', '');
       return;
     }
 
@@ -897,6 +896,8 @@ html[data-theme="dark"] .dl-h2{color:var(--gold)}
       estEl.textContent = EST_NOTICE; estEl.hidden = false;
     } else { estEl.textContent = ''; estEl.hidden = true; }
     document.getElementById('dl-cal').textContent = 'السنين المغطاة: ' + covered + ' · المصدر: ' + HOL_META.source + ' · آخر تحديث: ' + HOL_META.updated;
+    var kickS = document.querySelector('.dl-kicker'); if (kickS) { kickS.textContent = 'آخر ميعاد — استرشادي'; }
+    var calPS = document.getElementById('dl-cal'); if (calPS && calPS.parentElement) { calPS.parentElement.style.display = ''; }
     document.getElementById('dl-cal-link').href = HOL_META.url;
     document.getElementById('dl-review').hidden = true;
     var cl2 = document.getElementById('dl-cal-link'); if (cl2) { cl2.style.display = ''; }
