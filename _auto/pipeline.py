@@ -363,6 +363,23 @@ def stage_review(cfg, art, facts):
     return art, rev.get("issues") or []
 
 
+def stage_repair(cfg, art, facts, errors, topic=None):
+    """محاولة تصليح واحدة بعد رسوب بوابة المقال.
+
+    الموديل بياخد كل وقائع المجال مش اللي استخدمها بس — من غيره بيتحاسب على اختياره
+    من غير ما يشوف البدائل، فيخترع مواد. (حادثة ١٢ ديسمبر.)
+    """
+    area = (topic or {}).get("area") or art.get("area")
+    pool = [f for f in facts if (f.get("area") or "") == area] or facts
+    p = fill(prompt("06-repair.md"), FACTS=facts_block(pool),
+             ERRORS="\n".join("- %s" % e for e in errors),
+             ARTICLE=json.dumps(art, ensure_ascii=False, indent=1)[:20000])
+    out = llm.generate_json(p, cfg["models"]["text"], temperature=0.2)
+    fixed = out.get("article") or art
+    fixed.setdefault("slug", art["slug"])
+    return fixed, out.get("what_changed") or "", pool
+
+
 def stage_video(cfg, art, facts):
     p = fill(prompt("04-video-script.md"), FACTS=facts_block(facts),
              ARTICLE=json.dumps(art, ensure_ascii=False, indent=1)[:12000])
@@ -502,7 +519,14 @@ def main():
     for w in ga["warnings"]:
         print("  ! %s" % w)
     if not ga["ok"]:
-        raise SystemExit("المقال اتوقف عند بوابة التحقق — مفيش نشر. (%d مشكلة)" % len(ga["errors"]))
+        print("  محاولة تصليح واحدة بكل وقائع المجال…")
+        art, repair_note, pool = stage_repair(cfg, art, facts, ga["errors"], topic)
+        print("  التصليح: %s" % (repair_note or "—"))
+        ga = gates.check_article(art, facts, cfg["article"])
+        for e in ga["errors"]:
+            print("  ✗ %s" % e)
+        if not ga["ok"]:
+            raise SystemExit("المقال اتوقف عند بوابة التحقق — مفيش نشر. (%d مشكلة)" % len(ga["errors"]))
     print("[5/8] بوابة المقال نجحت (%d كلمة)" % ga["words"])
 
     used = [f for f in facts if f["id"] in set(ga["used_facts"])]

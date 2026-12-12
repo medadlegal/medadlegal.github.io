@@ -7,6 +7,7 @@
 import base64
 import json
 import os
+import os
 import struct
 import time
 import urllib.error
@@ -116,7 +117,7 @@ def generate_json(prompt, model, temperature=0.7, tries=2):
         "generationConfig": {
             "temperature": temperature,
             "responseMimeType": "application/json",
-            "maxOutputTokens": 16384,
+            "maxOutputTokens": 32768,
         },
         "safetySettings": SAFETY,
     }
