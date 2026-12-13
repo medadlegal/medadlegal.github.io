@@ -41,9 +41,11 @@ details.faq{background:var(--surface);border:1px solid var(--line);border-radius
 details.faq summary{cursor:pointer;font-weight:600;font-size:.98rem;color:var(--heading);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--gold);font-weight:700;flex:none}
-details.faq[open] summary::after{content:"2"}
+details.faq[open] summary::after{content:"−"}
 details.faq p{margin:9px 0 0;color:var(--ink-soft);font-size:.94rem;line-height:1.9}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:0 0 24px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{details.faq>p{display:block!important}details.faq summary::after{content:""}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:block;color:inherit;text-decoration:none}
 a.card:hover{border-color:var(--gold);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem;color:var(--heading)}

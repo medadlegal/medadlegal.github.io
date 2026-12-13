@@ -69,9 +69,11 @@ details.faq{background:var(--surface);border:1px solid var(--line);border-radius
 details.faq summary{cursor:pointer;font-weight:600;font-size:.98rem;color:var(--heading);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--gold);font-weight:700;flex:none}
-details.faq[open] summary::after{content:"\2212"}
+details.faq[open] summary::after{content:"−"}
 details.faq p{margin:9px 0 0;color:var(--ink-soft);font-size:.94rem;line-height:1.9}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:0 0 24px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{details.faq>p{display:block!important}details.faq summary::after{content:""}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:block;color:inherit;text-decoration:none}
 a.card:hover{border-color:var(--gold);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem;color:var(--heading)}
@@ -167,11 +169,15 @@ FAQ = [
   "المادة ٥٣٧: المحكمة يجوز لها أن تأمر بنشر الحكم على نفقة المحكوم عليه في مجلة الأحكام اللي يصدرها الاتحاد العام للغرف التجارية المصرية، وفي حالة العود يجوز لها أن تأمر بسحب دفتر الشيكات منه ومنع إعطائه دفاتر جديدة لمدة تعينها، والنيابة العامة بتبلغ الأمر للبنوك."),
 ]
 
+FAQ_REFS = [473, 474, 476, 504, 531, 534, 534, 534, 534, 533, 537]
+
 def faq_html():
     out = []
-    for q, a in FAQ:
+    for (q, a), ref in zip(FAQ, FAQ_REFS):
+        src = '<a href="#m' + str(ref) + '">المادة ' + str(ref) + '</a>'
         out.append('<details class="faq"><summary>' + E(q) + '</summary><p>'
-                   + fixrefs(E(a), link=False) + '</p></details>')
+                   + fixrefs(E(a), link=False) + '</p><p class="fsrc">مصدر الإجابة: '
+                   + src + '</p></details>')
     return '\n'.join(out)
 
 def faq_ld():
@@ -231,10 +237,15 @@ def law_page():
         '<a href="#m531">المادة 531</a> (التقادم) و<a href="#m534">المادة 534</a> (العقوبة والصلح). '
         'وفي مقالات مِداد: <a href="/articles/bounced-cheque-egypt/">الشيك المرتد في مصر</a>.</p></div>\n'
         '<div class="box"><h2>فهرس المواد</h2><ul class="toc">' + toc + '</ul></div>\n'
+        '<div class="box" id="notice"><h2>تنبيه قبل النص</h2>'
+        '<p>من هنا لتحت: <b>نص القانون</b>، منقول من الجريدة الرسمية ومطابق عليها. '
+        'الشرح والتلخيص في الصفحة دي — صندوق «قبل ما تقرا المواد» والأسئلة الشائعة — كلام مِداد، مش جزء من النص.</p>'
+        '<p>الأحكام الخاصة بالشيك معمول بها من <b>١ أكتوبر ٢٠٠٥</b> (المادة الثالثة من مواد الإصدار، '
+        'بعد تعديلها بالقانون ١٥٨ لسنة ٢٠٠٣)، والشيكات اللي تاريخها ثابت قبل ١ أكتوبر ٢٠٠٦ بتطبق عليها الأحكام القديمة.</p></div>\n'
         + ''.join(body) +
         '<section class="sec" id="faq"><h2>أسئلة شائعة عن قانون الشيك</h2>\n' + faq_html() + '</section>\n'
         '<div class="box" id="amend"><h2>التعديلات على الفصل</h2><ul>'
-        '<li>قانون رقم ١٥٨ لسنة ٢٠٠٣ (ج.ر العدد ٢٧، ٣ يوليو ٢٠٠٣) — عدّل نصوص مواد الإصدار المتعلقة بالعمل بأحكام الشيك.</li>'
+        '<li>قانون رقم ١٥٨ لسنة ٢٠٠٣ (ج.ر العدد ٢٧، ٣ يوليو ٢٠٠٣) — عدّل المادة الأولى والثالثة من مواد الإصدار، يعني تاريخ العمل بأحكام الشيك (بقى ١ أكتوبر ٢٠٠٥ بدل ٢٠٠٣)، ومش مواد الفصل نفسه؛ عشان كده مفيش مادة في الفصل متعلّمة بيه.</li>'
         '<li>قانون رقم ١٥٦ لسنة ٢٠٠٤ (ج.ر العدد ٢٨ مكرر (أ)، ١٤ يوليو ٢٠٠٤) — استبدل ميعاد تقديم الشيك '
         '(<a href="#m504">المادة 504</a>) ومدة التقادم (<a href="#m531">المادة 531</a>)، وأضاف بندًا لـ'
         '<a href="#m482">المادة 482</a> واستبدل الفقرة ٢ من <a href="#m503">المادة 503</a> والبند ١ من '
@@ -262,7 +273,8 @@ def law_page():
         '<div class="cta"><h2>عندك شيك ارتد أو ميعاد قرب؟</h2>'
         '<p>مِداد للمحاماة — استشارة في الشيكات والتحصيل.</p>'
         '<a class="btn-gold" href="/book/">اطلب استشارة</a>'
-        '<a class="btn-ghost" href="/tools/deadlines/">احسب آخر ميعاد</a></div>\n')
+        '<a class="btn-ghost" href="/tools/deadlines/">احسب آخر ميعاد</a></div>\n'
+        '<script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});</script>\n')
     return h + CHROME + main + TAIL
 
 IDX_FAQ = [
