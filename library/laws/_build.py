@@ -216,7 +216,7 @@ def law_page():
         body.append('<section class="sec" id="sec' + str(s['n']) + '"><h2>' + ar(s['n']) + ' — ' +
                     E(s['title']) + '</h2>\n' + ''.join(art_block(n) for n in s['articles']) + '</section>\n')
 
-    main = ('<main id="main-content">\n<div class="wrap lw">\n'
+    main = ('<main id="main-content" data-pagefind-body>\n<div class="wrap lw">\n'
         '<nav class="breadcrumb" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span>'
         '<a href="/library/">المكتبة</a><span>/</span><a href="/library/laws/">مكتبة القوانين</a>'
         '<span>/</span><span>قانون الشيك</span></nav>\n'
@@ -305,7 +305,7 @@ def idx_page():
     h = head(title, desc, url, [bc, page, faq])
     faqs = '\n'.join('<details class="faq"><summary>' + E(q) + '</summary><p>' + E(a) + '</p></details>'
                      for q, a in IDX_FAQ)
-    main = ('<main id="main-content">\n<div class="wrap lw">\n'
+    main = ('<main id="main-content" data-pagefind-body>\n<div class="wrap lw">\n'
         '<nav class="breadcrumb" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span>'
         '<a href="/library/">المكتبة</a><span>/</span><span>مكتبة القوانين</span></nav>\n'
         '<section class="page-head"><h1>مكتبة القوانين</h1>'
