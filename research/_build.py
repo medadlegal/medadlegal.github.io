@@ -362,6 +362,9 @@ def main():
     }
     validate_outputs(files)
     tmpdir = os.path.join(HERE, ".build-tmp")
+    for rel in files:                      # سطر جديد في الآخر: نفس اللي بيحصل عند الحفظ من محرر GitHub
+        if not files[rel].endswith("\n"):
+            files[rel] += "\n"
     for rel, content in files.items():
         dst = os.path.join(tmpdir, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
