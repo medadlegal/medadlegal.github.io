@@ -25,6 +25,38 @@ ROOT = os.path.dirname(HERE)
 SITE = "https://medadlegal.github.io"
 E = html.escape
 
+CARD = ('<div class="lib-laws-card" style="border:1px solid var(--line,#E3D8C6);border-radius:14px;'
+        'padding:16px 18px;margin:18px 0"><h2 style="font-size:1.05rem;margin:0 0 6px">'
+        '<a href="/research/">مركز مِداد للبحث القانوني</a></h2><p style="margin:0">قاعدة مصادر قانونية '
+        'مفحوصة (مصرية ودولية)، وبحث موحد في المصادر وفي نصوص المواد المفهرسة، مع حالة كل مصدر وتاريخ '
+        'آخر فحص.</p><p style="margin:10px 0 0"><a class="btn btn-gold" href="/research/">افتح المركز</a></p></div>')
+
+
+def patch_library_page():
+    """يضيف كارت المركز لصفحة المكتبة. آمن لو القالب اتغير: بيدوّر على مرساة،
+    ولو ملقاهاش بيحط الكارت قبل </main>. وبيتخطى لو الكارت موجود أصلًا."""
+    path = os.path.join(ROOT, "library", "index.html")
+    page = open(path, encoding="utf-8").read()
+    if "/research/" in page:
+        return "already"
+    for anchor in ('<p style="margin:10px 0 0"><a class="btn btn-gold" href="/library/laws/">',
+                   "تصفح مكتبة القوانين</a></p></div>", "</main>"):
+        if anchor == "</main>":
+            if anchor in page:
+                page = page.replace(anchor, CARD + "\n" + anchor, 1)
+                open(path, "w", encoding="utf-8").write(page)
+                return "before-main"
+            continue
+        i = page.find(anchor)
+        if i >= 0:
+            end = page.find("</div>", i)
+            if end > 0:
+                page = page[:end + 6] + CARD + page[end + 6:]
+                open(path, "w", encoding="utf-8").write(page)
+                return "after-laws-card"
+    raise SystemExit("مش لاقي مكان آمن لكارت المركز في library/index.html — البناء اتوقف")
+
+
 SRC = json.load(open(os.path.join(HERE, "sources.json"), encoding="utf-8"))
 LAWS = json.load(open(os.path.join(ROOT, "library", "laws", "_data.json"), encoding="utf-8"))
 CHROME_SRC = open(os.path.join(ROOT, "library", "index.html"), encoding="utf-8").read()
@@ -56,7 +88,9 @@ SPEC_AR = {"general": "عام", "civil": "مدني", "procedure": "مرافعا�
            "consumer": "حماية مستهلك", "data": "حماية بيانات", "cyber": "جرائم إلكترونية", "competition": "منافسة",
            "insurance": "تأمين", "environment": "بيئة", "maritime": "بحري ونقل", "enforcement": "تنفيذ",
            "constitutional": "دستوري", "litigation": "تقاضي"}
-STATUS = {"ok": "متاح", "blocked": "يحجب الوصول الآلي", "timeout": "ما ردّش وقت الفحص",
+STATUS_ORDER = ["ok", "blocked", "ratelimit", "notfound", "server_error", "tls", "timeout", "network", "unchecked"]
+STATUS = {"ok": "متاح", "ratelimit": "حدّد الطلبات", "server_error": "خطأ من الخادم",
+          "tls": "فشل شهادة TLS", "network": "تعذر الاتصال", "blocked": "يحجب الوصول الآلي", "timeout": "ما ردّش وقت الفحص",
           "unreachable": "تعذر الاتصال", "notfound": "الصفحة غير موجودة",
           "error": "خطأ من الخادم", "unchecked": "غير متحقق"}
 
@@ -131,8 +165,10 @@ def build_index_json():
             "body": text, "url": "/library/laws/cheque/#m" + n,
             "law": law["instrument"], "specs": ["commercial"], "country": "EG",
         })
-    out = {"built": datetime.now(timezone.utc).astimezone().replace(microsecond=0).isoformat(),
-           "scope": {"sources": len(src), "articles": len(LAWS["articles"])},
+    out = {"schema": "medad-research-index/1",
+           "scope": {"sources": sum(1 for d in docs if d["kind"] == "source"),
+                     "articles": len(LAWS["articles"]),
+                     "pending": sum(1 for x in src if x.get("review") == "pending")},
            "docs": docs}
     p = os.path.join(HERE, "index.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -146,18 +182,15 @@ def build_search_page(ix):
     last = (SRC.get("updated") or "")[:10]
     def cnt(k):
         return sum(1 for x in src if ((x.get("check") or {}).get("status") or "unchecked") == k)
+    unknown = sorted({((x.get("check") or {}).get("status") or "unchecked") for x in src} - set(STATUS_ORDER))
+    assert not unknown, "حالات غير معروفة في sources.json: %s" % unknown
     parts = [("مصدر في القاعدة", len(src)),
              ("مصدر رسمي", sum(1 for x in src if x["trust"] == "official")),
-             ("مادة قانونية مفهرسة", len(LAWS["articles"])),
-             ("متاح (ردّ وقت الفحص)", cnt("ok")),
-             ("يحجب الوصول الآلي", cnt("blocked")),
-             ("ما ردّش في المهلة", cnt("timeout")),
-             ("تعذر الاتصال", cnt("unreachable")),
-             ("خطأ من الخادم", cnt("error")),
-             ("غير متحقق", cnt("unchecked"))]
+             ("مادة قانونية مفهرسة", len(LAWS["articles"]))]
+    parts += [(STATUS[k], cnt(k)) for k in STATUS_ORDER]
     stats_html = "".join('<div class="rs-stat"><b>%d</b><span>%s</span></div>' % (v, E(k)) for k, v in parts)
     # تحقق إن المجموع مطابق لعدد المصادر — الفحص ده بيمنع رقم مش متحقق من إنه يتنشر
-    buckets = cnt("ok") + cnt("blocked") + cnt("timeout") + cnt("unreachable") + cnt("error") + cnt("unchecked")
+    buckets = sum(cnt(k) for k in STATUS_ORDER)
     assert buckets == len(src), "مجموع الحالات (%d) مش مطابق لعدد المصادر (%d)" % (buckets, len(src))
     body = """
 <section class="rs-hero"><div class="wrap">
@@ -182,12 +215,15 @@ def build_search_page(ix):
     <div><label for="rsFstatus">حالة الفحص</label><select id="rsFstatus"></select></div>
     <div><label for="rsSort">الترتيب</label><select id="rsSort"><option value="relevance">الأكثر صلة</option><option value="recent">الأحدث فحصًا</option><option value="title">أبجدي</option></select></div>
   </div>
-  <p class="rs-note">بتدوّر برقم مادة؟ اكتب «٥٣٣» أو «المادة 533». بتستبعد كلمة؟ حط قبلها علامة ناقص: <code>-قديم</code>. عايز عبارة كاملة؟ حطها بين علامتي تنصيص.</p>
+  <p class="rs-note">النتايج بتتعرض بحد أقصى <b>٦٠ نتيجة</b> مرتبة بالصلة. بتدوّر برقم مادة؟ اكتب «٥٣٣» أو «المادة 533». بتستبعد كلمة؟ حط قبلها علامة ناقص: <code>-قديم</code>. عايز عبارة كاملة؟ حطها بين علامتي تنصيص.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="rs-stats">%s</div>
   <p class="rs-note">آخر فحص للروابط: <b>%s</b>. المصادر اللي مش متفحصة مكتوب عليها «غير متحقق» — مش «شغال». وفيه <b>%d مصدر بانتظار المراجعة</b> مش داخلين في نتايج البحث لحد ما يتعتمدوا.</p>
-  <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2><div class="rs-res" id="rsResults"></div></div>
+  <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2>
+    <div class="rs-loading" id="rsLoading">بيحمّل فهرس المركز…</div>
+    <div class="rs-error" id="rsError" hidden>تعذر تحميل فهرس المركز، فالبحث مش شغال دلوقتي. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button><br><span style="font-size:.8rem">لو المشكلة استمرت، صفحة <a href="/library/laws/">مكتبة القوانين</a> و<a href="/research/sources/">قاعدة المصادر</a> لسه بيفتحوا.</span></div>
+    <div class="rs-res" id="rsResults"></div></div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.15rem;margin:0 0 12px">تصفح المركز</h2>
@@ -222,6 +258,8 @@ def build_sources_page():
     <div><label for="rsBstatus">حالة الفحص</label><select id="rsBstatus"></select></div>
   </div>
   <p class="rs-note"><b id="rsBCount"></b> — الترتيب زي ما هو في القاعدة.</p>
+  <div class="rs-loading" id="rsLoading">بيحمّل قاعدة المصادر…</div>
+  <div class="rs-error" id="rsError" hidden>تعذر تحميل قاعدة المصادر. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button></div>
   <div class="rs-tbl-wrap"><table class="rs-tbl"><thead><tr><th>المصدر</th><th>الدولة</th><th>النوع</th><th>الموثوقية</th><th>التكلفة</th><th>حالة الفحص</th><th>آخر فحص</th></tr></thead><tbody id="rsBrowse"></tbody></table></div>
   <p class="rs-note">المصادر اللي بتحجب الفحص الآلي بتفضل في القاعدة — بس بتفتحها بإيدك. مفيش أي محاولة لتجاوز حماية أو تسجيل دخول.</p>
 </div></section>
@@ -240,6 +278,8 @@ def build_review_page():
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.1rem;margin:0 0 10px">بانتظار المراجعة <span id="rsReviewCount" class="rs-chip"></span></h2>
+  <div class="rs-loading" id="rsLoading">بيحمّل قائمة المراجعة…</div>
+  <div class="rs-error" id="rsError" hidden>تعذر تحميل قائمة المراجعة. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button></div>
   <div id="rsReview"></div>
   <div class="rs-sec"><h2>قرارك (JSON)</h2>
     <p class="rs-note">انسخ ده والصقه في أداة المراجعة عندك، أو ابعتني بيه وأنا أطبّقه في الملف:</p>
@@ -296,16 +336,43 @@ def build_plan_page():
                 "/research/plan/", body, "plan")
 
 
+def validate_outputs(files):
+    """نتحقق من الناتج قبل ما يلمس أي ملف شغال."""
+    for rel, content in files.items():
+        assert len(content) > 2000, "الملف %s فاضي أو ناقص (%d بايت)" % (rel, len(content))
+        if not rel.endswith(".json"):
+            assert "<main" in content and "</html>" in content, "الصفحة %s مش مكتملة" % rel
+            if "plan/" not in rel:
+                assert "rs-loading" in content, "الصفحة %s مفيهاش حالة تحميل" % rel
+            assert "/research/assets/research.js" in content, "الصفحة %s مش مربوطة بالبحث" % rel
+    ix = files["index.json"]
+    assert '"docs"' in ix and len(ix) > 10000, "الفهرس ناقص"
+    assert "built" not in ix, "الفهرس فيه توقيت بيتغير كل بناء"
+
+
 def main():
     ix = build_index_json()
-    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(build_search_page(ix))
-    os.makedirs(os.path.join(HERE, "sources"), exist_ok=True)
-    open(os.path.join(HERE, "sources", "index.html"), "w", encoding="utf-8").write(build_sources_page())
-    os.makedirs(os.path.join(HERE, "review"), exist_ok=True)
-    open(os.path.join(HERE, "review", "index.html"), "w", encoding="utf-8").write(build_review_page())
-    os.makedirs(os.path.join(HERE, "plan"), exist_ok=True)
-    open(os.path.join(HERE, "plan", "index.html"), "w", encoding="utf-8").write(build_plan_page())
-    print("docs:", len(ix["docs"]), "| sources:", ix["scope"]["sources"], "| articles:", ix["scope"]["articles"])
+    files = {
+        "index.json": json.dumps(ix, ensure_ascii=False, separators=(",", ":")),
+        "index.html": build_search_page(ix),
+        "sources/index.html": build_sources_page(),
+        "review/index.html": build_review_page(),
+        "plan/index.html": build_plan_page(),
+    }
+    validate_outputs(files)
+    tmpdir = os.path.join(HERE, ".build-tmp")
+    for rel, content in files.items():
+        dst = os.path.join(tmpdir, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, "w", encoding="utf-8").write(content)
+    for rel in files:                       # الاستبدال بعد نجاح التحقق بس
+        dst = os.path.join(HERE, rel)
+        os.makedirs(os.path.dirname(dst) or HERE, exist_ok=True)
+        os.replace(os.path.join(tmpdir, rel), dst)
+    import shutil; shutil.rmtree(tmpdir, ignore_errors=True)
+    print("library page:", patch_library_page())
+    print("docs:", len(ix["docs"]), "| sources:", ix["scope"]["sources"],
+          "| articles:", ix["scope"]["articles"], "| pending:", ix["scope"]["pending"])
 
 
 if __name__ == "__main__":
