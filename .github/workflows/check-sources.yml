@@ -39,13 +39,22 @@ jobs:
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, collections
-          d = json.load(open("research/sources.json", encoding="utf-8"))["sources"]
-          c = collections.Counter((s.get("check") or {}).get("status") or "unchecked" for s in d)
-          print("## حالة المصادر\n")
-          print("| الحالة | العدد |\n| --- | --- |")
-          for k, v in sorted(c.items()):
-              print(f"| {k} | {v} |")
-          print(f"\nالإجمالي: {len(d)} مصدر — آخر فحص: {json.load(open('research/sources.json', encoding='utf-8')).get('updated','—')}")
+          doc = json.load(open("research/sources.json", encoding="utf-8"))
+          d = doc["sources"]
+          visible = [s for s in d if s.get("review") != "pending"]
+          pending = [s for s in d if s.get("review") == "pending"]
+          def brk(rows):
+              return collections.Counter((s.get("check") or {}).get("status") or "unchecked" for s in rows)
+          for label, rows in (("المصادر الظاهرة في المركز", visible), ("كل القاعدة", d)):
+              c = brk(rows)
+              print(f"## {label}: {len(rows)} مصدر\n")
+              print("| الحالة | العدد |\n| --- | --- |")
+              for k, v in sorted(c.items()):
+                  print(f"| {k} | {v} |")
+              print(f"\nالمجموع: {sum(c.values())} — لازم يساوي {len(rows)}\n")
+          pc = brk(pending)
+          print(f"بانتظار المراجعة: {len(pending)} مصدر ({', '.join(f'{k}={v}' for k, v in sorted(pc.items()))}) — مش داخلين في نتايج البحث.\n")
+          print(f"آخر فحص: {doc.get('updated','—')}")
           print("\nالفحص للقراءة فقط. مفيش تغيير اتحفظ في الريبو.")
           PY
 
