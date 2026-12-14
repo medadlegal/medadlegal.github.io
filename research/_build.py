@@ -154,6 +154,7 @@ def build_index_json():
             "url": s.get("url"), "type": s["type"], "country": s["country"], "trust": s["trust"],
             "cost": s.get("cost"), "specs": s.get("specialties") or [],
             "search_mode": s.get("search_mode"), "check": s.get("check") or {},
+            "search": s.get("search"),
         })
     law = LAWS["law"]
     for n, a in LAWS["articles"].items():
@@ -196,7 +197,7 @@ def build_search_page(ix):
 <section class="rs-hero"><div class="wrap">
   <h1>مركز مِداد للبحث القانوني</h1>
   <p class="lead">بوابة واحدة للمصادر القانونية المصرية والدولية، ونصوص المواد المفهرسة في مكتبة مِداد. كل نتيجة بتقولك نوعها ودرجة موثوقيتها وتاريخ آخر فحص لمصدرها.</p>
-  <div class="rs-scope"><b>البحث بيدوّر في إيه بالظبط:</b> بيانات %d مصدر (اسم المصدر ووصفه وتخصصه — مش محتوى المواقع نفسها)، و<b>%d مادة قانونية</b> من مكتبة القوانين. <b>مش بيدوّر في</b> محتوى مواقع خارجية ولا في أحكام قضائية ولا في كتب، لأن المحتوى ده مش مفهرس عندنا. عشان تدوّر في صفحات الموقع، استخدم <a href="/search/">بحث الموقع</a>.</div>
+  <div class="rs-scope"><b>البحث بيدوّر في إيه بالظبط:</b> بيانات %d مصدر (اسم المصدر ووصفه وتخصصه — مش محتوى المواقع نفسها)، و<b>%d مادة قانونية</b> من مكتبة القوانين. <b>مش بيدوّر في</b> محتوى مواقع خارجية ولا في أحكام قضائية ولا في كتب، لأن المحتوى ده مش مفهرس عندنا. عشان تدوّر في صفحات الموقع، استخدم <a href="/search/">بحث الموقع</a>. ولو كتبت كلمة، بيظهرلك تحت كمان زرار بحث جاهز جوه <b>١٢ مصدر</b> عندهم صفحة بحث بتقبل الكلمة — بتفتح نتايجهم على موقعهم.</div>
   <form class="rs-search" id="rsForm" role="search" action="/research/" method="get">
     <input id="rsQuery" name="q" type="search" autocomplete="off" placeholder="مثال: محكمة النقض، تحكيم، المادة ٥٣٣، شيك" aria-label="كلمات البحث">
     <button class="rs-btn" type="submit">ابحث</button>
