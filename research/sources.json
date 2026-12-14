@@ -1,0 +1,1403 @@
+{
+ "schema": "medad-research-sources/1",
+ "updated": "2026-12-14T21:00:41+02:00",
+ "note": "كل مصدر له حالة تحقق مستقلة. «غير متحقق» تعني أننا لم نفتحه ونؤكد محتواه بعد.",
+ "sources": [
+  {
+   "id": "eg-elpai",
+   "name": "البوابة القانونية للتشريعات المصرية",
+   "name_en": "Egyptian Legal Portal (ELPAI)",
+   "country": "EG",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://elpai.idsc.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "تابعة لمركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء. التشريعات المصرية النافذة.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://elpai.idsc.gov.eg/",
+    "title": "الـبـوابـة الـقـانـونية للتشريعات المصرية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-gazette",
+   "name": "الوقائع المصرية / الجريدة الرسمية",
+   "name_en": "Official Gazette (Al-Waqa'i' al-Misriyya)",
+   "country": "EG",
+   "type": "gazette",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://alamiria.com/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "الهيئة العامة لشؤون المطابع الأميرية. النشر الرسمي للقوانين والقرارات.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://alamiria.com/Sec/Home",
+    "title": "الهيئة العامة لشئون المطابع الاميرية",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "eg-parliament",
+   "name": "مجلس النواب المصري",
+   "name_en": "House of Representatives",
+   "country": "EG",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.parliament.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "مشروعات القوانين والتقارير البرلمانية ومضابط الجلسات.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.parliament.gov.eg/",
+    "title": "مجلس النواب المصرى",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "eg-moj",
+   "name": "وزارة العدل المصرية",
+   "name_en": "Ministry of Justice",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "civil",
+    "criminal",
+    "notary"
+   ],
+   "url": "https://moj.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الخدمات العدلية والقرارات الوزارية المتعلقة بالعمل القضائي.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://moj.gov.eg/",
+    "title": "Ø¨ÙØ§Ø¨Ø© ÙØ²Ø§Ø±Ø© Ø§ÙØ¹Ø¯Ù Ø§ÙÙ ØµØ±ÙØ©",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-rern",
+   "name": "مصلحة الشهر العقاري والتوثيق",
+   "name_en": "Real Estate Registration & Notarization",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "notary",
+    "realestate"
+   ],
+   "url": "https://rern.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الشهر العقاري والتوثيق والتوكيلات.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "eg-gafi",
+   "name": "الهيئة العامة للاستثمار والمناطق الحرة",
+   "name_en": "General Authority for Investment (GAFI)",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "investment",
+    "companies"
+   ],
+   "url": "https://www.gafi.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "تأسيس الشركات والاستثمار.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://gafi.gov.eg/en",
+    "title": "General Authority for Investment and Free Zones - Egypt",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-eta",
+   "name": "مصلحة الضرائب المصرية",
+   "name_en": "Egyptian Tax Authority",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "tax"
+   ],
+   "url": "https://www.eta.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "قوانين الضرائب والنماذج والتعليمات التنفيذية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://eta.gov.eg/ar/home",
+    "title": "الصفحة الرئيسية | مصلحة الضرائب المصرية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-fra",
+   "name": "الهيئة العامة للرقابة المالية",
+   "name_en": "Financial Regulatory Authority (FRA)",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "banking",
+    "insurance",
+    "companies"
+   ],
+   "url": "https://fra.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "قرارات الرقابة المالية على الأسواق غير المصرفية والتأمين.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://fra.gov.eg/",
+    "title": "نبنى الجسور لا الحواجز &#8211; نبنى الجسور لا الحواجز",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-cbe",
+   "name": "البنك المركزي المصري",
+   "name_en": "Central Bank of Egypt",
+   "country": "EG",
+   "type": "ministry",
+   "specialties": [
+    "banking"
+   ],
+   "url": "https://www.cbe.org.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "قوانين البنوك والقرارات المصرفية.",
+   "check": {
+    "status": "blocked",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.cbe.org.eg/",
+    "title": "Request Rejected",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-cc",
+   "name": "محكمة النقض المصرية",
+   "name_en": "Court of Cassation",
+   "country": "EG",
+   "type": "judiciary",
+   "specialties": [
+    "civil",
+    "criminal",
+    "commercial"
+   ],
+   "url": "https://www.cc.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "أحكام ومبادئ محكمة النقض. البحث في الأحكام المنشورة على الموقع.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://cc.gov.eg/",
+    "title": "محكمة النقض المصرية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-scc",
+   "name": "المحكمة الدستورية العليا",
+   "name_en": "Supreme Constitutional Court",
+   "country": "EG",
+   "type": "judiciary",
+   "specialties": [
+    "constitutional"
+   ],
+   "url": "https://sccourt.gov.eg/newportal/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "أحكام المحكمة الدستورية وقراراتها.",
+   "check": {
+    "status": "unreachable",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "شهادة TLS غير صالحة ومفيش اتصال"
+   }
+  },
+  {
+   "id": "eg-esc",
+   "name": "مجلس الدولة",
+   "name_en": "State Council",
+   "country": "EG",
+   "type": "judiciary",
+   "specialties": [
+    "admin_judiciary",
+    "admin"
+   ],
+   "url": "https://esc.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "فتاوى الجمعية العمومية وأحكام القضاء الإداري والإدارية العليا.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://esc.gov.eg/",
+    "title": "مجلس الدولة المصرى &#8211; الموقع الرسمى",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "eg-ppo",
+   "name": "النيابة العامة المصرية",
+   "name_en": "Public Prosecution",
+   "country": "EG",
+   "type": "judiciary",
+   "specialties": [
+    "criminal_procedure"
+   ],
+   "url": "https://ppo.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "التعليمات والمنشورات المتعلقة بالتحقيق.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "eg-laweg",
+   "name": "بوابة مصر للقانون والقضاء",
+   "name_en": "Law Egypt (Laweg)",
+   "country": "EG",
+   "type": "database",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.laweg.net/",
+   "trust": "unofficial",
+   "cost": "mixed",
+   "search_mode": "direct",
+   "notes": "قاعدة غير رسمية: تشريعات وأحكام ومبادئ. بعض المحتوى يحتاج اشتراكًا.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.laweg.net/Default.aspx?action=HP",
+    "title": "بوابة مصر للقانون والقضاء الجريدة الرسمية والوقائع المصرية والاحكام القضائية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-manshurat",
+   "name": "منشورات قانونية",
+   "name_en": "Manshurat",
+   "country": "EG",
+   "type": "database",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://manshurat.org/",
+   "trust": "unofficial",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "نصوص تشريعية مصرية منشورة رقميًا مع بيانات الجريدة الرسمية. غير رسمي.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://manshurat.org/",
+    "title": "منشورات قانونية |",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-bar",
+   "name": "نقابة المحامين المصرية",
+   "name_en": "Egyptian Bar Association",
+   "country": "EG",
+   "type": "professional",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://egyls.com/",
+   "trust": "professional",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "أخبار النقابة والقرارات المهنية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://egyls.com/",
+    "title": "الرئيسية - نقابة المحامين المصرية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-cu",
+   "name": "جامعة القاهرة",
+   "name_en": "Cairo University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://cu.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق والرسائل العلمية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://cu.edu.eg/",
+    "title": "Cairo University",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-asu",
+   "name": "جامعة عين شمس",
+   "name_en": "Ain Shams University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.asu.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.asu.edu.eg/ar",
+    "title": "ASU | الرئيسية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-alexu",
+   "name": "جامعة الإسكندرية",
+   "name_en": "Alexandria University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://alexu.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://alexu.edu.eg/",
+    "title": "جامعة الإسكندرية | Alexandria University",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-aun",
+   "name": "جامعة أسيوط",
+   "name_en": "Assiut University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.aun.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.aun.edu.eg/main/",
+    "title": "Home | Assiut University",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-sohag",
+   "name": "جامعة سوهاج",
+   "name_en": "Sohag University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.sohag-univ.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق — جامعة مؤسس المكتب.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.sohag-univ.edu.eg/ar/home/",
+    "title": "home - جامعة سوهاج",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-mans",
+   "name": "جامعة المنصورة",
+   "name_en": "Mansoura University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.mans.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.mans.edu.eg/",
+    "title": "الصفحة الرئيسية - جامعة المنصورة - جامعة المنصورة - مصر",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-menofia",
+   "name": "جامعة المنوفية",
+   "name_en": "Menoufia University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.menofia.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "eg-tanta",
+   "name": "جامعة طنطا",
+   "name_en": "Tanta University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.tanta.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://tanta.edu.eg/",
+    "title": "جامعة طنطا | رئيسية الموقع",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-bu",
+   "name": "جامعة بني سويف",
+   "name_en": "Beni-Suef University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.bsu.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "eg-helwan",
+   "name": "جامعة حلوان",
+   "name_en": "Helwan University",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.helwan.edu.eg/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "كلية الحقوق.",
+   "check": {
+    "status": "error",
+    "http": 421,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.helwan.edu.eg/",
+    "title": "421 Misdirected Request",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "eg-ekb",
+   "name": "بنك المعرفة المصري",
+   "name_en": "Egyptian Knowledge Bank",
+   "country": "EG",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.ekb.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "قواعد بيانات ودوريات علمية متاحة للمستخدم المصري.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "int-scholar",
+   "name": "Google Scholar",
+   "name_en": "Google Scholar",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://scholar.google.com/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "بحث أكاديمي عام. لا يوفّر النصوص الكاملة دائمًا.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://scholar.google.com/",
+    "title": "الباحث العلمي من Google",
+    "note": null
+   }
+  },
+  {
+   "id": "int-ssrn",
+   "name": "SSRN",
+   "name_en": "SSRN",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.ssrn.com/",
+   "trust": "academic",
+   "cost": "mixed",
+   "search_mode": "manual",
+   "notes": "أوراق بحثية قانونية. التحميل قد يحتاج حسابًا.",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.ssrn.com/",
+    "title": "Just a moment...",
+    "note": null
+   }
+  },
+  {
+   "id": "int-doaj",
+   "name": "DOAJ",
+   "name_en": "Directory of Open Access Journals",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://doaj.org/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "دوريات مفتوحة الوصول.",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://doaj.org/",
+    "title": "Just a moment...",
+    "note": null
+   }
+  },
+  {
+   "id": "int-jstor",
+   "name": "JSTOR",
+   "name_en": "JSTOR",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.jstor.org/",
+   "trust": "academic",
+   "cost": "paid",
+   "search_mode": "manual",
+   "notes": "أرشيف دوريات. الوصول الكامل باشتراك مؤسسي.",
+   "check": {
+    "status": "blocked",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.jstor.org/",
+    "title": "Client Challenge",
+    "note": null
+   }
+  },
+  {
+   "id": "int-hein",
+   "name": "HeinOnline",
+   "name_en": "HeinOnline",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://heinonline.org/",
+   "trust": "academic",
+   "cost": "paid",
+   "search_mode": "manual",
+   "notes": "قاعدة دوريات قانونية مدفوعة.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://access.heinonline.com/",
+    "title": null,
+    "note": null
+   }
+  },
+  {
+   "id": "int-worldcat",
+   "name": "WorldCat",
+   "name_en": "WorldCat",
+   "country": "INT",
+   "type": "academic",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://search.worldcat.org/",
+   "trust": "academic",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "فهرس مكتبات عالمي للكتب والطبعات.",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://search.worldcat.org/",
+    "title": "Attention Required! | Cloudflare",
+    "note": null
+   }
+  },
+  {
+   "id": "int-uncitral",
+   "name": "UNCITRAL — لجنة الأمم المتحدة للقانون التجاري الدولي",
+   "name_en": "UNCITRAL",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "arbitration",
+    "commercial"
+   ],
+   "url": "https://uncitral.un.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "نصوص اتفاقيات التحكيم والتجارة الدولية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://uncitral.un.org/en",
+    "title": "Home | United Nations Commission on International Trade Law",
+    "note": null
+   }
+  },
+  {
+   "id": "int-wipo",
+   "name": "WIPO — المنظمة العالمية للملكية الفكرية",
+   "name_en": "WIPO",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "ip"
+   ],
+   "url": "https://www.wipo.int/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "معاهدات الملكية الفكرية وقواعد بيانات Lex.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.wipo.int/",
+    "title": null,
+    "note": null
+   }
+  },
+  {
+   "id": "int-icc",
+   "name": "ICC — غرفة التجارة الدولية",
+   "name_en": "International Chamber of Commerce",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "arbitration"
+   ],
+   "url": "https://iccwbo.org/",
+   "trust": "professional",
+   "cost": "mixed",
+   "search_mode": "direct",
+   "notes": "قواعد التحكيم ICC. النصوص مجانية، الخدمات مدفوعة.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://iccwbo.org/",
+    "title": "ICC | International Chamber of Commerce",
+    "note": null
+   }
+  },
+  {
+   "id": "int-hcch",
+   "name": "HCCH — مؤتمر لاهاي للقانون الدولي الخاص",
+   "name_en": "Hague Conference",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "pil"
+   ],
+   "url": "https://www.hcch.net/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "اتفاقيات لاهاي للقانون الدولي الخاص.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.hcch.net/",
+    "title": "HCCH | Splash",
+    "note": null
+   }
+  },
+  {
+   "id": "int-un",
+   "name": "الأمم المتحدة",
+   "name_en": "United Nations",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "public_intl"
+   ],
+   "url": "https://www.un.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الوثائق الدولية وقرارات الجمعية العامة ومجلس الأمن.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.un.org/",
+    "title": "Welcome to the United Nations",
+    "note": null
+   }
+  },
+  {
+   "id": "int-icj",
+   "name": "محكمة العدل الدولية",
+   "name_en": "International Court of Justice",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "public_intl"
+   ],
+   "url": "https://www.icj-cij.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "أحكام وفتاوى المحكمة.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.icj-cij.org/",
+    "title": "Cour internationale de Justice - International Court of Justice | INTERNATIONAL COURT OF JUSTICE",
+    "note": null
+   }
+  },
+  {
+   "id": "int-wto",
+   "name": "منظمة التجارة العالمية",
+   "name_en": "World Trade Organization",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "commercial"
+   ],
+   "url": "https://www.wto.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "اتفاقيات التجارة وقرارات تسوية المنازعات.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.wto.org/",
+    "title": "World Trade Organization - Home page - Global trade",
+    "note": null
+   }
+  },
+  {
+   "id": "int-worldbank",
+   "name": "البنك الدولي",
+   "name_en": "World Bank",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "investment"
+   ],
+   "url": "https://www.worldbank.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "تقارير ومصادر قانون الاستثمار.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.worldbank.org/ext/en/home",
+    "title": "World Bank Group - International Development, Poverty and Sustainability",
+    "note": null
+   }
+  },
+  {
+   "id": "int-oecd",
+   "name": "منظمة التعاون الاقتصادي والتنمية",
+   "name_en": "OECD",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "investment",
+    "tax"
+   ],
+   "url": "https://www.oecd.org/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "مبادئ وتقارير السياسات القانونية والضريبية.",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.oecd.org/",
+    "title": "Just a moment...",
+    "note": null
+   }
+  },
+  {
+   "id": "int-nyc",
+   "name": "اتفاقية نيويورك ١٩٥٨",
+   "name_en": "New York Convention 1958",
+   "country": "INT",
+   "type": "international",
+   "specialties": [
+    "arbitration"
+   ],
+   "url": "https://www.newyorkconvention.org/",
+   "trust": "unofficial",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "موقع متخصص في اتفاقية الاعتراف بأحكام المحكمين.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.newyorkconvention.org/",
+    "title": "The New York Convention | New York Convention",
+    "note": null
+   }
+  },
+  {
+   "id": "sa-boe",
+   "name": "هيئة الخبراء بمجلس الوزراء السعودي",
+   "name_en": "Saudi Bureau of Experts",
+   "country": "SA",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.boe.gov.sa/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "بوابة الأنظمة السعودية.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "sa-moj",
+   "name": "وزارة العدل السعودية",
+   "name_en": "Saudi Ministry of Justice",
+   "country": "SA",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.sa/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الخدمات العدلية والأنظمة.",
+   "check": {
+    "status": "unreachable",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "ConnectionError"
+   }
+  },
+  {
+   "id": "ae-leg",
+   "name": "منصة التشريعات الإماراتية",
+   "name_en": "UAE Legislation",
+   "country": "AE",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://uaelegislation.gov.ae/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "بوابة التشريعات الاتحادية والمحلية.",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://uaelegislation.gov.ae/",
+    "title": "Attention Required! | Cloudflare",
+    "note": null
+   }
+  },
+  {
+   "id": "ae-moj",
+   "name": "وزارة العدل الإماراتية",
+   "name_en": "UAE Ministry of Justice",
+   "country": "AE",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.ae/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الخدمات العدلية.",
+   "check": {
+    "status": "blocked",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.moj.gov.ae/",
+    "title": "Request Rejected",
+    "note": null
+   }
+  },
+  {
+   "id": "kw-moj",
+   "name": "وزارة العدل الكويتية",
+   "name_en": "Kuwait Ministry of Justice",
+   "country": "KW",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.kw/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "التشريعات والخدمات العدلية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.moj.gov.kw/AR/Pages/default.aspx",
+    "title": "وزارة العدل",
+    "note": null
+   }
+  },
+  {
+   "id": "qa-moj",
+   "name": "وزارة العدل القطرية",
+   "name_en": "Qatar Ministry of Justice",
+   "country": "QA",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.qa/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "التشريعات والجريدة الرسمية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.moj.gov.qa/ar",
+    "title": "الصفحة الرئيسية | Ministry Of Justice",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "bh-legal",
+   "name": "وزارة الشؤون القانونية البحرينية",
+   "name_en": "Bahrain Ministry of Legal Affairs",
+   "country": "BH",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.legalaffairs.gov.bh/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "التشريعات البحرينية والجريدة الرسمية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.legalaffairs.gov.bh/",
+    "title": "هيئة التشريع والرأي القانوني-الصفحة الرئيسية",
+    "note": "شهادة TLS غير صالحة — بيفتح في المتصفح مع تحذير"
+   }
+  },
+  {
+   "id": "om-mjla",
+   "name": "وزارة العدل والشؤون القانونية العمانية",
+   "name_en": "Oman Ministry of Justice and Legal Affairs",
+   "country": "OM",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.mjla.gov.om/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "التشريعات العمانية.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.mjla.gov.om/",
+    "title": "وزارة العدل و الشؤون القانونية",
+    "note": null
+   }
+  },
+  {
+   "id": "jo-lob",
+   "name": "ديوان التشريع والرأي الأردني",
+   "name_en": "Jordan Legislation Bureau",
+   "country": "JO",
+   "type": "legislation",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.lob.gov.jo/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "التشريعات الأردنية النافذة.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "iq-moj",
+   "name": "وزارة العدل العراقية",
+   "name_en": "Iraqi Ministry of Justice",
+   "country": "IQ",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.iq/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الوقائع العراقية والخدمات العدلية.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "ma-sgg",
+   "name": "الأمانة العامة للحكومة المغربية",
+   "name_en": "Morocco General Secretariat of the Government",
+   "country": "MA",
+   "type": "gazette",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.sgg.gov.ma/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "الجريدة الرسمية والتشريعات.",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://www.sgg.gov.ma/arabe/Accueil.aspx",
+    "title": "استقبال",
+    "note": null
+   }
+  },
+  {
+   "id": "tn-iort",
+   "name": "الرائد الرسمي التونسي",
+   "name_en": "Tunisian Official Gazette (IORT)",
+   "country": "TN",
+   "type": "gazette",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.iort.gov.tn/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "الجريدة الرسمية التونسية.",
+   "check": {
+    "status": "unreachable",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "ConnectionError"
+   }
+  },
+  {
+   "id": "dz-joradp",
+   "name": "الجريدة الرسمية الجزائرية",
+   "name_en": "Algerian Official Gazette",
+   "country": "DZ",
+   "type": "gazette",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.joradp.dz/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "الجريدة الرسمية الجزائرية.",
+   "check": {
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية"
+   }
+  },
+  {
+   "id": "lb-moj",
+   "name": "وزارة العدل اللبنانية",
+   "name_en": "Lebanese Ministry of Justice",
+   "country": "LB",
+   "type": "ministry",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://www.moj.gov.lb/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "info",
+   "notes": "الخدمات العدلية.",
+   "check": {
+    "status": "unreachable",
+    "http": null,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "ConnectionError"
+   }
+  },
+  {
+   "id": "eg-elec",
+   "name": "التقاضي الإلكتروني للمحاكم الاقتصادية",
+   "name_en": "Economic Courts e-Litigation (ELEC)",
+   "country": "EG",
+   "type": "judiciary",
+   "specialties": [
+    "commercial",
+    "litigation"
+   ],
+   "url": "https://elec.eecourts.gov.eg/",
+   "trust": "official",
+   "cost": "free",
+   "search_mode": "direct",
+   "notes": "بوابة رسمية للمحاكم الاقتصادية: التشريعات والبيانات والإحصاءات. اكتُشفت بالبحث في ديسمبر ٢٠٢٦.",
+   "review": "pending",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://elec.eecourts.gov.eg/",
+    "title": "Ø§ÙØªÙØ§Ø¶Ù Ø§ÙØ¥ÙÙØªØ±ÙÙÙ ÙÙÙ Ø­Ø§ÙÙ Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© (ELEC)",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-sanad",
+   "name": "سنَد — منصة الأحكام والتشريعات",
+   "name_en": "Sanad Law Hub",
+   "country": "EG",
+   "type": "database",
+   "specialties": [
+    "general"
+   ],
+   "url": "https://sanad-lawhub.com/",
+   "trust": "commercial",
+   "cost": "mixed",
+   "search_mode": "direct",
+   "notes": "منصة خاصة للأحكام والتشريعات. غير رسمية، وبعض خدماتها باشتراك — تحتاج مراجعة قبل الاعتماد.",
+   "review": "pending",
+   "check": {
+    "status": "ok",
+    "http": 200,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://sanad-lawhub.com/",
+    "title": "سنَد — منصة الأحكام والتشريعات القانونية",
+    "note": null
+   }
+  },
+  {
+   "id": "eg-rikaz",
+   "name": "ركاز — أرشيف أحكام محكمة النقض",
+   "name_en": "Rikaz Law",
+   "country": "EG",
+   "type": "database",
+   "specialties": [
+    "civil",
+    "criminal"
+   ],
+   "url": "https://rikaz-law.com/court/naqd/",
+   "trust": "unofficial",
+   "cost": "free",
+   "search_mode": "manual",
+   "notes": "أرشيف غير رسمي لأحكام النقض على موقع مكتب محاماة. مش مصدر رسمي — أي حكم منه لازم يُقابل بالأصل.",
+   "review": "pending",
+   "check": {
+    "status": "blocked",
+    "http": 403,
+    "at": "2026-12-14T21:00:41+02:00",
+    "final_url": "https://rikaz-law.com/court/naqd/",
+    "title": "Just a moment...",
+    "note": null
+   }
+  }
+ ]
+}
