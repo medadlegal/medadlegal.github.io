@@ -45,31 +45,54 @@ BOT_TITLES = ("just a moment", "attention required", "client challenge",
               "pardon our interruption", "ddos protection", "captcha")
 
 
+def _addr_ok(ip_str):
+    """العنوان لازم يكون public unicast مخصص لاتصال مباشر.
+    بنستبعد كل فئة صريح — مش معتمدين على is_global لوحده."""
+    try:
+        a = ipaddress.ip_address(ip_str)
+    except ValueError:
+        return False, "عنوان غير صالح"
+    checks = [
+        (a.is_multicast, "multicast"),
+        (a.is_loopback, "loopback"),
+        (a.is_link_local, "link-local"),
+        (a.is_private, "private / shared (CGNAT)"),
+        (a.is_reserved, "reserved"),
+        (a.is_unspecified, "unspecified"),
+        (getattr(a, "is_site_local", False), "site-local"),
+        (not getattr(a, "is_unicast", True), "مش unicast"),
+        (not a.is_global, "مش public"),
+    ]
+    for bad, why in checks:
+        if bad:
+            return False, why
+    return True, ""
+
+
 def public_target(url):
-    """الوجهة لازم تكون http(s) وعنوانها عام — مش محلي ولا داخلي."""
+    """الوجهة لازم تكون http(s) وكل عنوان بيرجع من تحليلها public unicast.
+    أي فشل في التحليل = رفض (fail closed) — مفيش طلب بيتبعت لوجهة مش متحقق منها."""
     try:
         u = urlparse(url)
     except Exception:
         return False, "رابط غير صالح"
     if u.scheme not in ("http", "https"):
         return False, "بروتوكول غير مدعوم"
-    host = (u.hostname or "").lower()
+    host = (u.hostname or "").lower().rstrip(".")
     if not host:
         return False, "مفيش اسم نطاق"
-    if host in ("localhost",) or host.endswith(".local") or host.endswith(".internal"):
+    if host == "localhost" or host.endswith(".local") or host.endswith(".internal"):
         return False, "وجهة محلية"
     try:
         infos = socket.getaddrinfo(host, None)
     except Exception:
-        return True, ""  # مش هنمنع الفحص بسبب فشل DNS؛ هيتسجل network
+        return False, "فشل تحليل DNS"          # fail closed
+    if not infos:
+        return False, "تحليل DNS رجع فاضي"      # fail closed
     for info in infos:
-        ip = info[4][0]
-        try:
-            addr = ipaddress.ip_address(ip)
-        except ValueError:
-            continue
-        if addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_reserved:
-            return False, "عنوان غير عام"
+        ok, why = _addr_ok(info[4][0])
+        if not ok:
+            return False, why
     return True, ""
 
 
