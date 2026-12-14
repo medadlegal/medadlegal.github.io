@@ -181,7 +181,18 @@ def main():
         c = s.get("check") or {}
         if c.get("status") and c.get("status") != "unchecked":
             print("  %-13s %-4s %s — %s" % (c["status"], c.get("http") or "-", s["id"], s["name"]))
-    print("\nالملخص:", ", ".join("%s=%d" % kv for kv in sorted(counts.items())))
+    # ملخصين منفصلين — عشان مفيش رقم يتقرا كإنه إجمالي وهو لمجموعة تانية
+    import collections
+    by_status = lambda rows: collections.Counter(
+        (x.get("check") or {}).get("status") or "unchecked" for x in rows)
+    pending = [x for x in doc["sources"] if x.get("review") == "pending"]
+    visible = [x for x in doc["sources"] if x.get("review") != "pending"]
+    for label, rows in (("الظاهرة في المركز", visible), ("كل القاعدة", doc["sources"])):
+        c = by_status(rows)
+        print("\n%s: %d مصدر — %s = %d" % (
+            label, len(rows), ", ".join("%s=%d" % kv for kv in sorted(c.items())), sum(c.values())))
+    print("(منهم %d بانتظار المراجعة: %s)" % (
+        len(pending), ", ".join("%s=%d" % kv for kv in sorted(by_status(pending).items()))))
 
     if not args.dry_run:
         doc["updated"] = now.isoformat()
