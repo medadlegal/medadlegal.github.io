@@ -1,0 +1,66 @@
+name: check-sources
+
+# فحص أسبوعي لروابط مصادر مركز البحث — للقراءة فقط.
+# بيسجّل نتيجة حقيقية (كود HTTP + الرابط النهائي + عنوان الصفحة + التاريخ) ويحفظها
+# كـartifact مع ملخص في صفحة التشغيل. **مفيش أي كتابة على الريبو ولا على main.**
+# لو النتيجة تستاهل النشر، حد يفتح PR بالتغيير ويراجعه — القرار مش آلي.
+#
+# الفحص بيثبت إن الصفحة موجودة، مش إن كل محتواها صحيح.
+# مفيش تجاوز CAPTCHA أو تسجيل دخول أو حماية، ومفيش تعطيل للتحقق من شهادة TLS.
+
+on:
+  schedule:
+    - cron: "20 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install --quiet requests
+
+      - name: Check every source URL (writes only inside the runner)
+        run: python3 scripts/check-sources.py
+
+      - name: Summarise the result
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, collections
+          doc = json.load(open("research/sources.json", encoding="utf-8"))
+          d = doc["sources"]
+          visible = [s for s in d if s.get("review") != "pending"]
+          pending = [s for s in d if s.get("review") == "pending"]
+          def brk(rows):
+              return collections.Counter((s.get("check") or {}).get("status") or "unchecked" for s in rows)
+          for label, rows in (("المصادر الظاهرة في المركز", visible), ("كل القاعدة", d)):
+              c = brk(rows)
+              print(f"## {label}: {len(rows)} مصدر\n")
+              print("| الحالة | العدد |\n| --- | --- |")
+              for k, v in sorted(c.items()):
+                  print(f"| {k} | {v} |")
+              print(f"\nالمجموع: {sum(c.values())} — لازم يساوي {len(rows)}\n")
+          pc = brk(pending)
+          print(f"بانتظار المراجعة: {len(pending)} مصدر ({', '.join(f'{k}={v}' for k, v in sorted(pc.items()))}) — مش داخلين في نتايج البحث.\n")
+          print(f"آخر فحص: {doc.get('updated','—')}")
+          print("\nالفحص للقراءة فقط. مفيش تغيير اتحفظ في الريبو.")
+          PY
+
+      - name: Save the result as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sources-status
+          path: research/sources.json
+          retention-days: 90
