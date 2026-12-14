@@ -1,6 +1,6 @@
 {
  "schema": "medad-research-sources/1",
- "updated": "2026-12-14T21:29:52+02:00",
+ "updated": "2026-12-14T21:33:28+02:00",
  "note": "كل مصدر له حالة تحقق مستقلة. «غير متحقق» تعني أننا لم نفتحه ونؤكد محتواه بعد.",
  "sources": [
   {
@@ -20,7 +20,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://elpai.idsc.gov.eg/",
     "title": "الـبـوابـة الـقـانـونية للتشريعات المصرية",
     "note": null,
@@ -44,7 +44,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -68,7 +68,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -94,7 +94,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://moj.gov.eg/",
     "title": "Ø¨ÙØ§Ø¨Ø© ÙØ²Ø§Ø±Ø© Ø§ÙØ¹Ø¯Ù Ø§ÙÙ ØµØ±ÙØ©",
     "note": null,
@@ -119,7 +119,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -144,7 +144,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://gafi.gov.eg/en",
     "title": "General Authority for Investment and Free Zones - Egypt",
     "note": null,
@@ -168,7 +168,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://eta.gov.eg/ar/home",
     "title": "الصفحة الرئيسية | مصلحة الضرائب المصرية",
     "note": null,
@@ -194,7 +194,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://fra.gov.eg/",
     "title": "نبنى الجسور لا الحواجز &#8211; نبنى الجسور لا الحواجز",
     "note": null,
@@ -218,7 +218,7 @@
    "check": {
     "status": "blocked",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.cbe.org.eg/",
     "title": "Request Rejected",
     "note": null,
@@ -244,7 +244,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://cc.gov.eg/",
     "title": "محكمة النقض المصرية",
     "note": null,
@@ -268,7 +268,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -293,7 +293,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -317,7 +317,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -341,7 +341,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.laweg.net/Default.aspx?action=HP",
     "title": "بوابة مصر للقانون والقضاء الجريدة الرسمية والوقائع المصرية والاحكام القضائية",
     "note": null,
@@ -365,7 +365,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://manshurat.org/",
     "title": "منشورات قانونية |",
     "note": null,
@@ -389,7 +389,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://egyls.com/",
     "title": "الرئيسية - نقابة المحامين المصرية",
     "note": null,
@@ -413,7 +413,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://cu.edu.eg/",
     "title": "Cairo University",
     "note": null,
@@ -437,7 +437,7 @@
    "check": {
     "status": "network",
     "http": 302,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "تحويلات أكتر من 5",
@@ -461,7 +461,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://alexu.edu.eg/",
     "title": "جامعة الإسكندرية | Alexandria University",
     "note": null,
@@ -483,12 +483,12 @@
    "search_mode": "info",
    "notes": "كلية الحقوق.",
    "check": {
-    "status": "ok",
-    "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
-    "final_url": "https://www.aun.edu.eg/main/",
-    "title": "Home | Assiut University",
-    "note": null,
+    "status": "timeout",
+    "http": null,
+    "at": "2026-12-14T21:33:28+02:00",
+    "final_url": null,
+    "title": null,
+    "note": "مفيش رد في 25 ثانية",
     "redirected": false
    }
   },
@@ -509,7 +509,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.sohag-univ.edu.eg/ar/home/",
     "title": "home - جامعة سوهاج",
     "note": null,
@@ -533,7 +533,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.mans.edu.eg/",
     "title": "الصفحة الرئيسية - جامعة المنصورة - جامعة المنصورة - مصر",
     "note": null,
@@ -557,7 +557,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -581,7 +581,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://tanta.edu.eg/",
     "title": "جامعة طنطا | رئيسية الموقع",
     "note": null,
@@ -605,7 +605,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.bsu.edu.eg/",
     "title": "جامعة بنى سويف",
     "note": null,
@@ -629,7 +629,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -653,7 +653,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -677,7 +677,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://scholar.google.com/",
     "title": "الباحث العلمي من Google",
     "note": null,
@@ -701,7 +701,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.ssrn.com/",
     "title": "Just a moment...",
     "note": null,
@@ -725,7 +725,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://doaj.org/",
     "title": "Just a moment...",
     "note": null,
@@ -749,7 +749,7 @@
    "check": {
     "status": "blocked",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.jstor.org/",
     "title": "Client Challenge",
     "note": null,
@@ -773,7 +773,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://access.heinonline.com/",
     "title": null,
     "note": null,
@@ -797,7 +797,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://search.worldcat.org/",
     "title": "Attention Required! | Cloudflare",
     "note": null,
@@ -822,7 +822,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://uncitral.un.org/en",
     "title": "Home | United Nations Commission on International Trade Law",
     "note": null,
@@ -846,7 +846,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.wipo.int/",
     "title": null,
     "note": null,
@@ -870,7 +870,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://iccwbo.org/",
     "title": "ICC | International Chamber of Commerce",
     "note": null,
@@ -894,7 +894,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.hcch.net/",
     "title": "HCCH | Splash",
     "note": null,
@@ -918,7 +918,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.un.org/",
     "title": "Welcome to the United Nations",
     "note": null,
@@ -942,7 +942,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.icj-cij.org/",
     "title": "Cour internationale de Justice - International Court of Justice | INTERNATIONAL COURT OF JUSTICE",
     "note": null,
@@ -966,7 +966,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.wto.org/",
     "title": "World Trade Organization - Home page - Global trade",
     "note": null,
@@ -990,7 +990,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.worldbank.org/ext/en/home",
     "title": "World Bank Group - International Development, Poverty and Sustainability",
     "note": null,
@@ -1015,7 +1015,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.oecd.org/",
     "title": "Just a moment...",
     "note": null,
@@ -1039,7 +1039,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.newyorkconvention.org/",
     "title": "The New York Convention | New York Convention",
     "note": null,
@@ -1063,7 +1063,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -1087,7 +1087,7 @@
    "check": {
     "status": "network",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "ConnectionError",
@@ -1111,7 +1111,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://uaelegislation.gov.ae/",
     "title": "Attention Required! | Cloudflare",
     "note": null,
@@ -1135,7 +1135,7 @@
    "check": {
     "status": "blocked",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.moj.gov.ae/",
     "title": "Request Rejected",
     "note": null,
@@ -1159,7 +1159,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.moj.gov.kw/AR/Pages/default.aspx",
     "title": "وزارة العدل",
     "note": null,
@@ -1183,7 +1183,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -1207,7 +1207,7 @@
    "check": {
     "status": "tls",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا",
@@ -1231,7 +1231,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.mjla.gov.om/",
     "title": "وزارة العدل و الشؤون القانونية",
     "note": null,
@@ -1255,7 +1255,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -1279,7 +1279,7 @@
    "check": {
     "status": "timeout",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "مفيش رد في 25 ثانية",
@@ -1303,7 +1303,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://www.sgg.gov.ma/arabe/Accueil.aspx",
     "title": "استقبال",
     "note": null,
@@ -1327,7 +1327,7 @@
    "check": {
     "status": "network",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "ConnectionError",
@@ -1351,7 +1351,7 @@
    "check": {
     "status": "network",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "وجهة مرفوضة قبل الطلب: عنوان غير عام",
@@ -1375,7 +1375,7 @@
    "check": {
     "status": "network",
     "http": null,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": null,
     "title": null,
     "note": "ConnectionError",
@@ -1401,7 +1401,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://elec.eecourts.gov.eg/",
     "title": "Ø§ÙØªÙØ§Ø¶Ù Ø§ÙØ¥ÙÙØªØ±ÙÙÙ ÙÙÙ Ø­Ø§ÙÙ Ø§ÙØ§ÙØªØµØ§Ø¯ÙØ© (ELEC)",
     "note": null,
@@ -1426,7 +1426,7 @@
    "check": {
     "status": "ok",
     "http": 200,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://sanad-lawhub.com/",
     "title": "سنَد — منصة الأحكام والتشريعات القانونية",
     "note": null,
@@ -1452,7 +1452,7 @@
    "check": {
     "status": "blocked",
     "http": 403,
-    "at": "2026-12-14T21:29:52+02:00",
+    "at": "2026-12-14T21:33:28+02:00",
     "final_url": "https://rikaz-law.com/court/naqd/",
     "title": "Just a moment...",
     "note": null,
