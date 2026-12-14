@@ -143,11 +143,22 @@ def build_search_page(ix):
     src_all, st = counts()
     src = [x for x in src_all if x.get("review") != "pending"]
     pending = len(src_all) - len(src)
-    ok = st.get("ok", 0)
-    blocked = st.get("blocked", 0) + st.get("timeout", 0) + st.get("unreachable", 0)
-    unchecked = st.get("unchecked", 0)
-    checked = sum(st.values()) - unchecked
     last = (SRC.get("updated") or "")[:10]
+    def cnt(k):
+        return sum(1 for x in src if ((x.get("check") or {}).get("status") or "unchecked") == k)
+    parts = [("مصدر في القاعدة", len(src)),
+             ("مصدر رسمي", sum(1 for x in src if x["trust"] == "official")),
+             ("مادة قانونية مفهرسة", len(LAWS["articles"])),
+             ("متاح (ردّ وقت الفحص)", cnt("ok")),
+             ("يحجب الوصول الآلي", cnt("blocked")),
+             ("ما ردّش في المهلة", cnt("timeout")),
+             ("تعذر الاتصال", cnt("unreachable")),
+             ("خطأ من الخادم", cnt("error")),
+             ("غير متحقق", cnt("unchecked"))]
+    stats_html = "".join('<div class="rs-stat"><b>%d</b><span>%s</span></div>' % (v, E(k)) for k, v in parts)
+    # تحقق إن المجموع مطابق لعدد المصادر — الفحص ده بيمنع رقم مش متحقق من إنه يتنشر
+    buckets = cnt("ok") + cnt("blocked") + cnt("timeout") + cnt("unreachable") + cnt("error") + cnt("unchecked")
+    assert buckets == len(src), "مجموع الحالات (%d) مش مطابق لعدد المصادر (%d)" % (buckets, len(src))
     body = """
 <section class="rs-hero"><div class="wrap">
   <h1>مركز مِداد للبحث القانوني</h1>
@@ -174,13 +185,7 @@ def build_search_page(ix):
   <p class="rs-note">بتدوّر برقم مادة؟ اكتب «٥٣٣» أو «المادة 533». بتستبعد كلمة؟ حط قبلها علامة ناقص: <code>-قديم</code>. عايز عبارة كاملة؟ حطها بين علامتي تنصيص.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="rs-stats">
-    <div class="rs-stat"><b>%d</b><span>مصدر في القاعدة</span></div>
-    <div class="rs-stat"><b>%d</b><span>مصدر رسمي</span></div>
-    <div class="rs-stat"><b>%d</b><span>مادة قانونية مفهرسة</span></div>
-    <div class="rs-stat"><b>%d</b><span>مصدر اتحاول فحصه</span></div>
-    <div class="rs-stat"><b>%d</b><span>مصدر تعذر فحصه آليًا</span></div>
-  </div>
+  <div class="rs-stats">%s</div>
   <p class="rs-note">آخر فحص للروابط: <b>%s</b>. المصادر اللي مش متفحصة مكتوب عليها «غير متحقق» — مش «شغال». وفيه <b>%d مصدر بانتظار المراجعة</b> مش داخلين في نتايج البحث لحد ما يتعتمدوا.</p>
   <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2><div class="rs-res" id="rsResults"></div></div>
 </div></section>
@@ -194,8 +199,7 @@ def build_search_page(ix):
   </div>
   <div class="rs-warn"><b>حدود المركز دلوقتي:</b> مفيش بحث داخل نصوص الأحكام أو الكتب، لأن المحتوى ده مش متاح عندنا ولا مفهرس. مفيش مساعد ذكاء اصطناعي شغال — الواجهة والبنية موجودين، بس التشغيل محتاج مزود LLM مدفوع ووظيفة على سيرفر. راجع <a href="/research/plan/">الخطة</a>.</div>
 </div></section>
-""" % (len(src), len(LAWS["articles"]), len(src), sum(1 for s in src if s["trust"] == "official"),
-       len(LAWS["articles"]), checked, blocked, last or "—", pending, len(src))
+""" % (len(src), len(LAWS["articles"]), stats_html, last or "—", pending, len(src))
     return page("مركز مِداد للبحث القانوني | مِداد للمحاماة",
                 "مركز بحث قانوني: قاعدة مصادر مصرية ودولية مفحوصة، وبحث في نصوص المواد المفهرسة. كل نتيجة بنوعها ودرجة موثوقيتها وتاريخ فحصها.",
                 "/research/", body, "search")
