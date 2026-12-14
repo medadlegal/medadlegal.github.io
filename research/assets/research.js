@@ -104,6 +104,7 @@
       hits++; total += got;
     }
     if (!q.terms.length && !q.phrase) return 0;
+    if (hits === 0) return -1;   // «أي كلمة» برضه محتاج كلمة واحدة على الأقل
     return total + hits * 2;
   }
 
@@ -246,7 +247,12 @@
   function initReview() {
     var box = document.getElementById("rsReview");
     if (!box) return;
-    fetch("/research/sources.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (doc) {
+    showLoading(true); showError(false);
+    fetch("/research/sources.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (doc) {
+      showLoading(false);
       var pending = (doc.sources || []).filter(function (s) { return s.review === "pending"; });
       var c = document.getElementById("rsReviewCount");
       if (c) c.textContent = pending.length + " مصدر";
@@ -280,17 +286,40 @@
     });
   }
 
+  function showLoading(on) {
+    var el = document.getElementById("rsLoading");
+    if (el) el.hidden = !on;
+  }
+  function showError(on) {
+    var el = document.getElementById("rsError");
+    if (el) el.hidden = !on;
+  }
+
   function boot() {
     var mode = document.body.dataset.rs;
     if (!mode) return;
-    fetch("/research/index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+    showLoading(true); showError(false);
+    var retry = document.getElementById("rsRetry");
+    if (retry) retry.addEventListener("click", function () { boot(); });
+    fetch("/research/index.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      if (!data || !data.docs || !data.docs.length) throw new Error("فهرس فاضي");
+      showLoading(false); showError(false);
       state.docs = data.docs || [];
       if (mode === "search") { fillSelect(document.getElementById("rsFcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsFtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsFspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsFtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsFstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initSearch(); }
       if (mode === "browse") { fillSelect(document.getElementById("rsBcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsBtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsBspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsBtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsBstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initBrowse(); }
       if (mode === "review") initReview();
-    }).catch(function () {
+    }).catch(function (err) {
+      showLoading(false); showError(true);
       var box = document.getElementById("rsResults");
-      if (box) box.innerHTML = '<div class="rs-empty">تعذر تحميل فهرس المركز. جرّب تحديث الصفحة.</div>';
+      if (box) box.innerHTML = "";
+      var tbl = document.getElementById("rsBrowse");
+      if (tbl) tbl.innerHTML = "";
+      var rev = document.getElementById("rsReview");
+      if (rev) rev.innerHTML = "";
+      if (window.console && console.warn) console.warn("research index failed:", err && err.message);
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
