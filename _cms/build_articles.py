@@ -68,6 +68,58 @@ def fetch_rows():
     return rows
 
 
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def cairo_date(value):
+    """ISO timestamp -> 'D <arabic month> YYYY' in Cairo time, or ''."""
+    if not value:
+        return ""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+        dt = dt.astimezone(ZoneInfo("Africa/Cairo"))
+    except Exception:
+        return ""
+    return "%d %s %d" % (dt.day, AR_MONTHS[dt.month - 1], dt.year)
+
+
+def latest_update(rows):
+    """Newest real edit across the published rows, as a Cairo date string."""
+    best, best_dt = "", None
+    for row in rows:
+        raw = row.get("updated_at") or row.get("published_at") or row.get("created_at")
+        if not raw:
+            continue
+        try:
+            from datetime import datetime
+            dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if best_dt is None or dt > best_dt:
+            best_dt, best = dt, raw
+    return cairo_date(best)
+
+
+def stamp_index(rows, check):
+    """Keep the 'آخر تحديث' line on /articles/ equal to the newest article edit."""
+    path = os.path.join(ROOT, "articles", "index.html")
+    stamp = latest_update(rows)
+    if not stamp or not os.path.exists(path):
+        return None
+    html = open(path, encoding="utf-8").read()
+    new = re.sub(r"(آخر تحديث:\s*)[^<]+", lambda m: m.group(1) + stamp, html, count=1)
+    if new == html:
+        return None
+    if not check:
+        open(path, "w", encoding="utf-8").write(new)
+    return "articles/index.html (%s)" % stamp
+
+
 def record(row):
     slug = row["slug"]
     src = row.get("sources_ar")
@@ -235,12 +287,15 @@ def main():
         changed.append(slug)
         if not check:
             open(path, "w", encoding="utf-8").write(out)
+    index_change = stamp_index(rows, check)
     print("pages identical: %d" % len(same))
     for s in same:
         print("   = %s" % s)
     print("pages changed: %d%s" % (len(changed), " (not written, --check)" if check else ""))
     for s in changed:
         print("   ~ %s" % s)
+    if index_change:
+        print("   ~ %s" % index_change)
     print("skipped: %d" % len(skipped))
     for s, why in skipped:
         print("   - %s: %s" % (s, why))
@@ -252,7 +307,7 @@ def main():
             site_sync.main([])
         except Exception as exc:
             print("site sync skipped: %s" % exc)
-    if check and changed:
+    if check and (changed or index_change):
         return 1
     return 0
 
