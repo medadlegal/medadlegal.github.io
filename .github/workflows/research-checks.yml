@@ -1,0 +1,79 @@
+name: research-checks
+
+# شيك إلزامي على أي تغيير في مركز البحث:
+#   1) البناء بينجح والناتج ثابت بين تشغيلتين (مفيش توقيت ولا ترتيب عشوائي).
+#   2) كل رابط داخلي وأصل وصورة بـalt سليم (scripts/check-site.py).
+#   3) كل مرساة داخلية (#...) في صفحات المركز لها هدف موجود.
+# الروابط الخارجية بتتفحص في job منفصل **غير حاجز** (تقرير بس).
+
+on:
+  pull_request:
+    paths:
+      - "research/**"
+      - "library/index.html"
+      - "sitemap.xml"
+      - "scripts/check-sources.py"
+      - ".github/workflows/research-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build twice and require identical output
+        run: |
+          set -euo pipefail
+          python3 research/_build.py
+          md5sum research/index.html research/index.json research/sources/index.html research/review/index.html research/plan/index.html > /tmp/first.md5
+          python3 research/_build.py
+          md5sum -c /tmp/first.md5
+
+      - name: Fail if the committed build output is stale
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- research/index.html research/index.json research/sources/index.html research/review/index.html research/plan/index.html; then
+            echo "مخرجات البحث مش مطابقة للملفات المرفوعة. شغّل python3 research/_build.py وارفع الناتج."
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Internal links, assets, alt text
+        run: python3 scripts/check-site.py
+
+      - name: Internal anchors on research pages
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, pathlib, sys
+          root = pathlib.Path("research")
+          bad = []
+          for f in root.rglob("*.html"):
+              html = f.read_text(encoding="utf-8")
+              ids = set(re.findall(r'id="([^"]+)"', html))
+              for href in re.findall(r'href="#([^"]+)"', html):
+                  if href not in ids:
+                      bad.append(f"{f}: #{href}")
+          if bad:
+              print("مراسي مكسورة:"); [print(" ", b) for b in bad]; sys.exit(1)
+          print("كل المراسي سليمة")
+          PY
+
+  external-links-report:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --accept 200,206,301,302,403,429,999 --max-retries 2
+            --max-concurrency 4 --timeout 20 --exclude '^file://' './research/**/*.html'
+          fail: false
+          jobSummary: true
