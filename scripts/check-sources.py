@@ -93,23 +93,38 @@ def classify(code, title):
 
 
 def fetch(url):
+    """بيفتح الرابط بيدوي: كل تحويل بيتحقق منه **قبل** ما الطلب يتبعت للوجهة الجديدة."""
     import requests
-    allowed, why = public_target(url)
-    if not allowed:
-        return {"status": "network", "http": None, "note": why}
+    from urllib.parse import urljoin
+
     t0 = time.time()
-    try:
-        r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.8"},
-                         timeout=TIMEOUT, allow_redirects=True)
-    except requests.exceptions.SSLError:
-        return {"status": "tls", "http": None,
-                "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا"}
-    except requests.exceptions.TooManyRedirects:
-        return {"status": "network", "http": None, "note": "تحويلات أكتر من الحد"}
-    except requests.exceptions.Timeout:
-        return {"status": "timeout", "http": None, "note": "مفيش رد في %d ثانية" % TIMEOUT}
-    except requests.exceptions.RequestException as e:
-        return {"status": "network", "http": None, "note": type(e).__name__}
+    current = url
+    hops = 0
+    while True:
+        allowed, why = public_target(current)
+        if not allowed:
+            return {"status": "network", "http": None,
+                    "note": "وجهة مرفوضة قبل الطلب: %s" % why}
+        try:
+            r = requests.get(current, headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.8"},
+                             timeout=TIMEOUT, allow_redirects=False)
+        except requests.exceptions.SSLError:
+            return {"status": "tls", "http": None,
+                    "note": "فشل التحقق من شهادة TLS — الموقع ما اتفحصش آليًا"}
+        except requests.exceptions.TooManyRedirects:
+            return {"status": "network", "http": None, "note": "تحويلات أكتر من الحد"}
+        except requests.exceptions.Timeout:
+            return {"status": "timeout", "http": None, "note": "مفيش رد في %d ثانية" % TIMEOUT}
+        except requests.exceptions.RequestException as e:
+            return {"status": "network", "http": None, "note": type(e).__name__}
+        if 300 <= r.status_code < 400 and r.headers.get("Location"):
+            hops += 1
+            if hops > MAX_REDIRECTS:
+                return {"status": "network", "http": r.status_code,
+                        "note": "تحويلات أكتر من %d" % MAX_REDIRECTS}
+            current = urljoin(current, r.headers["Location"])
+            continue
+        break
 
     code = r.status_code
     title = None
@@ -120,17 +135,13 @@ def fetch(url):
     except Exception:
         pass
     status = classify(code, title)
-    final = r.url
-    # تحقق من وجهة التحويل: لازم تفضل وجهة عامة
-    ok_final, why_final = public_target(final)
-    note = None
-    if not ok_final:
-        status, note = "network", "التحويل اتجه لوجهة غير عامة"
+    final = current
     host_in = (urlparse(url).hostname or "").lower()
     host_out = (urlparse(final).hostname or "").lower()
     return {"status": status, "http": code, "final_url": final, "title": title,
             "ms": int((time.time() - t0) * 1000),
-            "redirected": host_in != host_out, "note": note}
+            "redirected": host_in != host_out,
+            "hops": hops, "note": None}
 
 
 def main():
