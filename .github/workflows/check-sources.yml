@@ -1,0 +1,52 @@
+name: check-sources
+
+# فحص روابط مصادر مركز البحث مرة كل أسبوع، وتحديث library-research/sources.json
+# بنتيجة حقيقية: كود HTTP + الرابط النهائي + عنوان الصفحة + تاريخ الفحص.
+# الفحص ده بيثبت إن الصفحة موجودة — مش إن كل محتواها صحيح.
+# مفيش أي محاولة لتجاوز CAPTCHA أو تسجيل دخول أو حماية.
+
+on:
+  schedule:
+    - cron: "20 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-sources
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install --quiet requests
+
+      - name: Check every source URL
+        run: python3 scripts/check-sources.py
+
+      - name: Rebuild the research index
+        run: python3 research/_build.py
+
+      - name: Commit when something changed
+        run: |
+          set -euo pipefail
+          git add research/sources.json research/index.json research/index.html research/sources/index.html research/review/index.html research/plan/index.html
+          if git diff --cached --quiet; then
+            echo "No change in source status."
+            exit 0
+          fi
+          git config user.name "medad-source-check"
+          git config user.email "medad-source-check@users.noreply.github.com"
+          git commit -m "research: weekly source check"
+          git push
