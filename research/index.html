@@ -62,12 +62,15 @@
     <div><label for="rsFstatus">حالة الفحص</label><select id="rsFstatus"></select></div>
     <div><label for="rsSort">الترتيب</label><select id="rsSort"><option value="relevance">الأكثر صلة</option><option value="recent">الأحدث فحصًا</option><option value="title">أبجدي</option></select></div>
   </div>
-  <p class="rs-note">بتدوّر برقم مادة؟ اكتب «٥٣٣» أو «المادة 533». بتستبعد كلمة؟ حط قبلها علامة ناقص: <code>-قديم</code>. عايز عبارة كاملة؟ حطها بين علامتي تنصيص.</p>
+  <p class="rs-note">النتايج بتتعرض بحد أقصى <b>٦٠ نتيجة</b> مرتبة بالصلة. بتدوّر برقم مادة؟ اكتب «٥٣٣» أو «المادة 533». بتستبعد كلمة؟ حط قبلها علامة ناقص: <code>-قديم</code>. عايز عبارة كاملة؟ حطها بين علامتي تنصيص.</p>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="rs-stats"><div class="rs-stat"><b>57</b><span>مصدر في القاعدة</span></div><div class="rs-stat"><b>36</b><span>مصدر رسمي</span></div><div class="rs-stat"><b>68</b><span>مادة قانونية مفهرسة</span></div><div class="rs-stat"><b>35</b><span>متاح (ردّ وقت الفحص)</span></div><div class="rs-stat"><b>8</b><span>يحجب الوصول الآلي</span></div><div class="rs-stat"><b>9</b><span>ما ردّش في المهلة</span></div><div class="rs-stat"><b>4</b><span>تعذر الاتصال</span></div><div class="rs-stat"><b>1</b><span>خطأ من الخادم</span></div><div class="rs-stat"><b>0</b><span>غير متحقق</span></div></div>
+  <div class="rs-stats"><div class="rs-stat"><b>57</b><span>مصدر في القاعدة</span></div><div class="rs-stat"><b>36</b><span>مصدر رسمي</span></div><div class="rs-stat"><b>68</b><span>مادة قانونية مفهرسة</span></div><div class="rs-stat"><b>30</b><span>متاح</span></div><div class="rs-stat"><b>8</b><span>يحجب الوصول الآلي</span></div><div class="rs-stat"><b>0</b><span>حدّد الطلبات</span></div><div class="rs-stat"><b>0</b><span>الصفحة غير موجودة</span></div><div class="rs-stat"><b>0</b><span>خطأ من الخادم</span></div><div class="rs-stat"><b>7</b><span>فشل شهادة TLS</span></div><div class="rs-stat"><b>8</b><span>ما ردّش وقت الفحص</span></div><div class="rs-stat"><b>4</b><span>تعذر الاتصال</span></div><div class="rs-stat"><b>0</b><span>غير متحقق</span></div></div>
   <p class="rs-note">آخر فحص للروابط: <b>2026-12-14</b>. المصادر اللي مش متفحصة مكتوب عليها «غير متحقق» — مش «شغال». وفيه <b>3 مصدر بانتظار المراجعة</b> مش داخلين في نتايج البحث لحد ما يتعتمدوا.</p>
-  <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2><div class="rs-res" id="rsResults"></div></div>
+  <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2>
+    <div class="rs-loading" id="rsLoading">بيحمّل فهرس المركز…</div>
+    <div class="rs-error" id="rsError" hidden>تعذر تحميل فهرس المركز، فالبحث مش شغال دلوقتي. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button><br><span style="font-size:.8rem">لو المشكلة استمرت، صفحة <a href="/library/laws/">مكتبة القوانين</a> و<a href="/research/sources/">قاعدة المصادر</a> لسه بيفتحوا.</span></div>
+    <div class="rs-res" id="rsResults"></div></div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.15rem;margin:0 0 12px">تصفح المركز</h2>
