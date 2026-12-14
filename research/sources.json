@@ -25,6 +25,12 @@
     "title": "الـبـوابـة الـقـانـونية للتشريعات المصرية",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://elpai.idsc.gov.eg/GeneralSearch/SearchResultCategory?searchText={q}",
+    "param": "searchText",
+    "status": "timeout",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -173,6 +179,12 @@
     "title": "الصفحة الرئيسية | مصلحة الضرائب المصرية",
     "note": null,
     "redirected": true
+   },
+   "search": {
+    "url": "https://eta.gov.eg/ar/search?keywords={q}",
+    "param": "keywords",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -199,6 +211,12 @@
     "title": "نبنى الجسور لا الحواجز &#8211; نبنى الجسور لا الحواجز",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://fra.gov.eg/?s={q}",
+    "param": "s",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -370,6 +388,12 @@
     "title": "منشورات قانونية |",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://manshurat.org/search?keys={q}",
+    "param": "keys",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -394,6 +418,12 @@
     "title": "الرئيسية - نقابة المحامين المصرية",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://egyls.com/?s={q}",
+    "param": "s",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -442,6 +472,12 @@
     "title": null,
     "note": "تحويلات أكتر من 5",
     "redirected": false
+   },
+   "search": {
+    "url": "https://www.asu.edu.eg/ar/search?term={q}",
+    "param": "term",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -490,6 +526,12 @@
     "title": null,
     "note": "مفيش رد في 25 ثانية",
     "redirected": false
+   },
+   "search": {
+    "url": "https://www.aun.edu.eg/main/search/content?keys={q}",
+    "param": "keys",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -538,6 +580,12 @@
     "title": "الصفحة الرئيسية - جامعة المنصورة - جامعة المنصورة - مصر",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://www.mans.edu.eg/?searchword={q}",
+    "param": "searchword",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -682,6 +730,12 @@
     "title": "الباحث العلمي من Google",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://scholar.google.com/scholar?q={q}",
+    "param": "q",
+    "status": "blocked",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -802,6 +856,12 @@
     "title": "Attention Required! | Cloudflare",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://search.worldcat.org/search?q={q}",
+    "param": "q",
+    "status": "blocked",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -827,6 +887,12 @@
     "title": "Home | United Nations Commission on International Trade Law",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://uncitral.un.org/en/search?uw_search_string={q}",
+    "param": "uw_search_string",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
@@ -1236,6 +1302,12 @@
     "title": "وزارة العدل و الشؤون القانونية",
     "note": null,
     "redirected": false
+   },
+   "search": {
+    "url": "https://www.mjla.gov.om/search?keyword={q}",
+    "param": "keyword",
+    "status": "ok",
+    "checked": "2026-12-15"
    }
   },
   {
