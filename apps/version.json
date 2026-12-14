@@ -1,0 +1,30 @@
+{
+  "store": "medad-apps",
+  "name": "متجر تطبيقات مِداد",
+  "updated_at": "2026-12-14T17:32:14Z",
+  "base_url": "https://medadlegal.github.io/apps/",
+  "apps": [
+    {
+      "app": "medad-office",
+      "name": "MEDAD Office",
+      "version": "0.2.1",
+      "status": "available",
+      "channel": "trial",
+      "manifest": "medad-office/version.json"
+    },
+    {
+      "app": "elatsh-cashier",
+      "name": "كاشير الاتش",
+      "version": null,
+      "status": "soon",
+      "manifest": "elatsh-cashier/version.json"
+    },
+    {
+      "app": "zero-to-empire",
+      "name": "Zero to Empire",
+      "version": null,
+      "status": "soon",
+      "manifest": "zero-to-empire/version.json"
+    }
+  ]
+}

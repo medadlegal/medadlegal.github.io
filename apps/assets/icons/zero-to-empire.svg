@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Zero to Empire">
+  <rect width="200" height="200" rx="36" fill="#321923"/>
+  <path d="M100 44l16 32 35 5-25 24 6 35-32-17-32 17 6-35-25-24 35-5z" fill="#B18A55"/>
+  <rect x="62" y="148" width="76" height="10" rx="5" fill="#EDE5D9"/>
+</svg>

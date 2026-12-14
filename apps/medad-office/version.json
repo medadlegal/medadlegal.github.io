@@ -1,0 +1,37 @@
+{
+  "app": "medad-office",
+  "name": "MEDAD Office",
+  "name_ar": "مِداد أوفيس",
+  "version": "0.2.1",
+  "tag": "v0.2.1-local",
+  "released_at": "2026-12-14T17:32:14Z",
+  "package": "com.medad.office",
+  "min_sdk": 23,
+  "channel": "trial",
+  "apk": {
+    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
+    "file": "app-release.apk",
+    "size": 71768546,
+    "size_label": "68.4 MB",
+    "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04"
+  },
+  "notes": "نسخة تجريبية تعمل بالكامل بدون سيرفر: موكلون، قضايا، جلسات، مهام وملاحظات، قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة. التوقيع بمفتاح debug — ليست للنشر على Google Play.",
+  "changelog": [
+    {
+      "version": "0.2.1",
+      "released_at": "2026-12-14T17:32:14Z",
+      "size": 71768546,
+      "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04",
+      "notes": "نسخة universal تناسب كل أجهزة أندرويد."
+    },
+    {
+      "version": "0.2.0",
+      "released_at": "2026-12-14T17:15:57Z",
+      "size": 25186651,
+      "sha256": null,
+      "notes": "أول نسخة محلية كاملة (arm64-v8a فقط)."
+    }
+  ],
+  "screenshots": [],
+  "page": "https://medadlegal.github.io/apps/medad-office/"
+}
