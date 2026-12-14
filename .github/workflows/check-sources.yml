@@ -1,9 +1,12 @@
 name: check-sources
 
-# فحص روابط مصادر مركز البحث مرة كل أسبوع، وتحديث library-research/sources.json
-# بنتيجة حقيقية: كود HTTP + الرابط النهائي + عنوان الصفحة + تاريخ الفحص.
-# الفحص ده بيثبت إن الصفحة موجودة — مش إن كل محتواها صحيح.
-# مفيش أي محاولة لتجاوز CAPTCHA أو تسجيل دخول أو حماية.
+# فحص أسبوعي لروابط مصادر مركز البحث — للقراءة فقط.
+# بيسجّل نتيجة حقيقية (كود HTTP + الرابط النهائي + عنوان الصفحة + التاريخ) ويحفظها
+# كـartifact مع ملخص في صفحة التشغيل. **مفيش أي كتابة على الريبو ولا على main.**
+# لو النتيجة تستاهل النشر، حد يفتح PR بالتغيير ويراجعه — القرار مش آلي.
+#
+# الفحص بيثبت إن الصفحة موجودة، مش إن كل محتواها صحيح.
+# مفيش تجاوز CAPTCHA أو تسجيل دخول أو حماية، ومفيش تعطيل للتحقق من شهادة TLS.
 
 on:
   schedule:
@@ -11,11 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: check-sources
-  cancel-in-progress: true
+  contents: read
 
 jobs:
   check:
@@ -32,21 +31,27 @@ jobs:
       - name: Install requests
         run: pip install --quiet requests
 
-      - name: Check every source URL
+      - name: Check every source URL (writes only inside the runner)
         run: python3 scripts/check-sources.py
 
-      - name: Rebuild the research index
-        run: python3 research/_build.py
-
-      - name: Commit when something changed
+      - name: Summarise the result
         run: |
           set -euo pipefail
-          git add research/sources.json research/index.json research/index.html research/sources/index.html research/review/index.html research/plan/index.html
-          if git diff --cached --quiet; then
-            echo "No change in source status."
-            exit 0
-          fi
-          git config user.name "medad-source-check"
-          git config user.email "medad-source-check@users.noreply.github.com"
-          git commit -m "research: weekly source check"
-          git push
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, collections
+          d = json.load(open("research/sources.json", encoding="utf-8"))["sources"]
+          c = collections.Counter((s.get("check") or {}).get("status") or "unchecked" for s in d)
+          print("## حالة المصادر\n")
+          print("| الحالة | العدد |\n| --- | --- |")
+          for k, v in sorted(c.items()):
+              print(f"| {k} | {v} |")
+          print(f"\nالإجمالي: {len(d)} مصدر — آخر فحص: {json.load(open('research/sources.json', encoding='utf-8')).get('updated','—')}")
+          print("\nالفحص للقراءة فقط. مفيش تغيير اتحفظ في الريبو.")
+          PY
+
+      - name: Save the result as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sources-status
+          path: research/sources.json
+          retention-days: 90
