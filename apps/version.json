@@ -7,10 +7,11 @@
     {
       "app": "medad-office",
       "name": "MEDAD Office",
-      "version": "0.2.1",
+      "version": "0.1.0",
       "status": "available",
       "channel": "trial",
-      "manifest": "medad-office/version.json"
+      "manifest": "medad-office/version.json",
+      "limited": true
     },
     {
       "app": "elatsh-cashier",
