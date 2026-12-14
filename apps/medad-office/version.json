@@ -2,34 +2,41 @@
   "app": "medad-office",
   "name": "MEDAD Office",
   "name_ar": "مِداد أوفيس",
-  "version": "0.2.1",
-  "tag": "v0.2.1-local",
+  "version": "0.1.0",
+  "version_code": 1,
+  "release_tag": "v0.2.1",
   "released_at": "2026-12-14T17:32:14Z",
   "package": "com.medad.office",
-  "min_sdk": 23,
+  "min_sdk": 24,
   "channel": "trial",
+  "self_update": false,
+  "self_update_note": "التطبيق الحالي مبيدعمش التحديث الذاتي: مفيش INTERNET permission ولا كود بيقرا الملف. الملف مرجع للتوزيع والتحقق بس.",
+  "signing": {
+    "scheme": "debug",
+    "cert_sha256": "c2171fe84a056331ccb6c6a104af531be2a4bda090039b2bbcb31f90181fc488",
+    "migration": "التوقيع بمفتاح debug. أي نسخة جاية بمفتاح مختلف مش هتتركب فوق النسخة دي — الترقية المباشرة مش ممكنة، ومحتاجة إعادة تثبيت مع تصدير/استيراد البيانات."
+  },
   "apk": {
     "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
     "file": "app-release.apk",
     "size": 71768546,
     "size_label": "68.4 MB",
-    "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04"
+    "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "min_sdk": 24,
+    "label": "medad_office"
   },
-  "notes": "نسخة تجريبية تعمل بالكامل بدون سيرفر: موكلون، قضايا، جلسات، مهام وملاحظات، قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة. التوقيع بمفتاح debug — ليست للنشر على Google Play.",
+  "notes": "نسخة تجريبية تعمل بالكامل بدون سيرفر: موكلون، قضايا، جلسات، مهام وملاحظات، قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة. الملف بيعلن نفسه 0.1.0 (versionCode 1) وminSdk 24، وموقّع بمفتاح debug.",
   "changelog": [
     {
-      "version": "0.2.1",
+      "version": "0.1.0",
+      "version_code": 1,
+      "release_tag": "v0.2.1",
       "released_at": "2026-12-14T17:32:14Z",
       "size": 71768546,
       "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04",
-      "notes": "نسخة universal تناسب كل أجهزة أندرويد."
-    },
-    {
-      "version": "0.2.0",
-      "released_at": "2026-12-14T17:15:57Z",
-      "size": 25186651,
-      "sha256": null,
-      "notes": "أول نسخة محلية كاملة (arm64-v8a فقط)."
+      "notes": "الملف المنشور حاليًا: universal، أندرويد 7.0+، توقيع debug."
     }
   ],
   "screenshots": [],

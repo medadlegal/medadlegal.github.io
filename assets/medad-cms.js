@@ -224,6 +224,20 @@
       nav.textContent = '';
       nav.appendChild(frag);
       keep.forEach(function (b) { nav.appendChild(b); });
+      /* لينك «التطبيقات» ثابت: الداشبورد بيبني روابط الناف بار من جديد،
+         فلازم يتضاف بعد البناء مش في الـHTML بس. */
+      if (!nav.querySelector('a[href="/apps/"]')) {
+        var appsLink = document.createElement('a');
+        appsLink.setAttribute('href', '/apps/');
+        appsLink.textContent = '\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a';
+        var anchors = [].slice.call(nav.querySelectorAll('a'));
+        var afterTools = anchors.filter(function (x) {
+          return (x.getAttribute('href') || '').replace(/\/+$/, '') === '/tools';
+        })[0];
+        if (afterTools) nav.insertBefore(appsLink, afterTools.nextSibling);
+        else if (anchors.length > 2) nav.insertBefore(appsLink, anchors[2]);
+        else nav.insertBefore(appsLink, keep.length ? keep[0] : null);
+      }
     }
     var foot = document.querySelector('.foot-links');
     if (foot && menus.footer && menus.footer.length) {

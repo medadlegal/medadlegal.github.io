@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEDAD Office — متجر تطبيقات مِداد</title>
-<meta name="description" content="MEDAD Office 0.2.1 — إدارة مكتب محاماة تعمل من غير إنترنت: موكلون، قضايا، جلسات، مهام ونماذج، مع قاعدة بيانات مشفَّرة على الجهاز. تنزيل مباشر APK مع الحجم وبصمة SHA-256.">
+<title>MEDAD Office 0.1.0 — متجر تطبيقات مِداد</title>
+<meta name="description" content="MEDAD Office 0.1.0 — إدارة مكتب محاماة تعمل من غير إنترنت: موكلون، قضايا، جلسات، مهام ونماذج، مع قاعدة بيانات مشفَّرة على الجهاز. تنزيل مباشر APK مع الحجم وبصمة SHA-256.">
 <meta name="theme-color" content="#321923">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,23 +45,25 @@
         </div>
       </div>
       <div class="chips">
-        <span class="chip">الإصدار 0.2.1</span>
+        <span class="chip">الإصدار 0.1.0</span>
         <span class="chip ghost">14 ديسمبر 2026</span>
         <span class="chip ghost">68.4 ميجابايت</span>
-        <span class="chip ghost">أندرويد 6.0 أو أحدث</span>
+        <span class="chip ghost">أندرويد 7.0 أو أحدث</span>
         <span class="chip ghost">نسخة تجريبية</span>
       </div>
     </section>
 
     <section class="panel download-panel" id="download">
       <div>
-        <a class="btn block" href="https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk" download>تنزيل النسخة 0.2.1 (APK)</a>
+        <a class="btn block" href="https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk" download>تنزيل النسخة 0.1.0 (APK)</a>
         <p style="margin-top:10px;font-size:13px;color:var(--ink-3)">الملف بيتم تنزيله مباشرة من صفحة الإصدار، من غير حساب.</p>
       </div>
       <div class="meta">
         <div><b>اسم الملف:</b> <span dir="ltr">app-release.apk</span></div>
         <div><b>الحجم:</b> 68.4 ميجابايت — 71,768,546 بايت</div>
-        <div><b>الإصدار:</b> 0.2.1 <span dir="ltr" style="color:var(--ink-3)">v0.2.1-local</span></div>
+        <div><b>الإصدار:</b> 0.1.0 <span dir="ltr" style="color:var(--ink-3)">versionCode 1</span></div>
+        <div><b>وسم الإصدار في الريبو:</b> <span dir="ltr">v0.2.1</span> <span style="color:var(--ink-3)">(اسم الوسم، مش رقم الملف)</span></div>
+        <div><b>أندرويد:</b> 7.0 أو أحدث <span dir="ltr" style="color:var(--ink-3)">minSdk 24</span></div>
         <div><b>تاريخ النشر:</b> 14 ديسمبر 2026</div>
         <div><b>معرّف الحزمة:</b> <span dir="ltr">com.medad.office</span></div>
         <div style="display:block">
@@ -76,6 +78,16 @@
       <p>تطبيق إدارة مكتب المحاماة: موكلون، قضايا، جلسات، مهام وملاحظات — كله محفوظ على الجهاز في قاعدة بيانات مشفَّرة، مع قفل PIN وبصمة.</p>
       <p>مصمَّم يشتغل من غير إنترنت: تقدر تفتح ملفات المكتب وتسجّل الجلسات في أي وقت. المزامنة والنسخ الاحتياطي السحابي بيتفعّلوا لما مفاتيح السحابة تتظبط.</p>
       <p style="color:var(--ink-3);font-size:13px">النسخة دي تجريبية وموقَّعة بمفتاح debug، مش للنشر على Google Play.</p>
+    </section>
+
+    <section class="panel">
+      <h2>التوقيع والترقية</h2>
+      <p>الملف موقّع بمفتاح <b>debug</b> (شهادة <span dir="ltr">Android Debug</span>)، وده مناسب للتجربة بس.</p>
+      <p>معنى كده إن أي نسخة جاية موقّعة بمفتاح مختلف <b>مش هتتركب فوق النسخة دي</b> — أندرويد بيرفض الترقية لو التوقيع اتغيّر. فالطريق للنسخ الجاية: تثبيت جديد مع تصدير البيانات من النسخة الحالية، أو توزيع النسخ الجاية بنفس مفتاح التوقيع.</p>
+      <div class="meta" style="margin-top:12px">
+        <div style="display:block"><b>بصمة شهادة التوقيع (SHA-256):</b><br><span class="hash">c2171fe84a056331ccb6c6a104af531be2a4bda090039b2bbcb31f90181fc488</span></div>
+      </div>
+      <p style="margin-top:12px;color:var(--ink-3);font-size:13px">اسم التطبيق اللي بيظهر على الجهاز لسه <span dir="ltr">medad_office</span> (من إعدادات البناء) — هيتغيّر لاسم مقروء في نسخة قادمة.</p>
     </section>
 
     <section class="panel">
@@ -99,39 +111,40 @@
       <ul class="releases">
         <li class="release">
           <div class="release-head">
-            <strong>0.2.1</strong>
+            <strong>0.1.0</strong>
             <time datetime="2026-12-14">14 ديسمبر 2026</time>
             <span class="chip">الحالية</span>
           </div>
           <ul>
-            <li>نسخة universal تناسب كل أجهزة أندرويد.</li>
-            <li>موكلون، قضايا، جلسات، مهام وملاحظات — كلها تعمل محليًا.</li>
-            <li>قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة.</li>
-            <li>الحجم: 68.4 ميجابايت.</li>
+            <li>الملف المنشور حاليًا. وسمه في الريبو <span dir="ltr">v0.2.1</span>، ورقمه الداخلي 0.1.0 (versionCode 1).</li>
+            <li>نسخة universal تناسب أجهزة أندرويد 7.0 أو أحدث.</li>
+            <li>موكلون، قضايا، جلسات، مهام وملاحظات — كلها تعمل محليًا، وقاعدة SQLCipher مشفَّرة على الجهاز.</li>
+            <li>الحجم: 68.4 ميجابايت · التوقيع: debug.</li>
           </ul>
         </li>
         <li class="release">
           <div class="release-head">
-            <strong>0.2.0</strong>
+            <strong>إصدار أقدم</strong>
             <time datetime="2026-12-14">14 ديسمبر 2026</time>
           </div>
           <ul>
-            <li>أول نسخة محلية كاملة (arm64-v8a فقط).</li>
-            <li>نفس الشاشات الأساسية، بدون مزامنة أو نسخ احتياطي.</li>
-            <li>الحجم: 24.0 ميجابايت.</li>
+            <li>في الريبو إصدار أقدم بوسم <span dir="ltr">v0.2.0-local</span> (ملف arm64-v8a، 24.0 ميجابايت) — سايبينه للأرشيف ومش منشور هنا.</li>
           </ul>
         </li>
       </ul>
     </section>
 
     <section class="panel">
-      <h2>التحديث الذاتي</h2>
-      <p>أي نسخة من التطبيق تقدر تقرأ ملف الإصدار ده وتعرف أحدث نسخة ولينك تحميلها وحجمها وبصمتها:</p>
+      <h2>بيانات الإصدار (version.json)</h2>
+      <p>لكل تطبيق ملف بيانات إصدار بيوصف الملف المنشور: رقم الإصدار، لينك التنزيل، الحجم، وبصمة SHA-256.</p>
+      <p><b>التحديث الذاتي مش متاح في النسخة الحالية:</b> التطبيق مبيدعمش التحديث الذاتي — مفيش صلاحية إنترنت في الملف (<span dir="ltr">INTERNET permission</span>) ولا كود بيقرا الملف. الملف هنا مرجع للتوزيع والتحقق، وهنعلن لما التحديث الذاتي يبقى متاح ومتجرّب فعليًا.</p>
       <p><a href="version.json" style="color:var(--gold-2);font-weight:700" dir="ltr">apps/medad-office/version.json</a></p>
       <pre class="code" aria-label="مثال ملف الإصدار">{
   "app": "medad-office",
-  "version": "0.2.1",
-  "released_at": "2026-12-14T17:32:14Z",
+  "version": "0.1.0",
+  "version_code": 1,
+  "release_tag": "v0.2.1",
+  "self_update": false,
   "apk": {
     "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
     "size": 71768546,

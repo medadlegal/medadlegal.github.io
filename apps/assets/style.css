@@ -228,6 +228,21 @@ p { margin: 0; }
 .footer-links a { color: var(--ink-2); font-weight: 600; }
 .footer-links a:hover { color: var(--gold-2); }
 
+
+/* ---------- شاشات ضيقة (360px): الهيدر يلف بدل ما يتداخل ---------- */
+@media (max-width: 480px) {
+  .header-inner { flex-wrap: wrap; gap: 6px 8px; padding-block: 6px; }
+  .brand-sub { display: none; }
+  .site-nav { gap: 0; flex-wrap: wrap; }
+  .site-nav a { padding: 0 9px; font-size: 13.5px; }
+  .brand-name { font-size: 17px; }
+  .brand img { width: 30px; height: 30px; }
+}
+@media (max-width: 360px) {
+  .site-nav a { padding: 0 7px; font-size: 13px; }
+  .app-card { padding: 16px; }
+}
+
 /* ---------- 404 ---------- */
 .center-page { min-height: 60vh; display: grid; place-items: center; text-align: center; padding-block: 60px; }
 
