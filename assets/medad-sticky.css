@@ -42,3 +42,9 @@ html[data-theme="light"] .bc{color:#5F564E}
 .bc [aria-current]{color:#FBF6EC}
 html[data-theme="light"] .bc [aria-current]{color:#2A2521}
 @media(max-width:560px){.bc{font-size:.78rem;padding-top:10px;padding-bottom:14px;max-width:100%}}
+
+/* مساحة أمان تحت عناوين الهيرو.
+   الخط العربي بيطلع حركاته والحروف النازلة بره صندوق السطر لو line-height مضيّق،
+   فالعنوان يتقاطع مع السطر اللي تحته. 1.12 و1.05 كانوا مضيّقين على الخط العربي. */
+html .mh h1{line-height:1.2}
+@media(max-width:860px){html .mh h1{line-height:1.34}}
