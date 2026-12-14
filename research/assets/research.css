@@ -59,3 +59,11 @@ table.rs-tbl a{color:var(--gold-text)}
 .rs-item,.rs-card{text-align:start}
 .rs-item a.rs-btn{display:inline-block;margin-top:10px}
 .rs-card ul{list-style:disc}
+
+/* لوحة البحث في المصادر الخارجية */
+.rs-panel{border:1px solid var(--gold);background:rgba(177,138,85,.08);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.rs-panel h3{margin:0 0 6px;font-size:1rem;color:var(--heading)}
+.rs-gos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rs-go{display:inline-flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.6}
+.rs-go:hover{border-color:var(--gold);text-decoration:none}
+.rs-go span{font-size:.7rem;color:var(--gold-text)}
