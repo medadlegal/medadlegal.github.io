@@ -15,15 +15,23 @@
     OM: "عمان", JO: "الأردن", IQ: "العراق", MA: "المغرب", TN: "تونس", DZ: "الجزائر",
     LB: "لبنان", INT: "دولي"
   };
+  // أسماء الحالات دي لازم تطابق scripts/check-sources.py حرف بحرف
   var STATUS = {
     ok: { label: "متاح", cls: "ok" },
     blocked: { label: "يحجب الوصول الآلي", cls: "warn" },
-    timeout: { label: "ما ردّش وقت الفحص", cls: "warn" },
-    unreachable: { label: "تعذر الاتصال", cls: "bad" },
+    ratelimit: { label: "حدّد الطلبات (429)", cls: "warn" },
     notfound: { label: "الصفحة غير موجودة", cls: "bad" },
-    error: { label: "خطأ من الخادم", cls: "bad" },
+    server_error: { label: "خطأ من الخادم", cls: "bad" },
+    tls: { label: "فشل شهادة TLS", cls: "bad" },
+    timeout: { label: "ما ردّش في المهلة", cls: "warn" },
+    network: { label: "تعذر الاتصال", cls: "bad" },
     unchecked: { label: "غير متحقق", cls: "" }
   };
+  function statusMap() {
+    var m = {};
+    Object.keys(STATUS).forEach(function (k) { m[k] = STATUS[k].label; });
+    return m;
+  }
   var SPEC = {
     general: "عام", civil: "مدني", procedure: "مرافعات", evidence: "إثبات", criminal: "جنائي",
     criminal_procedure: "إجراءات جنائية", commercial: "تجاري", companies: "شركات", investment: "استثمار",
@@ -247,6 +255,7 @@
   function initReview() {
     var box = document.getElementById("rsReview");
     if (!box) return;
+    retryFn = initReview;
     showLoading(true); showError(false);
     fetch("/research/sources.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -283,6 +292,10 @@
           out.value = JSON.stringify({ decided_at: new Date().toISOString().slice(0, 10), decisions: decisions }, null, 1);
         }
       });
+    }).catch(function (err) {
+      showLoading(false); showError(true);
+      box.innerHTML = "";
+      if (window.console && console.warn) console.warn("review list failed:", err && err.message);
     });
   }
 
@@ -295,12 +308,18 @@
     if (el) el.hidden = !on;
   }
 
+  var retryFn = null;
+
   function boot() {
     var mode = document.body.dataset.rs;
     if (!mode) return;
-    showLoading(true); showError(false);
+    retryFn = boot;
     var retry = document.getElementById("rsRetry");
-    if (retry) retry.addEventListener("click", function () { boot(); });
+    if (retry && !retry.dataset.bound) {
+      retry.dataset.bound = "1";
+      retry.addEventListener("click", function () { if (retryFn) retryFn(); });
+    }
+    showLoading(true); showError(false);
     fetch("/research/index.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -308,8 +327,8 @@
       if (!data || !data.docs || !data.docs.length) throw new Error("فهرس فاضي");
       showLoading(false); showError(false);
       state.docs = data.docs || [];
-      if (mode === "search") { fillSelect(document.getElementById("rsFcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsFtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsFspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsFtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsFstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initSearch(); }
-      if (mode === "browse") { fillSelect(document.getElementById("rsBcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsBtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsBspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsBtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsBstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initBrowse(); }
+      if (mode === "search") { fillSelect(document.getElementById("rsFcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsFtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsFspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsFtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsFstatus"), statusMap(), "كل الحالات"); initSearch(); }
+      if (mode === "browse") { fillSelect(document.getElementById("rsBcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsBtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsBspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsBtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsBstatus"), statusMap(), "كل الحالات"); initBrowse(); }
       if (mode === "review") initReview();
     }).catch(function (err) {
       showLoading(false); showError(true);
