@@ -1,0 +1,298 @@
+/* مركز مِداد للبحث القانوني — محرك البحث والفلاتر.
+   بيشتغل على فهرس مبني من ملفات المشروع نفسها (research/index.json)،
+   مش على أي خدمة خارجية. مفيش أي طلب بيتبعت لمصدر خارجي أثناء البحث. */
+(function () {
+  "use strict";
+
+  var TRUST = { official: "رسمي", academic: "أكاديمي", professional: "مهني", unofficial: "غير رسمي", commercial: "تجاري" };
+  var TYPE = {
+    legislation: "تشريع", gazette: "جريدة رسمية", judiciary: "قضاء", ministry: "جهة حكومية",
+    professional: "نقابة/مهني", academic: "أكاديمي", database: "قاعدة بيانات",
+    international: "دولي", research: "بحث"
+  };
+  var COUNTRY = {
+    EG: "مصر", SA: "السعودية", AE: "الإمارات", KW: "الكويت", QA: "قطر", BH: "البحرين",
+    OM: "عمان", JO: "الأردن", IQ: "العراق", MA: "المغرب", TN: "تونس", DZ: "الجزائر",
+    LB: "لبنان", INT: "دولي"
+  };
+  var STATUS = {
+    ok: { label: "متاح", cls: "ok" },
+    blocked: { label: "يحجب الوصول الآلي", cls: "warn" },
+    timeout: { label: "ما ردّش وقت الفحص", cls: "warn" },
+    unreachable: { label: "تعذر الاتصال", cls: "bad" },
+    notfound: { label: "الصفحة غير موجودة", cls: "bad" },
+    error: { label: "خطأ من الخادم", cls: "bad" },
+    unchecked: { label: "غير متحقق", cls: "" }
+  };
+  var SPEC = {
+    general: "عام", civil: "مدني", procedure: "مرافعات", evidence: "إثبات", criminal: "جنائي",
+    criminal_procedure: "إجراءات جنائية", commercial: "تجاري", companies: "شركات", investment: "استثمار",
+    admin: "إداري", admin_judiciary: "قضاء إداري", labour: "عمل", social_insurance: "تأمينات",
+    family: "أحوال شخصية", rent: "إيجارات", realestate: "عقاري", notary: "شهر عقاري", tax: "ضرائب",
+    banking: "مصرفي", ip: "ملكية فكرية", arbitration: "تحكيم", pil: "دولي خاص", public_intl: "دولي عام",
+    consumer: "حماية مستهلك", data: "حماية بيانات", cyber: "جرائم إلكترونية", competition: "منافسة",
+    insurance: "تأمين", environment: "بيئة", maritime: "بحري ونقل", enforcement: "تنفيذ", constitutional: "دستوري"
+  };
+
+  function norm(s) {
+    if (!s) return "";
+    return String(s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u200E\u200F\u061C]/g, "");
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function hl(text, terms) {
+    var out = esc(text);
+    terms.forEach(function (t) {
+      if (t.length < 2) return;
+      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function snippet(body, terms) {
+    if (!body) return "";
+    var n = norm(body), pos = -1;
+    for (var i = 0; i < terms.length; i++) {
+      var p = n.indexOf(terms[i]);
+      if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+    }
+    if (pos < 0) return body.slice(0, 190);
+    var start = Math.max(0, pos - 70);
+    return (start > 0 ? "…" : "") + body.slice(start, start + 220) + (body.length > start + 220 ? "…" : "");
+  }
+  function parseQuery(q, mode) {
+    var terms = [], exclude = [], phrase = null;
+    var m = q.match(/"([^"]+)"/);
+    if (m) { phrase = norm(m[1]).trim(); q = q.replace(m[0], " "); }
+    q.split(/\s+/).forEach(function (w) {
+      if (!w) return;
+      if (w[0] === "-" && w.length > 1) exclude.push(norm(w.slice(1)));
+      else terms.push(norm(w));
+    });
+    if (mode === "phrase" && !phrase && terms.length) { phrase = terms.join(" "); terms = []; }
+    return { terms: terms, exclude: exclude, phrase: phrase, all: mode !== "any" };
+  }
+  function scoreDoc(d, q) {
+    var t = norm(d.title), s = norm(d.sub || ""), b = norm(d.body || ""), total = 0, hits = 0;
+    for (var i = 0; i < q.exclude.length; i++) {
+      if (t.indexOf(q.exclude[i]) >= 0 || b.indexOf(q.exclude[i]) >= 0) return -1;
+    }
+    if (q.phrase) {
+      if (t.indexOf(q.phrase) >= 0) total += 20;
+      if (s.indexOf(q.phrase) >= 0) total += 8;
+      if (b.indexOf(q.phrase) >= 0) total += 6;
+      if (!total) return -1;
+      hits++;
+    }
+    for (var j = 0; j < q.terms.length; j++) {
+      var w = q.terms[j], got = 0;
+      if (t.indexOf(w) >= 0) got += 12;
+      if (s.indexOf(w) >= 0) got += 5;
+      var c = b.split(w).length - 1;
+      if (c) got += Math.min(c, 6);
+      if (!got) { if (q.all) return -1; else continue; }
+      hits++; total += got;
+    }
+    if (!q.terms.length && !q.phrase) return 0;
+    return total + hits * 2;
+  }
+
+  var state = { docs: [], query: "", mode: "all", sort: "relevance", filters: {} };
+
+  function statusChip(chk) {
+    var st = (chk && chk.status) || "unchecked";
+    var meta = STATUS[st] || STATUS.unchecked;
+    var when = chk && chk.at ? " · فُحص " + chk.at.slice(0, 10) : "";
+    return '<span class="rs-chip ' + meta.cls + '">' + meta.label + when + "</span>";
+  }
+  function sourceItem(d, terms) {
+    var c = d.check || {};
+    var url = d.url || "";
+    var manual = d.search_mode === "manual" || c.status === "blocked" || c.status === "timeout" || c.status === "unreachable";
+    var chips = [
+      '<span class="rs-chip trust">' + (TRUST[d.trust] || "غير محدد") + "</span>",
+      '<span class="rs-chip">' + (TYPE[d.type] || d.type || "") + "</span>",
+      '<span class="rs-chip">' + (COUNTRY[d.country] || d.country || "") + "</span>",
+      '<span class="rs-chip">' + (d.cost === "paid" ? "مدفوع" : d.cost === "mixed" ? "مجاني/مدفوع" : "مجاني") + "</span>",
+      statusChip(c)
+    ];
+    var link = url
+      ? '<a class="rs-btn rs-btn-ghost" style="padding:6px 12px;font-size:.78rem;display:inline-block;margin-top:9px" href="' + esc(url) + '" target="_blank" rel="noopener">' + (manual ? "افتح المصدر وابحث يدويًا" : "افتح المصدر") + "</a>"
+      : '<span class="rs-chip bad">مفيش رابط مؤكد</span>';
+    return '<div class="rs-item"><h3>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + hl(d.title, terms) + "</a>" : hl(d.title, terms)) + "</h3>" +
+      '<p class="sub">' + hl(d.sub || "", terms) + "</p>" +
+      (d.body ? '<p class="snip">' + hl(snippet(d.body, terms), terms) + "</p>" : "") +
+      '<div class="rs-chips">' + chips.join("") +
+      (d.specs_ar || []).filter(function (x) { return x !== "عام"; }).slice(0, 3).map(function (x) { return '<span class="rs-chip">' + esc(x) + "</span>"; }).join("") +
+      "</div>" + link + "</div>";
+  }
+  function articleItem(d, terms) {
+    return '<div class="rs-item"><h3><a href="' + esc(d.url) + '">' + hl(d.title, terms) + "</a></h3>" +
+      '<p class="sub">' + hl(d.sub || "", terms) + "</p>" +
+      '<p class="snip">' + hl(snippet(d.body, terms), terms) + "</p>" +
+      '<div class="rs-chips"><span class="rs-chip trust">نص تشريعي</span><span class="rs-chip">' + esc(d.law || "") + '</span><span class="rs-chip ok">من مكتبة القوانين</span></div></div>';
+  }
+
+  function render() {
+    var q = parseQuery(state.query, state.mode);
+    var out = [], terms = q.terms.concat(q.phrase ? [q.phrase] : []);
+    state.docs.forEach(function (d) {
+      if (state.filters.kind && state.filters.kind !== "all" && d.kind !== state.filters.kind) return;
+      if (state.filters.type && state.filters.type !== "all" && d.type !== state.filters.type) return;
+      if (state.filters.country && state.filters.country !== "all" && d.country !== state.filters.country) return;
+      if (state.filters.spec && state.filters.spec !== "all" && (d.specs || []).indexOf(state.filters.spec) < 0) return;
+      if (state.filters.trust && state.filters.trust !== "all" && d.trust !== state.filters.trust) return;
+      if (state.filters.status && state.filters.status !== "all" && ((d.check || {}).status || "unchecked") !== state.filters.status) return;
+      var sc = state.query.trim() ? scoreDoc(d, q) : 1;
+      if (sc < 0) return;
+      out.push({ d: d, sc: sc });
+    });
+    if (state.sort === "recent") {
+      out.sort(function (a, b) { return String((b.d.check || {}).at || "").localeCompare(String((a.d.check || {}).at || "")); });
+    } else if (state.sort === "title") {
+      out.sort(function (a, b) { return String(a.d.title).localeCompare(String(b.d.title), "ar"); });
+    } else {
+      out.sort(function (a, b) { return b.sc - a.sc; });
+    }
+    var box = document.getElementById("rsResults");
+    if (!box) return;
+    var count = document.getElementById("rsCount");
+    if (count) count.textContent = out.length + " نتيجة";
+    if (!out.length) {
+      box.innerHTML = '<div class="rs-empty">مفيش نتائج مطابقة في اللي بندوّر فيه.<br>' +
+        "البحث هنا بيدوّر في قاعدة المصادر ونصوص المواد القانونية بس. لو بتدوّر على موضوع في مقالات الموقع، استخدم " +
+        '<a href="/search/">بحث الموقع</a>.</div>';
+      return;
+    }
+    box.innerHTML = out.slice(0, 60).map(function (r) {
+      return r.d.kind === "article" ? articleItem(r.d, terms) : sourceItem(r.d, terms);
+    }).join("");
+  }
+
+  function fillSelect(el, map, first) {
+    if (!el) return;
+    var html = '<option value="all">' + first + "</option>";
+    Object.keys(map).forEach(function (k) { html += '<option value="' + k + '">' + map[k] + "</option>"; });
+    el.innerHTML = html;
+  }
+
+  function initSearch() {
+    var form = document.getElementById("rsForm");
+    var input = document.getElementById("rsQuery");
+    if (!form || !input) return;
+    ["kind", "type", "country", "spec", "trust", "status"].forEach(function (k) {
+      var el = document.getElementById("rsF" + k);
+      if (el) el.addEventListener("change", function () { state.filters[k] = el.value; render(); });
+    });
+    var sortEl = document.getElementById("rsSort");
+    if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; render(); });
+    document.querySelectorAll(".rs-mode").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".rs-mode").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        state.mode = b.dataset.mode; render();
+      });
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); state.query = input.value; render(); });
+    input.addEventListener("input", function () { state.query = input.value; render(); });
+    var u = new URLSearchParams(location.search).get("q");
+    if (u) { input.value = u; state.query = u; }
+    render();
+  }
+
+  function initBrowse() {
+    var box = document.getElementById("rsBrowse");
+    if (!box) return;
+    var filters = {};
+    ["country", "type", "spec", "trust", "status"].forEach(function (k) {
+      var el = document.getElementById("rsB" + k);
+      if (el) el.addEventListener("change", function () { filters[k] = el.value; draw(); });
+    });
+    function draw() {
+      var rows = state.docs.filter(function (d) {
+        if (d.kind !== "source") return false;
+        if (filters.country && filters.country !== "all" && d.country !== filters.country) return false;
+        if (filters.type && filters.type !== "all" && d.type !== filters.type) return false;
+        if (filters.spec && filters.spec !== "all" && (d.specs || []).indexOf(filters.spec) < 0) return false;
+        if (filters.trust && filters.trust !== "all" && d.trust !== filters.trust) return false;
+        if (filters.status && filters.status !== "all" && ((d.check || {}).status || "unchecked") !== filters.status) return false;
+        return true;
+      });
+      var c = document.getElementById("rsBCount");
+      if (c) c.textContent = rows.length + " مصدر";
+      box.innerHTML = rows.map(function (d) {
+        var chk = d.check || {};
+        var st = STATUS[chk.status || "unchecked"] || STATUS.unchecked;
+        return "<tr><td><a href=\"" + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a></td>" +
+          "<td>" + (COUNTRY[d.country] || d.country) + "</td><td>" + (TYPE[d.type] || d.type) + "</td>" +
+          "<td>" + (TRUST[d.trust] || "") + "</td><td>" + (d.cost === "paid" ? "مدفوع" : d.cost === "mixed" ? "مجاني/مدفوع" : "مجاني") + "</td>" +
+          "<td><span class=\"rs-chip " + st.cls + "\">" + st.label + "</span></td>" +
+          "<td style=\"white-space:nowrap\">" + (chk.at ? chk.at.slice(0, 10) : "—") + "</td></tr>";
+      }).join("");
+    }
+    draw();
+  }
+
+  function initReview() {
+    var box = document.getElementById("rsReview");
+    if (!box) return;
+    fetch("/research/sources.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (doc) {
+      var pending = (doc.sources || []).filter(function (s) { return s.review === "pending"; });
+      var c = document.getElementById("rsReviewCount");
+      if (c) c.textContent = pending.length + " مصدر";
+      if (!pending.length) {
+        box.innerHTML = '<div class="rs-empty">مفيش مصادر بانتظار المراجعة دلوقتي.</div>';
+        return;
+      }
+      box.innerHTML = pending.map(function (s) {
+        return '<div class="rs-item" data-id="' + esc(s.id) + '"><h3>' + esc(s.name) + "</h3>" +
+          '<p class="sub">' + esc(s.url || "") + " · " + (COUNTRY[s.country] || s.country) + " · " + (TYPE[s.type] || s.type) + "</p>" +
+          (s.notes ? '<p class="snip">' + esc(s.notes) + "</p>" : "") +
+          '<div class="rs-chips">' + statusChip(s.check) + '</div>' +
+          '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button class="rs-btn" style="padding:7px 14px;font-size:.8rem" data-act="approve" data-id="' + esc(s.id) + '">اعتمد</button>' +
+          '<button class="rs-btn rs-btn-ghost" style="padding:7px 14px;font-size:.8rem" data-act="reject" data-id="' + esc(s.id) + '">ارفض</button>' +
+          "</div></div>";
+      }).join("");
+      var out = document.getElementById("rsPatch");
+      var decisions = {};
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-act]");
+        if (!b) return;
+        decisions[b.dataset.id] = b.dataset.act;
+        var card = b.closest(".rs-item");
+        card.style.opacity = ".55";
+        card.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        if (out) {
+          out.value = JSON.stringify({ decided_at: new Date().toISOString().slice(0, 10), decisions: decisions }, null, 1);
+        }
+      });
+    });
+  }
+
+  function boot() {
+    var mode = document.body.dataset.rs;
+    if (!mode) return;
+    fetch("/research/index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+      state.docs = data.docs || [];
+      if (mode === "search") { fillSelect(document.getElementById("rsFcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsFtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsFspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsFtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsFstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initSearch(); }
+      if (mode === "browse") { fillSelect(document.getElementById("rsBcountry"), COUNTRY, "كل الدول"); fillSelect(document.getElementById("rsBtype"), TYPE, "كل الأنواع"); fillSelect(document.getElementById("rsBspec"), SPEC, "كل التخصصات"); fillSelect(document.getElementById("rsBtrust"), TRUST, "كل درجات الموثوقية"); fillSelect(document.getElementById("rsBstatus"), { ok: "متاح", blocked: "يحجب الوصول الآلي", unchecked: "غير متحقق", timeout: "ما ردّش", unreachable: "تعذر الاتصال", notfound: "غير موجود", error: "خطأ" }, "كل الحالات"); initBrowse(); }
+      if (mode === "review") initReview();
+    }).catch(function () {
+      var box = document.getElementById("rsResults");
+      if (box) box.innerHTML = '<div class="rs-empty">تعذر تحميل فهرس المركز. جرّب تحديث الصفحة.</div>';
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
