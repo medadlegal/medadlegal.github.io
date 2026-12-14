@@ -152,6 +152,21 @@
       '<div class="rs-chips"><span class="rs-chip trust">نص تشريعي</span><span class="rs-chip">' + esc(d.law || "") + '</span><span class="rs-chip ok">من مكتبة القوانين</span></div></div>';
   }
 
+  function searchPanel(q) {
+    var term = (q || "").trim();
+    if (!term) return "";
+    var list = state.docs.filter(function (d) { return d.kind === "source" && d.search && d.search.url; });
+    if (!list.length) return "";
+    var enc = encodeURIComponent(term);
+    var items = list.map(function (d) {
+      var st = d.search.status === "ok" ? "" : (d.search.status === "blocked" ? " · بيمنع الفحص الآلي" : " · ما ردّش وقت الفحص");
+      return '<a class="rs-go" href="' + esc(d.search.url.replace("{q}", enc)) + '" target="_blank" rel="noopener">' + esc(d.title) + '<span>' + st + "</span></a>";
+    }).join("");
+    return '<div class="rs-panel"><h3>ابحث عن «' + esc(term) + '» جوه المصادر دي</h3>' +
+      '<p class="rs-note">دول ' + list.length + ' مصدر عندهم صفحة بحث بنفع نمرّرلها الكلمة. الضغط بيفتح صفحة النتايج على الموقع نفسه — النتايج بتظهر عندهم، مش هنا. والمواقع اللي بتمنع الفحص الآلي بتفتح عادي في المتصفح.</p>' +
+      '<div class="rs-gos">' + items + "</div></div>";
+  }
+
   function render() {
     var q = parseQuery(state.query, state.mode);
     var out = [], terms = q.terms.concat(q.phrase ? [q.phrase] : []);
@@ -178,12 +193,12 @@
     var count = document.getElementById("rsCount");
     if (count) count.textContent = out.length + " نتيجة";
     if (!out.length) {
-      box.innerHTML = '<div class="rs-empty">مفيش نتائج مطابقة في اللي بندوّر فيه.<br>' +
+      box.innerHTML = searchPanel(state.query) + '<div class="rs-empty">مفيش نتائج مطابقة في الفهرس المحلي.<br>' +
         "البحث هنا بيدوّر في قاعدة المصادر ونصوص المواد القانونية بس. لو بتدوّر على موضوع في مقالات الموقع، استخدم " +
         '<a href="/search/">بحث الموقع</a>.</div>';
       return;
     }
-    box.innerHTML = out.slice(0, 60).map(function (r) {
+    box.innerHTML = searchPanel(state.query) + out.slice(0, 60).map(function (r) {
       return r.d.kind === "article" ? articleItem(r.d, terms) : sourceItem(r.d, terms);
     }).join("");
   }
