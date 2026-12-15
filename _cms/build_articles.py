@@ -120,6 +120,70 @@ def stamp_index(rows, check):
     return "articles/index.html (%s)" % stamp
 
 
+def iso_date(value):
+    """ISO timestamp -> YYYY-MM-DD in Cairo time (sitemap lastmod)."""
+    if not value:
+        return ""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+        return dt.astimezone(ZoneInfo("Africa/Cairo")).date().isoformat()
+    except Exception:
+        return ""
+
+
+def stamp_sitemap(rows, check):
+    """Keep sitemap.xml article entries and their lastmod in step with the DB."""
+    path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(path):
+        return []
+    xml = open(path, encoding="utf-8").read()
+    original = xml
+    changed = []
+    newest = ""
+    for row in rows:
+        slug = row.get("slug") or ""
+        if not slug:
+            continue
+        day = iso_date(row.get("updated_at") or row.get("published_at") or row.get("created_at"))
+        if not day:
+            continue
+        newest = max(newest, day)
+        loc = SITE + "/articles/" + slug + "/"
+        pat = re.compile(r"(<loc>" + re.escape(loc) + r"</loc>)(.*?)(</url>)", re.S)
+        m = pat.search(xml)
+        if m:
+            block = m.group(2)
+            new_block = re.sub(r"<lastmod>[^<]*</lastmod>", "<lastmod>" + day + "</lastmod>", block, count=1)
+            if "<lastmod>" not in block:
+                new_block = block + "<lastmod>" + day + "</lastmod>"
+            if new_block != block:
+                xml = xml[:m.start(2)] + new_block + xml[m.end(2):]
+                changed.append(slug)
+        else:
+            entry = ('  <url><loc>' + loc + '</loc><lastmod>' + day +
+                     '</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n')
+            xml = xml.replace("</urlset>", entry + "</urlset>")
+            changed.append(slug + " (added)")
+    if newest:
+        pat = re.compile(r"(<loc>" + re.escape(SITE + "/articles/") + r"</loc>)(.*?)(</url>)", re.S)
+        m = pat.search(xml)
+        if m:
+            block = m.group(2)
+            new_block = re.sub(r"<lastmod>[^<]*</lastmod>", "<lastmod>" + newest + "</lastmod>", block, count=1)
+            if new_block != block:
+                xml = xml[:m.start(2)] + new_block + xml[m.end(2):]
+                changed.append("articles index")
+    if xml == original:
+        return []
+    if not check:
+        open(path, "w", encoding="utf-8").write(xml)
+    return changed
+
+
 def record(row):
     slug = row["slug"]
     src = row.get("sources_ar")
@@ -288,6 +352,7 @@ def main():
         if not check:
             open(path, "w", encoding="utf-8").write(out)
     index_change = stamp_index(rows, check)
+    sitemap_change = stamp_sitemap(rows, check)
     print("pages identical: %d" % len(same))
     for s in same:
         print("   = %s" % s)
@@ -296,6 +361,8 @@ def main():
         print("   ~ %s" % s)
     if index_change:
         print("   ~ %s" % index_change)
+    if sitemap_change:
+        print("   ~ sitemap.xml (%d entries)" % len(sitemap_change))
     print("skipped: %d" % len(skipped))
     for s, why in skipped:
         print("   - %s: %s" % (s, why))
@@ -307,7 +374,7 @@ def main():
             site_sync.main([])
         except Exception as exc:
             print("site sync skipped: %s" % exc)
-    if check and (changed or index_change):
+    if check and (changed or index_change or sitemap_change):
         return 1
     return 0
 
