@@ -1,6 +1,6 @@
 /* مركز مِداد للبحث القانوني — محرك البحث والفلاتر.
-   بيشتغل على فهرس مبني من ملفات المشروع نفسها (research/index.json)،
-   مش على أي خدمة خارجية. مفيش أي طلب بيتبعت لمصدر خارجي أثناء البحث. */
+   البحث المحلي بيدوّر في فهرس مبني من ملفات المشروع نفسها (research/index.json) من غير طلبات لمواقع خارجية.
+   البحث على الويب اختياري، وطلبه ما بيبدأش إلا لما المستخدم يضغط زر «ابحث في المواقع». */
 (function () {
   "use strict";
 
@@ -117,6 +117,8 @@
   }
 
   var state = { docs: [], query: "", mode: "all", sort: "relevance", filters: {} };
+  var webState = { activeQuery: "", resultsQuery: "", results: [], sourcesOk: 0, sourcesTotal: 0, noValidResults: false, loading: false, error: false, controller: null, seq: 0 };
+  var WEB_SEARCH_URL = "https://medad-search-api.elatsh.workers.dev/search?q=";
 
   function statusChip(chk) {
     var st = (chk && chk.status) || "unchecked";
@@ -167,7 +169,163 @@
       '<div class="rs-gos">' + items + "</div></div>";
   }
 
+  function cleanPlainText(value) {
+    var text = String(value == null ? "" : value).replace(/<[^>]*>/g, " ");
+    var decoder = document.createElement("textarea");
+    decoder.innerHTML = text;
+    return decoder.value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function safeWebUrl(value) {
+    var raw = String(value == null ? "" : value).trim();
+    if (!raw) return "";
+    try {
+      var url = new URL(raw, location.href);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (_) { return ""; }
+  }
+
+  function normalizeWebResults(results) {
+    return results.map(function (item) {
+      item = item || {};
+      return {
+        title: cleanPlainText(item.title),
+        source: cleanPlainText(item.source),
+        snippet: cleanPlainText(item.snippet),
+        url: safeWebUrl(item.url)
+      };
+    }).filter(function (item) { return item.title && item.source && item.url; });
+  }
+
+  function webCoverageNote() {
+    return '<p class="rs-note rs-web-coverage">دي نتايج جزئية من خدمات الويب المتصلة، مش من كل مصادر القاعدة. المصادر اللي ردت: ' +
+      esc(webState.sourcesOk) + ' من ' + esc(webState.sourcesTotal) + '. كل مقتطف خارجي ومن المصدر المعروض.</p>';
+  }
+
+  function renderWebSearch() {
+    var box = document.getElementById("rsWebResults");
+    var details = document.getElementById("rsWebDisclosure");
+    var summary = document.getElementById("rsWebSummary");
+    var button = document.getElementById("rsWebSearchButton");
+    if (!box || !details) return;
+    var q = String(state.query || "").trim();
+    var active = q && webState.activeQuery === q;
+    if (button) {
+      button.disabled = !q || webState.loading;
+      button.textContent = webState.loading ? "جارٍ البحث في المواقع…" : "ابحث في المواقع";
+    }
+    if (!active || (!webState.loading && !webState.error && webState.resultsQuery !== q)) {
+      details.hidden = true;
+      details.open = false;
+      box.innerHTML = "";
+      return;
+    }
+    details.hidden = false;
+    var html = "";
+    if (webState.loading) {
+      html = '<div class="rs-empty">جارٍ البحث في المواقع. نتايج البحث المحلي فوق هتفضل ظاهرة.</div>';
+      if (summary) summary.textContent = "نتايج الويب: جارٍ البحث";
+    } else if (webState.error) {
+      html = '<div class="rs-empty">نتايج الويب مش متاحة دلوقتي. <button type="button" class="rs-btn rs-btn-ghost" id="rsWebRetry">إعادة المحاولة</button></div>' + searchPanel(q);
+      if (summary) summary.textContent = "نتايج الويب: الخدمة مش متاحة";
+    } else if (webState.noValidResults) {
+      html = webCoverageNote() + '<div class="rs-empty">مفيش نتايج صالحة للعرض.</div>';
+      if (summary) summary.textContent = "نتايج الويب: مفيش نتايج صالحة للعرض";
+    } else if (!webState.results.length) {
+      html = webCoverageNote() + '<div class="rs-empty">مفيش نتايج ويب للكلمة دي.</div>';
+      if (summary) summary.textContent = "نتايج الويب: مفيش نتايج";
+    } else {
+      html = webCoverageNote() + '<div class="rs-web-list">' + webState.results.map(function (item) {
+        return '<article class="rs-item rs-web-item"><h3><a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + "</a></h3>" +
+          '<div class="rs-chips"><span class="rs-chip">نتيجة من مصدر خارجي</span></div>' +
+          '<p class="sub">المصدر: ' + esc(item.source) + "</p>" +
+          (item.snippet ? '<p class="snip"><span class="rs-external-label">مقتطف خارجي:</span> ' + esc(item.snippet) + "</p>" : "") + "</article>";
+      }).join("") + "</div>";
+      if (summary) summary.textContent = "نتايج الويب: " + webState.results.length + " نتيجة خارجية";
+    }
+    box.innerHTML = html;
+    var retry = document.getElementById("rsWebRetry");
+    if (retry) retry.addEventListener("click", function () { requestWebSearch(q); });
+  }
+
+  function syncWebSearch() {
+    var q = String(state.query || "").trim();
+    var panel = document.getElementById("rsWebPanel");
+    if (panel) panel.hidden = !q;
+    if (webState.activeQuery && webState.activeQuery !== q) {
+      webState.seq++;
+      if (webState.controller) webState.controller.abort();
+      webState.controller = null;
+      webState.activeQuery = "";
+      webState.resultsQuery = "";
+      webState.results = [];
+      webState.sourcesOk = 0;
+      webState.sourcesTotal = 0;
+      webState.noValidResults = false;
+      webState.loading = false;
+      webState.error = false;
+    }
+    renderWebSearch();
+  }
+
+  function requestWebSearch(query) {
+    var q = String(query || "").trim();
+    if (!q) return;
+    webState.seq++;
+    var requestId = webState.seq;
+    if (webState.controller) webState.controller.abort();
+    var controller = window.AbortController ? new AbortController() : null;
+    webState.controller = controller;
+    webState.activeQuery = q;
+    webState.resultsQuery = "";
+    webState.results = [];
+    webState.sourcesOk = 0;
+    webState.sourcesTotal = 0;
+    webState.noValidResults = false;
+    webState.loading = true;
+    webState.error = false;
+    var details = document.getElementById("rsWebDisclosure");
+    if (details) { details.hidden = false; details.open = true; }
+    renderWebSearch();
+    var options = { headers: { Accept: "application/json" }, mode: "cors" };
+    if (controller) options.signal = controller.signal;
+    var timeout = setTimeout(function () {
+      if (requestId !== webState.seq) return;
+      if (controller) controller.abort();
+      if (webState.controller === controller) webState.controller = null;
+      webState.seq++;
+      webState.loading = false;
+      webState.error = true;
+      webState.results = [];
+      renderWebSearch();
+    }, 15000);
+    fetch(WEB_SEARCH_URL + encodeURIComponent(q), options).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (requestId !== webState.seq || q !== String(state.query || "").trim()) return;
+      if (!data || !Array.isArray(data.results) || !Number.isFinite(data.sources_ok) || !Number.isFinite(data.sources_total)) throw new Error("Invalid response");
+      var results = normalizeWebResults(data.results);
+      webState.results = results;
+      webState.resultsQuery = q;
+      webState.sourcesOk = data.sources_ok;
+      webState.sourcesTotal = data.sources_total;
+      webState.noValidResults = data.results.length > 0 && !results.length;
+      webState.loading = false;
+      webState.error = data.sources_total > 0 && data.sources_ok === 0;
+      renderWebSearch();
+    }).catch(function () {
+      if (requestId !== webState.seq || q !== String(state.query || "").trim()) return;
+      webState.results = [];
+      webState.loading = false;
+      webState.noValidResults = false;
+      webState.error = true;
+      renderWebSearch();
+    }).finally(function () { clearTimeout(timeout); });
+  }
+
   function render() {
+    syncWebSearch();
     var q = parseQuery(state.query, state.mode);
     var out = [], terms = q.terms.concat(q.phrase ? [q.phrase] : []);
     state.docs.forEach(function (d) {
@@ -193,12 +351,12 @@
     var count = document.getElementById("rsCount");
     if (count) count.textContent = out.length + " نتيجة";
     if (!out.length) {
-      box.innerHTML = searchPanel(state.query) + '<div class="rs-empty">مفيش نتائج مطابقة في الفهرس المحلي.<br>' +
+      box.innerHTML = '<div class="rs-empty">مفيش نتائج مطابقة في الفهرس المحلي.<br>' +
         "البحث هنا بيدوّر في قاعدة المصادر ونصوص المواد القانونية بس. لو بتدوّر على موضوع في مقالات الموقع، استخدم " +
         '<a href="/search/">بحث الموقع</a>.</div>';
       return;
     }
-    box.innerHTML = searchPanel(state.query) + out.slice(0, 60).map(function (r) {
+    box.innerHTML = out.slice(0, 60).map(function (r) {
       return r.d.kind === "article" ? articleItem(r.d, terms) : sourceItem(r.d, terms);
     }).join("");
   }
@@ -227,6 +385,8 @@
         state.mode = b.dataset.mode; render();
       });
     });
+    var webButton = document.getElementById("rsWebSearchButton");
+    if (webButton) webButton.addEventListener("click", function () { state.query = input.value; render(); requestWebSearch(state.query); });
     form.addEventListener("submit", function (e) { e.preventDefault(); state.query = input.value; render(); });
     input.addEventListener("input", function () { state.query = input.value; render(); });
     var u = new URLSearchParams(location.search).get("q");
