@@ -2,60 +2,43 @@
   "app": "medad-office",
   "name": "MEDAD Office",
   "name_ar": "مِداد أوفيس",
-  "version": "0.5.2",
-  "version_code": 2007,
-  "release_tag": "medad-office-v0.5.2",
-  "released_at": "2026-12-15T01:43:59+02:00",
+  "version": "0.1.0",
+  "version_code": 1,
+  "release_tag": "v0.2.1",
+  "released_at": "2026-12-14T17:32:14Z",
   "package": "com.medad.office",
   "min_sdk": 24,
   "channel": "trial",
   "self_update": false,
   "self_update_note": "التطبيق الحالي مبيدعمش التحديث الذاتي: مفيش INTERNET permission ولا كود بيقرا الملف. الملف مرجع للتوزيع والتحقق بس.",
   "signing": {
-    "scheme": "release",
-    "cert_cn": "MEDAD Office Release",
-    "cert_o": "MEDAD Legal",
-    "cert_c": "EG",
-    "migration": "اختلاف التوقيع عن أي نسخة قديمة ممكن يتطلب إعادة تثبيت. التطبيق مفيهوش نقل بيانات مدعوم، فإزالة النسخة القديمة ممكن تضيّع البيانات المحلية."
+    "scheme": "debug",
+    "cert_sha256": "c2171fe84a056331ccb6c6a104af531be2a4bda090039b2bbcb31f90181fc488",
+    "migration": "اختلاف التوقيع ممكن يتطلب إعادة تثبيت، والنسخة الحالية مفيهاش طريقة مدعومة لنقل البيانات، وإزالة النسخة القديمة ممكن تضيّع البيانات المحلية. نقل البيانات (تصدير/استيراد) خطة مستقبلية، مش خطوة متاحة دلوقتي."
   },
   "apk": {
-    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/medad-office-v0.5.2/medad-office-0.5.2-universal.apk",
-    "file": "medad-office-0.5.2-universal.apk",
-    "size": 82683725,
-    "size_label": "78.9 MB",
-    "sha256": "ff999c798e4b23ab28d58b62ce605c0b1f5c23b57583f82766d3b5ad97d56c07",
-    "version_name": "0.5.2",
-    "version_code": 2007,
+    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
+    "file": "app-release.apk",
+    "size": 71768546,
+    "size_label": "68.4 MB",
+    "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04",
+    "version_name": "0.1.0",
+    "version_code": 1,
     "min_sdk": 24,
-    "architectures": [
-      "arm64-v8a",
-      "armeabi-v7a",
-      "x86_64"
-    ],
     "label": "medad_office"
   },
-  "notes": "نسخة تجريبية تعمل بالكامل بدون سيرفر: موكلون، قضايا، جلسات، مهام وملاحظات، قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة. الملف بيعلن نفسه 0.5.2 (versionCode 2007) وminSdk 24، وموقّع بمفتاح المكتب.",
+  "notes": "نسخة تجريبية تعمل بالكامل بدون سيرفر: موكلون، قضايا، جلسات، مهام وملاحظات، قاعدة SQLCipher مشفَّرة على الجهاز، وقفل PIN + بصمة. الملف بيعلن نفسه 0.1.0 (versionCode 1) وminSdk 24، وموقّع بمفتاح debug.",
   "changelog": [
     {
-      "version": "0.5.2",
-      "version_code": 2007,
-      "release_tag": "medad-office-v0.5.2",
-      "released_at": "2026-12-15T01:43:59+02:00",
-      "size": 82683725,
-      "sha256": "ff999c798e4b23ab28d58b62ce605c0b1f5c23b57583f82766d3b5ad97d56c07",
-      "notes": "نسخة universal (arm64 + armv7 + x86_64)، أندرويد 7.0+، توقيع مفتاح المكتب. ومعاها نسخة arm64 أخف (29,449,930 بايت)."
+      "version": "0.1.0",
+      "version_code": 1,
+      "release_tag": "v0.2.1",
+      "released_at": "2026-12-14T17:32:14Z",
+      "size": 71768546,
+      "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04",
+      "notes": "الملف المنشور حاليًا: universal، أندرويد 7.0+، توقيع debug."
     }
   ],
   "screenshots": [],
-  "page": "https://medadlegal.github.io/apps/medad-office/",
-  "apk_arm64": {
-    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/medad-office-v0.5.2/medad-office-0.5.2-arm64.apk",
-    "file": "medad-office-0.5.2-arm64.apk",
-    "size": 29449930,
-    "size_label": "28.1 MB",
-    "sha256": "ef67ce9b17efc53cac608e387e6fb72b9e9527e2a8755f91645e3c1824a34a0c",
-    "architectures": [
-      "arm64-v8a"
-    ]
-  }
+  "page": "https://medadlegal.github.io/apps/medad-office/"
 }

@@ -23,7 +23,7 @@ assets/icons/                  أيقونات التطبيقات
 ## إضافة تطبيق جديد
 
 1. اعمل مجلد `<app-id>/` فيه `index.html` و`version.json` على نفس شكل الموجود.
-2. ارفع ملف التطبيق على GitHub Releases بوسم الإصدار (`medad-office-v0.5.2` مثلًا).
+2. ارفع ملف التطبيق على GitHub Releases بوسم الإصدار (`v0.2.1` مثلًا).
 3. املأ `version.json`: الإصدار، لينك الملف، الحجم بالبايت، وبصمة `sha256sum` للملف.
 4. ضيف كارت التطبيق في `index.html` وسطر في `version.json` الرئيسي.
 
@@ -36,9 +36,9 @@ assets/icons/                  أيقونات التطبيقات
   "released_at": "2026-12-14T17:32:14Z",
   "version_code": 1,
   "apk": {
-    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/medad-office-v0.5.2/medad-office-0.5.2-universal.apk",
+    "url": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
     "size": 71768546,
-    "sha256": "ff999c798e4b23ab28d58b62ce605c0b1f5c23b57583f82766d3b5ad97d56c07"
+    "sha256": "8bbfc06e5480d093624dd32bd71e2649581feedb7b09e9d8b80377aba15caa04"
   }
 }
 ```
