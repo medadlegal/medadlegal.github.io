@@ -85,27 +85,27 @@ BLOCKS = [
     ('home.services.eyebrow', 'home', 'section[data-section="services"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.services.title', 'home', 'section[data-section="services"] h2', 'text', 'عنوان القسم', ''),
     ('home.services.cta', 'home', 'section[data-section="services"] a.btn-primary', 'link', 'زر أسفل الخدمات', ''),
-    ('home.services.more', 'home', 'section[data-section="services"] a.more', 'link', 'رابط «المجالات التفصيلية»', ''),
+    ('home.services.more', 'home', 'section[data-section="services"] p > a.more', 'link', 'رابط «المجالات التفصيلية»', ''),
 
     ('home.areas.eyebrow', 'home', 'section[data-section="areas"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.areas.title', 'home', 'section[data-section="areas"] h2', 'text', 'عنوان القسم', ''),
-    ('home.areas.more', 'home', 'section[data-section="areas"] a.more', 'link', 'رابط «كل المجالات»', ''),
-    ('home.areas.scope', 'home', 'section[data-section="areas"] p.scope', 'longtext', 'سطر النطاق الجغرافي', ''),
+    ('home.areas.more', 'home', '#areas > div.areas-head:nth-of-type(1) > a.more:nth-of-type(1)', 'link', 'رابط «كل المجالات»', ''),
+    ('home.areas.scope', 'home', '#services > p.scope:nth-of-type(1)', 'longtext', 'سطر النطاق الجغرافي', ''),
 
     ('home.how.eyebrow', 'home', 'section[data-section="how"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.how.title', 'home', 'section[data-section="how"] h2', 'text', 'عنوان القسم', ''),
 
     ('home.youtube.eyebrow', 'home', 'section[data-section="youtube"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
-    ('home.youtube.title', 'home', 'section[data-section="youtube"] h2', 'text', 'عنوان القسم', ''),
-    ('home.youtube.lead', 'home', 'section[data-section="youtube"] p.lead', 'text', 'الجملة التعريفية', ''),
-    ('home.youtube.btn1', 'home', 'section[data-section="youtube"] a.btn-g', 'link', 'زر القناة', ''),
-    ('home.youtube.btn2', 'home', 'section[data-section="youtube"] a.btn-ghost', 'link', 'زر صفحة الفيديوهات', ''),
+    ('home.youtube.title', 'home', '#learn > div.yt-card:nth-of-type(3) > h3:nth-of-type(1)', 'text', 'عنوان القسم', ''),
+    ('home.youtube.lead', 'home', '#learn > div.yt-card:nth-of-type(3) > p.lead:nth-of-type(1)', 'text', 'الجملة التعريفية', ''),
+    ('home.youtube.btn1', 'home', '#learn > div.yt-card:nth-of-type(3) > p:nth-of-type(2) > a.btn.btn-g:nth-of-type(1)', 'link', 'زر القناة', ''),
+    ('home.youtube.btn2', 'home', '#learn > div.yt-card:nth-of-type(3) > p:nth-of-type(2) > a.btn.btn-ghost:nth-of-type(2)', 'link', 'زر صفحة الفيديوهات', ''),
 
     ('home.founder.eyebrow', 'home', 'section[data-section="founder"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.founder.title', 'home', 'section[data-section="founder"] h2', 'text', 'اسم المؤسس', ''),
     ('home.founder.lead', 'home', 'section[data-section="founder"] p.lead', 'longtext', 'نبذة المؤسس', ''),
     ('home.founder.photo', 'home', 'section[data-section="founder"] img.portrait', 'image', 'صورة المؤسس', ''),
-    ('home.founder.btn', 'home', 'section[data-section="founder"] a.btn-ghost', 'link', 'زر صفحة المؤسس', ''),
+    ('home.founder.btn', 'home', '[data-cms="home.founder.btn"]', 'link', 'زر صفحة المؤسس', ''),
 
     ('home.partnership.eyebrow', 'home', 'section[data-section="partnership"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.partnership.title', 'home', 'section[data-section="partnership"] h2', 'text', 'عنوان الشراكة', ''),
@@ -122,8 +122,8 @@ BLOCKS = [
     ('home.faq.eyebrow', 'home', 'section[data-section="faq"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.faq.title', 'home', 'section[data-section="faq"] h2', 'text', 'عنوان القسم', ''),
 
-    ('home.consult.eyebrow', 'home', 'section[data-section="consult"] > .section > .section-head .eyebrow', 'text', 'عنوان القسم الصغير', ''),
-    ('home.consult.title', 'home', 'section[data-section="consult"] > .section > .section-head h2', 'text', 'عنوان القسم', ''),
+    ('home.consult.eyebrow', 'home', '#consult > div.section-head:nth-of-type(1) > div:nth-of-type(1) > span.eyebrow:nth-of-type(1)', 'text', 'عنوان القسم الصغير', ''),
+    ('home.consult.title', 'home', '#consult > div.section-head:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)', 'text', 'عنوان القسم', ''),
     ('home.consult.box_title', 'home', 'section[data-section="consult"] .cta-box > h3', 'text', 'عنوان الصندوق', ''),
     ('home.consult.box_text', 'home', 'section[data-section="consult"] .cta-box > p', 'longtext', 'نص الصندوق', ''),
 
@@ -134,12 +134,12 @@ BLOCKS = [
     ('home.knowledge.title', 'home', 'section[data-section="knowledge"] h2', 'text', 'عنوان القسم', ''),
     ('home.knowledge.lead', 'home', 'section[data-section="knowledge"] p.lead', 'text', 'الجملة التعريفية', ''),
 
-    ('home.about.title', 'home', 'section[data-section="about"] h2', 'text', 'عنوان القسم', ''),
+    ('home.about.title', 'home', '#about > details.about-acc:nth-of-type(1) > summary:nth-of-type(1) > span.acc-title:nth-of-type(2)', 'text', 'عنوان القسم', ''),
     ('home.about.lead', 'home', 'section[data-section="about"] p.lead', 'longtext', 'نص «عن مِداد»', ''),
     ('home.about.more', 'home', 'section[data-section="about"] a', 'link', 'رابط «اقرأ المزيد»', ''),
 
-    ('home.contact.eyebrow', 'home', 'section[data-section="contact"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
-    ('home.contact.title', 'home', 'section[data-section="contact"] h2', 'text', 'عنوان القسم', ''),
+    ('home.contact.eyebrow', 'home', '#consult > div.contact-block:nth-of-type(3) > div.section-head:nth-of-type(1) > div:nth-of-type(1) > span.eyebrow:nth-of-type(1)', 'text', 'عنوان القسم الصغير', ''),
+    ('home.contact.title', 'home', '#consult > div.contact-block:nth-of-type(3) > div.section-head:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1)', 'text', 'عنوان القسم', ''),
 
     ('footer.tagline', 'home', 'footer small', 'text', 'سطر تحت الشعار في الفوتر', ''),
     ('footer.trust', 'home', 'footer .trust-note', 'longtext', 'سطر الثقة أسفل الفوتر', ''),
