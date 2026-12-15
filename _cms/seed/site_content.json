@@ -8810,6 +8810,2546 @@
    "en": "",
    "text_ar": ""
   },
+  "ip.kick": {
+   "page": "legal/ip",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 910,
+   "ar": "INTELLECTUAL PROPERTY",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.title": {
+   "page": "legal/ip",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 911,
+   "ar": "الملكية الفكرية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.sub": {
+   "page": "legal/ip",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 912,
+   "ar": "فكرتك وحقك في الاسم محتاجين تسجيل وإثبات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.intro": {
+   "page": "legal/ip",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 913,
+   "ar": "تحتاج العلامة التجارية والحقوق الأدبية والبرمجيات إلى إجراءات تسجيل وإثبات ملكية. نراجع الموقف، ونحدد الحق، ثم نمضي في طريق التسجيل أو الاعتراض أو الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 914,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c1.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 915,
+   "ar": "العلامات التجارية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c1.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 916,
+   "ar": "تسجيل العلامة، وتجديدها، والاعتراض على تسجيل الغير.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c2.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 917,
+   "ar": "حقوق المؤلف",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c2.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 918,
+   "ar": "حماية المصنفات الأدبية والفنية والبرمجيات، ونسبتها لصاحبها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c3.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 919,
+   "ar": "البرمجيات والتقنية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c3.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 920,
+   "ar": "عقود التطوير والترخيص وحقوق الاستخدام والملكية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c4.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 921,
+   "ar": "المنافسة غير المشروعة",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c4.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 922,
+   "ar": "التقليد والتضليل والانتفاع بجهد الغير بدون حق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c5.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 923,
+   "ar": "العقود والتراخيص",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c5.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 924,
+   "ar": "عقود الترخيص والتنازل والحدود الزمنية والجغرافية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c6.t": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 925,
+   "ar": "التقاضي",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.scope.c6.d": {
+   "page": "legal/ip",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 926,
+   "ar": "دعاوى الملكية الفكرية والتعويض عن التعدي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.docs.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 927,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.docs.list1": {
+   "page": "legal/ip",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 928,
+   "ar": "إثبات الملكية أو التسجيل\nإثبات الاستخدام (منشورات، فواتير)\nالعقد أو الترخيص\nلقطات وروابط الانتهاك\nالمراسلات مع الطرف الآخر",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.venue.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 929,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.venue.lead": {
+   "page": "legal/ip",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 930,
+   "ar": "تبدأ حماية العلامات والمصنفات من التسجيل لدى الجهة المختصة، ويُفصل في النزاع أمام المحكمة المختصة أو بالتحكيم بحسب الاتفاق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.factors.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 931,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.factors.lead": {
+   "page": "legal/ip",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 932,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.factors.list1": {
+   "page": "legal/ip",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 933,
+   "ar": "وجود تسجيل\nإثبات الأسبقية في الاستخدام\nحجم الانتهاك\nاكتمال الأدلة\nطبيعة الطرف الآخر",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 934,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c1.t": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 935,
+   "ar": "مراجعة الحق",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c1.d": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 936,
+   "ar": "نحدد نوع الحق وهل هو مسجل، وما المستندات التي تثبته.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c2.t": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 937,
+   "ar": "التسجيل أو الاعتراض",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c2.d": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 938,
+   "ar": "إجراءات التسجيل أو الاعتراض في المواعيد المقررة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c3.t": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 939,
+   "ar": "الإنذار والتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c3.d": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 940,
+   "ar": "إنذار رسمي أو اتفاق ترخيص أو تسوية قبل التقاضي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c4.t": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 941,
+   "ar": "الدعوى والتعويض",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.how.c4.d": {
+   "page": "legal/ip",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 942,
+   "ar": "رفع الدعوى ومتابعتها والمطالبة بالتعويض.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 943,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c1.t": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 944,
+   "ar": "علامة تجارية مستخدمة ومحتاج تسجيلها",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c1.d": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 945,
+   "ar": "حددنا الفئة والخطوات والمستندات المطلوبة للتسجيل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c2.t": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 946,
+   "ar": "منتج أو محتوى اتنشر من غير إذنك",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c2.d": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 947,
+   "ar": "جمعنا إثبات الملكية وإثبات الاستخدام، وحددنا مسار الشكوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c3.t": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 948,
+   "ar": "عقد ترخيص استخدام علامة أو مصنف",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.examples.c3.d": {
+   "page": "legal/ip",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 949,
+   "ar": "راجعنا بنود الترخيص والنطاق والمدة قبل التوقيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.h2": {
+   "page": "legal/ip",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 950,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.lead": {
+   "page": "legal/ip",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 951,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c1.t": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 952,
+   "ar": "هل الاسم التجاري يساوي علامة مسجلة؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c1.d": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 953,
+   "ar": "لا. التسجيل إجراء مستقل، وتكون الحماية أقوى مع العلامة المسجلة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c2.t": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 954,
+   "ar": "هل يمكنني تسجيل علامة تتضمن اسم شخص؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c2.d": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 955,
+   "ar": "يتوقف ذلك على النص ومدى تمييزه. والمراجعة قبل التقديم توفّر وقتًا ورسومًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c3.t": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 956,
+   "ar": "هل يحتاج التعدي على حقوقي إلى تسجيل؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c3.d": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 957,
+   "ar": "التسجيل بيقوّي الموقف، لكن الحقوق الأدبية ممكن تثبت بوسائل إثبات تانية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "ip.faq.c4.t": {
+   "page": "legal/ip",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 958,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.kick": {
+   "page": "legal/it",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 959,
+   "ar": "TECHNOLOGY LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.title": {
+   "page": "legal/it",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 960,
+   "ar": "قانون التكنولوجيا",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.sub": {
+   "page": "legal/it",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 961,
+   "ar": "للخدمة الرقمية عقد ومسؤولية وبيانات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.intro": {
+   "page": "legal/it",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 962,
+   "ar": "أصبحت الخدمات الرقمية والعقود الإلكترونية وحماية البيانات جزءًا من أي نشاط. نراجع العقود والسياسات، ونحدد المسؤولية، ثم نمضي في طريق التسوية أو الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 963,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c1.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 964,
+   "ar": "العقود الرقمية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c1.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 965,
+   "ar": "صياغة ومراجعة عقود الخدمات والتطوير والاشتراكات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c2.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 966,
+   "ar": "حماية البيانات",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c2.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 967,
+   "ar": "الالتزامات في معالجة البيانات والخصوصية والسياسات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c3.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 968,
+   "ar": "الخدمات الإلكترونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c3.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 969,
+   "ar": "المسؤولية عن الخدمة والانقطاع والمحتوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c4.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 970,
+   "ar": "المدفوعات الإلكترونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c4.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 971,
+   "ar": "شروط الدفع والاسترداد والنزاعات مع المستخدمين.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c5.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 972,
+   "ar": "الجرائم الإلكترونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c5.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 973,
+   "ar": "البلاغ والتعامل مع الواقعة في الإطار الجنائي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c6.t": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 974,
+   "ar": "التسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.scope.c6.d": {
+   "page": "legal/it",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 975,
+   "ar": "التفاوض مع الطرف الآخر أو المنصة قبل التقاضي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.docs.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 976,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.docs.list1": {
+   "page": "legal/it",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 977,
+   "ar": "عقد الخدمة أو التطوير\nنطاق العمل والتسليمات\nالمراسلات والفواتير\nتقارير الأخطاء أو الحوادث\nأي مستند عن البيانات وحمايتها",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.venue.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 978,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.venue.lead": {
+   "page": "legal/it",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 979,
+   "ar": "تحكم عقود التكنولوجيا صيغةُ العقد، ويُفصل في النزاع أمام المحكمة المختصة أو بالتحكيم بحسب الاتفاق، ولمسائل البيانات قواعد خاصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.factors.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 980,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.factors.lead": {
+   "page": "legal/it",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 981,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.factors.list1": {
+   "page": "legal/it",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 982,
+   "ar": "وضوح نطاق العمل\nوجود بند للبيانات والسرية\nاكتمال التسليمات\nوجود شرط تحكيم\nحجم الضرر",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 983,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c1.t": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 984,
+   "ar": "قراءة العقد والسياسات",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c1.d": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 985,
+   "ar": "الشروط والالتزامات والمسؤولية وحدود الخدمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c2.t": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 986,
+   "ar": "تقييم المخاطر",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c2.d": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 987,
+   "ar": "نحدد مواطن المسؤولية والالتزامات القانونية على النشاط.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c3.t": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 988,
+   "ar": "التعديل أو التسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c3.d": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 989,
+   "ar": "تعديل المستندات أو التفاوض على حل قبل النزاع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c4.t": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 990,
+   "ar": "الدعوى أو البلاغ",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.how.c4.d": {
+   "page": "legal/it",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 991,
+   "ar": "التقاضي أو تقديم بلاغ في الحالات الجنائية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 992,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c1.t": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 993,
+   "ar": "شركة تتعاقد على نظام أو خدمة تقنية",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c1.d": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 994,
+   "ar": "راجعنا نطاق الخدمة والتسليم والبيانات والمسؤولية قبل التوقيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c2.t": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 995,
+   "ar": "تسريب بيانات أو خلل أمني في نظام",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c2.d": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 996,
+   "ar": "حددنا الالتزامات التعاقدية وخطوات الإبلاغ والمستندات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c3.t": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 997,
+   "ar": "مطوّر لم يسلّم العمل المتفق عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.examples.c3.d": {
+   "page": "legal/it",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 998,
+   "ar": "راجعنا العقد والتسليمات والمراسلات، وحددنا الخطوة الأولى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.h2": {
+   "page": "legal/it",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 999,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.lead": {
+   "page": "legal/it",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1000,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c1.t": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1001,
+   "ar": "هل تحميني الشروط والأحكام؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c1.d": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1002,
+   "ar": "تحمي بالقدر الذي تكون فيه واضحة ومعلنة ومتوافقة مع القانون. والصياغة هي الفرق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c2.t": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1003,
+   "ar": "حدث اختراق، ماذا أفعل؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c2.d": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1004,
+   "ar": "يبدأ الإجراء بتوثيق الواقعة وحماية البيانات ثم البلاغ. والتوقيت مهم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c3.t": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1005,
+   "ar": "تعرضت لابتزاز إلكتروني؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c3.d": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1006,
+   "ar": "لا تستجب للطلب، ووثّق كل شيء، وابدأ الإجراء القانوني بسرعة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c4.t": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1007,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "it.faq.c5.t": {
+   "page": "legal/it",
+   "label": "أسئلة متكررة — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1008,
+   "ar": "مقالات مفيدة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.kick": {
+   "page": "legal/litigation",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1009,
+   "ar": "LITIGATION & ENFORCEMENT",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.title": {
+   "page": "legal/litigation",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 1010,
+   "ar": "التقاضي وقضايا التنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.sub": {
+   "page": "legal/litigation",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1011,
+   "ar": "من أول إعلان الدعوى لحد استيفاء الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.intro": {
+   "page": "legal/litigation",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1012,
+   "ar": "القضية ليست ورقة واحدة، بل مراحل: صحيفة دعوى، وجلسات، ومذكرات، وبعد الحكم طعون وتنفيذ. ولكل مرحلة ميعاد وورقة، والتفريط في أي منها مكلف. نسير بالملف خطوة بخطوة بمتابعة موثقة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 1013,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c1.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1014,
+   "ar": "رفع الدعوى",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c1.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1015,
+   "ar": "تحرير صحيفة الدعوى، وتحديد المحكمة المختصة والطلبات، وإعلان الخصم إعلانًا صحيحًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c2.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1016,
+   "ar": "الجلسات والدفاع",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c2.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1017,
+   "ar": "حضور الجلسات وتقديم المذكرات والمستندات والدفوع في مواعيدها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c3.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1018,
+   "ar": "الطعون",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c3.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1019,
+   "ar": "الاستئناف والطعن بالنقض والتماس إعادة النظر، وحساب ميعاد كل طعن من تاريخ الإعلان.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c4.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1020,
+   "ar": "تنفيذ الأحكام",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c4.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1021,
+   "ar": "إجراءات التنفيذ الجبري، والحجز، والبيع، واستيفاء الحق من الحكم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c5.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1022,
+   "ar": "الأوامر على عرائض",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c5.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1023,
+   "ar": "الإجراءات الولائية السريعة مثل الأوامر على العرائض والأوامر الوقتية عندما تكون هناك حالة استعجال.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c6.t": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 1024,
+   "ar": "التحصيل والتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.scope.c6.d": {
+   "page": "legal/litigation",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1025,
+   "ar": "تفاوض على السداد أو جدولة المديونية قبل اللجوء إلى التنفيذ، إذا كان ذلك أسرع لاستيفاء حقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.docs.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 1026,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.docs.list1": {
+   "page": "legal/litigation",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1027,
+   "ar": "صحيفة الدعوى أو رقم القضية\nالمستندات محل النزاع\nالأحكام أو القرارات السابقة\nالإنذارات والمراسلات\nبطاقة الرقم القومي",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.venue.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 1028,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.venue.lead": {
+   "page": "legal/litigation",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1029,
+   "ar": "يبدأ التقاضي من المحكمة المختصة بحسب نوع النزاع وقيمته، ويكون الطعن بالاستئناف ثم النقض في المواعيد المقررة قانونًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.factors.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 1030,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.factors.lead": {
+   "page": "legal/litigation",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1031,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.factors.list1": {
+   "page": "legal/litigation",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1032,
+   "ar": "نوع النزاع وقيمته\nالمحكمة المختصة\nاكتمال المستندات\nمواعيد الطعن\nمدى تعاون الخصم",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 1033,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c1.t": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1034,
+   "ar": "قراءة الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c1.d": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1035,
+   "ar": "نقرأ المستندات والإعلانات والأحكام، ونحدد مركزك القانوني والميعاد المتبقي لكل خطوة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c2.t": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1036,
+   "ar": "خطة التقاضي",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c2.d": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1037,
+   "ar": "المحكمة، والطلبات، والدفوع، والدليل، قبل رفع الدعوى لا بعده.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c3.t": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1038,
+   "ar": "الجلسات والمذكرات",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c3.d": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1039,
+   "ar": "متابعة كل جلسة، وتقديم المذكرات والمستندات في ميعادها، وإبلاغك بما تم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c4.t": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1040,
+   "ar": "الطعن والتنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.how.c4.d": {
+   "page": "legal/litigation",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1041,
+   "ar": "نحسب ميعاد الطعن من تاريخ الإعلان، وبعد الحكم نبدأ التنفيذ حتى استيفاء الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 1042,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c1.t": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1043,
+   "ar": "دعوى اتقدمت ومحتاج تعرف الخطوة الجاية",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c1.d": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1044,
+   "ar": "راجعنا الأوراق والجلسة القادمة، وحددنا المطلوب قبلها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c2.t": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1045,
+   "ar": "صدر حكم وتريد معرفة هل تطعن أم لا",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c2.d": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1046,
+   "ar": "راجعنا أسباب الحكم وميعاد الطعن، وحددنا الطريق المناسب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c3.t": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1047,
+   "ar": "خصم يتهرب من التنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.examples.c3.d": {
+   "page": "legal/litigation",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1048,
+   "ar": "حددنا إجراءات التنفيذ والمستندات المطلوبة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 1049,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.lead": {
+   "page": "legal/litigation",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1050,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c1.t": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1051,
+   "ar": "هل انتهى الحكم نهائيًا؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c1.d": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1052,
+   "ar": "يكون الحكم قابلًا للطعن في ميعاد محدد قانونًا، وفوات الميعاد يُسقط حق الطعن. ولذلك فإن تاريخ الإعلان بالحكم هو أهم ورقة في الملف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c2.t": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1053,
+   "ar": "أستلم فلوسي بعد الحكم؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c2.d": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1054,
+   "ar": "الحكم وحده ليس استيفاءً للحق. يلزم اتخاذ إجراءات التنفيذ، ونبدأ فيها فورًا بعد أن يصبح الحكم نهائيًا وواجب النفاذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c3.t": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1055,
+   "ar": "لماذا يتأخر التنفيذ؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c3.d": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1056,
+   "ar": "يتوقف التنفيذ على إجراءات الإعلان ووجود أموال قابلة للحجز. ومراجعة الملف تحدد أقرب طريق لاستيفاء الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c4.t": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1057,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.faq.c5.t": {
+   "page": "legal/litigation",
+   "label": "أسئلة متكررة — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1058,
+   "ar": "مقالات مفيدة",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.h2": {
+   "page": "legal/litigation",
+   "label": "عنوان قسم: أنواع القضايا",
+   "hint": "",
+   "kind": "text",
+   "order": 1059,
+   "ar": "أعمال وإجراءات نتابعها",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.lead": {
+   "page": "legal/litigation",
+   "label": "الفقرة التعريفية: أنواع القضايا",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1060,
+   "ar": "هذه أمثلة على أنواع الملفات التي نعمل فيها، وليست حصرًا كاملًا، وتتحدد كل حالة بحسب أوراقها وظروفها. المحتوى للتعريف العام ولا يُعد استشارة قانونية لحالة بعينها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.c1.t": {
+   "page": "legal/litigation",
+   "label": "أنواع القضايا — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1061,
+   "ar": "أعمال وتحقيقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.list1": {
+   "page": "legal/litigation",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1062,
+   "ar": "كتابة عقد\nإنذار رسمي\nمحضر بقسم الشرطة\nحضور تحقيق في جنحة\nحضور تحقيق في جناية\nحضور تجديد الحبس\nطلب صرف كفالة\nطلب استلام أحراز",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.list2": {
+   "page": "legal/litigation",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1063,
+   "ar": "الطعن بالمعارضة\nالطعن بالاستئناف\nالمعارضة الاستئنافية\nإعادة إجراءات\nشهادة من جدول المحكمة الجزئية\nصورة حكم جزئي\nشهادة من جدول المستأنف\nصورة حكم مستأنف",
+   "en": "",
+   "text_ar": ""
+  },
+  "litigation.cases.list3": {
+   "page": "legal/litigation",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1064,
+   "ar": "تحصيل المبالغ المالية\nالطعن أمام اللجان الضريبية\nمتابعة إجراءات التنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.kick": {
+   "page": "legal/socialins",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1065,
+   "ar": "SOCIAL INSURANCE",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.title": {
+   "page": "legal/socialins",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 1066,
+   "ar": "التأمينات الاجتماعية والمعاشات",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.sub": {
+   "page": "legal/socialins",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1067,
+   "ar": "يُحسب حقك التأميني من المدة والاشتراك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.intro": {
+   "page": "legal/socialins",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1068,
+   "ar": "يُحسب المعاش والمستحقات على مدة الاشتراك والأجر، ويكون الخلاف غالبًا في التسجيل أو المدة أو الحساب. نراجع الموقف، ونحدد المستحقات، ثم نمضي في طريق التظلم أو التسوية أو الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 1069,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c1.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1070,
+   "ar": "المعاشات",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c1.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1071,
+   "ar": "شروط الاستحقاق وحساب المعاش والمستحقات المرتبطة بيه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c2.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1072,
+   "ar": "مدة الاشتراك",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c2.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1073,
+   "ar": "ضم المدد، والتسجيل، والفترات المتنازع عليها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c3.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1074,
+   "ar": "إصابات العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c3.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1075,
+   "ar": "الإبلاغ والتقييم والتعويض التأميني.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c4.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1076,
+   "ar": "التأمين على العاملين",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c4.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1077,
+   "ar": "التزامات صاحب العمل والتسجيل والاشتراكات المتأخرة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c5.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1078,
+   "ar": "التظلم",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c5.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1079,
+   "ar": "إجراءات التظلم على قرارات الهيئة ومواعيدها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c6.t": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 1080,
+   "ar": "التقاضي",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.scope.c6.d": {
+   "page": "legal/socialins",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1081,
+   "ar": "الطعن على القرارات والمطالبة بالمستحقات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.docs.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 1082,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.docs.list1": {
+   "page": "legal/socialins",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1083,
+   "ar": "بيان المدة التأمينية\nإثبات العلاقة العمالية\nقرار الرفض أو التظلم\nبطاقة الرقم القومي\nأي مراسلات مع الجهة",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.venue.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 1084,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.venue.lead": {
+   "page": "legal/socialins",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1085,
+   "ar": "تبدأ منازعات التأمينات بتظلم إلى الجهة الإدارية المختصة، ثم القضاء المختص إذا لم تُحل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.factors.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 1086,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.factors.lead": {
+   "page": "legal/socialins",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1087,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.factors.list1": {
+   "page": "legal/socialins",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1088,
+   "ar": "نوع الطلب\nاكتمال المدة التأمينية\nوجود مستندات\nمسار التظلم\nالمواعيد القانونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 1089,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c1.t": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1090,
+   "ar": "مراجعة الموقف التأميني",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c1.d": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1091,
+   "ar": "نطّلع على المدة والاشتراكات والقرارات الصادرة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c2.t": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1092,
+   "ar": "حساب المستحقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c2.d": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1093,
+   "ar": "نحدد المستحق والمدة المطلوبة والفرق إن وجد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c3.t": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1094,
+   "ar": "التظلم والتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c3.d": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1095,
+   "ar": "تظلم في الميعاد أو تسوية مع الهيئة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c4.t": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1096,
+   "ar": "الدعوى والتنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.how.c4.d": {
+   "page": "legal/socialins",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1097,
+   "ar": "الطعن على القرار ومتابعة الصرف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 1098,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c1.t": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1099,
+   "ar": "مدة تأمينية غير مسجلة في حسابك",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c1.d": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1100,
+   "ar": "راجعنا المستندات والمدد، وحددنا مسار التظلم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c2.t": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1101,
+   "ar": "معاش أو تعويض اترفض من غير سبب واضح",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c2.d": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1102,
+   "ar": "طلبنا الأسباب وجهزنا المستندات الناقصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c3.t": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1103,
+   "ar": "صاحب عمل ماسجلش العاملين",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.examples.c3.d": {
+   "page": "legal/socialins",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1104,
+   "ar": "حددنا إثبات العلاقة العمالية والخطوة القانونية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.h2": {
+   "page": "legal/socialins",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 1105,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.lead": {
+   "page": "legal/socialins",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1106,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c1.t": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1107,
+   "ar": "عملت سنوات دون تأمينات، هل يمكنني ضمها؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c1.d": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1108,
+   "ar": "لضم المدد شروط ومستندات. يلزم مراجعة الموقف قبل تقديم الطلب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c2.t": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1109,
+   "ar": "المعاش طلع أقل من المتوقع؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c2.d": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1110,
+   "ar": "يتوقف الحساب على الأجر ومدة الاشتراك. نراجع الأساس ونحدد ما إذا كان فيه خطأ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c3.t": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1111,
+   "ar": "هل للتظلم ميعاد؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c3.d": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1112,
+   "ar": "نعم، ولقرارات الهيئة مواعيد تظلم وطعن محددة. وقد يضيّع التأخير الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "socialins.faq.c4.t": {
+   "page": "legal/socialins",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1113,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.kick": {
+   "page": "legal/tax",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1114,
+   "ar": "TAX LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.title": {
+   "page": "legal/tax",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 1115,
+   "ar": "القانون الضريبي",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.sub": {
+   "page": "legal/tax",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1116,
+   "ar": "الإقرار في ميعاده أرخص من النزاع بعده.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.intro": {
+   "page": "legal/tax",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1117,
+   "ar": "يبدأ الالتزام الضريبي من الإقرار وينتهي بالفحص والمنازعة. نراجع موقفك، ونحدد المستندات والميعاد، ثم نمضي في طريق التسوية مع المصلحة أو الطعن على القرار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 1118,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c1.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1119,
+   "ar": "الإقرارات الضريبية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c1.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1120,
+   "ar": "إعداد ومراجعة الإقرارات ومواعيدها، وتصحيح الأخطاء قبل الفحص.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c2.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1121,
+   "ar": "الفحص والتقدير",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c2.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1122,
+   "ar": "التعامل مع إجراءات الفحص والتقدير والمستندات المطلوبة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c3.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1123,
+   "ar": "المنازعات والطعون",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c3.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1124,
+   "ar": "الاعتراض واللجان المختصة والطعن على القرارات الضريبية في مواعيدها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c4.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1125,
+   "ar": "ضريبة الدخل",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c4.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1126,
+   "ar": "دخل الأشخاص الطبيعيين والاعتباريين، والمصروفات المقبولة، والاستقطاع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c5.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1127,
+   "ar": "ضريبة القيمة المضافة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c5.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1128,
+   "ar": "التسجيل والتحصيل والخصم والالتزامات الشهرية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c6.t": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 1129,
+   "ar": "التسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.scope.c6.d": {
+   "page": "legal/tax",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1130,
+   "ar": "التفاوض مع المصلحة وجدولة المستحقات إذا كان ذلك أسرع من النزاع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.docs.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 1131,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.docs.list1": {
+   "page": "legal/tax",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1132,
+   "ar": "الإقرارات الضريبية\nالفواتير والمستندات المحاسبية\nقرار التقدير أو المخالفة\nالسجل التجاري والبطاقة الضريبية\nأي مراسلات مع المصلحة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.venue.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 1133,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.venue.lead": {
+   "page": "legal/tax",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1134,
+   "ar": "تبدأ المنازعات الضريبية بالطعن أمام اللجان المختصة في المواعيد القانونية، ثم المحكمة المختصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.factors.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 1135,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.factors.lead": {
+   "page": "legal/tax",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1136,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.factors.list1": {
+   "page": "legal/tax",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 1137,
+   "ar": "نوع الضريبة\nاكتمال المستندات المحاسبية\nميعاد الطعن\nحجم المبلغ\nوجود تسوية ممكنة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 1138,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c1.t": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1139,
+   "ar": "مراجعة الموقف",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c1.d": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1140,
+   "ar": "الإقرارات والمراسلات وإشعارات المصلحة، وبنطلع منها على حجم الالتزام.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c2.t": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1141,
+   "ar": "تجهيز المستندات",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c2.d": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1142,
+   "ar": "نرتّب الأوراق والحسابات التي تدعم موقفك قبل الفحص أو الطعن.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c3.t": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1143,
+   "ar": "الاعتراض والتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c3.d": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1144,
+   "ar": "اعتراض في الميعاد أو تسوية، بحسب ما يحفظ حقك بأقل تكلفة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c4.t": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1145,
+   "ar": "الطعن والتنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.how.c4.d": {
+   "page": "legal/tax",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1146,
+   "ar": "استكمال الطعن في المواعيد القانونية، ومتابعة التنفيذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 1147,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c1.t": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1148,
+   "ar": "تقدير ضريبي أعلى من المتوقع",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c1.d": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1149,
+   "ar": "راجعنا الإقرار والمستندات، وحددنا مسار الطعن في الميعاد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c2.t": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1150,
+   "ar": "مخالفة أو غرامة ضريبية",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c2.d": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1151,
+   "ar": "وضّحنا أساس المخالفة والمستندات التي تثبت موقفك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c3.t": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1152,
+   "ar": "شركة جديدة محتاجة تنظيم ملفها الضريبي",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.examples.c3.d": {
+   "page": "legal/tax",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1153,
+   "ar": "حددنا المستندات والالتزامات الدورية من الأول.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.h2": {
+   "page": "legal/tax",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 1154,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.lead": {
+   "page": "legal/tax",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1155,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c1.t": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1156,
+   "ar": "فاتني ميعاد الاعتراض؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c1.d": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1157,
+   "ar": "لكل قرار ميعاد اعتراض محدد، وفواته يُسقط الاعتراض. ومراجعة تاريخ الإخطار هي أول خطوة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c2.t": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1158,
+   "ar": "الفحص قريب، ماذا أجهّز؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c2.d": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1159,
+   "ar": "السجلات والمستندات المؤيدة للمصروفات والإيرادات. والتجهيز المبكر يقلل الخلاف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c3.t": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1160,
+   "ar": "هل يمكنني السداد على أقساط؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c3.d": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1161,
+   "ar": "التقسيط والتسوية متاحان في حالات، ويتوقفان على الموقف والمصلحة. نراجع البدائل قبل الالتزام.",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c4.t": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 1162,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "tax.faq.c5.t": {
+   "page": "legal/tax",
+   "label": "أسئلة متكررة — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 1163,
+   "ar": "مقالات مفيدة",
+   "en": "",
+   "text_ar": ""
+  },
   "home.hero.btn2": {
    "page": "home",
    "label": "زر «تعرّف على المؤسس»",

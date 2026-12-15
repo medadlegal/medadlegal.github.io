@@ -63,7 +63,8 @@ PAGES = {
 # صفحات مجالات العمل: كلها على نفس القالب، فالبلوكات بتتولّد من الصفحة نفسها
 LEGAL_SLUGS = ['criminal', 'family', 'civil', 'corporate', 'realestate', 'labour', 'contracts',
                'arbitration', 'banking', 'business', 'company-formation', 'compensation',
-               'administrative', 'cybercrime', 'foreigners', 'inheritance', 'insurance']
+               'administrative', 'cybercrime', 'foreigners', 'inheritance', 'insurance',
+               'ip', 'it', 'litigation', 'socialins', 'tax']
 for _slug in LEGAL_SLUGS:
     PAGES['legal/' + _slug] = 'legal/%s/index.html' % _slug
 
