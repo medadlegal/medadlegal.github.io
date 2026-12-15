@@ -223,7 +223,7 @@ def _legal_items(slug, soup=None):
             out.append(('%s.%s.h2' % (slug, sid), h2, 'text', 'عنوان قسم: %s' % name, ''))
         if head is not None:
             lead = head.find_next_sibling('p')
-            if lead is not None and lead.name == 'p':
+            if lead is not None and lead.name == 'p' and lead.find(['b', 'strong', 'a', 'em', 'i', 'br']) is None:
                 out.append(('%s.%s.lead' % (slug, sid), lead, 'longtext', 'الفقرة التعريفية: %s' % name, ''))
         ci = 0
         for grid in sec.select('.grid'):
@@ -234,7 +234,7 @@ def _legal_items(slug, soup=None):
                 if h3 is not None:
                     out.append(('%s.%s.c%d.t' % (slug, sid, ci), h3, 'text',
                                 '%s — عنوان %d' % (name, ci), ''))
-                if par is not None:
+                if par is not None and par.find(['b', 'strong', 'a', 'em', 'i', 'br']) is None:
                     out.append(('%s.%s.c%d.d' % (slug, sid, ci), par, 'longtext',
                                 '%s — وصف %d' % (name, ci), ''))
         li = 0
@@ -269,10 +269,13 @@ def patch():
         soup = soup_of(page)
         main = soup.find('main')
         # hero
+        # صفحات مجالات العمل مش بتاخد data-section: منطق إظهار/ترتيب أقسام
+        # الرئيسية بيتطبّق على أي قسم فيه data-section، وكان بيحرّك أقسامها.
+        is_legal = page.startswith('legal/')
         hero = main.find('section', class_='mh')
-        if hero and not hero.get('data-section'):
+        if hero and not hero.get('data-section') and not is_legal:
             hero['data-section'] = 'hero'
-        for sec in main.find_all('section'):
+        for sec in ([] if is_legal else main.find_all('section')):
             if sec.get('data-section'):
                 continue
             eyebrow = sec.find('span', class_='eyebrow')
@@ -368,6 +371,8 @@ def extract():
         elif kind == 'image':
             row['ar'] = el.get('src', '')
             row['text_ar'] = el.get('alt', '')
+        elif el.name in ('ul', 'ol'):
+            row['ar'] = items_to_lines(el)
         elif key == 'founder.interests':
             row['ar'] = items_to_lines(el)
         else:
