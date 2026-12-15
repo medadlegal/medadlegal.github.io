@@ -33,7 +33,12 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 PAGES = ('index.html', 'founder/index.html', 'book/index.html',
-         'legal/criminal/index.html', 'legal/family/index.html')
+         'legal/criminal/index.html', 'legal/family/index.html',
+         'legal/index.html',
+         'apps/index.html', 'apps/medad-office/index.html',
+         'apps/elatsh-cashier/index.html', 'apps/zero-to-empire/index.html',
+         'contact/index.html', 'reviews/index.html', 'members/index.html',
+         'about/index.html', 'library/index.html', 'search/index.html')
 
 
 def ensure_deps():

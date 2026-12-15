@@ -19,6 +19,8 @@ import sys
 
 from bs4 import BeautifulSoup, NavigableString
 
+import pages_extra
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEED = os.path.join(ROOT, '_cms', 'seed', 'site_content.json')
 
@@ -258,6 +260,13 @@ def _legal_blocks(slug):
 
 BLOCKS += [b for _s in LEGAL_SLUGS for b in _legal_blocks(_s)]
 
+# صفحات إضافية (التطبيقات، التواصل، التقييمات، الأعضاء، عن مِداد، المكتبة،
+# البحث، وفهرس مجالات العمل). تعريفها في pages_extra.py.
+PAGES.update(pages_extra.PAGES)
+EXTRA = pages_extra.all_blocks()
+for _page in pages_extra.PAGES:
+    BLOCKS += EXTRA.get(_page, [])
+
 
 def save(page, soup):
     html = str(soup)
@@ -272,21 +281,22 @@ def patch():
         soup = soup_of(page)
         main = soup.find('main')
         # hero
-        # صفحات مجالات العمل مش بتاخد data-section: منطق إظهار/ترتيب أقسام
-        # الرئيسية بيتطبّق على أي قسم فيه data-section، وكان بيحرّك أقسامها.
-        is_legal = page.startswith('legal/')
-        hero = main.find('section', class_='mh')
-        if hero and not hero.get('data-section') and not is_legal:
-            hero['data-section'] = 'hero'
-        for sec in ([] if is_legal else main.find_all('section')):
-            if sec.get('data-section'):
-                continue
-            eyebrow = sec.find('span', class_='eyebrow')
-            if not eyebrow:
-                continue
-            key = SECTIONS.get(eyebrow.get_text(strip=True).upper())
-            if key:
-                sec['data-section'] = key
+        # منطق إظهار/ترتيب الأقسام يخص الرئيسية وحدها: أي قسم فيه
+        # data-section بيتأثر بـ home_sections (يتخفي أو يتنقل)، وده كان
+        # بيحرّك أقسام صفحات المجالات وصفحات تانية.
+        if page == 'home':
+            hero = main.find('section', class_='mh')
+            if hero and not hero.get('data-section'):
+                hero['data-section'] = 'hero'
+            for sec in main.find_all('section'):
+                if sec.get('data-section'):
+                    continue
+                eyebrow = sec.find('span', class_='eyebrow')
+                if not eyebrow:
+                    continue
+                key = SECTIONS.get(eyebrow.get_text(strip=True).upper())
+                if key:
+                    sec['data-section'] = key
         for key, pg, sel, kind, label, hint in BLOCKS:
             if pg != page or pg.startswith('legal/'):
                 continue
@@ -305,6 +315,10 @@ def patch():
                 report.append('LIST %s -> %d matches (%s)' % (attr, len(els), sel))
                 continue
             els[0]['data-cms-list'] = attr
+        # الصفحات الإضافية: العناصر جاهزة من pages_extra
+        if page in pages_extra.PAGES:
+            for key, el, kind, label, hint in pages_extra.items(page, soup):
+                el['data-cms'] = key
         # صفحات مجالات العمل: البلوكات بتتحط على العناصر نفسها بالترتيب
         slug = page.split('/', 1)[1] if page.startswith('legal/') else None
         if slug:

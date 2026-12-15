@@ -11639,6 +11639,1846 @@
    "ar": "العقود\nالقانون المدني\nالجرائم الإلكترونية\nالقضايا العقارية\nالشيكات\nالمستندات الموقّعة على بياض\nأدلة المحادثات الرقمية",
    "en": "",
    "text_ar": ""
+  },
+  "apps.hero.eyebrow": {
+   "page": "apps",
+   "label": "السطر الصغير فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1164,
+   "ar": "متجر تطبيقات مِداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.hero.title": {
+   "page": "apps",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 1165,
+   "ar": "تطبيقاتنا في مكان واحد",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.hero.lead": {
+   "page": "apps",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1166,
+   "ar": "كل تطبيق بنيناه، بنسخته الأخيرة ولينك تنزيل مباشر. من غير متاجر ولا وسطاء، ومن غير حساب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.title": {
+   "page": "apps",
+   "label": "عنوان قسم التطبيقات",
+   "hint": "",
+   "kind": "text",
+   "order": 1167,
+   "ar": "التطبيقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c1.icon": {
+   "page": "apps",
+   "label": "أيقونة التطبيق 1",
+   "hint": "",
+   "kind": "image",
+   "order": 1168,
+   "ar": "assets/logo.svg",
+   "en": "",
+   "text_ar": "أيقونة تطبيق MEDAD Office"
+  },
+  "apps.c2.icon": {
+   "page": "apps",
+   "label": "أيقونة التطبيق 2",
+   "hint": "",
+   "kind": "image",
+   "order": 1169,
+   "ar": "assets/icons/elatsh.png",
+   "en": "",
+   "text_ar": "أيقونة برنامج كاشير الاتش"
+  },
+  "apps.c3.icon": {
+   "page": "apps",
+   "label": "أيقونة التطبيق 3",
+   "hint": "",
+   "kind": "image",
+   "order": 1170,
+   "ar": "assets/icons/zero-to-empire.svg",
+   "en": "",
+   "text_ar": "أيقونة لعبة Zero to Empire"
+  },
+  "apps.c1.name": {
+   "page": "apps",
+   "label": "اسم التطبيق 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1171,
+   "ar": "MEDAD Office",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c2.name": {
+   "page": "apps",
+   "label": "اسم التطبيق 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1172,
+   "ar": "كاشير الاتش",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c3.name": {
+   "page": "apps",
+   "label": "اسم التطبيق 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1173,
+   "ar": "Zero to Empire",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c1.kind": {
+   "page": "apps",
+   "label": "نوع التطبيق 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1174,
+   "ar": "إدارة مكتب محاماة",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c2.kind": {
+   "page": "apps",
+   "label": "نوع التطبيق 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1175,
+   "ar": "نقاط بيع ومخزون",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c3.kind": {
+   "page": "apps",
+   "label": "نوع التطبيق 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1176,
+   "ar": "لعبة محاكاة",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c1.desc": {
+   "page": "apps",
+   "label": "وصف التطبيق 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1177,
+   "ar": "موكلون، قضايا، جلسات، مهام ونماذج — كلها على الجهاز، وقاعدة بيانات مشفَّرة تعمل من غير إنترنت.",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c2.desc": {
+   "page": "apps",
+   "label": "وصف التطبيق 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1178,
+   "ar": "كاشير محل الأدوات المنزلية: فواتير، مخزون، تقارير، وربط بطلبات المتجر الإلكتروني.",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c3.desc": {
+   "page": "apps",
+   "label": "وصف التطبيق 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1179,
+   "ar": "لعبة حياة وأعمال بالعربي: تبدأ من الصفر بمال قليل، وتختار طريقك — شغل، مكتب، استثمار، أو حياة عادية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "apps.c1.dl": {
+   "page": "apps",
+   "label": "زر التنزيل — التطبيق 1",
+   "hint": "",
+   "kind": "link",
+   "order": 1180,
+   "ar": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
+   "en": "",
+   "text_ar": "التنزيل"
+  },
+  "apps.c2.dl": {
+   "page": "apps",
+   "label": "زر التنزيل — التطبيق 2",
+   "hint": "",
+   "kind": "link",
+   "order": 1181,
+   "ar": "elatsh-cashier/",
+   "en": "",
+   "text_ar": "التنزيل — قريبًا"
+  },
+  "apps.c3.dl": {
+   "page": "apps",
+   "label": "زر التنزيل — التطبيق 3",
+   "hint": "",
+   "kind": "link",
+   "order": 1182,
+   "ar": "zero-to-empire/",
+   "en": "",
+   "text_ar": "التنزيل — قريبًا"
+  },
+  "apps.c1.more": {
+   "page": "apps",
+   "label": "زر التفاصيل — التطبيق 1",
+   "hint": "",
+   "kind": "link",
+   "order": 1183,
+   "ar": "medad-office/",
+   "en": "",
+   "text_ar": "التفاصيل"
+  },
+  "apps.c2.more": {
+   "page": "apps",
+   "label": "زر التفاصيل — التطبيق 2",
+   "hint": "",
+   "kind": "link",
+   "order": 1184,
+   "ar": "elatsh-cashier/",
+   "en": "",
+   "text_ar": "التفاصيل"
+  },
+  "apps.c3.more": {
+   "page": "apps",
+   "label": "زر التفاصيل — التطبيق 3",
+   "hint": "",
+   "kind": "link",
+   "order": 1185,
+   "ar": "zero-to-empire/",
+   "en": "",
+   "text_ar": "التفاصيل"
+  },
+  "apps.how.title": {
+   "page": "apps",
+   "label": "عنوان قسم «كيف يعمل المتجر»",
+   "hint": "",
+   "kind": "text",
+   "order": 1186,
+   "ar": "كيف يعمل المتجر",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.name": {
+   "page": "apps/office",
+   "label": "اسم التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1187,
+   "ar": "MEDAD Office",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.kind": {
+   "page": "apps/office",
+   "label": "نوع التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1188,
+   "ar": "إدارة مكتب محاماة",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.icon": {
+   "page": "apps/office",
+   "label": "أيقونة التطبيق",
+   "hint": "",
+   "kind": "image",
+   "order": 1189,
+   "ar": "../assets/logo.svg",
+   "en": "",
+   "text_ar": "أيقونة تطبيق MEDAD Office"
+  },
+  "office.dl.btn": {
+   "page": "apps/office",
+   "label": "زر التنزيل",
+   "hint": "",
+   "kind": "link",
+   "order": 1190,
+   "ar": "https://github.com/mahmoud2014hesham/medad-apps/releases/download/v0.2.1/app-release.apk",
+   "en": "",
+   "text_ar": "تنزيل النسخة 0.1.0 (APK)"
+  },
+  "office.dl.note": {
+   "page": "apps/office",
+   "label": "سطر تحت زر التنزيل",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1191,
+   "ar": "الملف بيتم تنزيله مباشرة من صفحة الإصدار، من غير حساب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.about.title": {
+   "page": "apps/office",
+   "label": "عنوان «عن التطبيق»",
+   "hint": "",
+   "kind": "text",
+   "order": 1192,
+   "ar": "عن التطبيق",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.about.p1": {
+   "page": "apps/office",
+   "label": "فقرة عن التطبيق 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1193,
+   "ar": "تطبيق إدارة مكتب المحاماة: موكلون، قضايا، جلسات، مهام وملاحظات — كله محفوظ على الجهاز في قاعدة بيانات مشفَّرة، مع قفل PIN وبصمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.about.p2": {
+   "page": "apps/office",
+   "label": "فقرة عن التطبيق 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1194,
+   "ar": "مصمَّم يشتغل من غير إنترنت: تقدر تفتح ملفات المكتب وتسجّل الجلسات في أي وقت. المزامنة والنسخ الاحتياطي السحابي بيتفعّلوا لما مفاتيح السحابة تتظبط.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.about.p3": {
+   "page": "apps/office",
+   "label": "فقرة عن التطبيق 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1195,
+   "ar": "النسخة دي تجريبية وموقَّعة بمفتاح debug، مش للنشر على Google Play.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.sign.title": {
+   "page": "apps/office",
+   "label": "عنوان «التوقيع والترقية»",
+   "hint": "",
+   "kind": "text",
+   "order": 1196,
+   "ar": "التوقيع والترقية",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.sign.p3": {
+   "page": "apps/office",
+   "label": "فقرة التوقيع والترقية ٣",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1197,
+   "ar": "وفي الحالة دي إعادة التثبيت مش هتنقل البيانات اللي على الجهاز: النسخة الحالية مفيش فيها نسخ احتياطي ولا مزامنة، ومفيش تصدير/استيراد موثّق. فالخيارات: توزيع النسخ الجاية بنفس مفتاح التوقيع، أو إضافة تصدير/استيراد جوه التطبيق قبل أي تغيير في المفتاح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.shots.title": {
+   "page": "apps/office",
+   "label": "عنوان «صور من التطبيق»",
+   "hint": "",
+   "kind": "text",
+   "order": 1198,
+   "ar": "صور من التطبيق",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.install.title": {
+   "page": "apps/office",
+   "label": "عنوان «التثبيت على أندرويد»",
+   "hint": "",
+   "kind": "text",
+   "order": 1199,
+   "ar": "التثبيت على أندرويد",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.releases.title": {
+   "page": "apps/office",
+   "label": "عنوان «سجل الإصدارات»",
+   "hint": "",
+   "kind": "text",
+   "order": 1200,
+   "ar": "سجل الإصدارات",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.version.title": {
+   "page": "apps/office",
+   "label": "عنوان «بيانات الإصدار»",
+   "hint": "",
+   "kind": "text",
+   "order": 1201,
+   "ar": "بيانات الإصدار (version.json)",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.version.p1": {
+   "page": "apps/office",
+   "label": "فقرة بيانات الإصدار ١",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1202,
+   "ar": "لكل تطبيق ملف بيانات إصدار بيوصف الملف المنشور: رقم الإصدار، لينك التنزيل، الحجم، وبصمة SHA-256.",
+   "en": "",
+   "text_ar": ""
+  },
+  "office.version.link": {
+   "page": "apps/office",
+   "label": "رابط ملف version.json",
+   "hint": "",
+   "kind": "link",
+   "order": 1203,
+   "ar": "version.json",
+   "en": "",
+   "text_ar": "apps/medad-office/version.json"
+  },
+  "cashier.name": {
+   "page": "apps/cashier",
+   "label": "اسم التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1204,
+   "ar": "كاشير الاتش",
+   "en": "",
+   "text_ar": ""
+  },
+  "cashier.kind": {
+   "page": "apps/cashier",
+   "label": "نوع التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1205,
+   "ar": "نقاط بيع ومخزون",
+   "en": "",
+   "text_ar": ""
+  },
+  "cashier.icon": {
+   "page": "apps/cashier",
+   "label": "أيقونة التطبيق",
+   "hint": "",
+   "kind": "image",
+   "order": 1206,
+   "ar": "../assets/icons/elatsh.png",
+   "en": "",
+   "text_ar": "أيقونة برنامج كاشير الاتش"
+  },
+  "cashier.dl.btn": {
+   "page": "apps/cashier",
+   "label": "زر التنزيل",
+   "hint": "",
+   "kind": "link",
+   "order": 1207,
+   "ar": "#",
+   "en": "",
+   "text_ar": "التنزيل — قريبًا"
+  },
+  "cashier.dl.note": {
+   "page": "apps/cashier",
+   "label": "سطر تحت زر التنزيل",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1208,
+   "ar": "النسخة دي لسه بتتجهّز. أول ما تخلص هتنزل هنا بنفس الطريقة: ملف، حجم، وبصمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "cashier.about.title": {
+   "page": "apps/cashier",
+   "label": "عنوان «عن التطبيق»",
+   "hint": "",
+   "kind": "text",
+   "order": 1209,
+   "ar": "عن التطبيق",
+   "en": "",
+   "text_ar": ""
+  },
+  "cashier.about.p1": {
+   "page": "apps/cashier",
+   "label": "فقرة عن التطبيق 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1210,
+   "ar": "برنامج كاشير لمحل الأدوات المنزلية: فواتير، مخزون، مشتريات، تقارير، وطباعة إيصال 80 مم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "cashier.about.p2": {
+   "page": "apps/cashier",
+   "label": "فقرة عن التطبيق 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1211,
+   "ar": "وبيربط بطلبات المتجر الإلكتروني: الطلب يظهر في شاشة «طلبات المتجر» بصوت وتنبيه، والتجهيز ينشئ فاتورة ويخصم من المخزون.",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.name": {
+   "page": "apps/empire",
+   "label": "اسم التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1212,
+   "ar": "Zero to Empire",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.kind": {
+   "page": "apps/empire",
+   "label": "نوع التطبيق",
+   "hint": "",
+   "kind": "text",
+   "order": 1213,
+   "ar": "لعبة محاكاة حياة وأعمال",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.icon": {
+   "page": "apps/empire",
+   "label": "أيقونة التطبيق",
+   "hint": "",
+   "kind": "image",
+   "order": 1214,
+   "ar": "../assets/icons/zero-to-empire.svg",
+   "en": "",
+   "text_ar": "أيقونة لعبة Zero to Empire"
+  },
+  "empire.dl.btn": {
+   "page": "apps/empire",
+   "label": "زر التنزيل",
+   "hint": "",
+   "kind": "link",
+   "order": 1215,
+   "ar": "#",
+   "en": "",
+   "text_ar": "التنزيل — قريبًا"
+  },
+  "empire.dl.note": {
+   "page": "apps/empire",
+   "label": "سطر تحت زر التنزيل",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1216,
+   "ar": "النسخة بتتجهّز. النسخة الحالية من اللعبة بتتفتح في المتصفح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.about.title": {
+   "page": "apps/empire",
+   "label": "عنوان «عن التطبيق»",
+   "hint": "",
+   "kind": "text",
+   "order": 1217,
+   "ar": "عن التطبيق",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.about.p1": {
+   "page": "apps/empire",
+   "label": "فقرة عن التطبيق 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1218,
+   "ar": "لعبة محاكاة بالعربي: تبدأ بمال قليل من غير شغل ولا مكان، وتختار طريقك — وظيفة، مكتب، استثمار، أو حياة عادية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "empire.about.p2": {
+   "page": "apps/empire",
+   "label": "فقرة عن التطبيق 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1219,
+   "ar": "قراراتك بتغيّر مسارك يوم بيوم، واللعبة بتحفظ تقدمك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.title": {
+   "page": "contact",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1220,
+   "ar": "تواصل",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.lead": {
+   "page": "contact",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1221,
+   "ar": "نستقبل الطلبات من كل محافظات مصر، وتتوقف إمكانية تنفيذ كل خدمة على طبيعة العمل والجهة المختصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.cta": {
+   "page": "contact",
+   "label": "رابط «اطلب استشارة أونلاين»",
+   "hint": "",
+   "kind": "link",
+   "order": 1222,
+   "ar": "/book/",
+   "en": "",
+   "text_ar": "اطلب استشارة أونلاين ←"
+  },
+  "contact.addr": {
+   "page": "contact",
+   "label": "العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1223,
+   "ar": "ش الثورة، طهطا، سوهاج",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.hours1": {
+   "page": "contact",
+   "label": "مواعيد العمل — السبت للخميس",
+   "hint": "",
+   "kind": "text",
+   "order": 1224,
+   "ar": "السبت – الخميس: 10 صباحًا – 6 مساءً",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.hours2": {
+   "page": "contact",
+   "label": "مواعيد العمل — الجمعة",
+   "hint": "",
+   "kind": "text",
+   "order": 1225,
+   "ar": "الجمعة: 5 – 10 مساءً",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.form.title": {
+   "page": "contact",
+   "label": "عنوان نموذج التواصل",
+   "hint": "",
+   "kind": "text",
+   "order": 1226,
+   "ar": "طلب استشارة أو تواصل عام",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.form.lead": {
+   "page": "contact",
+   "label": "الجملة فوق النموذج",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1227,
+   "ar": "اكتب تفاصيل موقفك أو رسالتك، وستُفتح الرسالة في واتساب لتراجعها قبل الإرسال.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.form.note": {
+   "page": "contact",
+   "label": "ملاحظة أسفل النموذج",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1228,
+   "ar": "تُفتح الرسالة في واتساب لتراجعها قبل الإرسال. لا نحفظ بياناتك على الموقع. من فضلك لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على التعامل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contact.form.disclaimer": {
+   "page": "contact",
+   "label": "تنبيه أسفل الصفحة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1229,
+   "ar": "التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحةً.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.title": {
+   "page": "reviews",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1230,
+   "ar": "آراء عملائنا وتقييماتهم",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.lead": {
+   "page": "reviews",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1231,
+   "ar": "آراء وصلتنا من عملاء المكتب، تُنشر بموافقة صاحبها وبعد التحقق منها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.write.title": {
+   "page": "reviews",
+   "label": "عنوان «اكتب تقييمك»",
+   "hint": "",
+   "kind": "text",
+   "order": 1232,
+   "ar": "اكتب تقييمك",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.write.note": {
+   "page": "reviews",
+   "label": "شرح فوق نموذج التقييم",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1233,
+   "ar": "اكتب تجربتك مع المكتب بصراحة. المكتب بيراجع كل تقييم قبل النشر، وبيظهر باسمك زي ما كتبته، ومش بننشر تقييم حد من غير مراجعة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.paused": {
+   "page": "reviews",
+   "label": "سطر «استقبال التقييمات متوقف»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1234,
+   "ar": "استقبال التقييمات متوقف حاليًا. تقدر تتواصل مع المكتب على واتساب في أي وقت.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.rule1": {
+   "page": "reviews",
+   "label": "قاعدة النشر ١",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1235,
+   "ar": "لا نكتب تقييمًا من عندنا، ولا نغيّر نص صاحب التقييم، ولا ننشر تقييمًا قبل مراجعته. التقييمات تُدار من لوحة تحكم المكتب وتظهر هنا مباشرة بعد اعتمادها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.rule2": {
+   "page": "reviews",
+   "label": "قاعدة النشر ٢",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1236,
+   "ar": "أو ابعت رأيك على واتساب لو تحب، وننشره بعد موافقتك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "reviews.wa": {
+   "page": "reviews",
+   "label": "زر «ابعت رأيك على واتساب»",
+   "hint": "",
+   "kind": "link",
+   "order": 1237,
+   "ar": "https://wa.me/201035718878",
+   "en": "",
+   "text_ar": "ابعت رأيك على واتساب"
+  },
+  "reviews.contact": {
+   "page": "reviews",
+   "label": "زر «تواصل مع المكتب»",
+   "hint": "",
+   "kind": "link",
+   "order": 1238,
+   "ar": "/contact/",
+   "en": "",
+   "text_ar": "تواصل مع المكتب"
+  },
+  "members.title": {
+   "page": "members",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1239,
+   "ar": "الأعضاء",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.lead": {
+   "page": "members",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1240,
+   "ar": "فريق مِداد للمحاماة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.founder.name": {
+   "page": "members",
+   "label": "اسم المؤسس",
+   "hint": "",
+   "kind": "text",
+   "order": 1241,
+   "ar": "محمود هشام محمود أبو الفضل",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.founder.role": {
+   "page": "members",
+   "label": "صفة المؤسس",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1242,
+   "ar": "مؤسس مِداد للمحاماة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.founder.btn": {
+   "page": "members",
+   "label": "زر «تعرّف على المؤسس»",
+   "hint": "",
+   "kind": "link",
+   "order": 1243,
+   "ar": "/founder/",
+   "en": "",
+   "text_ar": "تعرّف على المؤسس"
+  },
+  "members.partner.name": {
+   "page": "members",
+   "label": "اسم العضو الثاني",
+   "hint": "",
+   "kind": "text",
+   "order": 1244,
+   "ar": "الأستاذ أحمد خلاف",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.partner.role": {
+   "page": "members",
+   "label": "صفة العضو الثاني",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1245,
+   "ar": "محامٍ بالنقض، أكثر من 20 سنة خبرة في المحاماة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.who.title": {
+   "page": "members",
+   "label": "عنوان «من يتابع معك»",
+   "hint": "",
+   "kind": "text",
+   "order": 1246,
+   "ar": "من يتابع معك",
+   "en": "",
+   "text_ar": ""
+  },
+  "members.who.text": {
+   "page": "members",
+   "label": "نص «من يتابع معك»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1247,
+   "ar": "محمود هشام هو من يستقبل طلبك ويتابع ملفك معك من أول يوم، والملف يسير كخط واحد من الاستشارة إلى الجلسة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "about.title": {
+   "page": "about",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1248,
+   "ar": "عن مِداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "about.p1": {
+   "page": "about",
+   "label": "الفقرة الأولى",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1249,
+   "ar": "مِداد مكتب محاماة مصري، يعمل في الاستشارات القانونية وصياغة المستندات والعقود وتجهيز الملفات والترافع، بمعرفة قانونية وطريقة عمل منظمة. بدأ من فكرة أن العميل يحتاج أن يعرف مركزه القانوني بلغة مفهومة، وأن يعرف الخطوة التالية قبل أن يبدأ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "about.p2": {
+   "page": "about",
+   "label": "الفقرة الثانية",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1250,
+   "ar": "يتولى المكتب الاستشارة والصياغة والمتابعة، ويعمل على ملفات العملاء بالتعاون حاليًا مع الأستاذ أحمد خلاف، المحامي بالنقض، بأكثر من عشرين سنة خبرة في المحاماة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "about.btn1": {
+   "page": "about",
+   "label": "زر «تعرّف على المؤسس»",
+   "hint": "",
+   "kind": "link",
+   "order": 1251,
+   "ar": "/founder/",
+   "en": "",
+   "text_ar": "تعرّف على المؤسس"
+  },
+  "about.btn2": {
+   "page": "about",
+   "label": "زر «الأعضاء»",
+   "hint": "",
+   "kind": "link",
+   "order": 1252,
+   "ar": "/members/",
+   "en": "",
+   "text_ar": "الأعضاء"
+  },
+  "about.projects.title": {
+   "page": "about",
+   "label": "عنوان «الابتكار والمشروعات»",
+   "hint": "",
+   "kind": "text",
+   "order": 1253,
+   "ar": "الابتكار والمشروعات",
+   "en": "",
+   "text_ar": ""
+  },
+  "about.projects.lead": {
+   "page": "about",
+   "label": "نص قسم المشروعات",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1254,
+   "ar": "إلى جانب العمل القانوني، يعمل مؤسس المكتب على مشروعات تقنية منشورة ومتاحة للاستخدام: نظام نقاط بيع لإدارة المبيعات والمخزون والفواتير، ولعبة محاكاة بالعربية داخل المتصفح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.title": {
+   "page": "library",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1255,
+   "ar": "مكتبة مِداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.lead": {
+   "page": "library",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1256,
+   "ar": "ملفات PDF قانونية ومعرفية، تُراجع قبل نشرها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.p1": {
+   "page": "library",
+   "label": "فقرة «المكتبة قيد الإعداد»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1257,
+   "ar": "المكتبة قيد الإعداد. سننشر هنا ملفات PDF قانونية ومعرفية للتحميل فور اعتمادها. لا توجد ملفات منشورة حاليًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.p2": {
+   "page": "library",
+   "label": "فقرة البديل",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1258,
+   "ar": "حتى ذلك الحين، يمكنك متابعة المقالات القانونية المنشورة، أو مشاهدة الشروحات على قناة مِداد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.laws.title": {
+   "page": "library",
+   "label": "عنوان «مكتبة القوانين» (رابط)",
+   "hint": "",
+   "kind": "link",
+   "order": 1259,
+   "ar": "/library/laws/",
+   "en": "",
+   "text_ar": "مكتبة القوانين"
+  },
+  "library.laws.text": {
+   "page": "library",
+   "label": "نص «مكتبة القوانين»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1260,
+   "ar": "نصوص القوانين المصرية المهمة مادة مادة، بمصدر كل مادة وبيان تعديلاتها وأسئلة شائعة. بدأنا بقانون الشيك: المواد ٤٧٢–٥٣٩ من قانون التجارة رقم ١٧ لسنة ١٩٩٩.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.laws.btn": {
+   "page": "library",
+   "label": "زر «تصفح مكتبة القوانين»",
+   "hint": "",
+   "kind": "link",
+   "order": 1261,
+   "ar": "/library/laws/",
+   "en": "",
+   "text_ar": "تصفح مكتبة القوانين"
+  },
+  "library.research.title": {
+   "page": "library",
+   "label": "عنوان «مركز البحث القانوني» (رابط)",
+   "hint": "",
+   "kind": "link",
+   "order": 1262,
+   "ar": "/research/",
+   "en": "",
+   "text_ar": "مركز مِداد للبحث القانوني"
+  },
+  "library.research.text": {
+   "page": "library",
+   "label": "نص «مركز البحث القانوني»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1263,
+   "ar": "قاعدة مصادر قانونية مفحوصة (مصرية ودولية)، وبحث موحد في المصادر وفي نصوص المواد المفهرسة، مع حالة كل مصدر وتاريخ آخر فحص.",
+   "en": "",
+   "text_ar": ""
+  },
+  "library.research.btn": {
+   "page": "library",
+   "label": "زر «افتح المركز»",
+   "hint": "",
+   "kind": "link",
+   "order": 1264,
+   "ar": "/research/",
+   "en": "",
+   "text_ar": "افتح المركز"
+  },
+  "library.more.btn1": {
+   "page": "library",
+   "label": "زر «المقالات»",
+   "hint": "",
+   "kind": "link",
+   "order": 1265,
+   "ar": "/articles/",
+   "en": "",
+   "text_ar": "المقالات"
+  },
+  "library.more.btn2": {
+   "page": "library",
+   "label": "زر «الفيديوهات»",
+   "hint": "",
+   "kind": "link",
+   "order": 1266,
+   "ar": "/videos/",
+   "en": "",
+   "text_ar": "الفيديوهات"
+  },
+  "search.title": {
+   "page": "search",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 1267,
+   "ar": "ابحث في مِداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "search.lead": {
+   "page": "search",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1268,
+   "ar": "كلمة واحدة تكفي: مقال، أو مجال عمل، أو صفحة في المكتبة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "search.hint": {
+   "page": "search",
+   "label": "سطر تحت مربع البحث",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1269,
+   "ar": "نتائج فورية من كل صفحات الموقع: المقالات ومجالات العمل والمكتبة والفيديوهات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "search.empty": {
+   "page": "search",
+   "label": "رسالة «مفيش نتائج»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1270,
+   "ar": "اكتب كلمة أو جملة قصيرة، أو ابدأ من الاقتراحات دي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "search.google.btn": {
+   "page": "search",
+   "label": "زر البحث في جوجل",
+   "hint": "",
+   "kind": "link",
+   "order": 1271,
+   "ar": "https://www.google.com/search?q=site%3Amedadlegal.github.io",
+   "en": "",
+   "text_ar": "أو دوّر على جوجل داخل الموقع"
+  },
+  "legal.kick": {
+   "page": "legal",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1272,
+   "ar": "PRACTICE AREAS",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.title": {
+   "page": "legal",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 1273,
+   "ar": "مجالات العمل القانوني",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.sub": {
+   "page": "legal",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 1274,
+   "ar": "اختر المجال الأقرب إلى حالتك وابدأ منه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.intro": {
+   "page": "legal",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1275,
+   "ar": "نعمل في فروع القانون المصري التي تغطي أغلب ما يصلنا: الجنائي، والمدني، والأسرة، والشركات، والتقاضي والتنفيذ، والجرائم الإلكترونية. ولكل مجال صفحة فيها نطاق العمل وخطوات العمل والأسئلة المتكررة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.btn1": {
+   "page": "legal",
+   "label": "زر «احجز استشارة»",
+   "hint": "",
+   "kind": "link",
+   "order": 1276,
+   "ar": "/book/",
+   "en": "",
+   "text_ar": "احجز استشارة"
+  },
+  "legal.btn2": {
+   "page": "legal",
+   "label": "زر «كل مجالات العمل»",
+   "hint": "",
+   "kind": "link",
+   "order": 1277,
+   "ar": "../#areas",
+   "en": "",
+   "text_ar": "كل مجالات العمل"
+  },
+  "legal.scope.title": {
+   "page": "legal",
+   "label": "عنوان «المجالات الأساسية»",
+   "hint": "",
+   "kind": "text",
+   "order": 1278,
+   "ar": "المجالات الأساسية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c1.t": {
+   "page": "legal",
+   "label": "مجال أساسي 1 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1279,
+   "ar": "القانون الجنائي",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c2.t": {
+   "page": "legal",
+   "label": "مجال أساسي 2 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1280,
+   "ar": "القانون المدني",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c3.t": {
+   "page": "legal",
+   "label": "مجال أساسي 3 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1281,
+   "ar": "قانون الأسرة والأحوال الشخصية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c4.t": {
+   "page": "legal",
+   "label": "مجال أساسي 4 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1282,
+   "ar": "قانون الشركات والتجارة",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c5.t": {
+   "page": "legal",
+   "label": "مجال أساسي 5 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1283,
+   "ar": "التقاضي وقضايا التنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c6.t": {
+   "page": "legal",
+   "label": "مجال أساسي 6 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1284,
+   "ar": "الجرائم الإلكترونية والمعلوماتية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c7.t": {
+   "page": "legal",
+   "label": "مجال أساسي 7 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1285,
+   "ar": "التعويضات وحوادث الطرق",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c8.t": {
+   "page": "legal",
+   "label": "مجال أساسي 8 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1286,
+   "ar": "تأسيس الشركات",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c9.t": {
+   "page": "legal",
+   "label": "مجال أساسي 9 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1287,
+   "ar": "شؤون الأجانب",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c10.t": {
+   "page": "legal",
+   "label": "مجال أساسي 10 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1288,
+   "ar": "العقود",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c1.d": {
+   "page": "legal",
+   "label": "مجال أساسي 1 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1289,
+   "ar": "يبدأ الدفاع من أول إجراء، لا من أول جلسة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c2.d": {
+   "page": "legal",
+   "label": "مجال أساسي 2 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1290,
+   "ar": "العقود والالتزامات والتعويض والملكية والإيجار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c3.d": {
+   "page": "legal",
+   "label": "مجال أساسي 3 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1291,
+   "ar": "إجراءات واضحة، وخصوصية محفوظة، وقرار تفهمه قبل أن تتخذه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c4.d": {
+   "page": "legal",
+   "label": "مجال أساسي 4 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1292,
+   "ar": "شركتك تبدأ بعقد سليم، وتكبر بحوكمة واضحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c5.d": {
+   "page": "legal",
+   "label": "مجال أساسي 5 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1293,
+   "ar": "من أول إعلان الدعوى لحد استيفاء الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c6.d": {
+   "page": "legal",
+   "label": "مجال أساسي 6 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1294,
+   "ar": "البلاغ الصحيح في الوقت الصحيح هو ما يحفظ حقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c7.d": {
+   "page": "legal",
+   "label": "مجال أساسي 7 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1295,
+   "ar": "الإصابات والأضرار والمطالبة التأمينية ودعوى التعويض.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c8.d": {
+   "page": "legal",
+   "label": "مجال أساسي 8 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1296,
+   "ar": "تأسيس الشركة واختيار شكلها القانوني وعقودها وإجراءاتها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c9.d": {
+   "page": "legal",
+   "label": "مجال أساسي 9 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1297,
+   "ar": "الإقامة والعمل والاستثمار والعقود لمن يقيم أو يعمل أو يستثمر في مصر من غير المصريين.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.scope.c10.d": {
+   "page": "legal",
+   "label": "مجال أساسي 10 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1298,
+   "ar": "صياغة العقود ومراجعتها والتفاوض عليها، وإنذارات الإخلال بالعقد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.title": {
+   "page": "legal",
+   "label": "عنوان «مجالات أخرى نعمل فيها»",
+   "hint": "",
+   "kind": "text",
+   "order": 1299,
+   "ar": "مجالات أخرى نعمل فيها",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c1.t": {
+   "page": "legal",
+   "label": "مجال إضافي 1 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1300,
+   "ar": "القانون العقاري",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c2.t": {
+   "page": "legal",
+   "label": "مجال إضافي 2 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1301,
+   "ar": "قانون العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c3.t": {
+   "page": "legal",
+   "label": "مجال إضافي 3 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1302,
+   "ar": "القانون الضريبي",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c4.t": {
+   "page": "legal",
+   "label": "مجال إضافي 4 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1303,
+   "ar": "القانون الإداري",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c5.t": {
+   "page": "legal",
+   "label": "مجال إضافي 5 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1304,
+   "ar": "المواريث والتركات",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c6.t": {
+   "page": "legal",
+   "label": "مجال إضافي 6 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1305,
+   "ar": "قانون التأمين",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c7.t": {
+   "page": "legal",
+   "label": "مجال إضافي 7 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1306,
+   "ar": "التحكيم وتسوية المنازعات",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c8.t": {
+   "page": "legal",
+   "label": "مجال إضافي 8 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1307,
+   "ar": "القانون المصرفي والمالي",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c9.t": {
+   "page": "legal",
+   "label": "مجال إضافي 9 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1308,
+   "ar": "الملكية الفكرية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c10.t": {
+   "page": "legal",
+   "label": "مجال إضافي 10 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1309,
+   "ar": "خدمات الأعمال والاستثمار",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c11.t": {
+   "page": "legal",
+   "label": "مجال إضافي 11 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1310,
+   "ar": "التأمينات الاجتماعية والمعاشات",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c12.t": {
+   "page": "legal",
+   "label": "مجال إضافي 12 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1311,
+   "ar": "قانون التكنولوجيا",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c1.d": {
+   "page": "legal",
+   "label": "مجال إضافي 1 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1312,
+   "ar": "بيع وشراء العقارات، والملكية، ومنازعات الإيجار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c2.d": {
+   "page": "legal",
+   "label": "مجال إضافي 2 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1313,
+   "ar": "علاقات العمل، والفصل، والمستحقات، وإجراءات العامل وصاحب العمل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c3.d": {
+   "page": "legal",
+   "label": "مجال إضافي 3 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1314,
+   "ar": "الالتزامات الضريبية والمنازعات مع مصلحة الضرائب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c4.d": {
+   "page": "legal",
+   "label": "مجال إضافي 4 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1315,
+   "ar": "قرارات الجهات الإدارية والطعن عليها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c5.d": {
+   "page": "legal",
+   "label": "مجال إضافي 5 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1316,
+   "ar": "تقسيم التركة وإجراءاتها والنزاعات بين الورثة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c6.d": {
+   "page": "legal",
+   "label": "مجال إضافي 6 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1317,
+   "ar": "مطالبات التأمين ورفض التعويض وتفسير الوثيقة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c7.d": {
+   "page": "legal",
+   "label": "مجال إضافي 7 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1318,
+   "ar": "التحكيم والوساطة كبديل أسرع للتقاضي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c8.d": {
+   "page": "legal",
+   "label": "مجال إضافي 8 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1319,
+   "ar": "العلاقة مع البنوك والتمويل والمنازعات المالية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c9.d": {
+   "page": "legal",
+   "label": "مجال إضافي 9 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1320,
+   "ar": "العلامات والحقوق الأدبية والمصنفات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c10.d": {
+   "page": "legal",
+   "label": "مجال إضافي 10 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1321,
+   "ar": "تأسيس الشركات وهيكلة الاستثمار والعقود التجارية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c11.d": {
+   "page": "legal",
+   "label": "مجال إضافي 11 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1322,
+   "ar": "المعاشات ومستحقات التأمينات وإجراءاتها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.more.c12.d": {
+   "page": "legal",
+   "label": "مجال إضافي 12 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1323,
+   "ar": "العقود الرقمية وحماية البيانات والخدمات الإلكترونية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.title": {
+   "page": "legal",
+   "label": "عنوان «أسئلة متكررة»",
+   "hint": "",
+   "kind": "text",
+   "order": 1324,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c1.t": {
+   "page": "legal",
+   "label": "سؤال 1",
+   "hint": "",
+   "kind": "text",
+   "order": 1325,
+   "ar": "لا تعرف مجال حالتك؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c2.t": {
+   "page": "legal",
+   "label": "سؤال 2",
+   "hint": "",
+   "kind": "text",
+   "order": 1326,
+   "ar": "هل هذه الصفحات كافية؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c3.t": {
+   "page": "legal",
+   "label": "سؤال 3",
+   "hint": "",
+   "kind": "text",
+   "order": 1327,
+   "ar": "كيف أبدأ؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c1.d": {
+   "page": "legal",
+   "label": "جواب 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1328,
+   "ar": "يكفي وصف الموقف بالتفصيل. فقد يكون للحالة الواحدة أكثر من زاوية، كأن تجمع جانبًا جنائيًا ومدنيًا في الواقعة نفسها، ونحدد الأولوية بحسب ما يحمي حقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c2.d": {
+   "page": "legal",
+   "label": "جواب 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1329,
+   "ar": "هذه تعريف عام بالمجالات، وليست بديلًا عن مراجعة أوراقك. فالقرار في حالتك يُبنى على المستندات والمواعيد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.c3.d": {
+   "page": "legal",
+   "label": "جواب 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1330,
+   "ar": "أرسل وصف الموقف والمستندات التي لديك على واتساب، وسنعود إليك بتقييم أولي وخطوة أولى واضحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.faq.note": {
+   "page": "legal",
+   "label": "تنويه أسفل الأسئلة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1331,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.founder.name": {
+   "page": "legal",
+   "label": "اسم المؤسس",
+   "hint": "",
+   "kind": "text",
+   "order": 1332,
+   "ar": "محمود هشام محمود أبو الفضل",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.founder.role": {
+   "page": "legal",
+   "label": "صفة المؤسس",
+   "hint": "",
+   "kind": "text",
+   "order": 1333,
+   "ar": "محامٍ مصري ومؤسس مِداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.founder.lead": {
+   "page": "legal",
+   "label": "نبذة المؤسس",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1334,
+   "ar": "محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي، ويقوم مِداد على أن المعرفة القانونية يجب أن تكون عملية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.founder.btn": {
+   "page": "legal",
+   "label": "زر «الملف المهني»",
+   "hint": "",
+   "kind": "link",
+   "order": 1335,
+   "ar": "../founder/",
+   "en": "",
+   "text_ar": "الملف المهني"
+  },
+  "legal.other.title": {
+   "page": "legal",
+   "label": "عنوان «مجالات تانية»",
+   "hint": "",
+   "kind": "text",
+   "order": 1336,
+   "ar": "مجالات تانية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c1.t": {
+   "page": "legal",
+   "label": "مجال مختصر 1 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1337,
+   "ar": "القانون الجنائي",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c2.t": {
+   "page": "legal",
+   "label": "مجال مختصر 2 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1338,
+   "ar": "قانون الأسرة والأحوال الشخصية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c3.t": {
+   "page": "legal",
+   "label": "مجال مختصر 3 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1339,
+   "ar": "قانون الشركات والتجارة",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c4.t": {
+   "page": "legal",
+   "label": "مجال مختصر 4 — الاسم",
+   "hint": "",
+   "kind": "text",
+   "order": 1340,
+   "ar": "الجرائم الإلكترونية والمعلوماتية",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c1.d": {
+   "page": "legal",
+   "label": "مجال مختصر 1 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1341,
+   "ar": "يبدأ الدفاع من أول إجراء، لا من أول جلسة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c2.d": {
+   "page": "legal",
+   "label": "مجال مختصر 2 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1342,
+   "ar": "إجراءات واضحة، وخصوصية محفوظة، وقرار تفهمه قبل أن تتخذه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c3.d": {
+   "page": "legal",
+   "label": "مجال مختصر 3 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1343,
+   "ar": "شركتك تبدأ بعقد سليم، وتكبر بحوكمة واضحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.c4.d": {
+   "page": "legal",
+   "label": "مجال مختصر 4 — الوصف",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1344,
+   "ar": "البلاغ الصحيح في الوقت الصحيح هو ما يحفظ حقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.cta.title": {
+   "page": "legal",
+   "label": "عنوان صندوق الحجز",
+   "hint": "",
+   "kind": "text",
+   "order": 1345,
+   "ar": "محتاج رأي قانوني في حالتك؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.cta.text": {
+   "page": "legal",
+   "label": "نص صندوق الحجز",
+   "hint": "",
+   "kind": "longtext",
+   "order": 1346,
+   "ar": "أرسل تفاصيل موقفك، وسنعود إليك بتقييم واضح وخطوة أولى محددة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "legal.other.cta.btn": {
+   "page": "legal",
+   "label": "زر الحجز",
+   "hint": "",
+   "kind": "link",
+   "order": 1347,
+   "ar": "/book/",
+   "en": "",
+   "text_ar": "احجز استشارة"
   }
  },
  "sections": [

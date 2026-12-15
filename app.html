@@ -1663,7 +1663,12 @@ const CONTENT_PAGES={home:"الرئيسية",founder:"صفحة المؤسس",boo
  "legal/insurance":"مجالات العمل — قانون التأمين",
  "legal/ip":"مجالات العمل — الملكية الفكرية","legal/it":"مجالات العمل — التكنولوجيا",
  "legal/litigation":"مجالات العمل — التقاضي والتنفيذ","legal/socialins":"مجالات العمل — التأمينات والمعاشات",
- "legal/tax":"مجالات العمل — القانون الضريبي"};
+ "legal/tax":"مجالات العمل — القانون الضريبي",
+ "apps":"متجر التطبيقات","apps/office":"تطبيق MEDAD Office",
+ "apps/cashier":"تطبيق كاشير الاتش","apps/empire":"تطبيق Zero to Empire",
+ "contact":"تواصل","reviews":"آراء العملاء","members":"الأعضاء",
+ "about":"عن مِداد","library":"المكتبة","search":"البحث",
+ "legal":"فهرس مجالات العمل"};
 function contentPageName(p){return CONTENT_PAGES[p]||p;}
 function admContentPage(p){ADM_STATE.contentPage=p;paintAdmin();}
 function contentBlockCard(b){
@@ -1742,7 +1747,7 @@ function contentFillNow(blockId){
 function admContentHTML(){
   const s=ADM_STATE,blocks=s.blocks||[];
   if(!blocks.length)return '<div class="empty"><p>تعذر تحميل محتوى الصفحات. اضغط «حدّث» أو أعد تسجيل الدخول.</p></div>';
-  const order=["home","founder","book"];
+  const order=["home","founder","book","legal","apps","apps/office","apps/cashier","apps/empire","about","members","contact","reviews","library","search"];
   const pages=[];blocks.forEach(b=>{if(pages.indexOf(b.page)<0)pages.push(b.page);});
   pages.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
   const cur=s.contentPage&&pages.indexOf(s.contentPage)>=0?s.contentPage:(pages.indexOf("home")>=0?"home":pages[0]);
