@@ -677,7 +677,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -685,6 +685,7 @@ async function adminLoad(){
     ADM_STATE.files=await sbFetch("/rest/v1/library_files?order=created_at.desc&select=*");
     ADM_STATE.settings=await sbFetch("/rest/v1/site_settings?select=*");
     ADM_STATE.links=await sbFetch("/rest/v1/contact_links?order=sort_order.asc&select=*");
+    ADM_STATE.blocks=await sbFetch("/rest/v1/site_blocks?order=page.asc,sort_order.asc&select=*").catch(()=>null);
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
@@ -890,9 +891,11 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
+  if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admContentHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
@@ -1646,6 +1649,134 @@ function render(keepFocus){
 function setLang(l){lang=l;localStorage.setItem("medad-lang",l);const u=new URL(location.href);if(l==="en"){u.searchParams.set("lang","en")}else{u.searchParams.delete("lang")}history.replaceState(null,"",u);applyPrefs();render();}
 function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();render();}
 window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
+/* ===== محتوى الصفحات: تعديل نصوص الموقع من اللوحة ===== */
+const CONTENT_PAGES={home:"الرئيسية",founder:"صفحة المؤسس",book:"صفحة الحجز"};
+function contentPageName(p){return CONTENT_PAGES[p]||p;}
+function admContentPage(p){ADM_STATE.contentPage=p;paintAdmin();}
+function contentBlockCard(b){
+  const id="cb-"+b.id, val=b.value_ar||"", txt=b.text_ar||"";
+  let field="";
+  if(b.kind==="longtext"||b.kind==="html"){
+    field=`<textarea id="${id}-v" rows="${b.kind==="html"?5:3}" dir="rtl" class="search-box" style="width:100%;line-height:1.9" oninput="contentPreview('${b.id}')">${esc(val)}</textarea>`;
+  }else if(b.kind==="link"){
+    field=`<div style="display:grid;gap:6px">
+      <label style="font-size:.8rem;opacity:.75">العنوان اللي بيروح له الرابط</label>
+      <input id="${id}-v" dir="ltr" class="search-box" style="width:100%" value="${esc(val)}" oninput="contentPreview('${b.id}')">
+      <label style="font-size:.8rem;opacity:.75">النص الظاهر للزائر</label>
+      <input id="${id}-t" dir="rtl" class="search-box" style="width:100%" value="${esc(txt)}" oninput="contentPreview('${b.id}')"></div>`;
+  }else if(b.kind==="image"){
+    field=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <img id="${id}-img" src="${esc(val)}" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--surface)">
+      <div style="display:grid;gap:6px;flex:1;min-width:200px">
+        <label style="font-size:.8rem;opacity:.75">ارفع صورة جديدة</label>
+        <input type="file" accept="image/*" onchange="admUploadBlockImage('${b.page}','${b.key}',this)">
+        <label style="font-size:.8rem;opacity:.75">وصف الصورة (بيتقرأه قارئ الشاشة)</label>
+        <input id="${id}-t" dir="rtl" class="search-box" style="width:100%" value="${esc(txt)}" oninput="contentPreview('${b.id}')">
+      </div>
+      <input id="${id}-v" type="hidden" value="${esc(val)}"></div>`;
+  }else{
+    field=`<input id="${id}-v" dir="rtl" class="search-box" style="width:100%" value="${esc(val)}" oninput="contentPreview('${b.id}')">`;
+  }
+  return `<div class="card" id="${id}" style="margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px">
+      <div><strong style="font-size:.98rem">${esc(b.label_ar||b.key)}</strong>${b.hint_ar?`<div style="font-size:.78rem;opacity:.7;margin-top:2px">${esc(b.hint_ar)}</div>`:""}</div>
+      <label style="font-size:.82rem;display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" ${b.visible?"checked":""} onchange="admToggleBlock('${b.page}','${b.key}',this.checked)">ظاهر للزوار</label>
+    </div>
+    ${field}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" style="padding:6px 16px;font-size:.82rem" onclick="admSaveBlock('${b.page}','${b.key}')">حفظ</button>
+      <button class="btn btn-ghost" style="padding:6px 14px;font-size:.82rem" onclick="admUndoBlock('${b.page}','${b.key}')">تراجع لآخر نسخة</button>
+    </div>
+    <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
+      <div style="font-size:.75rem;opacity:.65;margin-bottom:6px">معاينة قبل الحفظ</div>
+      <div id="${id}-prev" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;line-height:1.9;font-size:.95rem;white-space:pre-wrap;word-break:break-word"></div>
+      <div style="font-size:.75rem;opacity:.55;margin-top:8px">اللي على الموقع دلوقتي: <span id="${id}-now"></span></div>
+    </div>
+  </div>`;
+}
+function contentPreview(blockId){
+  const b=(ADM_STATE.blocks||[]).filter(x=>x.id===blockId)[0];if(!b)return;
+  const id="cb-"+blockId, box=document.getElementById(id+"-prev");if(!box)return;
+  const v=document.getElementById(id+"-v"), t=document.getElementById(id+"-t");
+  const val=v?(v.value||""):"", txt=t?(t.value||""):"";
+  if(b.kind==="image"){
+    const im=document.getElementById(id+"-img");if(im&&val)im.src=val;
+    box.textContent=txt||"(بدون وصف)";
+  }else if(b.kind==="link"){
+    box.textContent=(txt||"(بدون نص)")+"  ←  "+(val||"(بدون رابط)");
+  }else{
+    box.textContent=val||"(فاضي — هيظهر زي ما هو)";
+  }
+}
+function contentFillNow(blockId){
+  const b=(ADM_STATE.blocks||[]).filter(x=>x.id===blockId)[0];if(!b)return;
+  const now=document.getElementById("cb-"+blockId+"-now");if(!now)return;
+  now.textContent=b.kind==="image"?(b.text_ar||"(بدون وصف)"):(b.value_ar||"(فاضي)");
+}
+function admContentHTML(){
+  const s=ADM_STATE,blocks=s.blocks||[];
+  if(!blocks.length)return '<div class="empty"><p>تعذر تحميل محتوى الصفحات. اضغط «حدّث» أو أعد تسجيل الدخول.</p></div>';
+  const order=["home","founder","book"];
+  const pages=[];blocks.forEach(b=>{if(pages.indexOf(b.page)<0)pages.push(b.page);});
+  pages.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
+  const cur=s.contentPage&&pages.indexOf(s.contentPage)>=0?s.contentPage:(pages.indexOf("home")>=0?"home":pages[0]);
+  const tabsHtml=pages.map(p=>`<button class="btn ${p===cur?"btn-primary":"btn-ghost"}" style="padding:7px 14px;font-size:.85rem" onclick="admContentPage('${esc(p)}')">${esc(contentPageName(p))} <small style="opacity:.65">(${blocks.filter(b=>b.page===p).length})</small></button>`).join("");
+  const rows=blocks.filter(b=>b.page===cur);
+  setTimeout(()=>rows.forEach(b=>{contentPreview(b.id);contentFillNow(b.id);}),0);
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${tabsHtml}</div>
+    <p style="font-size:.85rem;opacity:.75;margin:0 0 16px">بتعدّل هنا نص الصفحة نفسه. الحفظ بيغيّر الموقع على طول من غير إعادة نشر. أي حفظ بالغلط يترجع بزرار «تراجع لآخر نسخة».</p>
+    ${rows.map(contentBlockCard).join("")}`;
+}
+async function admSaveBlock(page,key){
+  const b=(ADM_STATE.blocks||[]).filter(x=>x.page===page&&x.key===key)[0];if(!b)return;
+  const id="cb-"+b.id,v=document.getElementById(id+"-v"),t=document.getElementById(id+"-t");
+  const body={updated_at:new Date().toISOString()};
+  if(b.kind==="image"){body.value_ar=v?v.value.trim():b.value_ar;body.text_ar=t?t.value.trim():"";}
+  else if(b.kind==="link"){body.value_ar=v?v.value.trim():"";body.text_ar=t?t.value.trim():"";}
+  else{body.value_ar=v?v.value:"";}
+  try{
+    await sbFetch("/rest/v1/site_blocks?page=eq."+encodeURIComponent(page)+"&key=eq."+encodeURIComponent(key),{method:"PATCH",body:JSON.stringify(body)});
+    await adminLoad();
+    alert("تم الحفظ. الصفحة هتظهر بالنص الجديد خلال لحظات.");
+  }catch(e){alert("فشل الحفظ: "+e.message);}
+}
+async function admUndoBlock(page,key){
+  try{
+    const rows=await sbFetch("/rest/v1/site_block_versions?page=eq."+encodeURIComponent(page)+"&key=eq."+encodeURIComponent(key)+"&order=saved_at.desc&limit=1&select=*");
+    if(!rows||!rows.length){alert("مفيش نسخة سابقة محفوظة للبلوك ده.");return;}
+    const r=rows[0];
+    const when=(r.saved_at||"").replace("T"," ").slice(0,16);
+    if(!confirm("هيترجع النص لآخر نسخة محفوظة قبل "+when+":\n\n"+(r.value_ar||"(فاضي)")+"\n\nنكمّل؟"))return;
+    await sbFetch("/rest/v1/site_blocks?page=eq."+encodeURIComponent(page)+"&key=eq."+encodeURIComponent(key),{method:"PATCH",
+      body:JSON.stringify({value_ar:r.value_ar,text_ar:r.text_ar,visible:r.visible,updated_at:new Date().toISOString()})});
+    await adminLoad();
+    alert("تم الرجوع للنسخة السابقة.");
+  }catch(e){alert("فشل التراجع: "+e.message);}
+}
+async function admToggleBlock(page,key,val){
+  try{
+    await sbFetch("/rest/v1/site_blocks?page=eq."+encodeURIComponent(page)+"&key=eq."+encodeURIComponent(key),{method:"PATCH",body:JSON.stringify({visible:!!val,updated_at:new Date().toISOString()})});
+    await adminLoad();
+  }catch(e){alert("فشل التغيير: "+e.message);}
+}
+async function admUploadBlockImage(page,key,input){
+  const f=input.files&&input.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){alert("الملف مش صورة.");return;}
+  if(f.size>10*1024*1024){alert("الصورة أكبر من ١٠ ميجا.");return;}
+  const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path="site/"+page.replace(/[^a-z0-9]/gi,"-")+"-"+key.replace(/[^a-z0-9]/gi,"-")+"-"+Date.now()+"."+ext;
+  try{
+    const t=await sbToken();
+    const r=await fetch(SB.url+"/storage/v1/object/media/"+path,{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+t,"Content-Type":f.type,"x-upsert":"false"},body:f});
+    if(!r.ok)throw new Error((await r.text()).slice(0,160));
+    const url=SB.url+"/storage/v1/object/public/media/"+path;
+    const b=(ADM_STATE.blocks||[]).filter(x=>x.page===page&&x.key===key)[0];
+    const hid=b?document.getElementById("cb-"+b.id+"-v"):null;
+    if(hid){hid.value=url;contentPreview(b.id);}
+    alert("اترفعت الصورة. اضغط «حفظ» لتظهر على الموقع.");
+  }catch(e){alert("فشل الرفع: "+e.message);}
+}
+
 /* ===== CMS: articles fields, versions, preview ===== */
 function cmsJsonText(v){try{if(v===null||v===undefined)return "";if(typeof v==="string")return v;return JSON.stringify(v);}catch(e){return "";}}
 function cmsExtraHTML(a){
