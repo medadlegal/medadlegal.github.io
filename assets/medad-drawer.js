@@ -76,6 +76,7 @@
   drawer.id = "medadDrawer";
   drawer.setAttribute("data-open", "false");
   drawer.setAttribute("aria-hidden", "true");
+  try { drawer.inert = true; } catch (e) {}
   drawer.setAttribute("aria-label", "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u0646\u0642\u0644");
   drawer.appendChild(head);
   drawer.appendChild(list);
@@ -158,6 +159,7 @@
     isOpen = open;
     drawer.setAttribute("data-open", open ? "true" : "false");
     drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    try { drawer.inert = !open; } catch (e) {}
     scrim.setAttribute("data-open", open ? "true" : "false");
     trigger.setAttribute("aria-expanded", open ? "true" : "false");
     trigger.setAttribute("aria-label", open ? "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
