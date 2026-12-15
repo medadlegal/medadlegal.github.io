@@ -7,6 +7,8 @@ result differs from what is on disk.
 
 Rules this script keeps:
   * a slug with no existing page is never created - it is logged and skipped
+  * a published row that has a page but no card on /articles/ gets a card at the
+    top of the list; existing cards are never reordered or rewritten
   * a row with an empty body is never written - it is logged and skipped
   * nothing is deleted, and no URL moves
   * any network or template error exits non-zero, so a workflow run fails loudly
@@ -104,6 +106,71 @@ def latest_update(rows):
             best_dt, best = dt, raw
     return cairo_date(best)
 
+
+
+def card_html(row):
+    """One /articles/ card for a published row, or '' when it has no page yet."""
+    slug = row.get("slug") or ""
+    title = row.get("title_ar") or ""
+    if not slug or not title:
+        return ""
+    if not os.path.exists(os.path.join(ROOT, "articles", slug, "index.html")):
+        return ""
+    img_path = (row.get("image_path") or "").strip()
+    img = ""
+    if img_path:
+        name = os.path.basename(img_path)
+        stem, ext = os.path.splitext(name)
+        base = os.path.dirname(img_path)          # ../../assets/img/thumbs
+        rel = base.replace("../../", "../", 1)    # cards live one level up
+        src = rel + "/" + name
+        srcset = ""
+        w480 = os.path.join(ROOT, "assets/img/thumbs", stem + "-480.webp")
+        w960 = os.path.join(ROOT, "assets/img/thumbs", stem + "-960.webp")
+        if os.path.exists(w480) and os.path.exists(w960):
+            srcset = (' srcset="%s/%s-480.webp 480w, %s/%s-960.webp 960w"'
+                      ' sizes="(min-width:960px) 380px, (min-width:600px) 46vw, 92vw"'
+                      % (rel, stem, rel, stem))
+        img = ('<img%s src="%s" alt="%s" width="1200" height="675" loading="lazy" decoding="async">'
+               % (srcset, src, title))
+    excerpt = row.get("excerpt_ar") or ""
+    return ('<a class="acard" href="%s/articles/%s/">%s<div class="acard-b"><h3>%s</h3>'
+            '<p>%s</p><span class="acard-l">اقرأ المقال ←</span></div></a>'
+            % (SITE, slug, img, title, excerpt))
+
+
+def stamp_cards(rows, check):
+    """Add a card to /articles/ for any published row that has a page but no card.
+
+    Cards that are already there are never reordered or rewritten, so a hand
+    edit survives. A new row lands at the top of the list (newest first).
+    """
+    path = os.path.join(ROOT, "articles", "index.html")
+    if not os.path.exists(path):
+        return []
+    html = open(path, encoding="utf-8").read()
+    original = html
+    added = []
+    anchor = '<a class="acard"'
+    for row in rows:
+        slug = row.get("slug") or ""
+        if not slug:
+            continue
+        if ('<a class="acard" href="%s/articles/%s/"' % (SITE, slug)) in html:
+            continue
+        card = card_html(row)
+        if not card:
+            continue
+        at = html.find(anchor)
+        if at < 0:
+            break
+        html = html[:at] + card + html[at:]
+        added.append(slug)
+    if html == original:
+        return []
+    if not check:
+        open(path, "w", encoding="utf-8").write(html)
+    return added
 
 def stamp_index(rows, check):
     """Keep the 'آخر تحديث' line on /articles/ equal to the newest article edit."""
@@ -352,6 +419,7 @@ def main():
         if not check:
             open(path, "w", encoding="utf-8").write(out)
     index_change = stamp_index(rows, check)
+    cards_added = stamp_cards(rows, check)
     sitemap_change = stamp_sitemap(rows, check)
     print("pages identical: %d" % len(same))
     for s in same:
@@ -361,6 +429,8 @@ def main():
         print("   ~ %s" % s)
     if index_change:
         print("   ~ %s" % index_change)
+    if cards_added:
+        print("   + %s (new card)" % ", ".join(cards_added))
     if sitemap_change:
         print("   ~ sitemap.xml (%d entries)" % len(sitemap_change))
     print("skipped: %d" % len(skipped))
