@@ -7,10 +7,10 @@
 <meta property="og:type" content="website"><meta property="og:title" content="مركز مِداد للبحث القانوني | مِداد للمحاماة"><meta property="og:description" content="مركز بحث قانوني: قاعدة مصادر مصرية ودولية مفحوصة، وبحث في نصوص المواد المفهرسة. كل نتيجة بنوعها ودرجة موثوقيتها وتاريخ فحصها."><meta property="og:url" content="https://medadlegal.github.io/research/"><meta property="og:site_name" content="مِداد للمحاماة"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="https://medadlegal.github.io/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="stylesheet" href="/assets/site-fonts.33b655f5.css"><link rel="stylesheet" href="/assets/fonts/cairo.css"><link rel="stylesheet" href="/assets/medad-profile.css"><script src="/assets/medad-profile.js" defer></script>
 <link rel="stylesheet" href="/assets/medad-drawer.css?v=6"><link rel="stylesheet" href="/assets/medad-bar.css?v=15">
-<link rel="stylesheet" href="/research/assets/research.css?v=1">
+<link rel="stylesheet" href="/research/assets/research.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://medadlegal.github.io/#organization","name":"مِداد للمحاماة"},{"@type":"WebSite","@id":"https://medadlegal.github.io/#website","name":"مِداد للمحاماة","url":"https://medadlegal.github.io/"}]}</script>
 <link rel="icon" href="/assets/medad-mark.svg" type="image/svg+xml"></head>
-<body data-rs="search"><body><a class="skip-link" href="#main-content">تخطّي إلى المحتوى</a>
+<body data-rs="search"><a class="skip-link" href="#main-content">تخطّي إلى المحتوى</a>
 <header class="mh-header"><div class="mh-bar no-cta">
   <a class="mh-brand" href="/" aria-label="مِداد للمحاماة — الرئيسية"><img src="/assets/medad-mark.svg" alt="" width="32" height="32"><span>مِداد<small>MEDAD</small></span></a>
   
@@ -44,7 +44,7 @@
 <section class="rs-hero"><div class="wrap">
   <h1>مركز مِداد للبحث القانوني</h1>
   <p class="lead">بوابة واحدة للمصادر القانونية المصرية والدولية، ونصوص المواد المفهرسة في مكتبة مِداد. كل نتيجة بتقولك نوعها ودرجة موثوقيتها وتاريخ آخر فحص لمصدرها.</p>
-  <div class="rs-scope"><b>البحث بيدوّر في إيه بالظبط:</b> بيانات 57 مصدر (اسم المصدر ووصفه وتخصصه — مش محتوى المواقع نفسها)، و<b>68 مادة قانونية</b> من مكتبة القوانين. <b>مش بيدوّر في</b> محتوى مواقع خارجية ولا في أحكام قضائية ولا في كتب، لأن المحتوى ده مش مفهرس عندنا. عشان تدوّر في صفحات الموقع، استخدم <a href="/search/">بحث الموقع</a>. ولو كتبت كلمة، بيظهرلك تحت كمان زرار بحث جاهز جوه <b>١٢ مصدر</b> عندهم صفحة بحث بتقبل الكلمة — بتفتح نتايجهم على موقعهم.</div>
+  <div class="rs-scope"><b>البحث المحلي بيدوّر في إيه:</b> بيانات 57 مصدر (اسم المصدر ووصفه وتخصصه، مش نصوص المواقع) و<b>68 مادة قانونية</b> من مكتبة القوانين. البحث المحلي مش بيدور في محتوى المواقع الخارجية أو الأحكام أو الكتب. <b>البحث الخارجي اختياري:</b> اكتب الكلمة واضغط «ابحث في المواقع» لعرض نتايج من خدمات الويب المتصلة؛ التغطية جزئية ومش كل الـ57 مصدر. عشان تبحث في صفحات الموقع، استخدم <a href="/search/">بحث الموقع</a>. ولو البحث الخارجي مش متاح، هتلاقي أزرار بحث مباشر في <b>١٢ مصدر</b> بعد ضغط الزر.</div>
   <form class="rs-search" id="rsForm" role="search" action="/research/" method="get">
     <input id="rsQuery" name="q" type="search" autocomplete="off" placeholder="مثال: محكمة النقض، تحكيم، المادة ٥٣٣، شيك" aria-label="كلمات البحث">
     <button class="rs-btn" type="submit">ابحث</button>
@@ -71,7 +71,18 @@
   <div class="rs-sec"><h2>النتايج <span id="rsCount" class="rs-chip"></span></h2>
     <div class="rs-loading" id="rsLoading">بيحمّل فهرس المركز…</div>
     <div class="rs-error" id="rsError" hidden>تعذر تحميل فهرس المركز، فالبحث مش شغال دلوقتي. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button><br><span style="font-size:.8rem">لو المشكلة استمرت، صفحة <a href="/library/laws/">مكتبة القوانين</a> و<a href="/research/sources/">قاعدة المصادر</a> لسه بيفتحوا.</span></div>
-    <div class="rs-res" id="rsResults"></div></div>
+    <div class="rs-res" id="rsResults"></div>
+    <div class="rs-web-res" id="rsWebPanel" hidden>
+      <section class="rs-web-section" aria-label="نتايج البحث في المواقع الخارجية">
+        <h3>نتايج من الويب</h3>
+        <p class="rs-web-warning">عبارة البحث هتتبعت لخدمات خارجية. الاحتفاظ بيها عندهم مش متحقق منه. متكتبش أسماء موكلين ولا أرقام قضايا.</p>
+        <button class="rs-btn rs-web-search-btn" id="rsWebSearchButton" type="button">ابحث في المواقع</button>
+        <details class="rs-web-disclosure" id="rsWebDisclosure" hidden>
+          <summary id="rsWebSummary">عرض النتايج الخارجية</summary>
+          <div id="rsWebResults" aria-live="polite"></div>
+        </details>
+      </section>
+    </div></div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.15rem;margin:0 0 12px">تصفح المركز</h2>
@@ -99,8 +110,5 @@
 </main>
 <script src="/assets/medad-track.js?v=2" defer></script>
 <script src="/assets/medad-drawer.js?v=9" defer></script>
-<script src="/assets/medad-bar.js?v=7" defer></script><script defer src="/assets/medad-cms.js?v=8"></script>
-</body></html>
-
-<script src="/research/assets/research.js?v=1" defer></script>
+<script src="/assets/medad-bar.js?v=7" defer></script><script defer src="/assets/medad-cms.js?v=8"></script><script src="/research/assets/research.js?v=4" defer></script>
 </body></html>
