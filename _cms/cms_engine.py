@@ -61,7 +61,7 @@ PAGES = {
 }
 
 # صفحات مجالات العمل: كلها على نفس القالب، فالبلوكات بتتولّد من الصفحة نفسها
-LEGAL_SLUGS = ['criminal', 'family']
+LEGAL_SLUGS = ['criminal', 'family', 'civil', 'corporate', 'realestate', 'labour', 'contracts']
 for _slug in LEGAL_SLUGS:
     PAGES['legal/' + _slug] = 'legal/%s/index.html' % _slug
 
@@ -253,7 +253,7 @@ def _legal_blocks(slug):
 
 
 
-BLOCKS += _legal_blocks('criminal') + _legal_blocks('family')
+BLOCKS += [b for _s in LEGAL_SLUGS for b in _legal_blocks(_s)]
 
 
 def save(page, soup):

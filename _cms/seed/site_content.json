@@ -1520,6 +1520,2466 @@
    "en": "",
    "text_ar": ""
   },
+  "civil.kick": {
+   "page": "legal/civil",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 181,
+   "ar": "CIVIL LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.title": {
+   "page": "legal/civil",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 182,
+   "ar": "القانون المدني",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.sub": {
+   "page": "legal/civil",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 183,
+   "ar": "حقك في العقد والتعويض محتاج أوراق سليمة ومسار واضح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.intro": {
+   "page": "legal/civil",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 184,
+   "ar": "تبدأ أغلب المنازعات المدنية من عقد ناقص أو التزام غير واضح. نراجع الأوراق، ونحدد مركزك القانوني بدقة، ثم نمضي في طريق التسوية أو الدعوى بحسب مصلحتك الحقيقية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 185,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c1.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 186,
+   "ar": "العقود والالتزامات",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c1.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 187,
+   "ar": "مراجعة وصياغة العقود، وتفسير البنود، والمنازعات على التنفيذ أو الإنهاء.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c2.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 188,
+   "ar": "المسؤولية والتعويض",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c2.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 189,
+   "ar": "المطالبة بالتعويض عن الضرر، وتقدير الأضرار، وإثبات علاقة السببية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c3.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 190,
+   "ar": "الملكية والحقوق العينية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c3.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 191,
+   "ar": "منازعات الملكية والحيازة والحقوق المتعلقة بالعقار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c4.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 192,
+   "ar": "الإيجار",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c4.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 193,
+   "ar": "علاقات المالك والمستأجر، والإخلاء، والأجرة، والتعديلات في المدة والشروط.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c5.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 194,
+   "ar": "التقادم والإثبات",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c5.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 195,
+   "ar": "تقدير المدد القانونية، والانقطاع والوقف، ووسائل الإثبات المتاحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c6.t": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 196,
+   "ar": "تنفيذ الأحكام",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.scope.c6.d": {
+   "page": "legal/civil",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 197,
+   "ar": "متابعة التنفيذ وإجراءاته لحد استيفاء الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.docs.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 198,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.docs.list1": {
+   "page": "legal/civil",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 199,
+   "ar": "إثبات العلاقة (عقد أو إيصال أو مراسلات)\nإثبات الضرر\nبطاقة الرقم القومي\nالإنذارات الرسمية لو موجودة\nأي مستند مالي",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.venue.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 200,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.venue.lead": {
+   "page": "legal/civil",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 201,
+   "ar": "تُرفع دعاوى القانون المدني أمام المحكمة المدنية المختصة بحسب نوع الحق وقيمته، وهناك خطوات إلزامية قبل بعض الدعاوى مثل الإنذار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.factors.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 202,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.factors.lead": {
+   "page": "legal/civil",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 203,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.factors.list1": {
+   "page": "legal/civil",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 204,
+   "ar": "نوع الحق\nقيمة النزاع\nوجود إثبات مكتوب\nاكتمال المستندات\nمدى استعداد الطرف الآخر للتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 205,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c1.t": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 206,
+   "ar": "مراجعة الأوراق",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c1.d": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 207,
+   "ar": "العقد والمستندات والمراسلات، وبنطلع منها على مركزك القانوني الحقيقي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c2.t": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 208,
+   "ar": "تقدير الموقف",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c2.d": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 209,
+   "ar": "نحدد المدد والتقادم وفرص التسوية، قبل أن تنفق وقتًا ومالًا في دعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c3.t": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 210,
+   "ar": "الإخطار أو التسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c3.d": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 211,
+   "ar": "خطاب رسمي أو تفاوض منظم، ونلجأ إلى التقاضي إذا لم تكن التسوية في صالحك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c4.t": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 212,
+   "ar": "الدعوى والتنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.how.c4.d": {
+   "page": "legal/civil",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 213,
+   "ar": "رفع الدعوى أمام المحكمة المختصة ومتابعتها، ثم التنفيذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 214,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c1.t": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 215,
+   "ar": "شخص أخذ منك مبلغًا ويرفض رده",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c1.d": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 216,
+   "ar": "جمعنا إثباتات الدين والمراسلات، وحددنا الطريق الأسرع لاسترداد الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c2.t": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 217,
+   "ar": "ضرر حصل لك بسبب إهمال طرف تاني",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c2.d": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 218,
+   "ar": "حددنا عناصر المسؤولية والأدلة المطلوبة، وأي مستند يثبت الضرر.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c3.t": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 219,
+   "ar": "عقد بيع فيه بند غير واضح وتراجع عنه أحد الطرفين",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.examples.c3.d": {
+   "page": "legal/civil",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 220,
+   "ar": "راجعنا العقد والمراسلات، وحددنا المركز القانوني لكل طرف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 221,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.lead": {
+   "page": "legal/civil",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 222,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c1.t": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 223,
+   "ar": "هل يسقط التقادم حقي؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c1.d": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 224,
+   "ar": "لكل حق مدد قانونية تختلف بحسب نوعه، وللانقطاع أو الوقف شروط. ومراجعة الأوراق هي التي تحدد موقفك بدقة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c2.t": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 225,
+   "ar": "هل يمكنني المطالبة بتعويض؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c2.d": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 226,
+   "ar": "تحتاج المطالبة بالتعويض إلى إثبات الخطأ والضرر والعلاقة بينهما، وهذا ما نعمل عليه من أول يوم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c3.t": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 227,
+   "ar": "العقد الشفهي صحيح؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.faq.c3.d": {
+   "page": "legal/civil",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 228,
+   "ar": "الصحة شيء والإثبات شيء تاني. في تصرفات لازم تكون مكتوبة، وفي غيرها الإثبات هو التحدي الأساسي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.h2": {
+   "page": "legal/civil",
+   "label": "عنوان قسم: أنواع القضايا",
+   "hint": "",
+   "kind": "text",
+   "order": 229,
+   "ar": "أنواع القضايا المدنية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.lead": {
+   "page": "legal/civil",
+   "label": "الفقرة التعريفية: أنواع القضايا",
+   "hint": "",
+   "kind": "longtext",
+   "order": 230,
+   "ar": "هذه أمثلة على أنواع الملفات التي نعمل فيها، وليست حصرًا كاملًا، وتتحدد كل حالة بحسب أوراقها وظروفها. المحتوى للتعريف العام ولا يُعد استشارة قانونية لحالة بعينها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.c1.t": {
+   "page": "legal/civil",
+   "label": "أنواع القضايا — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 231,
+   "ar": "عقود والتزامات",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.list1": {
+   "page": "legal/civil",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 232,
+   "ar": "صحة توقيع\nصحة ونفاذ\nفسخ عقد\nبطلان عقد\nدعوى صورية عقد\nسد مطالبات\nدعوى استرداد",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.list2": {
+   "page": "legal/civil",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 233,
+   "ar": "تثبيت ملكية",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.list3": {
+   "page": "legal/civil",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 234,
+   "ar": "منع تعرض\nدعوى ريع\nفرز وتجنيب\nدعوى تسليم\nقرار تمكين\nعدم الاعتداد بحكم",
+   "en": "",
+   "text_ar": ""
+  },
+  "civil.cases.list4": {
+   "page": "legal/civil",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 235,
+   "ar": "دعوى طرد\nدعوى الإخلاء\nامتداد عقد الإيجار\nأمر أداء\nدعوى التعويض\nدعوى شفعة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.kick": {
+   "page": "legal/corporate",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 236,
+   "ar": "CORPORATE LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.title": {
+   "page": "legal/corporate",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 237,
+   "ar": "قانون الشركات والتجارة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.sub": {
+   "page": "legal/corporate",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 238,
+   "ar": "شركتك تبدأ بعقد سليم، وتكبر بحوكمة واضحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.intro": {
+   "page": "legal/corporate",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 239,
+   "ar": "الشركة التي تُؤسَّس تأسيسًا سليمًا توفّر على أصحابها سنوات من النزاعات. نجهّز التأسيس والعقود والحوكمة بما يحمي الشركاء، ويجعل القرار التجاري أسرع وأكثر أمانًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 240,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c1.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 241,
+   "ar": "تأسيس الشركات",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c1.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 242,
+   "ar": "اختيار الشكل القانوني المناسب، وإجراءات التأسيس والتسجيل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c2.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 243,
+   "ar": "عقود الشركاء",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c2.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 244,
+   "ar": "اتفاقيات الشركاء، وتوزيع الحصص والأرباح، وفض النزاعات بين الشركاء.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c3.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 245,
+   "ar": "الحوكمة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c3.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 246,
+   "ar": "الجمعية العامة ومجلس الإدارة، والقرارات، والحدود القانونية لكل سلطة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c4.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 247,
+   "ar": "العقود التجارية",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c4.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 248,
+   "ar": "الصياغة والمراجعة، وعقود التوريد والخدمات والوكالة والتوزيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c5.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 249,
+   "ar": "المنازعات التجارية",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c5.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 250,
+   "ar": "المطالبات والمنازعات أمام المحاكم الاقتصادية والمختصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c6.t": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 251,
+   "ar": "التحكيم والفحص القانوني",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.scope.c6.d": {
+   "page": "legal/corporate",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 252,
+   "ar": "التحكيم كبديل للتقاضي، والفحص القانوني قبل الاستثمار أو الاستحواذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.docs.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 253,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.docs.list1": {
+   "page": "legal/corporate",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 254,
+   "ar": "السجل التجاري والبطاقة الضريبية\nعقد الشركة أو النظام الأساسي\nالعقود محل النزاع\nالمراسلات والفواتير\nمحاضر الجمعية العمومية لو موجودة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.venue.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 255,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.venue.lead": {
+   "page": "legal/corporate",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 256,
+   "ar": "تُعرض المنازعات التجارية على الدوائر التجارية أو محكمة الشركات المختصة، وتحدد بعض العقود التحكيم طريقًا لحل النزاع، ويتحدد ذلك من صيغة العقد نفسه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.factors.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 257,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.factors.lead": {
+   "page": "legal/corporate",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 258,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.factors.list1": {
+   "page": "legal/corporate",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 259,
+   "ar": "وضوح العقد وصياغته\nوجود شرط تحكيم أو اختصاص محدد\nحجم المبلغ المتنازع عليه\nاكتمال المستندات\nإمكانية التسوية الودية",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 260,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c1.t": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 261,
+   "ar": "نفهم النشاط",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c1.d": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 262,
+   "ar": "طبيعة الشركة وعدد الشركاء والخطط، لأنها هي التي تحدد الشكل القانوني الصحيح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c2.t": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 263,
+   "ar": "نجهّز الأوراق",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c2.d": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 264,
+   "ar": "التأسيس والعقود واللوائح، ونراجع كل بند قبل التوقيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c3.t": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 265,
+   "ar": "نمضي في الإجراءات",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c3.d": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 266,
+   "ar": "التسجيل والتراخيص والجهات المختصة، ومتابعة الملف لحد ما يخلص.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c4.t": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 267,
+   "ar": "نبقى معك",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.how.c4.d": {
+   "page": "legal/corporate",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 268,
+   "ar": "استشارات مستمرة، وعقود جديدة، وتمثيل في أي نزاع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 269,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c1.t": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 270,
+   "ar": "شريكان يؤسسان شركة ويحتاجان إلى عقد تأسيس واضح",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c1.d": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 271,
+   "ar": "راجعنا تقسيم الحصص والإدارة وطريقة الخروج قبل التوقيع، بدل ما الخلاف يظهر بعد سنة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c2.t": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 272,
+   "ar": "شركة تتعاقد مع مورّد وفي العقد شرط جزائي",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c2.d": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 273,
+   "ar": "قرأنا البنود ووضّحنا المخاطر والالتزامات قبل الالتزام بها، لا بعد وقوع المشكلة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c3.t": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 274,
+   "ar": "شريك يريد الخروج من الشركة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.examples.c3.d": {
+   "page": "legal/corporate",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 275,
+   "ar": "حددنا مسار الخروج والتسوية على أساس العقد والنظام الأساسي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.h2": {
+   "page": "legal/corporate",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 276,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.lead": {
+   "page": "legal/corporate",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 277,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c1.t": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 278,
+   "ar": "كيف أختار شكل الشركة؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c1.d": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 279,
+   "ar": "يتحدد الشكل بالنشاط وعدد الشركاء والمسؤولية المطلوبة والضرائب. ومراجعة سريعة توفّر عليك تغييرات مكلفة لاحقًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c2.t": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 280,
+   "ar": "الشراكة من غير عقد مكتوب؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c2.d": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 281,
+   "ar": "قد تكون قائمة قانونًا، لكن الإثبات يصبح صعبًا جدًا وقت الخلاف. والعقد المكتوب أرخص تأمين على شركتك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c3.t": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 282,
+   "ar": "التحكيم أحسن من القضاء؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "corporate.faq.c3.d": {
+   "page": "legal/corporate",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 283,
+   "ar": "التحكيم عادة أسرع وأكثر سرّية، لكنه يعتمد على صياغة شرط التحكيم صياغة صحيحة. فإذا كان الشرط ضعيفًا فقد يفقد فائدته.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.kick": {
+   "page": "legal/realestate",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 284,
+   "ar": "REAL ESTATE LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.title": {
+   "page": "legal/realestate",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 285,
+   "ar": "القانون العقاري",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.sub": {
+   "page": "legal/realestate",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 286,
+   "ar": "تُباع العقارات بالأوراق لا بالكلام.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.intro": {
+   "page": "legal/realestate",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 287,
+   "ar": "تبدأ أغلب مشكلات العقارات من عقد مكتوب بصورة ناقصة أو تسجيل متأخر أو إيجار قديم بشروط غير واضحة. نراجع المستندات، ونحدد مركزك في الملكية والحيازة، ثم نمضي في طريق التسجيل أو التسوية أو الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 288,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c1.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 289,
+   "ar": "البيع والشراء",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c1.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 290,
+   "ar": "مراجعة عقود البيع الابتدائي والنهائي، والتحقق من صفة البائع وملكيته.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c2.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 291,
+   "ar": "الشهر العقاري والتسجيل",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c2.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 292,
+   "ar": "إجراءات التسجيل ونقل الملكية، ومعوقات التسجيل والمستندات الناقصة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c3.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 293,
+   "ar": "منازعات الملكية والحيازة",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c3.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 294,
+   "ar": "دعاوى الملكية، والحيازة، والتعرض، ومنازعات الحدود والمساحات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c4.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 295,
+   "ar": "الإيجار",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c4.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 296,
+   "ar": "علاقة المالك والمستأجر، والأجرة، والمدة، والإخلاء، والقانون الذي يحكم العلاقة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c5.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 297,
+   "ar": "المقاولة والتطوير",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c5.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 298,
+   "ar": "عقود المقاولة والتشطيبات، والتأخير في التسليم، والعيوب، والمستحقات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c6.t": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 299,
+   "ar": "التعويض العقاري",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.scope.c6.d": {
+   "page": "legal/realestate",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 300,
+   "ar": "المطالبة بالتعويض عن الضرر في العقار أو عن الإخلال بالعقد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.docs.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 301,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.docs.list1": {
+   "page": "legal/realestate",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 302,
+   "ar": "عقد البيع أو الإيجار\nمستندات الملكية والتسجيل\nإيصالات الدفع\nالإنذارات والمراسلات\nأي مستند عن حالة العقار",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.venue.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 303,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.venue.lead": {
+   "page": "legal/realestate",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 304,
+   "ar": "تُعرض منازعات العقار على المحكمة المختصة بحسب نوع النزاع، وتتم إجراءات مسائل التسجيل أمام الشهر العقاري.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.factors.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 305,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.factors.lead": {
+   "page": "legal/realestate",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 306,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.factors.list1": {
+   "page": "legal/realestate",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 307,
+   "ar": "نوع العقد\nاكتمال مستندات الملكية\nوجود تسجيل من عدمه\nحجم المبلغ\nإمكانية التسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 308,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c1.t": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 309,
+   "ar": "فحص المستندات",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c1.d": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 310,
+   "ar": "العقود والتوكيلات والرسوم والمحاضر، وبنطلع منها على سلسلة الملكية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c2.t": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 311,
+   "ar": "تقدير الموقف",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c2.d": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 312,
+   "ar": "نحدد نوع النزاع والمحكمة المختصة والميعاد، وفرص التسجيل أو التسوية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c3.t": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 313,
+   "ar": "الإخطار أو التفاوض",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c3.d": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 314,
+   "ar": "خطاب رسمي أو تسوية مع الطرف الآخر قبل التقاضي، إذا كان ذلك أسرع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c4.t": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 315,
+   "ar": "الدعوى والتسجيل",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.how.c4.d": {
+   "page": "legal/realestate",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 316,
+   "ar": "رفع الدعوى أو استكمال إجراءات الشهر العقاري لحد تثبيت الحق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 317,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c1.t": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 318,
+   "ar": "عقد إيجار فيه خلاف على الزيادة أو الإخلاء",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c1.d": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 319,
+   "ar": "راجعنا العقد والإنذارات، وحددنا المركز القانوني لكل طرف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c2.t": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 320,
+   "ar": "شراء عقار ومحتاج تتأكد من المستندات قبل الدفع",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c2.d": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 321,
+   "ar": "راجعنا سلسلة الملكية والتسجيل قبل أي التزام مالي.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c3.t": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 322,
+   "ar": "مقاول لم ينجز العمل المتفق عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.examples.c3.d": {
+   "page": "legal/realestate",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 323,
+   "ar": "راجعنا العقد والدفعات والمراسلات، وحددنا الخطوة الأولى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.h2": {
+   "page": "legal/realestate",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 324,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.lead": {
+   "page": "legal/realestate",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 325,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c1.t": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 326,
+   "ar": "هل يكفي عقد البيع الابتدائي؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c1.d": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 327,
+   "ar": "يثبت العقد الابتدائي الاتفاق، لكن نقل الملكية يحتاج إلى إجراءات تسجيل. ومراجعة المستندات هي التي تحدد موقفك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c2.t": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 328,
+   "ar": "إيجار قديم ولا جديد؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c2.d": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 329,
+   "ar": "يتحدد القانون الحاكم بتاريخ العلاقة ونوعها، وهذا يغيّر حقوقك وواجباتك. ويلزم مراجعة عقد الإيجار نفسه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c3.t": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 330,
+   "ar": "هل يمكنني تسجيل عقار ليس باسمي؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c3.d": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 331,
+   "ar": "يحتاج التسجيل إلى سند ملكية وتوكيل سليم. وتتوقف الحالة على المستندات المتاحة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c4.t": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 332,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "realestate.faq.c5.t": {
+   "page": "legal/realestate",
+   "label": "أسئلة متكررة — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 333,
+   "ar": "مقالات مفيدة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.kick": {
+   "page": "legal/labour",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 334,
+   "ar": "LABOUR LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.title": {
+   "page": "legal/labour",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 335,
+   "ar": "قانون العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.sub": {
+   "page": "legal/labour",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 336,
+   "ar": "حقك في شغلك محتاج مستند وميعاد.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.intro": {
+   "page": "legal/labour",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 337,
+   "ar": "تبدأ علاقة العمل بعقد وتنتهي بقرار، وبينهما أجور ومستحقات وإصابات ومواعيد. نراجع أوراقك، ونحدد موقفك من الفصل أو المستحقات، ثم نمضي في طريق التسوية أو الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 338,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c1.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 339,
+   "ar": "عقد العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c1.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 340,
+   "ar": "مراجعة العقد وشروطه، وفترة الاختبار، والتعديلات التي تطرأ بعد التوقيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c2.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 341,
+   "ar": "الفصل وإنهاء العلاقة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c2.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 342,
+   "ar": "الفصل التعسفي، والاستقالة، ومستحقات نهاية الخدمة، وإجراءات الإنهاء.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c3.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 343,
+   "ar": "الأجور والمستحقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c3.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 344,
+   "ar": "المتأخرات، والبدلات، والعلاوات، ومكافأة نهاية الخدمة، وحساب المستحقات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c4.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 345,
+   "ar": "إصابات العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c4.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 346,
+   "ar": "الإبلاغ والتأمين والتعويض عن إصابة العمل والأمراض المهنية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c5.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 347,
+   "ar": "التسوية واللجان",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c5.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 348,
+   "ar": "التسوية الودية والشكاوى واللجان المختصة قبل اللجوء للمحكمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c6.t": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 349,
+   "ar": "نزاعات العمل الجماعية",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.scope.c6.d": {
+   "page": "legal/labour",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 350,
+   "ar": "التفاوض الجماعي والإضراب والحدود القانونية لكل طرف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.docs.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 351,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.docs.list1": {
+   "page": "legal/labour",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 352,
+   "ar": "عقد العمل\nإثبات الأجر (كشف حساب أو إيصالات)\nقرار الفصل أو الإنذار\nالمراسلات مع صاحب العمل\nأي مستند عن مدة الخدمة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.venue.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 353,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.venue.lead": {
+   "page": "legal/labour",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 354,
+   "ar": "تبدأ منازعات العمل غالبًا بتسوية ودية في مكتب العمل المختص، ثم المحكمة العمالية إذا لم تُحل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.factors.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 355,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.factors.lead": {
+   "page": "legal/labour",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 356,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.factors.list1": {
+   "page": "legal/labour",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 357,
+   "ar": "نوع العلاقة العمالية\nمدة الخدمة\nوجود مستند مكتوب\nمسار التسوية الودية\nالمواعيد القانونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 358,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c1.t": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 359,
+   "ar": "قراءة الأوراق",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c1.d": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 360,
+   "ar": "العقد وإثباتات الأجر والمراسلات وقرارات الجزاء، وبنطلع منها على موقفك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c2.t": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 361,
+   "ar": "حساب المستحقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c2.d": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 362,
+   "ar": "نحدد ما لك وما عليك بأرقام واضحة قبل أي خطوة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c3.t": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 363,
+   "ar": "الإخطار والتسوية",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c3.d": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 364,
+   "ar": "مخاطبة الشركة أو التسوية الودية، وبندخل التقاضي لو التسوية فشلت.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c4.t": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 365,
+   "ar": "الدعوى والتنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.how.c4.d": {
+   "page": "legal/labour",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 366,
+   "ar": "رفع الدعوى أمام المحكمة العمالية المختصة ومتابعتها والتنفيذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 367,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c1.t": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 368,
+   "ar": "فصل من الشغل من غير إجراء واضح",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c1.d": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 369,
+   "ar": "راجعنا قرار الفصل والمستندات، وحددنا مواعيد الشكوى والتسوية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c2.t": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 370,
+   "ar": "مستحقات أو مكافأة نهاية خدمة متأخرة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c2.d": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 371,
+   "ar": "جمعنا إثبات العلاقة العمالية والأجر، وحددنا الطريق الصح للمطالبة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c3.t": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 372,
+   "ar": "عقد عمل فيه شروط مخالفة للقانون",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.examples.c3.d": {
+   "page": "legal/labour",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 373,
+   "ar": "وضّحنا البنود غير الصحيحة، وما يمكن تعديله قبل التوقيع.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.h2": {
+   "page": "legal/labour",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 374,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.lead": {
+   "page": "legal/labour",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 375,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c1.t": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 376,
+   "ar": "فُصلت من العمل، ماذا أفعل؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c1.d": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 377,
+   "ar": "أول خطوة تجميع الأوراق: العقد، وإثباتات الأجر، وقرار الفصل. ومن خلالها نحدد نوع الفصل ومستحقاتك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c2.t": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 378,
+   "ar": "هل يمكنني رفع دعوى بعد توقيع استقالة؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c2.d": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 379,
+   "ar": "التوقيع لا يمنع المراجعة، لكنه يغيّر شكل الإثبات. ويتحدد الموقف من ظروف التوقيع والمستندات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c3.t": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 380,
+   "ar": "هل تسقط مستحقاتي بالتقادم؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c3.d": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 381,
+   "ar": "لمستحقات العمل مدد قانونية. وقد يضيّع التأخير حقك، فمراجعة الميعاد مهمة من أول يوم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c4.t": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 382,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
+  "labour.faq.c5.t": {
+   "page": "legal/labour",
+   "label": "أسئلة متكررة — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 383,
+   "ar": "مقالات مفيدة",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.kick": {
+   "page": "legal/contracts",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 384,
+   "ar": "CONTRACTS",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.title": {
+   "page": "legal/contracts",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 385,
+   "ar": "العقود",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.sub": {
+   "page": "legal/contracts",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 386,
+   "ar": "العقد الواضح يحميك قبل أن يبدأ الخلاف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.intro": {
+   "page": "legal/contracts",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 387,
+   "ar": "أغلب المنازعات تبدأ من عقد غامض أو ناقص. نكتب العقد بما يناسب اتفاقك فعلًا، ونراجع ما يُعرض عليك قبل التوقيع، وإذا وقع الإخلال نبين لك الطريق المتاح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 388,
+   "ar": "الحالات التي نغطيها",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c1.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 389,
+   "ar": "صياغة العقود",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c1.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 390,
+   "ar": "عقود البيع والإيجار والمقاولة والتوريد والخدمات والشراكة والعمل، بحسب اتفاقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c2.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 391,
+   "ar": "مراجعة العقد قبل التوقيع",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c2.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 392,
+   "ar": "قراءة البنود وبيان ما يُلزمك وما ينقصك، واقتراح التعديلات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c3.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 393,
+   "ar": "التفاوض على البنود",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c3.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 394,
+   "ar": "المساعدة في صياغة الطلبات والرد على تعديلات الطرف الآخر.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c4.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 395,
+   "ar": "الإخلال بالعقد",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c4.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 396,
+   "ar": "الإنذار الرسمي، والمطالبة بالتنفيذ أو الفسخ أو التعويض بحسب الحالة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c5.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 397,
+   "ar": "تعديل العقد وإنهاؤه",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c5.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 398,
+   "ar": "ملاحق التعديل، وإنهاء العقد بالاتفاق أو وفق شروطه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c6.t": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 399,
+   "ar": "شروط حل النزاع",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.scope.c6.d": {
+   "page": "legal/contracts",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 400,
+   "ar": "اختيار القضاء أو التحكيم ومكانه وقانونه، وصياغة الشرط بوضوح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 401,
+   "ar": "خطوات العمل",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c1.t": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 402,
+   "ar": "فهم الاتفاق",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c1.d": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 403,
+   "ar": "نسمع منك الاتفاق كما تريده والمخاطر التي تقلقك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c2.t": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 404,
+   "ar": "الصياغة أو المراجعة",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c2.d": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 405,
+   "ar": "نكتب المسودة أو نراجع المسودة المعروضة ونحدد الملاحظات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c3.t": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 406,
+   "ar": "التعديل والتفاوض",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c3.d": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 407,
+   "ar": "نعدل البنود معك ونجهز الرد على الطرف الآخر.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c4.t": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 408,
+   "ar": "التوقيع",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c4.d": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 409,
+   "ar": "نراجع النسخة النهائية قبل التوقيع ونحدد المستندات المرفقة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c5.t": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 410,
+   "ar": "عند الخلاف",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.how.c5.d": {
+   "page": "legal/contracts",
+   "label": "كيف نعمل على الملف — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 411,
+   "ar": "ننذر الطرف الآخر أو نرد على إنذاره، ثم نحدد المسار المناسب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.price.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: price",
+   "hint": "",
+   "kind": "text",
+   "order": 412,
+   "ar": "الأتعاب",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.docs.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 413,
+   "ar": "المستندات التي تجهزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.docs.list1": {
+   "page": "legal/contracts",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 414,
+   "ar": "مسودة العقد أو الاتفاق إن وُجد\nالمراسلات المتبادلة مع الطرف الآخر\nبيانات الأطراف ومستندات صفاتهم\nالمستندات المتعلقة بمحل العقد\nأي إنذار أو خطاب سابق",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.factors.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 415,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.factors.lead": {
+   "page": "legal/contracts",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 416,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.factors.list1": {
+   "page": "legal/contracts",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 417,
+   "ar": "نوع العقد وحجم الالتزامات\nعدد الأطراف\nوجود طرف أجنبي أو شرط تحكيم\nهل العقد جديد أم قائم فيه نزاع",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.h2": {
+   "page": "legal/contracts",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 418,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.lead": {
+   "page": "legal/contracts",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 419,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c1.t": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 420,
+   "ar": "هل العقد غير المكتوب ملزم؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c1.d": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 421,
+   "ar": "قد يكون ملزمًا، لكن إثباته أصعب. لذلك نوصي بكتابة كل اتفاق مهم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c2.t": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 422,
+   "ar": "هل أحتاج مراجعة عقد جاهز من الطرف الآخر؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c2.d": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 423,
+   "ar": "نعم، فالعقد الجاهز يكتبه عادة من يحمي مصلحته. المراجعة قبل التوقيع أسهل من الاعتراض بعده.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c3.t": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 424,
+   "ar": "ماذا أفعل إذا أخلّ الطرف الآخر؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c3.d": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 425,
+   "ar": "احتفظ بالعقد والمراسلات وأرسلها لنا، ونحدد هل يبدأ الطريق بإنذار أو تفاوض أو دعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "contracts.faq.c4.t": {
+   "page": "legal/contracts",
+   "label": "أسئلة متكررة — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 426,
+   "ar": "صفحات مرتبطة",
+   "en": "",
+   "text_ar": ""
+  },
   "home.hero.btn2": {
    "page": "home",
    "label": "زر «تعرّف على المؤسس»",
