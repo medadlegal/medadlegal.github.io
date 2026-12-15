@@ -1,0 +1,21 @@
+--- research/assets/research.js
++++ research/assets/research.js
+@@ -248,13 +319,16 @@
+     if (!box) return;
+     var count = document.getElementById("rsCount");
+     if (count) count.textContent = out.length + " نتيجة";
++    var term = state.query.trim();
++    clearTimeout(liveTimer);
++    liveTimer = setTimeout(function () { liveSearch(term, terms); }, 450);
+     if (!out.length) {
+-      box.innerHTML = '<div class="rs-empty">مفيش نتائج مطابقة في اللي بندوّر فيه.<br>' +
++      box.innerHTML = searchPanel(state.query) + '<div class="rs-empty">مفيش نتائج مطابقة في الفهرس المحلي.<br>' +
+         "البحث هنا بيدوّر في قاعدة المصادر ونصوص المواد القانونية بس. لو بتدوّر على موضوع في مقالات الموقع، استخدم " +
+         '<a href="/search/">بحث الموقع</a>.</div>';
+       return;
+     }
+-    box.innerHTML = out.slice(0, 60).map(function (r) {
++    box.innerHTML = searchPanel(state.query) + out.slice(0, 60).map(function (r) {
+       return r.d.kind === "article" ? articleItem(r.d, terms) : sourceItem(r.d, terms);
+     }).join("");
+   }
