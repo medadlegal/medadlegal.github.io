@@ -32,7 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-PAGES = ('index.html', 'founder/index.html', 'book/index.html')
+PAGES = ('index.html', 'founder/index.html', 'book/index.html',
+         'legal/criminal/index.html', 'legal/family/index.html')
 
 
 def ensure_deps():

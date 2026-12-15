@@ -1650,7 +1650,8 @@ function setLang(l){lang=l;localStorage.setItem("medad-lang",l);const u=new URL(
 function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();render();}
 window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
 /* ===== محتوى الصفحات: تعديل نصوص الموقع من اللوحة ===== */
-const CONTENT_PAGES={home:"الرئيسية",founder:"صفحة المؤسس",book:"صفحة الحجز"};
+const CONTENT_PAGES={home:"الرئيسية",founder:"صفحة المؤسس",book:"صفحة الحجز",
+ "legal/criminal":"مجالات العمل — القانون الجنائي","legal/family":"مجالات العمل — قانون الأسرة"};
 function contentPageName(p){return CONTENT_PAGES[p]||p;}
 function admContentPage(p){ADM_STATE.contentPage=p;paintAdmin();}
 function contentBlockCard(b){
@@ -1668,8 +1669,12 @@ function contentBlockCard(b){
     field=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <img id="${id}-img" src="${esc(val)}" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--surface)">
       <div style="display:grid;gap:6px;flex:1;min-width:200px">
-        <label style="font-size:.8rem;opacity:.75">ارفع صورة جديدة</label>
-        <input type="file" accept="image/*" onchange="admUploadBlockImage('${b.page}','${b.key}',this)">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label class="btn btn-ghost" style="padding:7px 16px;font-size:.82rem;cursor:pointer;margin:0">ارفع صورة جديدة
+            <input type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" onchange="admUploadBlockImage('${b.page}','${b.key}',this)">
+          </label>
+          <span id="${id}-fname" style="font-size:.8rem;opacity:.7">مفيش صورة مختارة</span>
+        </div>
         <label style="font-size:.8rem;opacity:.75">وصف الصورة (بيتقرأه قارئ الشاشة)</label>
         <input id="${id}-t" dir="rtl" class="search-box" style="width:100%" value="${esc(txt)}" oninput="contentPreview('${b.id}')">
       </div>
@@ -1677,9 +1682,9 @@ function contentBlockCard(b){
   }else{
     field=`<input id="${id}-v" dir="rtl" class="search-box" style="width:100%" value="${esc(val)}" oninput="contentPreview('${b.id}')">`;
   }
-  return `<div class="card" id="${id}" style="margin-bottom:14px">
+  return `<div class="card" id="${id}" data-stored-v="${esc(val)}" data-stored-t="${esc(txt)}" style="margin-bottom:14px">
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px">
-      <div><strong style="font-size:.98rem">${esc(b.label_ar||b.key)}</strong>${b.hint_ar?`<div style="font-size:.78rem;opacity:.7;margin-top:2px">${esc(b.hint_ar)}</div>`:""}</div>
+      <div><strong style="font-size:.98rem">${esc(b.label_ar||b.key)}</strong> <span id="${id}-dirty" hidden style="font-size:.72rem;background:#B18A55;color:#2A1B12;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap">فيه تغييرات مش محفوظة</span>${b.hint_ar?`<div style="font-size:.78rem;opacity:.7;margin-top:2px">${esc(b.hint_ar)}</div>`:""}</div>
       <label style="font-size:.82rem;display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" ${b.visible?"checked":""} onchange="admToggleBlock('${b.page}','${b.key}',this.checked)">ظاهر للزوار</label>
     </div>
     ${field}
@@ -1707,6 +1712,15 @@ function contentPreview(blockId){
   }else{
     box.textContent=val||"(فاضي — هيظهر زي ما هو)";
   }
+  contentDirty(blockId,b,val,txt);
+}
+function contentDirty(blockId,b,val,txt){
+  const card=document.getElementById("cb-"+blockId);if(!card)return;
+  const dirty=(val||"")!==(card.getAttribute("data-stored-v")||"")||(txt||"")!==(card.getAttribute("data-stored-t")||"");
+  const badge=document.getElementById("cb-"+blockId+"-dirty");
+  if(badge)badge.hidden=!dirty;
+  card.style.borderColor=dirty?"#B18A55":"";
+  card.style.boxShadow=dirty?"0 0 0 2px rgba(177,138,85,.35)":"";
 }
 function contentFillNow(blockId){
   const b=(ADM_STATE.blocks||[]).filter(x=>x.id===blockId)[0];if(!b)return;
@@ -1720,7 +1734,7 @@ function admContentHTML(){
   const pages=[];blocks.forEach(b=>{if(pages.indexOf(b.page)<0)pages.push(b.page);});
   pages.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
   const cur=s.contentPage&&pages.indexOf(s.contentPage)>=0?s.contentPage:(pages.indexOf("home")>=0?"home":pages[0]);
-  const tabsHtml=pages.map(p=>`<button class="btn ${p===cur?"btn-primary":"btn-ghost"}" style="padding:7px 14px;font-size:.85rem" onclick="admContentPage('${esc(p)}')">${esc(contentPageName(p))} <small style="opacity:.65">(${blocks.filter(b=>b.page===p).length})</small></button>`).join("");
+  const tabsHtml=pages.map(p=>`<button class="btn ${p===cur?"btn-primary":"btn-ghost"}" style="padding:7px 14px;font-size:.85rem" onclick="admContentPage('${esc(p)}')">${esc(contentPageName(p))} <small style="opacity:.65;font-family:Inter,system-ui,sans-serif;font-feature-settings:'locl' 0;direction:ltr;display:inline-block">(${String(blocks.filter(b=>b.page===p).length)})</small></button>`).join("");
   const rows=blocks.filter(b=>b.page===cur);
   setTimeout(()=>rows.forEach(b=>{contentPreview(b.id);contentFillNow(b.id);}),0);
   return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${tabsHtml}</div>
@@ -1773,6 +1787,8 @@ async function admUploadBlockImage(page,key,input){
     const b=(ADM_STATE.blocks||[]).filter(x=>x.page===page&&x.key===key)[0];
     const hid=b?document.getElementById("cb-"+b.id+"-v"):null;
     if(hid){hid.value=url;contentPreview(b.id);}
+    const fn=b?document.getElementById("cb-"+b.id+"-fname"):null;
+    if(fn)fn.textContent="تم اختيار صورة جديدة";
     alert("اترفعت الصورة. اضغط «حفظ» لتظهر على الموقع.");
   }catch(e){alert("فشل الرفع: "+e.message);}
 }

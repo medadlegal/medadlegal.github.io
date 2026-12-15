@@ -60,6 +60,16 @@
           } else if (b.kind === 'image') {
             el.setAttribute('src', b.ar);
             if (b.text) el.setAttribute('alt', b.text);
+          } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+            /* قائمة: كل سطر في القيمة = عنصر li */
+            el.textContent = '';
+            String(b.ar).split('\n').forEach(function (line) {
+              line = line.trim();
+              if (!line) return;
+              var li = document.createElement('li');
+              li.textContent = line;
+              el.appendChild(li);
+            });
           } else if (b.kind === 'html') {
             el.innerHTML = clean(b.ar);
           } else {

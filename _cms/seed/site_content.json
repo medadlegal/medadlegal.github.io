@@ -66,19 +66,9 @@
    "hint": "",
    "kind": "link",
    "order": 6,
-   "ar": "./contact/",
+   "ar": "/book/",
    "en": "",
-   "text_ar": "اطلب استشارة"
-  },
-  "home.hero.btn2": {
-   "page": "home",
-   "label": "زر «تعرّف على المؤسس»",
-   "hint": "",
-   "kind": "link",
-   "order": 7,
-   "ar": "./founder/",
-   "en": "",
-   "text_ar": "تعرّف على المؤسس"
+   "text_ar": "احجز استشارة"
   },
   "home.services.eyebrow": {
    "page": "home",
@@ -106,9 +96,1459 @@
    "hint": "",
    "kind": "link",
    "order": 10,
-   "ar": "./book/",
+   "ar": "/book/",
    "en": "",
-   "text_ar": "اطلب استشارة أونلاين"
+   "text_ar": "احجز استشارة"
+  },
+  "home.how.eyebrow": {
+   "page": "home",
+   "label": "عنوان القسم الصغير",
+   "hint": "",
+   "kind": "text",
+   "order": 16,
+   "ar": "HOW IT WORKS",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.how.title": {
+   "page": "home",
+   "label": "عنوان القسم",
+   "hint": "",
+   "kind": "text",
+   "order": 17,
+   "ar": "كيف نبدأ",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.founder.eyebrow": {
+   "page": "home",
+   "label": "عنوان القسم الصغير",
+   "hint": "",
+   "kind": "text",
+   "order": 23,
+   "ar": "FOUNDER",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.founder.title": {
+   "page": "home",
+   "label": "اسم المؤسس",
+   "hint": "",
+   "kind": "text",
+   "order": 24,
+   "ar": "محمود هشام محمود أبو الفضل",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.founder.lead": {
+   "page": "home",
+   "label": "نبذة المؤسس",
+   "hint": "",
+   "kind": "longtext",
+   "order": 25,
+   "ar": "محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي. يقوم مِداد على أن المعرفة القانونية يجب أن تكون عملية، وأن الممارسة القانونية تنمو بالمسؤولية والتعلّم المستمر.",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.founder.photo": {
+   "page": "home",
+   "label": "صورة المؤسس",
+   "hint": "",
+   "kind": "image",
+   "order": 26,
+   "ar": "/assets/mahmoud-hesham-300.webp",
+   "en": "",
+   "text_ar": "محمود هشام، مؤسس مِداد"
+  },
+  "home.reviews.eyebrow": {
+   "page": "home",
+   "label": "السطر الصغير فوق عنوان الآراء",
+   "hint": "",
+   "kind": "text",
+   "order": 36,
+   "ar": "REVIEWS",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.reviews.title": {
+   "page": "home",
+   "label": "عنوان قسم الآراء",
+   "hint": "",
+   "kind": "text",
+   "order": 37,
+   "ar": "آراء عملائنا",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.reviews.cta": {
+   "page": "home",
+   "label": "رابط «شوف كل آراء العملاء» في نهاية القسم",
+   "hint": "",
+   "kind": "link",
+   "order": 38,
+   "ar": "./reviews/",
+   "en": "",
+   "text_ar": "كل التقييمات"
+  },
+  "home.faq.eyebrow": {
+   "page": "home",
+   "label": "عنوان القسم الصغير",
+   "hint": "",
+   "kind": "text",
+   "order": 39,
+   "ar": "FAQ",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.faq.title": {
+   "page": "home",
+   "label": "عنوان القسم",
+   "hint": "",
+   "kind": "text",
+   "order": 40,
+   "ar": "أسئلة شائعة",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.consult.box_title": {
+   "page": "home",
+   "label": "عنوان الصندوق",
+   "hint": "",
+   "kind": "text",
+   "order": 43,
+   "ar": "طلب استشارة أو تواصل عام",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.consult.box_text": {
+   "page": "home",
+   "label": "نص الصندوق",
+   "hint": "",
+   "kind": "longtext",
+   "order": 44,
+   "ar": "اكتب تفاصيل موقفك أو رسالتك وسنرد عليك عبر واتساب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.articles.eyebrow": {
+   "page": "home",
+   "label": "عنوان القسم الصغير",
+   "hint": "",
+   "kind": "text",
+   "order": 45,
+   "ar": "LEGAL INSIGHTS",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.articles.title": {
+   "page": "home",
+   "label": "عنوان القسم",
+   "hint": "",
+   "kind": "text",
+   "order": 46,
+   "ar": "أحدث المقالات القانونية",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.about.lead": {
+   "page": "home",
+   "label": "نص «عن مِداد»",
+   "hint": "",
+   "kind": "longtext",
+   "order": 51,
+   "ar": "مِداد للمحاماة، مكتب محاماة بالشراكة مع مكتب الأستاذ أحمد خلاف، محامٍ بالنقض. يقوم على المعرفة القانونية والبحث والدراسة العملية والمسؤولية المهنية، ويهدف إلى بناء ممارسة قانونية ذات هوية واضحة تنمو تدريجيًا داخل مصر، مع إمكانية امتداد مهني دولي مستقبلًا وفقًا للقوانين والاتفاقيات المنظمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.about.more": {
+   "page": "home",
+   "label": "رابط «اقرأ المزيد»",
+   "hint": "",
+   "kind": "link",
+   "order": 52,
+   "ar": "./about/",
+   "en": "",
+   "text_ar": "اقرأ المزيد ←"
+  },
+  "footer.tagline": {
+   "page": "home",
+   "label": "سطر تحت الشعار في الفوتر",
+   "hint": "",
+   "kind": "text",
+   "order": 55,
+   "ar": "مِداد للمحاماة",
+   "en": "",
+   "text_ar": ""
+  },
+  "footer.trust": {
+   "page": "home",
+   "label": "سطر الثقة أسفل الفوتر",
+   "hint": "",
+   "kind": "longtext",
+   "order": 56,
+   "ar": "المحتوى مبني على القانون المصري · الرد على الاستفسارات خلال يوم عمل واحد · المسؤول عن المحتوى: محمود هشام محمود أبو الفضل.",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.name": {
+   "page": "founder",
+   "label": "الاسم الظاهر",
+   "hint": "",
+   "kind": "text",
+   "order": 57,
+   "ar": "المحامي محمود هشام",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.role": {
+   "page": "founder",
+   "label": "الصفة",
+   "hint": "",
+   "kind": "text",
+   "order": 58,
+   "ar": "محامٍ مصري · مؤسس مِداد للمحاماة",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.photo": {
+   "page": "founder",
+   "label": "الصورة الشخصية",
+   "hint": "",
+   "kind": "image",
+   "order": 59,
+   "ar": "/assets/mahmoud-hesham-300.webp",
+   "en": "",
+   "text_ar": "المحامي محمود هشام — صورة شخصية"
+  },
+  "founder.bio1": {
+   "page": "founder",
+   "label": "النبذة — الفقرة الأولى",
+   "hint": "",
+   "kind": "longtext",
+   "order": 60,
+   "ar": "محمود هشام محامٍ مصري، ومؤسس مِداد للمحاماة. ليسانس الحقوق، جامعة سوهاج. بدأ من دراسة القانون، ثم عمل على ملفات القانون المدني والتجاري والعقود.",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.bio2": {
+   "page": "founder",
+   "label": "النبذة — الفقرة الثانية",
+   "hint": "",
+   "kind": "longtext",
+   "order": 61,
+   "ar": "يعمل حاليًا مع مكتب الأستاذ أحمد خلاف، المحامي بالنقض، على ملفات العملاء من قراءة الأوراق إلى الجلسات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.bio3": {
+   "page": "founder",
+   "label": "النبذة — الفقرة الثالثة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 62,
+   "ar": "قامت فكرة مِداد على ملاحظة بسيطة: كثير من الناس يتأخرون في الخطوة القانونية الصحيحة لأنهم لا يفهمون ما يحدث ولا ما سيأتي. لذلك يقوم عمل المكتب على شرح واضح للخطوة الأولى، وتوثيق كل مرحلة، ورد مفهوم على الأسئلة قبل أن تتحول إلى خلاف.",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.cta_btn": {
+   "page": "founder",
+   "label": "زر دعوة التواصل",
+   "hint": "",
+   "kind": "link",
+   "order": 64,
+   "ar": "/book/",
+   "en": "",
+   "text_ar": "احجز استشارة"
+  },
+  "founder.cta_text": {
+   "page": "founder",
+   "label": "نص دعوة التواصل",
+   "hint": "",
+   "kind": "longtext",
+   "order": 65,
+   "ar": "لو موقفك محتاج توضيحًا قانونيًا، اكتب لنا ملخصًا قصيرًا على واتساب، ونوضّح لك الخطوة التالية ومواعيدها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.foot_contact": {
+   "page": "founder",
+   "label": "بيانات الاتصال أسفل الصفحة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 66,
+   "ar": "محمود هشام محمود أبو الفضل\nش الثورة، طهطا، سوهاج",
+   "en": "",
+   "text_ar": ""
+  },
+  "founder.disclaimer": {
+   "page": "founder",
+   "label": "تنويه أسفل الصفحة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 67,
+   "ar": "مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "book.title": {
+   "page": "book",
+   "label": "عنوان الصفحة",
+   "hint": "",
+   "kind": "text",
+   "order": 68,
+   "ar": "احجز استشارة أونلاين",
+   "en": "",
+   "text_ar": ""
+  },
+  "book.intro": {
+   "page": "book",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "longtext",
+   "order": 69,
+   "ar": "اختر الخدمة واليوم والساعة المناسبين لك، وسنؤكد الموعد معك عبر واتساب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "book.note": {
+   "page": "book",
+   "label": "ملاحظة أسفل النموذج",
+   "hint": "",
+   "kind": "longtext",
+   "order": 70,
+   "ar": "هذا طلب حجز، ولا يتأكد الموعد إلا بعد تأكيد المكتب معك. نحفظ الاسم والموبايل وتفاصيل الطلب لنتواصل معك فقط. من فضلك لا تكتب معلومات سرية أو مستندات هنا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "book.disclaimer": {
+   "page": "book",
+   "label": "تنويه أسفل الصفحة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 71,
+   "ar": "مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.kick": {
+   "page": "legal/criminal",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 72,
+   "ar": "CRIMINAL LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.title": {
+   "page": "legal/criminal",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 73,
+   "ar": "القانون الجنائي",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.sub": {
+   "page": "legal/criminal",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 74,
+   "ar": "يبدأ الدفاع من أول إجراء، لا من أول جلسة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.intro": {
+   "page": "legal/criminal",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 75,
+   "ar": "في القضية الجنائية لا يكون الوقت في صالحك. من أول استجواب نحدد نقاط الدفاع، ونقرأ المحاضر سطرًا سطرًا، ونحافظ على ضمانات الدفاع المقررة قانونًا في كل مرحلة، من التحقيق حتى الطعن.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 76,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c1.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 77,
+   "ar": "التحقيق مع النيابة العامة",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c1.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 78,
+   "ar": "حضور الاستجوابات، ومراجعة المحاضر، وتقديم المستندات والدفوع في التوقيت الصح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c2.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 79,
+   "ar": "الحبس الاحتياطي",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c2.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 80,
+   "ar": "تقدير الموقف، وتقديم طلبات الإفراج أو استبدال الحبس بالضمانات المقررة قانونًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c3.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 81,
+   "ar": "جرائم النفس والبدن",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c3.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 82,
+   "ar": "القتل والضرب والإيذاء، والدفاع في الاتهامات والادعاءات المباشرة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c4.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 83,
+   "ar": "جرائم الأموال",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c4.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 84,
+   "ar": "السرقة والنصب وخيانة الأمانة والتبديد، ومسائل الاختلاس والاستيلاء.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c5.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 85,
+   "ar": "قضايا المخدرات والأسلحة",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c5.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 86,
+   "ar": "الدفاع في جرائم الحيازة والاتجار، ومراجعة إجراءات الضبط والتفتيش.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c6.t": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 87,
+   "ar": "الطعن على الأحكام",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.scope.c6.d": {
+   "page": "legal/criminal",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 88,
+   "ar": "الاستئناف والنقض وإعادة النظر، في المواعيد المقررة قانونًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.docs.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 89,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.docs.list1": {
+   "page": "legal/criminal",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 90,
+   "ar": "المحضر أو رقم القضيةالاستدعاء أو الإخطار الذي وصلكبطاقة الرقم القوميأي مستندات مرتبطة بالواقعة: إيصالات، عقود، مراسلاتبيانات الشهود إن وُجدوا",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.venue.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 91,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.venue.lead": {
+   "page": "legal/criminal",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 92,
+   "ar": "يجري التحقيق أمام النيابة العامة، وتجري المحاكمة أمام المحكمة المختصة، جنحًا أو جنايات بحسب نوع الاتهام. ولكل مرحلة إجراءاتها ومواعيدها، ونرافقك من بداية التحقيق حتى الطعن.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.factors.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 93,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.factors.lead": {
+   "page": "legal/criminal",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 94,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.factors.list1": {
+   "page": "legal/criminal",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 95,
+   "ar": "نوع الاتهام ودرجتهعدد الجلسات والتأجيلاتاكتمال المستندات والأدلةحاجة المحكمة إلى خبرة فنيةموقف الطرف الآخر من التسويةالمواعيد القانونية للطعن",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 96,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c1.t": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 97,
+   "ar": "نسمع منك أولًا",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c1.d": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 98,
+   "ar": "نستمع إلى الوقائع كاملة قبل أي كلام قانوني، ونطّلع على المستندات والمحاضر التي لديك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c2.t": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 99,
+   "ar": "نحدد خط الدفاع",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c2.d": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 100,
+   "ar": "نفصل الوقائع عن الاتهام، ونحدد ما يحتاج إلى إثبات، والدفوع الشكلية التي تستحق أن تُطرح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c3.t": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 101,
+   "ar": "نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c3.d": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 102,
+   "ar": "حضور التحقيقات والجلسات، وتقديم المذكرات، والمرافعة، ومتابعة كل إجراء.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c4.t": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 103,
+   "ar": "نواصل حتى النهاية",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.how.c4.d": {
+   "page": "legal/criminal",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 104,
+   "ar": "استئناف أو نقض أو تنفيذ العقوبة حسب الحكم، وإحنا معاك في كل خطوة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 105,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.lead": {
+   "page": "legal/criminal",
+   "label": "الفقرة التعريفية: حالات توضيحية",
+   "hint": "",
+   "kind": "longtext",
+   "order": 106,
+   "ar": "هذه الحالات أمثلة توضيحية لتوضيح أسلوب تعامل المكتب، وليست قضايا عملاء حقيقية ولا وعودًا بنتيجة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c1.t": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 107,
+   "ar": "اتصلوا بيك من القسم وطلبوا منك تروح للتحقيق",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c1.d": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 108,
+   "ar": "راجعنا المحضر قبل التحقيق، وتبيّنا ما سُجّل فعلًا وما هو ناقص، وحضرنا التحقيق معك.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c2.t": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 109,
+   "ar": "متهم في تبديد إيصال أمانة وبتقول إنك سددت",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c2.d": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 110,
+   "ar": "جمعنا إيصالات السداد والمراسلات، وقدّمناها في المرحلة الصح بدل ما تتأجل للجلسة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c3.t": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 111,
+   "ar": "صدر حكم في جنحة وتريد معرفة هل تطعن أم لا",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.examples.c3.d": {
+   "page": "legal/criminal",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 112,
+   "ar": "راجعنا أسباب الحكم وميعاد الطعن القانوني، وحددنا إن كان الاستئناف هو الخطوة الصح.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 113,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.lead": {
+   "page": "legal/criminal",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 114,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c1.t": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 115,
+   "ar": "متى أستعين بمحامٍ؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c1.d": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 116,
+   "ar": "من أول لحظة، وقبل أي استجواب أو توقيع على محضر. فأول ما يقال في التحقيق هو ما تُبنى عليه باقي القضية.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c2.t": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 117,
+   "ar": "هل ينهي الصلح القضية؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c2.d": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 118,
+   "ar": "في جرائم معينة يجوز الصلح أو التنازل، وفي جرائم أخرى لا تسقط الدعوى الجنائية بالتنازل. ويتحدد ذلك بنوع الجريمة ومرحلتها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c3.t": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 119,
+   "ar": "صدر الحكم ضدي، ماذا أفعل؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.faq.c3.d": {
+   "page": "legal/criminal",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 120,
+   "ar": "الطعن له ميعاد مقرر قانونًا، وبيتحسب من إعلان الحكم. أي تأخير ممكن يضيّع حقك، فالأفضل مراجعة الأوراق فورًا.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.h2": {
+   "page": "legal/criminal",
+   "label": "عنوان قسم: أنواع القضايا",
+   "hint": "",
+   "kind": "text",
+   "order": 121,
+   "ar": "أنواع القضايا الجنائية",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.lead": {
+   "page": "legal/criminal",
+   "label": "الفقرة التعريفية: أنواع القضايا",
+   "hint": "",
+   "kind": "longtext",
+   "order": 122,
+   "ar": "هذه أمثلة على أنواع الملفات التي نعمل فيها، وليست حصرًا كاملًا، وتتحدد كل حالة بحسب أوراقها وظروفها. المحتوى للتعريف العام ولا يُعد استشارة قانونية لحالة بعينها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.c1.t": {
+   "page": "legal/criminal",
+   "label": "أنواع القضايا — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 123,
+   "ar": "جنح",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.list1": {
+   "page": "legal/criminal",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 124,
+   "ar": "ضربسرقةشروع في سرقةإتلاف ممتلكاتنصبشيك بدون رصيدتبديد إيصال أمانةتبديد لجهة حكومية",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.list2": {
+   "page": "legal/criminal",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 125,
+   "ar": "قتل خطأإصابة خطأبلطجة واستعراض قوةاغتصاب حيازةدخول عقارتزوير في محرر عرفيزناتحرشسب وقذفبناء بدون ترخيصامتناع عن تنفيذ قرارامتناع عن تسليم ميراث",
+   "en": "",
+   "text_ar": ""
+  },
+  "criminal.cases.list3": {
+   "page": "legal/criminal",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 126,
+   "ar": "عاهة مستديمةسرقة بالإكراهشروع في سرقة بالإكراهتعاطي مواد مخدرةإتجار في المواد المخدرةحيازة سلاح ناريقتل عمدالشروع في القتلالضرب المفضي إلى موتمقاومة السلطاتاغتصابحريق عمدتزوير في محرر رسميتنقيب عن الآثارهجرة غير شرعيةتقاضي رشوةاختلاس",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.kick": {
+   "page": "legal/family",
+   "label": "الكلمة الصغيرة فوق العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 127,
+   "ar": "FAMILY LAW",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.title": {
+   "page": "legal/family",
+   "label": "العنوان الرئيسي",
+   "hint": "",
+   "kind": "text",
+   "order": 128,
+   "ar": "قانون الأسرة والأحوال الشخصية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.sub": {
+   "page": "legal/family",
+   "label": "الجملة تحت العنوان",
+   "hint": "",
+   "kind": "text",
+   "order": 129,
+   "ar": "إجراءات واضحة، وخصوصية محفوظة، وقرار تفهمه قبل أن تتخذه.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.intro": {
+   "page": "legal/family",
+   "label": "الوصف تحت الجملة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 130,
+   "ar": "قضايا الأسرة ليست أرقامًا في محكمة، بل حياة أناس. نشرح لك الخيارات ونتائجها القانونية بهدوء، ونتحرك في المحكمة بخطوات مدروسة تحمي حقوقك وحقوق من تعولهم.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: ما الذي نعمل عليه",
+   "hint": "",
+   "kind": "text",
+   "order": 131,
+   "ar": "ما الذي نعمل عليه",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c1.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 132,
+   "ar": "الطلاق والتطليق والخلع",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c1.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 133,
+   "ar": "كل مسارات إنهاء العلاقة الزوجية، وشروط كل مسار وآثاره.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c2.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 134,
+   "ar": "النفقة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c2.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 135,
+   "ar": "نفقة الزوجة والأولاد والأقارب، وتقديرها، وتعديلها، والتنفيذ.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c3.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 136,
+   "ar": "الحضانة والرؤية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c3.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 137,
+   "ar": "شروط الحضانة، والرؤية والاستضافة، والمنازعات المرتبطة بها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c4.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 138,
+   "ar": "المهر والمؤخر",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c4.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 139,
+   "ar": "المطالبة بالمقدم والمؤخر، وقائمة المنقولات، والمنازعات المتعلقة بها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c5.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 5",
+   "hint": "",
+   "kind": "text",
+   "order": 140,
+   "ar": "النسب والإثبات",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c5.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 5",
+   "hint": "",
+   "kind": "longtext",
+   "order": 141,
+   "ar": "دعاوى النسب وما يتصل بها من آثار.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c6.t": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — عنوان 6",
+   "hint": "",
+   "kind": "text",
+   "order": 142,
+   "ar": "الميراث والتركات",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.scope.c6.d": {
+   "page": "legal/family",
+   "label": "ما الذي نعمل عليه — وصف 6",
+   "hint": "",
+   "kind": "longtext",
+   "order": 143,
+   "ar": "تحديد الأنصبة، وإخراج التركة، ومنازعات القسمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.docs.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: المستندات",
+   "hint": "",
+   "kind": "text",
+   "order": 144,
+   "ar": "المستندات التي تجهّزها منذ البداية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.docs.list1": {
+   "page": "legal/family",
+   "label": "المستندات — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 145,
+   "ar": "قسيمة الزواج أو الطلاقشهادات الميلادإثبات الدخل أو المصاريفبطاقة الرقم القوميأي مراسلات أو اتفاق سابق",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.venue.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: الجهة المختصة",
+   "hint": "",
+   "kind": "text",
+   "order": 146,
+   "ar": "الجهة المختصة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.venue.lead": {
+   "page": "legal/family",
+   "label": "الفقرة التعريفية: الجهة المختصة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 147,
+   "ar": "تُنظر قضايا الأسرة أمام محكمة الأسرة المختصة، وفي بعضها إجراءات إلزامية قبل الدعوى مثل التسوية أو العرض.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.factors.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "text",
+   "order": 148,
+   "ar": "ما الذي يؤثر في المدة والتكلفة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.factors.lead": {
+   "page": "legal/family",
+   "label": "الفقرة التعريفية: ما يؤثر في المدة والتكلفة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 149,
+   "ar": "لا توجد مدة أو رقم ثابت يصلح لكل ملف؛ وهذه العوامل هي التي تحدد الفرق:",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.factors.list1": {
+   "page": "legal/family",
+   "label": "ما يؤثر في المدة والتكلفة — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 150,
+   "ar": "نوع الطلبوجود أطفالإثبات الدخلمدى إمكانية التسويةالمستندات المتاحة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: كيف نعمل على الملف",
+   "hint": "",
+   "kind": "text",
+   "order": 151,
+   "ar": "كيف نعمل على الملف",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c1.t": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 152,
+   "ar": "نتكلم بهدوء",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c1.d": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 153,
+   "ar": "نستمع إلى الموقف كاملًا، ونفصل بين الجانب القانوني والجانب العاطفي، دون إصدار أحكام.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c2.t": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 154,
+   "ar": "نحدد المسار",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c2.d": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 155,
+   "ar": "تسوية ودية أو دعوى، وما المستندات المطلوبة، وما المدد المتوقعة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c3.t": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 156,
+   "ar": "نمضي في الإجراءات",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c3.d": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 157,
+   "ar": "رفع الدعوى أمام محكمة الأسرة المختصة، وحضور الجلسات، ومتابعة الخبرة والتحقيقات.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c4.t": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — عنوان 4",
+   "hint": "",
+   "kind": "text",
+   "order": 158,
+   "ar": "نحمي التنفيذ",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.how.c4.d": {
+   "page": "legal/family",
+   "label": "كيف نعمل على الملف — وصف 4",
+   "hint": "",
+   "kind": "longtext",
+   "order": 159,
+   "ar": "متابعة تنفيذ الحكم في النفقة أو الحضانة أو الرؤية لحد ما الحق يتحقق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: حالات توضيحية",
+   "hint": "",
+   "kind": "text",
+   "order": 160,
+   "ar": "حالات توضيحية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.lead": {
+   "page": "legal/family",
+   "label": "الفقرة التعريفية: حالات توضيحية",
+   "hint": "",
+   "kind": "longtext",
+   "order": 161,
+   "ar": "هذه الحالات أمثلة توضيحية لتوضيح أسلوب تعامل المكتب، وليست قضايا عملاء حقيقية ولا وعودًا بنتيجة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c1.t": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 162,
+   "ar": "خلاف على النفقة أو الحضانة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c1.d": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 163,
+   "ar": "حددنا المستندات والمصاريف، ومسار التسوية قبل الدعوى.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c2.t": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 164,
+   "ar": "رغبة في الطلاق أو الخلع ومعرفة الخطوات",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c2.d": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 165,
+   "ar": "وضحنا الإجراءات والمستندات والمدد القانونية لكل طريق.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c3.t": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 166,
+   "ar": "اتفاق ودي على تنظيم العلاقة الأسرية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.examples.c3.d": {
+   "page": "legal/family",
+   "label": "حالات توضيحية — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 167,
+   "ar": "صغنا الاتفاق بشكل واضح ومتوافق مع القانون.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: أسئلة متكررة",
+   "hint": "",
+   "kind": "text",
+   "order": 168,
+   "ar": "أسئلة متكررة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.lead": {
+   "page": "legal/family",
+   "label": "الفقرة التعريفية: أسئلة متكررة",
+   "hint": "",
+   "kind": "longtext",
+   "order": 169,
+   "ar": "المحتوى هنا للتعريف العام بالأعمال القانونية في هذا المجال، ولا يُعد استشارة قانونية لحالة بعينها، ولا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق الصريح على ذلك. تتفاوت الإجراءات والمواعيد بحسب الوقائع والقانون المعمول به.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c1.t": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 170,
+   "ar": "متى أرفع دعوى النفقة؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c1.d": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — وصف 1",
+   "hint": "",
+   "kind": "longtext",
+   "order": 171,
+   "ar": "من تاريخ امتناع الملتزم عن الإنفاق، ويُحسب المتأخر بحسب ما تقرره المحكمة. والمستندات هي التي تحسم الحساب.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c2.t": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — عنوان 2",
+   "hint": "",
+   "kind": "text",
+   "order": 172,
+   "ar": "الحضانة ممكن تتنقل؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c2.d": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — وصف 2",
+   "hint": "",
+   "kind": "longtext",
+   "order": 173,
+   "ar": "تتحدد الحضانة بشروطها ومصلحة الطفل أساسًا، ويحتاج الانتقال إلى أسباب قانونية تقتنع بها المحكمة.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c3.t": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — عنوان 3",
+   "hint": "",
+   "kind": "text",
+   "order": 174,
+   "ar": "كم يستغرق الخلع من وقت؟",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.faq.c3.d": {
+   "page": "legal/family",
+   "label": "أسئلة متكررة — وصف 3",
+   "hint": "",
+   "kind": "longtext",
+   "order": 175,
+   "ar": "تختلف المدة بحسب الحالة واستجابة الطرف الآخر. ونحن نجهّز الملف تجهيزًا صحيحًا من البداية ليسير الإجراء بالسرعة التي يسمح بها القانون.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.h2": {
+   "page": "legal/family",
+   "label": "عنوان قسم: أنواع القضايا",
+   "hint": "",
+   "kind": "text",
+   "order": 176,
+   "ar": "أنواع قضايا الأسرة",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.lead": {
+   "page": "legal/family",
+   "label": "الفقرة التعريفية: أنواع القضايا",
+   "hint": "",
+   "kind": "longtext",
+   "order": 177,
+   "ar": "هذه أمثلة على أنواع الملفات التي نعمل فيها، وليست حصرًا كاملًا، وتتحدد كل حالة بحسب أوراقها وظروفها. المحتوى للتعريف العام ولا يُعد استشارة قانونية لحالة بعينها.",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.c1.t": {
+   "page": "legal/family",
+   "label": "أنواع القضايا — عنوان 1",
+   "hint": "",
+   "kind": "text",
+   "order": 178,
+   "ar": "نفقات ومستحقات",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.list1": {
+   "page": "legal/family",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 179,
+   "ar": "نفقة زوجية بأنواعهانفقة صغار بأنواعهانفقة المتعةنفقة العدةمؤخر صداقدعوى حبس",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.list2": {
+   "page": "legal/family",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 180,
+   "ar": "طلاق خلعطلاق للضرر",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.list3": {
+   "page": "legal/family",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 181,
+   "ar": "طلاق للزواج بأخرىطلاق للغيبة أو الهجرضم حضانة الصغاردعوى الرؤيةولاية تعليمية",
+   "en": "",
+   "text_ar": ""
+  },
+  "family.cases.list4": {
+   "page": "legal/family",
+   "label": "أنواع القضايا — القائمة",
+   "hint": "كل سطر = عنصر في القائمة",
+   "kind": "longtext",
+   "order": 182,
+   "ar": "إنذار الطاعةاعتراض على إنذار طاعةرد شبكةالجهاز والمصاغ الذهبيتمكين من مسكن الزوجيةإعلام وراثةحصر تركة وقرار وصاية",
+   "en": "",
+   "text_ar": ""
+  },
+  "home.hero.btn2": {
+   "page": "home",
+   "label": "زر «تعرّف على المؤسس»",
+   "hint": "",
+   "kind": "link",
+   "order": 7,
+   "ar": "./founder/",
+   "en": "",
+   "text_ar": "تعرّف على المؤسس"
   },
   "home.services.more": {
    "page": "home",
@@ -157,26 +1597,6 @@
    "kind": "longtext",
    "order": 15,
    "ar": "نستقبل الطلبات من كل محافظات مصر، وتتوقف إمكانية تنفيذ كل خدمة على طبيعة العمل والجهة المختصة.",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.how.eyebrow": {
-   "page": "home",
-   "label": "عنوان القسم الصغير",
-   "hint": "",
-   "kind": "text",
-   "order": 16,
-   "ar": "HOW IT WORKS",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.how.title": {
-   "page": "home",
-   "label": "عنوان القسم",
-   "hint": "",
-   "kind": "text",
-   "order": 17,
-   "ar": "كيف نبدأ",
    "en": "",
    "text_ar": ""
   },
@@ -229,46 +1649,6 @@
    "ar": "./videos/",
    "en": "",
    "text_ar": "صفحة الفيديوهات"
-  },
-  "home.founder.eyebrow": {
-   "page": "home",
-   "label": "عنوان القسم الصغير",
-   "hint": "",
-   "kind": "text",
-   "order": 23,
-   "ar": "FOUNDER",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.founder.title": {
-   "page": "home",
-   "label": "اسم المؤسس",
-   "hint": "",
-   "kind": "text",
-   "order": 24,
-   "ar": "محمود هشام محمود أبو الفضل",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.founder.lead": {
-   "page": "home",
-   "label": "نبذة المؤسس",
-   "hint": "",
-   "kind": "longtext",
-   "order": 25,
-   "ar": "محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي. يقوم مِداد على أن المعرفة القانونية يجب أن تكون عملية، وأن الممارسة القانونية تنمو بالمسؤولية والتعلّم المستمر.",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.founder.photo": {
-   "page": "home",
-   "label": "صورة المؤسس",
-   "hint": "",
-   "kind": "image",
-   "order": 26,
-   "ar": "/assets/mahmoud-hesham-300.webp",
-   "en": "",
-   "text_ar": "محمود هشام، مؤسس مِداد"
   },
   "home.founder.btn": {
    "page": "home",
@@ -360,26 +1740,6 @@
    "en": "",
    "text_ar": "تعرّف على المؤسس"
   },
-  "home.faq.eyebrow": {
-   "page": "home",
-   "label": "عنوان القسم الصغير",
-   "hint": "",
-   "kind": "text",
-   "order": 36,
-   "ar": "FAQ",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.faq.title": {
-   "page": "home",
-   "label": "عنوان القسم",
-   "hint": "",
-   "kind": "text",
-   "order": 37,
-   "ar": "أسئلة شائعة",
-   "en": "",
-   "text_ar": ""
-  },
   "home.consult.eyebrow": {
    "page": "home",
    "label": "عنوان القسم الصغير",
@@ -397,46 +1757,6 @@
    "kind": "text",
    "order": 39,
    "ar": "اطلب استشارة",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.consult.box_title": {
-   "page": "home",
-   "label": "عنوان الصندوق",
-   "hint": "",
-   "kind": "text",
-   "order": 40,
-   "ar": "طلب استشارة أو تواصل عام",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.consult.box_text": {
-   "page": "home",
-   "label": "نص الصندوق",
-   "hint": "",
-   "kind": "longtext",
-   "order": 41,
-   "ar": "اكتب تفاصيل موقفك أو رسالتك وسنرد عليك عبر واتساب.",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.articles.eyebrow": {
-   "page": "home",
-   "label": "عنوان القسم الصغير",
-   "hint": "",
-   "kind": "text",
-   "order": 42,
-   "ar": "LEGAL INSIGHTS",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.articles.title": {
-   "page": "home",
-   "label": "عنوان القسم",
-   "hint": "",
-   "kind": "text",
-   "order": 43,
-   "ar": "أحدث المقالات القانونية",
    "en": "",
    "text_ar": ""
   },
@@ -480,26 +1800,6 @@
    "en": "",
    "text_ar": ""
   },
-  "home.about.lead": {
-   "page": "home",
-   "label": "نص «عن مِداد»",
-   "hint": "",
-   "kind": "longtext",
-   "order": 48,
-   "ar": "مِداد للمحاماة، مكتب محاماة بالشراكة مع مكتب الأستاذ أحمد خلاف، محامٍ بالنقض. يقوم على المعرفة القانونية والبحث والدراسة العملية والمسؤولية المهنية، ويهدف إلى بناء ممارسة قانونية ذات هوية واضحة تنمو تدريجيًا داخل مصر، مع إمكانية امتداد مهني دولي مستقبلًا وفقًا للقوانين والاتفاقيات المنظمة.",
-   "en": "",
-   "text_ar": ""
-  },
-  "home.about.more": {
-   "page": "home",
-   "label": "رابط «اقرأ المزيد»",
-   "hint": "",
-   "kind": "link",
-   "order": 49,
-   "ar": "./about/",
-   "en": "",
-   "text_ar": "اقرأ المزيد ←"
-  },
   "home.contact.eyebrow": {
    "page": "home",
    "label": "عنوان القسم الصغير",
@@ -520,86 +1820,6 @@
    "en": "",
    "text_ar": ""
   },
-  "footer.tagline": {
-   "page": "home",
-   "label": "سطر تحت الشعار في الفوتر",
-   "hint": "",
-   "kind": "text",
-   "order": 52,
-   "ar": "مِداد للمحاماة",
-   "en": "",
-   "text_ar": ""
-  },
-  "footer.trust": {
-   "page": "home",
-   "label": "سطر الثقة أسفل الفوتر",
-   "hint": "",
-   "kind": "longtext",
-   "order": 53,
-   "ar": "المحتوى مبني على القانون المصري · الرد على الاستفسارات خلال يوم عمل واحد · المسؤول عن المحتوى: محمود هشام محمود أبو الفضل.",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.name": {
-   "page": "founder",
-   "label": "الاسم الظاهر",
-   "hint": "",
-   "kind": "text",
-   "order": 54,
-   "ar": "المحامي محمود هشام",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.role": {
-   "page": "founder",
-   "label": "الصفة",
-   "hint": "",
-   "kind": "text",
-   "order": 55,
-   "ar": "محامٍ مصري · مؤسس مِداد للمحاماة",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.photo": {
-   "page": "founder",
-   "label": "الصورة الشخصية",
-   "hint": "",
-   "kind": "image",
-   "order": 56,
-   "ar": "/assets/mahmoud-hesham-300.webp",
-   "en": "",
-   "text_ar": "المحامي محمود هشام — صورة شخصية"
-  },
-  "founder.bio1": {
-   "page": "founder",
-   "label": "النبذة — الفقرة الأولى",
-   "hint": "",
-   "kind": "longtext",
-   "order": 57,
-   "ar": "محمود هشام محامٍ مصري، ومؤسس مِداد للمحاماة. ليسانس الحقوق، جامعة سوهاج. بدأ من دراسة القانون، ثم عمل على ملفات القانون المدني والتجاري والعقود.",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.bio2": {
-   "page": "founder",
-   "label": "النبذة — الفقرة الثانية",
-   "hint": "",
-   "kind": "longtext",
-   "order": 58,
-   "ar": "يعمل حاليًا مع مكتب الأستاذ أحمد خلاف، المحامي بالنقض، على ملفات العملاء من قراءة الأوراق إلى الجلسات.",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.bio3": {
-   "page": "founder",
-   "label": "النبذة — الفقرة الثالثة",
-   "hint": "",
-   "kind": "longtext",
-   "order": 59,
-   "ar": "قامت فكرة مِداد على ملاحظة بسيطة: كثير من الناس يتأخرون في الخطوة القانونية الصحيحة لأنهم لا يفهمون ما يحدث ولا ما سيأتي. لذلك يقوم عمل المكتب على شرح واضح للخطوة الأولى، وتوثيق كل مرحلة، ورد مفهوم على الأسئلة قبل أن تتحول إلى خلاف.",
-   "en": "",
-   "text_ar": ""
-  },
   "founder.interests": {
    "page": "founder",
    "label": "الاهتمامات",
@@ -607,86 +1827,6 @@
    "kind": "longtext",
    "order": 60,
    "ar": "العقود\nالقانون المدني\nالجرائم الإلكترونية\nالقضايا العقارية\nالشيكات\nالمستندات الموقّعة على بياض\nأدلة المحادثات الرقمية",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.cta_btn": {
-   "page": "founder",
-   "label": "زر دعوة التواصل",
-   "hint": "",
-   "kind": "link",
-   "order": 61,
-   "ar": "https://wa.me/201035718878?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9.",
-   "en": "",
-   "text_ar": "اطلب استشارة"
-  },
-  "founder.cta_text": {
-   "page": "founder",
-   "label": "نص دعوة التواصل",
-   "hint": "",
-   "kind": "longtext",
-   "order": 62,
-   "ar": "لو موقفك محتاج توضيحًا قانونيًا، اكتب لنا ملخصًا قصيرًا على واتساب، ونوضّح لك الخطوة التالية ومواعيدها.",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.foot_contact": {
-   "page": "founder",
-   "label": "بيانات الاتصال أسفل الصفحة",
-   "hint": "",
-   "kind": "longtext",
-   "order": 63,
-   "ar": "محمود هشام محمود أبو الفضل\nش الثورة، طهطا، سوهاج",
-   "en": "",
-   "text_ar": ""
-  },
-  "founder.disclaimer": {
-   "page": "founder",
-   "label": "تنويه أسفل الصفحة",
-   "hint": "",
-   "kind": "longtext",
-   "order": 64,
-   "ar": " مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.",
-   "en": "",
-   "text_ar": ""
-  },
-  "book.title": {
-   "page": "book",
-   "label": "عنوان الصفحة",
-   "hint": "",
-   "kind": "text",
-   "order": 65,
-   "ar": "اطلب استشارة أونلاين",
-   "en": "",
-   "text_ar": ""
-  },
-  "book.intro": {
-   "page": "book",
-   "label": "الجملة تحت العنوان",
-   "hint": "",
-   "kind": "longtext",
-   "order": 66,
-   "ar": "اختر الخدمة واليوم والساعة المناسبين لك، وسنؤكد الموعد معك عبر واتساب.",
-   "en": "",
-   "text_ar": ""
-  },
-  "book.note": {
-   "page": "book",
-   "label": "ملاحظة أسفل النموذج",
-   "hint": "",
-   "kind": "longtext",
-   "order": 67,
-   "ar": "هذا طلب حجز، ولا يتأكد الموعد إلا بعد تأكيد المكتب معك. نحفظ الاسم والموبايل وتفاصيل الطلب لنتواصل معك فقط. من فضلك لا تكتب معلومات سرية أو مستندات هنا.",
-   "en": "",
-   "text_ar": ""
-  },
-  "book.disclaimer": {
-   "page": "book",
-   "label": "تنويه أسفل الصفحة",
-   "hint": "",
-   "kind": "longtext",
-   "order": 68,
-   "ar": " مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.",
    "en": "",
    "text_ar": ""
   }
@@ -705,69 +1845,45 @@
    "visible": true
   },
   {
-   "key": "areas",
-   "label": "مجالات العمل",
-   "order": 20,
-   "visible": true
-  },
-  {
    "key": "how",
    "label": "كيف نبدأ",
-   "order": 30,
-   "visible": true
-  },
-  {
-   "key": "youtube",
-   "label": "فيديوهات يوتيوب",
-   "order": 40,
+   "order": 20,
    "visible": true
   },
   {
    "key": "founder",
    "label": "المؤسس (مختصر الرئيسية)",
-   "order": 50,
+   "order": 30,
    "visible": true
   },
   {
-   "key": "partnership",
-   "label": "الشراكة",
-   "order": 60,
-   "visible": true
-  },
-  {
-   "key": "faq",
-   "label": "الأسئلة الشائعة",
-   "order": 70,
-   "visible": true
-  },
-  {
-   "key": "consult",
-   "label": "اطلب استشارة",
-   "order": 80,
+   "key": "reviews",
+   "label": "reviews",
+   "order": 40,
    "visible": true
   },
   {
    "key": "articles",
    "label": "أحدث المقالات",
-   "order": 90,
+   "order": 50,
    "visible": true
   },
   {
-   "key": "knowledge",
-   "label": "مصادر المعرفة",
-   "order": 100,
+   "key": "faq",
+   "label": "الأسئلة الشائعة",
+   "order": 60,
+   "visible": true
+  },
+  {
+   "key": "consult",
+   "label": "اطلب استشارة",
+   "order": 70,
    "visible": true
   },
   {
    "key": "about",
    "label": "عن مِداد",
-   "order": 110,
-   "visible": true
-  },
-  {
-   "key": "contact",
-   "label": "تواصل",
-   "order": 120,
+   "order": 80,
    "visible": true
   }
  ],
@@ -854,78 +1970,6 @@
    "tag_ar": "",
    "highlight": false,
    "order": 70,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-1",
-   "title_ar": "التقاضي وقضايا التنفيذ",
-   "desc_ar": "يتناول رفع الدعاوى والدفاع فيها، والإجراءات أمام المحاكم، والطعون على الأحكام، وتنفيذها.",
-   "icon": "",
-   "link": "./legal/litigation/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 10,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-2",
-   "title_ar": "الجرائم الإلكترونية والمعلوماتية",
-   "desc_ar": "الابتزاز الإلكتروني، والاختراق، والنصب الإلكتروني، والتشهير عبر الإنترنت، والهواتف المسروقة، ومتابعة البلاغات والتحقيق والمحاكمة.",
-   "icon": "",
-   "link": "./legal/cybercrime/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 20,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-3",
-   "title_ar": "القانون الجنائي",
-   "desc_ar": "يتناول الجرائم والعقوبات وإجراءات التحقيق والمحاكمة وضمانات الدفاع.",
-   "icon": "",
-   "link": "./legal/criminal/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 30,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-4",
-   "title_ar": "القانون المدني",
-   "desc_ar": "يتناول العلاقات القانونية بين الأفراد والكيانات، مثل العقود والالتزامات والمسؤولية والتعويض وحقوق الملكية.",
-   "icon": "",
-   "link": "./legal/civil/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 40,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-5",
-   "title_ar": "قانون الأسرة والأحوال الشخصية",
-   "desc_ar": "يتناول مسائل الزواج والطلاق والنفقة والحضانة والنسب والميراث وغيرها من شؤون الأسرة.",
-   "icon": "",
-   "link": "./legal/family/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 50,
-   "visible": true
-  },
-  {
-   "group": "areas",
-   "seed_key": "areas-6",
-   "title_ar": "قانون الشركات والتجارة",
-   "desc_ar": "يتناول تأسيس الشركات وعقودها وحوكمتها والأعمال التجارية والمنازعات التجارية.",
-   "icon": "",
-   "link": "./legal/corporate/",
-   "tag_ar": "",
-   "highlight": false,
-   "order": 60,
    "visible": true
   },
   {

@@ -60,6 +60,11 @@ PAGES = {
     'book': 'book/index.html',
 }
 
+# صفحات مجالات العمل: كلها على نفس القالب، فالبلوكات بتتولّد من الصفحة نفسها
+LEGAL_SLUGS = ['criminal', 'family']
+for _slug in LEGAL_SLUGS:
+    PAGES['legal/' + _slug] = 'legal/%s/index.html' % _slug
+
 # (key, page, selector, kind, label, hint)
 BLOCKS = [
     # ---------------- الرئيسية ----------------
@@ -163,7 +168,21 @@ LIST_ATTRS = [
     ('testimonials', 'home', 'section[data-section="reviews"] .grid', 'reviews'),
 ]
 
-SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js?v=5"></script>'
+
+# ---------------------------------------------------------------- legal pages
+LEGAL_SECTION_NAMES = {
+    'scope': 'ما الذي نعمل عليه',
+    'docs': 'المستندات',
+    'venue': 'الجهة المختصة',
+    'factors': 'ما يؤثر في المدة والتكلفة',
+    'how': 'كيف نعمل على الملف',
+    'examples': 'حالات توضيحية',
+    'faq': 'أسئلة متكررة',
+    'cases': 'أنواع القضايا',
+}
+
+
+SCRIPT_TAG = '<script defer src="{p}assets/medad-cms.js?v=8"></script>'
 
 
 def page_path(page):
@@ -177,6 +196,64 @@ def read(page):
 
 def soup_of(page):
     return BeautifulSoup(read(page), 'html.parser')
+
+
+def _legal_items(slug, soup=None):
+    """يولّد عناصر صفحة مجال عمل بالترتيب: (المفتاح، العنصر، النوع، الاسم، التلميح)."""
+    page = 'legal/' + slug
+    if soup is None:
+        soup = soup_of(page)
+    out = []
+    hero = soup.select_one('main section.mh')
+    if hero:
+        for key, sel, kind, label in (
+                ('kick', '.kick', 'text', 'الكلمة الصغيرة فوق العنوان'),
+                ('title', 'h1', 'text', 'العنوان الرئيسي'),
+                ('sub', '.ar', 'text', 'الجملة تحت العنوان'),
+                ('intro', '.hsub', 'longtext', 'الوصف تحت الجملة')):
+            el = hero.select_one(sel)
+            if el is not None:
+                out.append(('%s.%s' % (slug, key), el, kind, label, ''))
+    for sec in soup.select('main section[id]'):
+        sid = sec.get('id')
+        name = LEGAL_SECTION_NAMES.get(sid, sid)
+        head = sec.select_one('.section-head')
+        h2 = (head.select_one('h2') if head else None) or sec.select_one('h2')
+        if h2 is not None:
+            out.append(('%s.%s.h2' % (slug, sid), h2, 'text', 'عنوان قسم: %s' % name, ''))
+        if head is not None:
+            lead = head.find_next_sibling('p')
+            if lead is not None and lead.name == 'p':
+                out.append(('%s.%s.lead' % (slug, sid), lead, 'longtext', 'الفقرة التعريفية: %s' % name, ''))
+        ci = 0
+        for grid in sec.select('.grid'):
+            for card in grid.find_all(recursive=False):
+                ci += 1
+                h3 = card.find('h3')
+                par = card.find('p')
+                if h3 is not None:
+                    out.append(('%s.%s.c%d.t' % (slug, sid, ci), h3, 'text',
+                                '%s — عنوان %d' % (name, ci), ''))
+                if par is not None:
+                    out.append(('%s.%s.c%d.d' % (slug, sid, ci), par, 'longtext',
+                                '%s — وصف %d' % (name, ci), ''))
+        li = 0
+        for ul in sec.select('ul'):
+            li += 1
+            out.append(('%s.%s.list%d' % (slug, sid, li), ul, 'longtext',
+                        '%s — القائمة' % name, 'كل سطر = عنصر في القائمة'))
+    return out
+
+
+def _legal_blocks(slug):
+    page = 'legal/' + slug
+    return [(key, page, '[data-cms="%s"]' % key, kind, label, hint)
+            for key, el, kind, label, hint in _legal_items(slug)]
+
+
+
+
+BLOCKS += _legal_blocks('criminal') + _legal_blocks('family')
 
 
 def save(page, soup):
@@ -205,7 +282,7 @@ def patch():
             if key:
                 sec['data-section'] = key
         for key, pg, sel, kind, label, hint in BLOCKS:
-            if pg != page:
+            if pg != page or pg.startswith('legal/'):
                 continue
             els = soup.select(sel)
             if len(els) != 1:
@@ -222,6 +299,11 @@ def patch():
                 report.append('LIST %s -> %d matches (%s)' % (attr, len(els), sel))
                 continue
             els[0]['data-cms-list'] = attr
+        # صفحات مجالات العمل: البلوكات بتتحط على العناصر نفسها بالترتيب
+        slug = page.split('/', 1)[1] if page.startswith('legal/') else None
+        if slug:
+            for key, el, kind, label, hint in _legal_items(slug, soup):
+                el['data-cms'] = key
         # script tag, page-relative
         depth = PAGES[page].count('/')
         prefix = '../' * depth if depth else './'
@@ -273,7 +355,9 @@ def extract():
         soup = soup_of(pg)
         els = soup.select(sel)
         if len(els) != 1:
-            raise SystemExit('extract: %s matched %d' % (key, len(els)))
+            # بلوك قديم مش لاقي عنصره في الصفحة الحالية: نتخطاه بدل ما نوقف الاستخراج
+            print('extract: skip %s (%d matches)' % (key, len(els)))
+            continue
         el = els[0]
         row = {'page': pg, 'label': label, 'hint': hint, 'kind': kind, 'order': order,
                'ar': '', 'en': '', 'text_ar': ''}
@@ -386,6 +470,9 @@ def set_link(el, href, label):
 
 
 def render_block(el, kind, row):
+    if el.name in ('ul', 'ol'):
+        render_line_items(el, row['ar'])
+        return
     if kind == 'link':
         set_link(el, row['ar'], row.get('text_ar', ''))
     elif kind == 'image':
