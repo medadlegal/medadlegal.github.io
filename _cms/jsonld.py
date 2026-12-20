@@ -461,7 +461,7 @@ def founder(html):
         "knowsLanguage": [{"@type": "Language", "name": "العربية"},
                           {"@type": "Language", "name": "الإنجليزية"}],
         "sameAs": ["https://www.youtube.com/@medadlegal",
-                   "https://www.linkedin.com/in/mahmoud-hesham92"],
+                   "https://www.linkedin.com/in/mahmoud-hesham92", "https://www.tiktok.com/@medadlegal"],
     }
     a = areas()
     if a:
