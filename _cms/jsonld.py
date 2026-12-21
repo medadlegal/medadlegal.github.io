@@ -414,7 +414,11 @@ def organization():
         "address": {"@type": "PostalAddress", "streetAddress": "ش الثورة",
                     "addressLocality": "طهطا", "addressRegion": "سوهاج",
                     "addressCountry": "EG"},
-        "areaServed": {"@type": "Country", "name": "Egypt"},
+        "areaServed": [
+            {"@type": "City", "name": "طهطا"},
+            {"@type": "AdministrativeArea", "name": "سوهاج"},
+            {"@type": "Country", "name": "Egypt"},
+        ],
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
@@ -535,7 +539,11 @@ def build(rel, html, dates):
         svc = {"@type": "Service", "@id": url + "#service", "url": url,
                "name": title, "serviceType": title,
                "provider": {"@id": ORG_ID},
-               "areaServed": {"@type": "Country", "name": "Egypt"}}
+               "areaServed": [
+                   {"@type": "City", "name": "طهطا"},
+                   {"@type": "AdministrativeArea", "name": "سوهاج"},
+                   {"@type": "Country", "name": "Egypt"},
+               ]}
         if lead:
             svc["description"] = lead
         nodes.append(svc)
