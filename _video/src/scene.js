@@ -797,7 +797,7 @@
     /* ---- fit: a card never enters the caption zone and never gets cut off ----
        The caption area is reserved (per card: the tallest caption shown while it is up).
        If the card is too tall, its type shrinks step by step until it fits. */
-    const zr = cardZone.getBoundingClientRect();
+    const zr = cardZone.getBoundingClientRect();    /* حدود الأمان من التصميم نفسه (spec.css): مفيش حاجة مهمة في أعلى ٨٪ ولا أسفل ١٤٪ */    const safeTop = H * (H > W ? 0.08 : 0.05);    const safeBottom = H * (H > W ? 0.86 : 0.90);    const overflows = [];
     const lowerBottom = H - lower.getBoundingClientRect().bottom;   // px from the stage bottom to the caption baseline
     const fitLog = [];
     for (const c of cards) {
@@ -818,7 +818,7 @@
         f -= 0.03;
         texts.forEach((n, i) => { n.style.fontSize = (base[i] * f).toFixed(2) + 'px'; });
       }
-      fitLog.push({ beat: beats.indexOf(b), h: Math.round(el.offsetHeight), avail: Math.round(avail()), f: +f.toFixed(2), capH: Math.round(capH) });
+      fitLog.push({ beat: beats.indexOf(b), h: Math.round(el.offsetHeight), avail: Math.round(avail()), f: +f.toFixed(2), capH: Math.round(capH) });      /* ---- بوابة البوكس الحقيقي ---- بنقيس الكارت في نفس وضع الرندر (متوسّط على نقطة الارتكاز)، مش في وضعه الساكن، وبنقارنه بحدود الأمان وبأعلى الكابشن. */      const keep = el.style.transform;      el.style.transform = 'translate(-50%, -50%) translate(' + px(c.spec.x || 0) + 'px,' + px(c.spec.y || 0) + 'px)';      const rr = el.getBoundingClientRect();      el.style.transform = keep;      const limitBottom = Math.min(safeBottom, maxBottom);      if (rr.top < safeTop - 1 || rr.bottom > limitBottom + 1) {        overflows.push({ beat: beats.indexOf(b), top: Math.round(rr.top), bottom: Math.round(rr.bottom),                         safeTop: Math.round(safeTop), limitBottom: Math.round(limitBottom), f: +f.toFixed(2),                         chars: (texts.map(n => n.textContent).join(' ') || '').length });      }
       el.style.display = 'none'; el.style.opacity = '';
     }
     window.__fit = fitLog;
@@ -862,7 +862,7 @@
       height: H,
       sentences: sentences.map(sn => sn.h),
       layout: window.__layout,
-      fit: window.__fit,
+      fit: window.__fit,      overflow: overflows,
       logoLoaded: logo.naturalWidth > 0,
       logoNatural: logo.naturalWidth + 'x' + logo.naturalHeight
     };
