@@ -133,7 +133,7 @@ await page.waitForFunction('window.__ready === true', { timeout: 120000 });
 const info = await page.evaluate(() => window.__info);
 console.log('scene ready:', JSON.stringify(info));
 
-if (!info.fontReady) throw new Error('Cairo did not load - refusing to render unshaped text');
+if (!info.fontReady) throw new Error('Cairo did not load - refusing to render unshaped text');/* كارت خارج حدود الأمان أو داخل في مكان الكابشن: الرندر بيقف بدل ما يطلع فيديو بكارت مقصوص أو كارت واقع على اللوجو. لو الحالة مقصودة، شغّل بـ --allow-overflow. */if (info.overflow && info.overflow.length && !flags.has('--allow-overflow')) {  console.error('overflow:', JSON.stringify(info.overflow));  throw new Error('كارت خارج حدوده في ' + info.overflow.length + ' موضع — ظبط النص أو مكان الكارت (أو --allow-overflow)');}
 if (!info.logoLoaded) throw new Error('logo did not load');
 
 const crf = (() => { const i = argv.indexOf('--crf'); return i >= 0 ? Number(argv[i+1]) : 18; })();
