@@ -1,0 +1,75 @@
+name: jsonld-areaserved
+
+# One-off, surgical SEO fix.
+# Rewrites ONLY the areaServed fragment inside the JSON-LD block of each page:
+#   "areaServed":{"@type":"Country","name":"Egypt"}
+# becomes
+#   "areaServed":[{"@type":"City","name":"طهطا"},{"@type":"AdministrativeArea","name":"سوهاج"},{"@type":"Country","name":"Egypt"}]
+# It never rebuilds a page and never touches any other text.
+# The generator (_cms/jsonld.py) already emits the new shape, so pages rebuilt
+# later stay correct and this job simply finds nothing left to change.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jsonld-areaserved
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Replace the areaServed fragment only
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+
+          OLD = '"areaServed":{"@type":"Country","name":"Egypt"}'
+          NEW = ('"areaServed":[{"@type":"City","name":"\u0637\u0647\u0637\u0627"},'
+                 '{"@type":"AdministrativeArea","name":"\u0633\u0648\u0647\u0627\u062c"},'
+                 '{"@type":"Country","name":"Egypt"}]')
+
+          changed = []
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              parts = p.parts
+              if any(x == '.git' or x.startswith('_') for x in parts):
+                  continue
+              s = p.read_text(encoding='utf-8')
+              if OLD in s:
+                  p.write_text(s.replace(OLD, NEW), encoding='utf-8')
+                  changed.append((str(p), s.count(OLD)))
+
+          print('files changed:', len(changed))
+          print('occurrences replaced:', sum(n for _, n in changed))
+          for name, n in changed[:10]:
+              print('  ', name, n)
+          if not changed:
+              print('nothing to do')
+          PY
+
+      - name: Commit when something really changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No page changed. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "medad-seo"
+          git config user.email "medad-seo@users.noreply.github.com"
+          git add -A
+          git commit -m "seo: areaServed = طهطا + سوهاج + مصر في كل الصفحات"
+          git push
+          echo "Committed:"
+          git --no-pager show --stat --oneline HEAD | tail -8
