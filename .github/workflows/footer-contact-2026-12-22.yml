@@ -23,7 +23,7 @@ jobs:
           import sys
 
           EMAIL = "mahmoud2014hesham@gmail.com"
-          skip = {pathlib.Path("contact/index.html")}
+          skip = {pathlib.Path("contact/index.html"), pathlib.Path("app.html")}
           changed = []
           for path in sorted(pathlib.Path(".").rglob("*.html")):
               if ".git" in path.parts or path in skip:
