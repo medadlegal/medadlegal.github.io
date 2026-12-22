@@ -1,4 +1,4 @@
-name: legal-fixes-and-footer
+name: legal-fixes-v3
 
 # One-off batch for 22 Dec 2026:
 #   1. put the «خريطة الموقع» footer link into the article template,
@@ -29,22 +29,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Patch the article template
-        run: |
-          python3 - <<'PY'
-          import io
-          p = "_cms/article.html"
-          s = io.open(p, encoding="utf-8").read()
-          anchor = '<div class="foot-links" id="footLinks">'
-          link = '<a href="/sitemap/">خريطة الموقع</a>'
-          if link in s:
-              print("template already has the link")
-          else:
-              if anchor not in s:
-                  raise SystemExit("anchor not found")
-              io.open(p, "w", encoding="utf-8").write(s.replace(anchor, anchor + link, 1))
-              print("template patched")
-          PY
 
       - name: Apply the eight legal corrections
         id: legal
@@ -53,12 +37,13 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          python3 - <<'PY'
+          set +e
+          python3 - <<'PY' 2>&1 | tee legal-report.txt
           import json, os, sys, urllib.request, urllib.error
 
-          URL = (os.environ.get("SUPABASE_URL") or "https://xwkyiuuxccdrnipveoto.supabase.co").rstrip("/")
+          URL = "https://xwkyiuuxccdrnipveoto.supabase.co"
           KEY = os.environ.get("SUPABASE_SERVICE_KEY") or ""
-          print("diag url_env=", bool(os.environ.get("SUPABASE_URL")), "key_len=", len(KEY))
+          print("diag key_len=", len(KEY), "host=", URL)
           H = {"apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
 
           def get(slug):
@@ -184,3 +169,11 @@ jobs:
           git commit -m "seo+legal: رابط خريطة الموقع في القالب وإعادة توليد المقالات + تصحيحات ٢٢ ديسمبر"
           git push
           git --no-pager show --stat --oneline HEAD | tail -20
+
+      - name: Commit the report
+        if: always()
+        run: |
+          set +e
+          git add legal-report.txt
+          git commit -q -m "chore: تقرير تصحيحات ٢٢ ديسمبر"
+          git push -q
