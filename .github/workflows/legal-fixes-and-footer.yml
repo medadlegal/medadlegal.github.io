@@ -1,0 +1,186 @@
+name: legal-fixes-and-footer
+
+# One-off batch for 22 Dec 2026:
+#   1. put the «خريطة الموقع» footer link into the article template,
+#   2. apply the eight approved legal corrections straight to the database,
+#   3. regenerate the article pages from the database,
+#   4. commit the template + the regenerated pages.
+# Step 2 never touches anything except the exact sentences listed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legal-fixes-and-footer
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Patch the article template
+        run: |
+          python3 - <<'PY'
+          import io
+          p = "_cms/article.html"
+          s = io.open(p, encoding="utf-8").read()
+          anchor = '<div class="foot-links" id="footLinks">'
+          link = '<a href="/sitemap/">خريطة الموقع</a>'
+          if link in s:
+              print("template already has the link")
+          else:
+              if anchor not in s:
+                  raise SystemExit("anchor not found")
+              io.open(p, "w", encoding="utf-8").write(s.replace(anchor, anchor + link, 1))
+              print("template patched")
+          PY
+
+      - name: Apply the eight legal corrections
+        id: legal
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+
+          URL = (os.environ.get("SUPABASE_URL") or "https://xwkyiuuxccdrnipveoto.supabase.co").rstrip("/")
+          KEY = os.environ.get("SUPABASE_SERVICE_KEY") or ""
+          print("diag url_env=", bool(os.environ.get("SUPABASE_URL")), "key_len=", len(KEY))
+          H = {"apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
+
+          def get(slug):
+              req = urllib.request.Request(
+                  URL + "/rest/v1/articles?slug=eq." + slug + "&select=slug,body_ar,faq_ar", headers=H)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print("GET failed", slug, e.code, e.read()[:200])
+                  raise
+
+          def patch(slug, body):
+              req = urllib.request.Request(
+                  URL + "/rest/v1/articles?slug=eq." + slug,
+                  data=json.dumps(body).encode("utf-8"), headers=H, method="PATCH")
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status
+
+          BODY = [
+              ("arrest-rights-egypt",
+               "<li>التحقيق ما يبدأش إلا بحضور محاميك. ولو معندكش محامي، بيتعين لك واحد.</li>",
+               "<li>من حقك تطلب محامي معاك في التحقيق. اطلبه، ولو اتمنعت، اطلب إن ده يتكتب في المحضر.</li>"),
+              ("arrest-rights-egypt",
+               "<li>مفيش محاكمة في جريمة عقوبتها الحبس من غير محامي.</li>",
+               ""),
+              ("tenant-eviction-egypt",
+               "المالك لا يجوز له أن يخرج المستأجر بنفسه، ولا أن يقطع عنه المياه أو الكهرباء، ولا أن يغيّر الأقفال ليمنعه من الدخول.",
+               "الإخلاء التنفيذي مش بيحصل غير بحكم قضائي وبواسطة الجهات المختصة. والمالك ماينفعش يقطع عنه المياه أو الكهرباء، ولا يغيّر الأقفال ليمنعه من الدخول."),
+              ("arrest-rights-egypt",
+               "من حقك متقولش حاجة، وأي كلام بتقوله بيتكتب ويستخدم بعد كده.",
+               "مفيش حد يقدر يجبرك على الكلام، وأي كلام تقوله بيتكتب في المحضر."),
+              ("crime-types-egypt",
+               "التنازل بيأثر في جرائم معينة بس، وفيه جرائم مينفعش فيها التنازل لأنها متعلقة بحق المجتمع. لازم مراجعة نوع الاتهام.",
+               "ده بيتوقف على نوع الجريمة؛ فيه جرائم الشكوى فيها أو التنازل فيها بيأثر، وفيه جرائم بتتعلق بحق المجتمع ومش بتقف بالتنازل."),
+              ("trust-receipt-egypt",
+               "الدفع ده جوهري، والمحكمة ملزمة ترد عليه،",
+               "الدفع ده بيفرق، والمحكمة بتبحثه،"),
+              ("khul-egypt",
+               "<li><b>نفقة العدة ونفقة المتعة بتسقط.</b></li>",
+               "<li><b>نفقة العدة ونفقة المتعة بتسقط.</b> وده رأي دار الإفتاء في الفتوى المنشورة، ومش نص في القانون، والحالة بتراجع مع محامي.</li>"),
+              ("old-rent-law-164-2025-egypt",
+               "ومجلس الوزراء ملزم يصدر القرار ده خلال <strong>شهر</strong> من تاريخ العمل بالقانون.",
+               "ومجلس الوزراء ملزم يصدر القرار ده خلال <strong>شهر</strong> من تاريخ العمل بالقانون (المادة ٨ من قانون ١٦٤ لسنة ٢٠٢٥)."),
+          ]
+          FAQ = [
+              ("arrest-rights-egypt",
+               "من حقك متقولش حاجة، وأي كلام بتقوله بيتكتب ويستخدم بعد كده.",
+               "مفيش حد يقدر يجبرك على الكلام، وأي كلام تقوله بيتكتب في المحضر."),
+              ("crime-types-egypt",
+               "التنازل بيأثر في جرائم معينة بس، وفيه جرائم مينفعش فيها التنازل لأنها متعلقة بحق المجتمع. لازم مراجعة نوع الاتهام.",
+               "ده بيتوقف على نوع الجريمة؛ فيه جرائم الشكوى فيها أو التنازل فيها بيأثر، وفيه جرائم بتتعلق بحق المجتمع ومش بتقف بالتنازل."),
+          ]
+
+          errors, touched = [], {}
+          for slug, old, new in BODY:
+              row = get(slug)[0]
+              body = row["body_ar"] or ""
+              if old not in body:
+                  errors.append("BODY missing in " + slug)
+                  continue
+              touched.setdefault(slug, dict(row))
+              touched[slug]["body_ar"] = body.replace(old, new, 1)
+
+          for slug, old, new in FAQ:
+              row = touched.get(slug) or get(slug)[0]
+              faq = row.get("faq_ar") or []
+              hit = 0
+              for item in faq:
+                  if old in (item.get("a") or ""):
+                      item["a"] = item["a"].replace(old, new, 1)
+                      hit += 1
+              if not hit:
+                  errors.append("FAQ missing in " + slug)
+                  continue
+              touched.setdefault(slug, dict(row))
+              touched[slug]["faq_ar"] = faq
+
+          for slug, row in touched.items():
+              print("PATCH", slug, patch(slug, {"body_ar": row["body_ar"], "faq_ar": row["faq_ar"]}))
+
+          checks = {
+              "arrest-rights-egypt": ("من حقك تطلب محامي معاك في التحقيق", "بيتعين لك واحد"),
+              "tenant-eviction-egypt": ("الإخلاء التنفيذي مش بيحصل غير بحكم قضائي", "المالك لا يجوز له أن يخرج المستأجر بنفسه"),
+              "crime-types-egypt": ("ده بيتوقف على نوع الجريمة", "التنازل بيأثر في جرائم معينة بس"),
+              "trust-receipt-egypt": ("الدفع ده بيفرق", "ملزمة ترد عليه"),
+              "khul-egypt": ("وده رأي دار الإفتاء", None),
+              "old-rent-law-164-2025-egypt": ("المادة ٨ من قانون ١٦٤", None),
+          }
+          print("--- verification ---")
+          for slug, (must, must_not) in checks.items():
+              body = get(slug)[0]["body_ar"] or ""
+              ok1 = must in body
+              ok2 = (must_not not in body) if must_not else True
+              print(slug, "new=", ok1, "old_gone=", ok2)
+              if not (ok1 and ok2):
+                  errors.append("VERIFY " + slug)
+
+          if errors:
+              print("--- problems ---")
+              for e in errors:
+                  print(e)
+              sys.exit(1)
+          print("LEGAL OK")
+          PY
+
+      - name: Regenerate the article pages
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/build_articles.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A
+          git commit -m "seo+legal: رابط خريطة الموقع في القالب وإعادة توليد المقالات + تصحيحات ٢٢ ديسمبر"
+          git push
+          git --no-pager show --stat --oneline HEAD | tail -20
