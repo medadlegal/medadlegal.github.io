@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fix:
@@ -28,16 +28,22 @@ jobs:
           python3 - <<'PY'
           import json, os, sys, urllib.request, urllib.error
 
-          URL = os.environ["SUPABASE_URL"].rstrip("/")
-          KEY = os.environ["SUPABASE_SERVICE_KEY"]
+          URL = (os.environ.get("SUPABASE_URL") or "https://xwkyiuuxccdrnipveoto.supabase.co").rstrip("/")
+          KEY = os.environ.get("SUPABASE_SERVICE_KEY") or ""
+          print("diag: url_set=", bool(os.environ.get("SUPABASE_URL")),
+                "key_len=", len(KEY))
           H = {"apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
 
           def get(slug):
               req = urllib.request.Request(
                   URL + "/rest/v1/articles?slug=eq." + slug + "&select=slug,body_ar,faq_ar",
                   headers=H)
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  return json.load(r)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print("GET failed", slug, e.code, e.read()[:200])
+                  raise
 
           def patch(slug, body):
               req = urllib.request.Request(
@@ -135,6 +141,18 @@ jobs:
               print("--- problems ---")
               for e in errors:
                   print(e)
+              open("legal-fixes-report.txt", "w", encoding="utf-8").write("FAIL\n" + "\n".join(errors))
               sys.exit(1)
           print("ALL OK")
+          open("legal-fixes-report.txt", "w", encoding="utf-8").write("OK")
           PY
+
+      - name: Publish the report
+        if: always()
+        run: |
+          set +e
+          git config user.name "medad-seo"
+          git config user.email "medad-seo@users.noreply.github.com"
+          git add legal-fixes-report.txt
+          git commit -m "chore: تقرير تصحيحات ٢٢ ديسمبر" -q
+          git push -q
