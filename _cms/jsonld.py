@@ -410,7 +410,7 @@ def organization():
         "description": ("مكتب مِداد للمحاماة: استشارات قانونية، وصياغة ومراجعة العقود، "
                         "وتجهيز الملفات والترافع أمام المحاكم المصرية."),
         "telephone": "+201035718878",
-        "email": "mahmoud2014hesham@gmail.com",
+
         "address": {"@type": "PostalAddress", "streetAddress": "ش الثورة",
                     "addressLocality": "طهطا", "addressRegion": "سوهاج",
                     "addressCountry": "EG"},
