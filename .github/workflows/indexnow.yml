@@ -1,0 +1,59 @@
+name: indexnow
+
+# Notifies IndexNow (Bing, Yandex, Seznam, Naver) whenever site content changes,
+# so new and updated pages are picked up quickly. Google does not use IndexNow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sitemap.xml"
+      - "articles/**"
+      - "*.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Submit the sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import urllib.request
+
+          HOST = "medadlegal.github.io"
+          KEY = "dfa696af69c3b7d2fc19159b0ec9080f"
+          KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
+
+          with open("sitemap.xml", encoding="utf-8") as fh:
+              urls = [u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", fh.read()) if u.strip()]
+          if not urls:
+              raise SystemExit("no URLs found in sitemap.xml")
+
+          payload = {
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": KEY_LOCATION,
+              "urlList": urls,
+          }
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=60) as response:
+              print(f"IndexNow accepted {len(urls)} URLs: HTTP {response.status}")
+          PY
