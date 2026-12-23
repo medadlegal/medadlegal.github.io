@@ -301,8 +301,8 @@ def jsonld_article(r):
     o = {"@context": "https://schema.org", "@type": "Article", "headline": r["h1"],
          "description": r["seo_desc"], "url": r["canonical"], "mainEntityOfPage": r["canonical"],
          "inLanguage": "ar", "datePublished": r["date_published"], "dateModified": r["date_modified"],
-         "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/mahmoud-hesham.html",
-                    "@id": SITE + "/mahmoud-hesham.html#person"},
+         "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/founder/",
+                    "@id": SITE + "/founder/#founder"},
          "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE + "/"}}
     if r["hero_src"]:
         o["image"] = SITE + "/" + re.sub(r"^(\.\./)+", "", r["hero_src"])
