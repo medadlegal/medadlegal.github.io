@@ -1,0 +1,84 @@
+name: internal-links-and-author-id-2026-12-23
+
+# One-off: two things the review asked for.
+# 1) One Person id for the author: the article generator pointed at
+#    /mahmoud-hesham.html (a noindex redirect stub). Point it at /founder/.
+# 2) Internal links: add a related block on the Tahta page, and let the normal
+#    generator render the related links now stored on the article rows.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+      SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: One Person id in the article generator
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path("_cms/build_articles.py")
+          s = p.read_text(encoding="utf-8")
+          old = '"url": SITE + "/mahmoud-hesham.html", "@id": SITE + "/mahmoud-hesham.html#person"'
+          new = '"url": SITE + "/founder/", "@id": SITE + "/founder/#founder"'
+          n = s.count(old)
+          if n != 1:
+              raise SystemExit("expected one match, got %d" % n)
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          print("generator patched")
+          PYEOF
+
+      - name: Related links block on the Tahta page
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path("lawyer-tahta-sohag/index.html")
+          html = p.read_text(encoding="utf-8")
+          anchor = '</ul></section>\n\n<section class="section container" id="faq">'
+          if html.count(anchor) != 1:
+              raise SystemExit("anchor not unique: %d" % html.count(anchor))
+          block = (
+              '</ul></section>\n\n'
+              '<section class="section container" id="related">'
+              '<div class="section-head"><div><span class="eyebrow">RELATED</span>'
+              '<h2>صفحات مرتبطة</h2></div></div>\n'
+              '<ul class="bullets">\n'
+              '<li><a href="/articles/muta-amount-egypt/">نفقة المتعة في مصر: كام، ومين تستحقها، وإزاي بتتحسب؟</a></li>\n'
+              '<li><a href="/articles/custody-egypt/">الحضانة في مصر: بتسقط إمتى؟ ومين بعد الأم؟ والرؤية بتنظم إزاي؟</a></li>\n'
+              '<li><a href="/articles/alimony-amount-egypt-guide/">النفقة في مصر: أنواعها ومقدارها</a></li>\n'
+              '</ul>\n'
+              '</section>\n\n'
+              '<section class="section container" id="faq">'
+          )
+          html = html.replace(anchor, block)
+          p.write_text(html, encoding="utf-8")
+          print("tahta page linked, %d chars" % len(html))
+          PYEOF
+
+      - name: Regenerate the article pages
+        run: python3 _cms/build_articles.py
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A articles sitemap.xml lawyer-tahta-sohag _cms
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "seo: one person id for the author, and internal links on the new pages"
+          git push
