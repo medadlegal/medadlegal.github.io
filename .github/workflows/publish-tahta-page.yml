@@ -1,0 +1,123 @@
+name: publish-tahta-page-2026-12-23
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the page
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          import json, re, pathlib, sys
+
+          MAIN_PARTS = [
+              "<main data-pagefind-body=\"\" id=\"main-content\">\n<section class=\"mh\"><div class=\"container\"><div class=\"in\">\n<div ",
+              "class=\"kick\">LAWYER IN TAHTA</div>\n<h1>محامي في طهطا – سوهاج</h1>\n<div class=\"ar\">مكتب مِداد للمحاماة — شارع الثورة، ",
+              "طهطا</div>\n<p class=\"hsub\">مكتب مِداد للمحاماة مكتبٌ في طهطا، محافظة سوهاج — شارع الثورة. نعمل مع من يقصده من أهل طهطا ",
+              "ومراكز سوهاج، ومع من يفضّل أن يبدأ أونلاين من أي محافظة.</p>\n<p class=\"hsub\">الفكرة التي قام عليها المكتب بسيطة: كثير من",
+              " الناس يتأخرون عن الخطوة القانونية الصحيحة لأنهم لا يفهمون ما يحدث ولا ما سيأتي. لذلك يبدأ العمل بشرح واضح للخطوة ",
+              "الأولى، ثم توثيق كل مرحلة، ثم ردٌّ مفهوم على السؤال قبل أن يتحول إلى خلاف.</p>\n<div class=\"rule\"></div>\n<div ",
+              "class=\"btns\"><a class=\"btn btn-g\" href=\"/book/\">احجز استشارة</a><a class=\"btn btn-o\" href=\"/contact/\">تواصل مع ",
+              "المكتب</a></div>\n</div></div></section>\n\n<section class=\"section container\" id=\"services\"><div ",
+              "class=\"section-head\"><div><span class=\"eyebrow\">WHAT WE DO</span><h2>ما الذي نقدمه؟</h2></div></div>\n<div class=\"grid ",
+              "grid-3\">\n<div class=\"card\"><h3>الاستشارات القانونية</h3><p>قراءة الموقف والأوراق، وبيان الخيارات والمخاطر قبل أي ",
+              "إجراء.</p></div>\n<div class=\"card\"><h3>القضايا المدنية والتجارية</h3><p>من إعداد المذكرات حتى الجلسات والطعن.</p></div>\n",
+              "<div class=\"card\"><h3>القانون الجنائي</h3><p>الدفاع من مرحلة التحقيق، وضمانات المحاكمة.</p></div>\n<div ",
+              "class=\"card\"><h3>الأسرة والأحوال الشخصية والمواريث</h3><p>النفقة، والخلع، والحضانة، وقسمة التركات.</p></div>\n<div ",
+              "class=\"card\"><h3>العقود والعقار</h3><p>صياغة ومراجعة العقود قبل التوقيع، ومنازعات الإيجار.</p></div>\n<div ",
+              "class=\"card\"><h3>الشركات</h3><p>التأسيس، والصياغة، والمراجعة القانونية للأعمال.</p></div>\n</div></section>\n\n<section ",
+              "class=\"section container\" id=\"how\"><div class=\"section-head\"><div><span class=\"eyebrow\">HOW IT WORKS</span><h2>كيف يسير ",
+              "العمل؟</h2></div></div>\n<div class=\"grid grid-2\">\n<div class=\"card\"><h3>١. سماع الوقائع كاملة</h3><p>نبدأ بما حدث فعلًا،",
+              " لا بخلاصة مختصرة.</p></div>\n<div class=\"card\"><h3>٢. تحديد الخطوة الأولى</h3><p>ما الذي يجب عمله الآن، وما الذي يجب ألا",
+              " يُفعَل.</p></div>\n<div class=\"card\"><h3>٣. توثيق كل مرحلة</h3><p>الأوراق والتواريخ والإجراءات، حتى لا يضيع حق بسبب ",
+              "تفصيل صغير.</p></div>\n<div class=\"card\"><h3>٤. المتابعة والإبلاغ</h3><p>تعرف موقفك في كل مرحلة، لا في نهايتها ",
+              "فقط.</p></div>\n</div></section>\n\n<section class=\"section container\" id=\"tools\"><div class=\"section-head\"><div><span ",
+              "class=\"eyebrow\">TOOLS</span><h2>أدوات تساعدك قبل أن تأتي</h2></div></div>\n<p>على الموقع أدوات تُستخدم قبل الاستشارة:</p>",
+              "\n<ul class=\"bullets\">\n<li><a href=\"/tools/inheritance/\">حاسبة الميراث</a>: تحديد الورثة ونصيب كل وارث، بالسند من نص ",
+              "القانون.</li>\n<li><a href=\"/tools/deadlines/\">حاسبة الميعاد</a>: آخر يوم للاستئناف أو النقض، مع حساب الجُمَع ",
+              "والعطلات.</li>\n<li><a href=\"/articles/\">المقالات القانونية</a>: شرح مبسّط للشيك المرتد، والإيجار القديم، والابتزاز ",
+              "الإلكتروني، وحقوق المقبوض عليه، وغيرها.</li>\n<li><a href=\"/legal/\">مجالات العمل</a>: تفصيل كل فرع من فروع العمل.</li>\n",
+              "</ul>\n<p>الأدوات استرشادية، والرأي النهائي يكون بعد مراجعة أوراقك.</p></section>\n\n<section class=\"section container\" ",
+              "id=\"contact-office\"><div class=\"section-head\"><div><span class=\"eyebrow\">VISIT US</span><h2>مواعيد المكتب ",
+              "والتواصل</h2></div></div>\n<ul class=\"bullets\">\n<li><strong>العنوان:</strong> شارع الثورة، طهطا، سوهاج.</li>\n",
+              "<li><strong>المواعيد:</strong> السبت – الخميس، ١٠ صباحًا – ٦ مساءً · الجمعة، ٥ – ١٠ مساءً.</li>\n<li><strong>الهاتف ",
+              "وواتساب:</strong> <a href=\"https://wa.me/201035718878\" rel=\"noopener\" target=\"_blank\">01035718878</a></li>\n",
+              "<li><strong>الحجز أونلاين:</strong> <a href=\"/book/\">احجز استشارة</a> — اختر الخدمة واليوم والساعة، ويؤكد المكتب ",
+              "الموعد.</li>\n<li><strong>من خارج سوهاج:</strong> نستقبل الطلبات من كل المحافظات، وتتوقف إمكانية تنفيذ كل خدمة على طبيعة ",
+              "العمل والجهة المختصة.</li>\n</ul></section>\n\n<section class=\"section container\" id=\"faq\"><div ",
+              "class=\"section-head\"><div><span class=\"eyebrow\">FAQ</span><h2>أسئلة شائعة</h2></div></div>\n<p class=\"qa\"><strong>هل ",
+              "الاستشارة تكون في المكتب أم أونلاين؟</strong> الاثنان متاحان: في المكتب بشارع الثورة بطهطا، أو عبر واتساب أو مكالمة ",
+              "هاتفية بحسب ما يناسبك.</p>\n<p class=\"qa\"><strong>هل تستقبلون قضايا من خارج سوهاج؟</strong> نعم، من كل محافظات مصر. ",
+              "ويُتفق على تفاصيل كل ملف قبل بدء العمل.</p>\n<p class=\"qa\"><strong>ما المستندات التي أحتاجها؟</strong> يختلف بحسب نوع ",
+              "الموقف: العقود والأوراق والمحادثات ذات الصلة. لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على ",
+              "التعامل.</p>\n<p class=\"qa\"><strong>كيف تُحدَّد قيمة الاستشارة؟</strong> تُحدَّد بالاتفاق معك على واتساب قبل أي ",
+              "تحويل.</p>\n</section>\n</main>",
+          ]
+          NEW_MAIN = ''.join(MAIN_PARTS)
+          TITLE = "محامي في طهطا – سوهاج | مِداد للمحاماة — محمود هشام"
+          DESC = "مكتب محاماة في طهطا، سوهاج: استشارات قانونية، عقود، وقضايا مدنية وجنائية وأسرة ومواريث، في المكتب أو أونلاين. للتواصل: 01035718878."
+          URL = "https://medadlegal.github.io/lawyer-tahta-sohag/"
+          SLUG = "lawyer-tahta-sohag"
+
+          src = pathlib.Path("legal/index.html").read_text(encoding="utf-8")
+          start = src.index("<main")
+          end = src.index("</main>") + len("</main>")
+          out = src[:start] + NEW_MAIN + src[end:]
+          out = re.sub(r"<title>.*?</title>", "<title>" + TITLE + "</title>", out, count=1, flags=re.S)
+          def swap_meta(text, attr, value):
+              pat = re.compile(r'<meta content="[^"]*" ' + attr + r'/>')
+              return pat.sub('<meta content="' + value.replace('"', "&quot;") + '" ' + attr + '/>', text, count=1)
+          out = swap_meta(out, 'name="description"', DESC)
+          out = swap_meta(out, 'property="og:title"', TITLE)
+          out = swap_meta(out, 'property="og:description"', DESC)
+          out = swap_meta(out, 'property="og:url"', URL)
+          out = out.replace('<link href="https://medadlegal.github.io/legal/" rel="canonical"/>', '<link href="' + URL + '" rel="canonical"/>')
+
+          def fix_graph(text):
+              m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S)
+              if not m:
+                  return text
+              data = json.loads(m.group(1))
+              keep = [n for n in data["@graph"] if n.get("@type") not in ("ItemList", "CollectionPage", "BreadcrumbList")]
+              keep.append({"@type": "BreadcrumbList", "@id": URL + "#breadcrumb", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://medadlegal.github.io/"},
+                  {"@type": "ListItem", "position": 2, "name": "محامي في طهطا – سوهاج", "item": URL}]})
+              keep.append({"@type": "Service", "@id": URL + "#service", "name": "خدمات قانونية في طهطا وسوهاج",
+                  "serviceType": "خدمات قانونية", "provider": {"@id": "https://medadlegal.github.io/#organization"},
+                  "areaServed": [{"@type": "City", "name": "طهطا"}, {"@type": "AdministrativeArea", "name": "سوهاج"}, {"@type": "Country", "name": "Egypt"}],
+                  "url": URL, "description": DESC})
+              keep.append({"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": TITLE, "inLanguage": "ar",
+                  "isPartOf": {"@id": "https://medadlegal.github.io/#website"}, "about": {"@id": "https://medadlegal.github.io/#organization"},
+                  "mainEntity": {"@id": URL + "#service"}, "breadcrumb": {"@id": URL + "#breadcrumb"}, "description": DESC})
+              data["@graph"] = keep
+              new_block = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
+              return text[:m.start()] + new_block + text[m.end():]
+
+          out = fix_graph(out)
+          pathlib.Path(SLUG).mkdir(exist_ok=True)
+          pathlib.Path(SLUG + "/index.html").write_text(out, encoding="utf-8")
+          print("page written", len(out), "bytes")
+          sm = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
+          if URL not in sm:
+              sm = sm.replace("</urlset>", "  <url><loc>" + URL + "</loc><lastmod>2026-12-23</lastmod></url>\n</urlset>")
+              pathlib.Path("sitemap.xml").write_text(sm, encoding="utf-8")
+              print("sitemap updated")
+
+          PYEOF
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "seo: add the Tahta-Sohag service page"
+          git push
+
