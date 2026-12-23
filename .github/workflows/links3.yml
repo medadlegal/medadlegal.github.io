@@ -1,0 +1,63 @@
+name: family-page-related-articles-2026-12-23
+
+# Adds a related-articles section to /legal/family/ linking the three family-law
+# articles. Additive only: no existing text is touched.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Insert the related-articles section
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+
+          p = pathlib.Path("legal/family/index.html")
+          html = p.read_text(encoding="utf-8")
+
+          needle = "<h2>مجالات تانية</h2>"
+          if html.count(needle) != 1:
+              raise SystemExit("needle count %d" % html.count(needle))
+          if 'id="related-articles"' in html:
+              print("already there")
+              raise SystemExit(0)
+
+          block = (
+              '<section class="section container" id="related-articles">'
+              '<div class="section-head"><div><span class="eyebrow">ARTICLES</span>'
+              '<h2>مقالات ذات صلة</h2></div></div>\n'
+              '<ul class="bullets">\n'
+              '<li><a href="../../articles/muta-amount-egypt/">نفقة المتعة في مصر: كام، ومين تستحقها، وإزاي بتتحسب؟</a></li>\n'
+              '<li><a href="../../articles/custody-egypt/">الحضانة في مصر: بتسقط إمتى؟ ومين بعد الأم؟ والرؤية بتنظم إزاي؟</a></li>\n'
+              '<li><a href="../../articles/alimony-amount-egypt-guide/">النفقة في مصر: أنواعها ومقدارها</a></li>\n'
+              '</ul>\n'
+              '</section>\n\n'
+          )
+
+          i = html.index(needle)
+          j = html.rindex('<section class="band">', 0, i)
+          html = html[:j] + block + html[j:]
+          p.write_text(html, encoding="utf-8")
+          print("inserted at", j, "new length", len(html))
+          PYEOF
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add legal/family/index.html
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "seo: link the family articles from the family practice page"
+          git push
