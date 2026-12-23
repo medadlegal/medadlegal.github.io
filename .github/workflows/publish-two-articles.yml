@@ -1,0 +1,64 @@
+name: publish-two-articles-2026-12-23
+# One-off: create the pages for two articles that are already published in the
+# database. build_articles.py never creates a page that does not exist, so this
+# job renders the page from the same template, then lets the normal generator
+# add the cards, the sitemap entry and refresh the blocks.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+      SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Render the two pages from the database
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, sys
+          sys.path.insert(0, "_cms")
+          import build_articles as ba
+          import jsonld
+          from seo_post import digits, add_breadcrumb
+          TARGETS = ("muta-amount-egypt", "custody-egypt")
+          tpl = open("_cms/article.html", encoding="utf-8").read()
+          rows = ba.fetch_rows()
+          by_slug = {}
+          for row in rows:
+              by_slug[row.get("slug") or ""] = row
+          print("published rows:", len(rows))
+          for slug in TARGETS:
+              row = by_slug.get(slug)
+              if row is None:
+                  raise SystemExit("not published in the database: " + slug)
+              body = (row.get("body_ar") or "").strip()
+              if not body:
+                  raise SystemExit("empty body: " + slug)
+              out = ba.render(ba.record(row), tpl)
+              out = add_breadcrumb(digits(out), "articles/" + slug)
+              out = jsonld.apply_html("articles/" + slug + "/index.html", out)
+              path = pathlib.Path("articles") / slug / "index.html"
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(out, encoding="utf-8")
+              print("wrote", path, len(out), "chars")
+          PYEOF
+      - name: Cards, sitemap and page blocks
+        run: python3 _cms/build_articles.py
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A articles sitemap.xml
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "articles: publish muta-amount-egypt and custody-egypt"
+          git push
