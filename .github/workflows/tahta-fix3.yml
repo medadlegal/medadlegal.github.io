@@ -1,0 +1,74 @@
+name: tahta-page-review-fixes-v3
+
+# One-off: the review asked for two changes on the Tahta page.
+# 1) Do not claim an independent MEDAD office at the address: the street is where
+#    clients are received, so the wording says that instead.
+# 2) The booking copy must say plainly that the request is not a confirmed
+#    appointment and that nothing is paid before the office confirms.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the edits
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+
+          path = pathlib.Path("lawyer-tahta-sohag/index.html")
+          html = path.read_text(encoding="utf-8")
+
+          EXACT = [
+              ("مكتب مِداد للمحاماة — شارع الثورة، طهطا",
+               "استقبال الموكلين في طهطا — شارع الثورة"),
+              ("مكتب مِداد للمحاماة مكتبٌ في طهطا، محافظة سوهاج — شارع الثورة.",
+               "استقبال الموكلين في طهطا، محافظة سوهاج — شارع الثورة."),
+              ("الفكرة التي قام عليها المكتب بسيطة",
+               "الفكرة التي قام عليها مِداد بسيطة"),
+              ("— اختر الخدمة واليوم والساعة، ويؤكد المكتب الموعد.</li>",
+               "— واختار الخدمة واليوم والساعة. الطلب مش موعد مؤكد؛ المكتب بيراجعه وبيرد عليك ويأكد الموعد. ومفيش أي دفع قبل ما المكتب يأكد الموعد.</li>"),
+              ('"description":"مكتب مِداد للمحاماة: استشارات قانونية',
+               '"description":"مِداد للمحاماة: استشارات قانونية'),
+          ]
+          ANY = [
+              ("مكتب محاماة في طهطا، سوهاج: استشارات قانونية",
+               "خدمات قانونية في طهطا، سوهاج: استشارات قانونية"),
+          ]
+
+          for old, new in EXACT:
+              count = html.count(old)
+              if count != 1:
+                  raise SystemExit("expected one match, got %d for: %s" % (count, old[:50]))
+              html = html.replace(old, new)
+
+          for old, new in ANY:
+              count = html.count(old)
+              if count < 1:
+                  raise SystemExit("no match for: %s" % old[:50])
+              print("replacing %d x %s" % (count, old[:40]))
+              html = html.replace(old, new)
+
+          path.write_text(html, encoding="utf-8")
+          print("edited", path, len(html), "chars")
+          PYEOF
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add lawyer-tahta-sohag/index.html
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "tahta: clients are received there, and the booking terms are explicit"
+          git push
