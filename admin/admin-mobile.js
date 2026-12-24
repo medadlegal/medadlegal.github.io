@@ -87,6 +87,28 @@
   function hideToast() { if (toastEl) toastEl.classList.remove("show"); }
   window.admToast = toast;
 
+  /* ------------------------------------- تشغيل النشر فورًا (Worker خارجي) */
+  // المفتاح مش هنا: الـWorker بيتحقق من جلسة الأدمن بتاعة Supabase نفسها.
+  // لو الـWorker وقع، مفيش مشكلة: الجدولة العادية بتولّد الصفحة بعد شوية.
+  var PUBLISH_WORKER = "https://medad-publish.elatsh.workers.dev/";
+  function triggerPublish() {
+    try {
+      var a = sbAuth();
+      if (!a || !a.access) return;
+      var ctrl = new AbortController();
+      var t = setTimeout(function () { ctrl.abort(); }, 6000);
+      fetch(PUBLISH_WORKER, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + a.access },
+        signal: ctrl.signal,
+      })
+        .then(function (r) { clearTimeout(t); return r.json().catch(function () { return {}; }); })
+        .then(function (d) { if (d && d.ok) console.log("publish trigger ok", d.commit || "throttled"); })
+        .catch(function () { /* الجدولة العادية هتغطي */ });
+    } catch (e) { /* ignore */ }
+  }
+  window.admTriggerPublish = triggerPublish;
+
   /* --------------------------------------- متابعة ظهور المقال على الموقع */
   var pollTimers = {};
   function watchLive(slug, title) {
@@ -487,6 +509,7 @@
           var b = doc.createElement("button");
           b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
           toastEl.appendChild(b);
+          triggerPublish();                  // ask the Worker to build the page now
           if (!id) watchLive(slug, title);   // a new page: follow it until it is live
         } else {
           toast("<b>اتحفظ.</b> المقال محفوظ كمسودة.", false);
