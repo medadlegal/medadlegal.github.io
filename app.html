@@ -413,7 +413,7 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
   <div class="container">
     <div class="foot">
       <div>
-        <a class="brand" href="#/"><img class="lg" src="/assets/logo.svg?v=2" alt="MEDAD" width="38" height="38"> <span data-i18n="brand">مِداد</span></a>
+        <a class="brand" href="#/"><img alt="" class="lk lk-d" height="96" src="/assets/logo/medad-lockup-gold.svg?v=2" width="49"/><img alt="" class="lk lk-l" height="96" src="/assets/logo/medad-lockup-burgundy.svg?v=2" width="49"/><span class="sr-only" data-i18n="brand">مِداد</span></a>
         <small data-i18n="footTag">مِداد القانون.</small>
       </div>
       <div class="foot-links" id="footLinks"><a href="/sitemap/">خريطة الموقع</a></div>
@@ -1906,7 +1906,7 @@ function cmsPreview(){
   var body=(f.body_ar&&f.body_ar.value||"");
   var w=window.open("","_blank");
   if(!w){alert("المتصفح منع فتح نافذة المعاينة");return;}
-  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(title||"معاينة")+'</title><style>body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;background:#F2EBDF;color:#171719}h1{font-size:1.6rem;line-height:1.5}img{max-width:100%;height:auto}</style></head><body><div style="font-size:.8rem;opacity:.6;margin-bottom:12px">معاينة — لا تُنشر تلقائيًا</div><h1>'+(title||"")+'</h1>'+body+'</body></html>');
+  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(title||"معاينة")+'</title><style>body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;background:#F2EBDF;color:#171719}h1{font-size:1.6rem;line-height:1.5}img{max-width:100%;height:auto}</style></head><body><div style="font-size:.8rem;opacity:.6;margin-bottom:12px">معاينة — لا تُنشر تلقائيًا</div><h1>'+(title||"")+'</h1>'+body+'<style id="brand-lockup-css">.lk-l{display:none}html[data-theme="light"] .lk-d{display:none}html[data-theme="light"] .lk-l{display:inline-block}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.foot .brand .lk{height:96px;width:auto;border-radius:0}</style></body></html>');
   w.document.close();
 }
 (function(){
