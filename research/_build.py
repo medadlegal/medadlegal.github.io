@@ -108,7 +108,7 @@ def head(title, desc, path, extra_ld=None):
         'document.documentElement.setAttribute("data-theme","dark");}</script><meta charset="UTF-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
         "<title>" + E(title) + '</title><meta name="description" content="' + E(desc) + '">\n'
-        '<meta name="robots" content="index,follow"><meta name="theme-color" content="#241019">\n'
+        '<meta name="robots" content="index,follow"><meta name="theme-color" content="#321923">\n'
         '<link rel="canonical" href="' + url + '">\n'
         '<meta property="og:type" content="website"><meta property="og:title" content="' + E(title) + '">'
         '<meta property="og:description" content="' + E(desc) + '"><meta property="og:url" content="' + url + '">'

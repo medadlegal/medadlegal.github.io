@@ -16,15 +16,15 @@
 
   var CSS = [
     ".avideo{margin:0 0 36px}",
-    ".avideo .avwrap{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:#241019}",
-    ".avideo .avposter{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:#241019;cursor:pointer;display:block}",
+    ".avideo .avwrap{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:#321923}",
+    ".avideo .avposter{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:#321923;cursor:pointer;display:block}",
     ".avideo .avposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
-    ".avideo .avposter::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,16,25,.08),rgba(36,16,25,.42))}",
-    ".avideo .avplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(36,16,25,.72);border:2px solid #B18A55;color:#B18A55;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;padding-inline-start:5px;z-index:2;transition:background .2s,color .2s}",
-    ".avideo .avposter:hover .avplay,.avideo .avposter:focus-visible .avplay{background:#B18A55;color:#241019}",
+    ".avideo .avposter::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(50,25,35,.08),rgba(50,25,35,.42))}",
+    ".avideo .avplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(50,25,35,.72);border:2px solid #B18A55;color:#B18A55;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;padding-inline-start:5px;z-index:2;transition:background .2s,color .2s}",
+    ".avideo .avposter:hover .avplay,.avideo .avposter:focus-visible .avplay{background:#B18A55;color:#321923}",
     ".avideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}",
     ".avideo .avmeta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:10px 0 0;font-size:.875rem;color:var(--ink-soft)}",
-    ".avideo .avlabel{color:#B18A55;font-weight:600}",
+    ".avideo .avlabel{color:var(--gold-text,#B18A55);font-weight:600}",
     "@media(max-width:560px){.avideo .avplay{top:auto;left:14px;bottom:14%;transform:none;width:52px;height:52px;font-size:20px;padding-inline-start:3px}}"
   ].join("");
 

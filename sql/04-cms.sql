@@ -752,7 +752,7 @@ insert into public.site_settings(key,value_ar,value_en,is_public)
 values ($md$logo_url$md$,$md$/assets/medad-mark.svg$md$,$md$/assets/medad-mark.svg$md$,true)
 on conflict (key) do nothing;
 insert into public.site_settings(key,value_ar,value_en,is_public)
-values ($md$color_primary$md$,$md$#241019$md$,$md$#241019$md$,true)
+values ($md$color_primary$md$,$md$#321923$md$,$md$#321923$md$,true)
 on conflict (key) do nothing;
 insert into public.site_settings(key,value_ar,value_en,is_public)
 values ($md$color_accent$md$,$md$#B18A55$md$,$md$#B18A55$md$,true)

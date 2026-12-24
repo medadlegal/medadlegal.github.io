@@ -1,16 +1,16 @@
 /* ============================================================
    مِداد — تنسيق صفحات المؤسس (mobile-first)
-   هوية: بني غامق #241019 + ذهبي #B18A55. متغيرات CSS فقط، بدون مكتبات.
+   هوية: بني غامق #321923 + ذهبي #B18A55. متغيرات CSS فقط، بدون مكتبات.
    ============================================================ */
 :root{
-  --brand:#241019;
+  --brand:#321923;
   --gold:#B18A55;
   --gold-soft:#D3B98F;
   --gold-text:#7A5A2C;      /* ذهبي أغمق للنص على الخلفية الفاتحة (تباين أعلى) */
-  --bg:#F2EBDF;
-  --surface:#FBF6EC;
+  --bg:#FBF6EC;
+  --surface:#FFFFFF;
   --surface-2:#F7F0E4;
-  --heading:#241019;
+  --heading:#321923;
   --ink:#2A2521;
   --ink-soft:#5B5148;
   --line:#E3D8C6;
@@ -18,18 +18,18 @@
   --radius:16px;
   --tap:44px;
   --maxw:900px;
-  --shadow:0 10px 28px rgba(36,16,25,.10);
+  --shadow:0 10px 28px rgba(50,25,35,.10);
   --font:var(--font-ar,"Cairo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif);
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --bg:#241019;
-  --surface:#2E1724;
-  --surface-2:#331A29;
+  --bg:#321923;
+  --surface:#3C202E;
+  --surface-2:#452434;
   --heading:#FBF6EC;
   --ink:#FBF6EC;
   --ink-soft:#C9BCA9;
-  --line:#3A2231;
+  --line:#462936;
   --gold-text:#E3C08C;
   --shadow:0 10px 28px rgba(0,0,0,.38);
   color-scheme:dark;
@@ -206,7 +206,7 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 .vcard .poster{position:relative;display:block;background:var(--surface-2)}
 .vcard .poster img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .vcard .poster .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.1rem;background:linear-gradient(180deg,rgba(20,8,14,.05),rgba(20,8,14,.45))}
-.vcard .poster .play span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(36,16,25,.72);border:1px solid rgba(255,255,255,.35)}
+.vcard .poster .play span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(50,25,35,.72);border:1px solid rgba(255,255,255,.35)}
 .vcard .vb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
 .vcard h3{margin:0;font-size:.98rem;line-height:1.55;color:var(--heading)}
 .vcard p{margin:0;font-size:.85rem;color:var(--ink-soft)}

@@ -139,7 +139,7 @@ p { margin: 0; }
 }
 .btn:hover { background: #24101a; box-shadow: 0 8px 20px rgba(50, 25, 35, 0.22); }
 .btn:active { transform: translateY(1px); }
-.btn.gold { background: var(--gold); border-color: var(--gold); color: #241019; }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #321923; }
 .btn.gold:hover { background: var(--gold-2); border-color: var(--gold-2); color: #fff; }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn.ghost:hover { background: rgba(50, 25, 35, 0.05); box-shadow: none; }
@@ -212,7 +212,7 @@ p { margin: 0; }
 .code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   direction: ltr; text-align: left; font-size: 12.5px;
-  background: #241019; color: #f3e7d6; border-radius: 12px;
+  background: #321923; color: #f3e7d6; border-radius: 12px;
   padding: 14px; overflow-x: auto; white-space: pre;
 }
 

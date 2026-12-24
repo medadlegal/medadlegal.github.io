@@ -1,0 +1,33 @@
+/* ===== هوية مِداد — المصدر الوحيد لألوان الموقع =====
+   القيم المعتمدة (من ماستر برومبت المستشار):
+     العنابي  #321923
+     العاجي   #FBF6EC
+     الفحمي   #201C1D
+     الذهبي   #B18A55
+   أي تعديل على ألوان الموقع يحصل هنا فقط؛ الصفحات تحمّل الملف ده
+   بدل ما تكرر نفس القيم في <style> جوه كل صفحة.
+   الدرجات المشتقة (سطح الكروت، الحدود، العنابي الغامق) محسوبة من العنابي الجديد
+   عشان ترتيب الطبقات يفضل زي ما هو في الوضعين. */
+
+:root{
+  --burgundy:#321923; --burgundy-deep:#2A151D; --charcoal:#201C1D;
+  --gold:#B18A55; --gold-soft:#D3B98F; --ivory:#FBF6EC; --white:#FFFFFF;
+  --bg:#FBF6EC; --surface:#FFFFFF; --ink:#2A2521;
+  --ink-soft:#5F564E; --line:#E3D8C6; --accent:var(--burgundy); --accent-ink:var(--white);
+  --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
+}
+
+html[data-theme="dark"]{
+  --bg:#321923; --surface:#3C202E; --ink:#FBF6EC;
+  --ink-soft:#C9BCA9; --line:#462936; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+
+/* الذهبي كـ«نص»: #B18A55 مقروء على العنابي الغامق (5.11:1)،
+   لكن على العاجي/الأبيض تباينه 2.94:1 — أقل من حد القراءة.
+   فالنص الذهبي الصغير اللي بيقع على خلفية فاتحة ياخد الدرجة الأغمق.
+   (النص الذهبي جوه الهيرو الغامق بيفضل #B18A55.) */
+:root{--gold-text:#B18A55}
+html[data-theme="light"]{--gold-text:#6B4E24}
+html[data-theme="light"] :is(.role,.hero-line,.dl-kicker,.srch-lbl,
+  .abody .qa strong,.in-rules td:first-child,.in-ww-tbl td.nm){color:var(--gold-text)}
