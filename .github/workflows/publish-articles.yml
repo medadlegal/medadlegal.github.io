@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  # instant publish: a server-side trigger commits this one file after a
+  # dashboard publish, so the page is built in seconds instead of waiting for cron
+  push:
+    paths:
+      - _auto/publish-trigger.txt
 
 permissions:
   contents: write
