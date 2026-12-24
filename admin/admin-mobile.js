@@ -140,7 +140,7 @@
         .catch(function () { /* اتصال مؤقت — نكمل المحاولة */ });
     }
     attempt();
-    pollTimers[slug] = setInterval(attempt, 30000);
+    pollTimers[slug] = setInterval(attempt, 15000);
   }
 
   /* ----------------------------------------------------- نقل عربي → لاتيني */
@@ -500,8 +500,8 @@
         try { localStorage.removeItem(draftKey(id)); } catch (e) {}
         if (wasPublished && slug) {
           toast("<b>اتحفظ ونُشر.</b> " + (id
-            ? "التعديل بيظهر على الموقع خلال دقايق."
-            : "صفحة المقال بتظهر على الموقع خلال ٥ دقايق تقريبًا."), true);
+            ? "التعديل بيظهر على الموقع خلال دقيقة إلى دقيقتين."
+            : "صفحة المقال بتظهر على الموقع خلال دقيقة إلى دقيقتين."), true);
           var a = doc.createElement("a");
           a.href = "https://medadlegal.github.io/articles/" + slug + "/";
           a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح الصفحة";
