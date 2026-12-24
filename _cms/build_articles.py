@@ -284,8 +284,12 @@ def record(row):
         "slug": slug,
         "video_id": row.get("video_id") or "",
         "h1": h1,
-        "seo_title": row.get("seo_title_ar") or "",
-        "seo_desc": row.get("seo_desc_ar") or "",
+        # a row published from the phone may carry no SEO fields: fall back to the
+        # headline and the excerpt so <title>, og: and the meta description are
+        # never empty on the live page
+        "seo_title": row.get("seo_title_ar") or plain(h1),
+        "seo_desc": (row.get("seo_desc_ar") or plain(row.get("excerpt_ar") or "")
+                     or plain(body)[:155]),
         "canonical": SITE + "/articles/" + slug + "/",
         "og_image": og_image(row, slug),
         "hero_src": row.get("image_path") or "",
