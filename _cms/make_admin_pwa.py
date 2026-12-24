@@ -71,6 +71,13 @@ def build(src_html):
     if not n:
         raise SystemExit("no <title> found in app.html")
 
+    # the admin page talks to the publish Worker: allow it in connect-src for
+    # this copy only (the public pages keep their own CSP untouched)
+    html = html.replace(
+        "connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co",
+        "connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co "
+        "https://medad-publish.elatsh.workers.dev", 1)
+
     # canonical: the admin page is not the homepage
     html = re.sub(r'<link rel="canonical" href="[^"]*">',
                   '<link rel="canonical" href="https://medadlegal.github.io/admin/">',
