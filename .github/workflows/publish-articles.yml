@@ -1,13 +1,16 @@
 name: publish-articles
 
 # Regenerates the article pages in /articles from the Supabase articles table.
-# The database is the source of truth for article content; this job only copies
-# it into the static pages. It never creates a page that does not exist, never
-# writes a row with an empty body, and commits only when a page really changed.
+# With --create it also builds the page for a newly published row (dashboard publish).
+# The database is the source of truth for article content; this job copies it
+# into the static pages. With --create a published row that has no page yet gets
+# one (this is how publishing from the phone reaches the live site), but only for
+# a safe slug and a body with real text; frozen pages are never touched. It never
+# writes a row with an empty body and commits only when something really changed.
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +38,7 @@ jobs:
         env:
           SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
           SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
-        run: python3 _cms/build_articles.py
+        run: python3 _cms/build_articles.py --create
 
       - name: Commit changed pages
         run: |

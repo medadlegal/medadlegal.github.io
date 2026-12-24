@@ -251,6 +251,14 @@ def stamp_sitemap(rows, check):
     return changed
 
 
+def og_image(row, slug):
+    """Social card image: an uploaded absolute URL, else the local thumb."""
+    p = (row.get("image_path") or "").strip()
+    if p.startswith("http://") or p.startswith("https://"):
+        return p
+    return SITE + "/assets/img/thumbs/" + slug + ".jpg"
+
+
 def record(row):
     slug = row["slug"]
     src = row.get("sources_ar")
@@ -279,7 +287,7 @@ def record(row):
         "seo_title": row.get("seo_title_ar") or "",
         "seo_desc": row.get("seo_desc_ar") or "",
         "canonical": SITE + "/articles/" + slug + "/",
-        "og_image": SITE + "/assets/img/thumbs/" + slug + ".jpg",
+        "og_image": og_image(row, slug),
         "hero_src": row.get("image_path") or "",
         "hero_alt": plain(h1),
         "kicker": row.get("kicker_ar") or "",
@@ -305,7 +313,8 @@ def jsonld_article(r):
                     "@id": SITE + "/founder/#founder"},
          "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE + "/"}}
     if r["hero_src"]:
-        o["image"] = SITE + "/" + re.sub(r"^(\.\./)+", "", r["hero_src"])
+        hero = r["hero_src"]
+        o["image"] = hero if hero.startswith("http") else SITE + "/" + re.sub(r"^(\.\./)+", "", hero)
     return ('<script type="application/ld+json">' +
             json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>")
 
@@ -386,13 +395,33 @@ def render(r, tpl):
     return out
 
 
+def new_page_blocker(row, slug, frozen, allow_create):
+    """Why a published row must not get a new page, or '' when it may.
+
+    A page is only created on purpose (`--create`), only for a slug that is a
+    safe URL, only for a body with real text, and never for a frozen page.
+    """
+    if not allow_create:
+        return "creation not enabled"
+    if slug in frozen:
+        return "frozen: %s" % frozen[slug]
+    if not re.match(r"^[a-z0-9][a-z0-9-]{1,80}$", slug):
+        return "slug is not a safe URL"
+    if len(plain(row.get("body_ar") or "")) < 200:
+        return "body is too short for a page"
+    if not (row.get("title_ar") or "").strip():
+        return "row has no Arabic title"
+    return ""
+
+
 def main():
     check = "--check" in sys.argv
+    allow_create = "--create" in sys.argv
     tpl = open(TPL_PATH, encoding="utf-8").read()
     rows = fetch_rows()
     if not rows:
         raise SystemExit("no published rows returned by supabase")
-    changed, same, skipped = [], [], []
+    changed, same, skipped, created = [], [], [], []
     frozen = frozen_slugs()
     for row in rows:
         slug = row.get("slug") or ""
@@ -404,14 +433,21 @@ def main():
             skipped.append((slug, "row body is empty"))
             continue
         if not os.path.exists(path):
-            skipped.append((slug, "no page at articles/%s/index.html" % slug))
-            continue
+            why = new_page_blocker(row, slug, frozen, allow_create)
+            if why:
+                skipped.append((slug, "no page at articles/%s/index.html (%s)" % (slug, why)))
+                continue
+            created.append(slug)
+            if not check:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
         if slug in frozen:
             skipped.append((slug, "frozen: %s" % frozen[slug]))
             continue
         out = add_breadcrumb(digits(render(record(row), tpl)), "articles/%s" % slug)
         out = jsonld.apply_html("articles/%s/index.html" % slug, out)
-        old = open(path, encoding="utf-8").read()
+        old = ""
+        if os.path.exists(path):
+            old = open(path, encoding="utf-8").read()
         if out == old:
             same.append(slug)
             continue
@@ -422,8 +458,10 @@ def main():
     cards_added = stamp_cards(rows, check)
     sitemap_change = stamp_sitemap(rows, check)
     print("pages identical: %d" % len(same))
-    for s in same:
-        print("   = %s" % s)
+    if created:
+        print("pages created: %d%s" % (len(created), " (not written, --check)" if check else ""))
+        for s in created:
+            print("   + %s" % s)
     print("pages changed: %d%s" % (len(changed), " (not written, --check)" if check else ""))
     for s in changed:
         print("   ~ %s" % s)

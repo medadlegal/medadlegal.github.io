@@ -1,0 +1,216 @@
+/* ==========================================================================
+   مِداد — لوحة التحكم: طبقة الموبايل (تُحمّل مع نسخة /admin/ فقط)
+   لا تؤثر على أي صفحة عامة في الموقع: الملف بيُحمّل من /admin/index.html بس.
+   ========================================================================== */
+
+:root{
+  --adm-burgundy:#321923;
+  --adm-burgundy-deep:#241018;
+  --adm-gold:#B18A55;
+  --adm-cream:#FBF6EC;
+  --adm-ink:#171719;
+  --adm-radius:14px;
+  --adm-bar-h:64px;
+}
+
+/* ---------- شريط التطبيق العلوي ---------- */
+.adm-appbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:linear-gradient(180deg,var(--adm-burgundy),var(--adm-burgundy-deep));
+  color:var(--adm-cream);
+  box-shadow:0 2px 14px rgba(0,0,0,.22);
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.adm-appbar .adm-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:var(--adm-gold);color:var(--adm-burgundy);
+  display:grid;place-items:center;font-weight:800;font-size:1rem;
+}
+.adm-appbar .adm-title{flex:1;min-width:0;line-height:1.25}
+.adm-appbar .adm-title b{display:block;font-size:.98rem;font-weight:700}
+.adm-appbar .adm-title small{display:block;font-size:.72rem;opacity:.72;letter-spacing:.06em}
+.adm-appbar button{
+  border:1px solid rgba(251,246,236,.28);background:transparent;color:var(--adm-cream);
+  border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-size:.82rem;cursor:pointer;
+}
+.adm-appbar button.adm-gold{background:var(--adm-gold);border-color:var(--adm-gold);color:var(--adm-burgundy);font-weight:700}
+
+/* ---------- حالة الاتصال ---------- */
+.adm-offline{
+  display:none;padding:8px 14px;font-size:.82rem;text-align:center;
+  background:#8a2c2c;color:#fff;
+}
+body.adm-is-offline .adm-offline{display:block}
+
+/* ---------- تنسيق عام للموبايل ---------- */
+@media (max-width:760px){
+  body.adm-app{padding-bottom:calc(var(--adm-bar-h) + env(safe-area-inset-bottom) + 12px)}
+  body.adm-app > header{display:none}          /* رأس الموقع العام مش جزء من التطبيق */
+  body.adm-app > footer{display:none}
+  body.adm-app .section{padding-top:14px;padding-bottom:24px}
+  body.adm-app #admRoot{padding:0 2px}
+  .adm-app .container{width:100%;padding-inline:12px}
+
+  .adm-app .section-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .adm-app .section-head h2{font-size:1.15rem;margin:0}
+  .adm-app .section-head h3{font-size:1rem}
+  .adm-app .eyebrow{font-size:.68rem;letter-spacing:.16em}
+
+  /* الحقول: 16px يمنع الزوم التلقائي على الموبايل */
+  .adm-app input,.adm-app textarea,.adm-app select{
+    font-family:inherit;font-size:16px!important;min-height:48px;width:100%;max-width:100%;
+    border-radius:12px;padding:11px 13px;line-height:1.6;
+    box-sizing:border-box;
+  }
+  .adm-app textarea{min-height:96px;resize:vertical}
+  .adm-app input[type=checkbox]{min-height:0;width:22px;height:22px;flex:none;accent-color:var(--adm-gold)}
+  .adm-app label{font-size:.86rem;line-height:1.5}
+
+  /* الأزرار: مساحة إصبع مريحة */
+  .adm-app .btn{min-height:48px;padding:12px 18px;font-size:.95rem;border-radius:12px}
+  .adm-app .btn-ghost{min-height:44px}
+  .adm-app .card{padding:14px;border-radius:var(--adm-radius)}
+
+  /* الجداول تتحول لكروت — مفيش تمرير أفقي */
+  .adm-app table{display:block;width:100%!important;border-collapse:separate;border-spacing:0}
+  .adm-app table thead{display:none}
+  .adm-app table tbody{display:block}
+  .adm-app table tr{
+    display:block;padding:12px;margin-bottom:10px;
+    border:1px solid color-mix(in srgb,var(--adm-gold) 32%,transparent);
+    border-radius:12px;background:color-mix(in srgb,var(--adm-gold) 5%,transparent);
+  }
+  .adm-app table td{display:block;width:auto!important;padding:3px 0;text-align:right!important;border:0}
+  .adm-app table td:last-child{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .adm-app table td:last-child .btn{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:.88rem}
+  .adm-app table td strong{font-size:1rem}
+  .adm-app .badge{font-size:.75rem}
+
+  /* التابات */
+  .adm-app [role=tablist]{flex-wrap:wrap;gap:6px!important;position:sticky;top:0;z-index:5;
+    background:var(--bg,#12100f);padding:6px 0}
+  .adm-app [role=tab]{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:.88rem;border-radius:11px}
+}
+
+/* ---------- محرر المقالات ---------- */
+.adm-editor{display:grid;gap:14px}
+.adm-editor .adm-field{display:grid;gap:6px}
+.adm-editor .adm-field>span{font-size:.82rem;font-weight:600;opacity:.85}
+.adm-editor .adm-hint{font-size:.74rem;opacity:.6;line-height:1.5}
+.adm-editor .adm-row{display:grid;gap:12px}
+@media (min-width:560px){.adm-editor .adm-row.two{grid-template-columns:1fr 1fr}}
+
+.adm-toolbar{
+  display:flex;gap:6px;overflow-x:auto;padding:6px 2px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.adm-toolbar::-webkit-scrollbar{display:none}
+.adm-toolbar button{
+  flex:none;min-height:42px;min-width:44px;padding:0 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 42%,transparent);
+  background:transparent;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;
+}
+.adm-toolbar button:active{background:color-mix(in srgb,var(--adm-gold) 24%,transparent)}
+
+.adm-body-wrap{position:relative}
+.adm-body-wrap textarea{
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  line-height:1.9;min-height:300px;
+}
+
+.adm-img-preview{
+  display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;
+  border:1px dashed color-mix(in srgb,var(--adm-gold) 45%,transparent);
+}
+.adm-img-preview img{width:96px;height:54px;object-fit:cover;border-radius:8px;background:#0002;flex:none}
+.adm-img-preview .adm-img-meta{flex:1;min-width:0;font-size:.78rem;opacity:.8;word-break:break-all;direction:ltr;text-align:left}
+.adm-img-preview button{flex:none}
+
+.adm-publish-toggle{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 35%,transparent);
+}
+.adm-publish-toggle .adm-pt-text{flex:1;line-height:1.4}
+.adm-publish-toggle b{display:block;font-size:.95rem}
+.adm-publish-toggle small{opacity:.7;font-size:.76rem}
+
+.adm-draft-note{font-size:.76rem;opacity:.65;text-align:center;min-height:1.1em}
+
+/* شريط الحفظ الثابت أسفل الشاشة */
+.adm-savebar{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;
+  display:flex;gap:8px;align-items:center;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(36,16,24,.94),var(--adm-burgundy-deep));
+  border-top:1px solid color-mix(in srgb,var(--adm-gold) 40%,transparent);
+  box-shadow:0 -6px 22px rgba(0,0,0,.32);
+}
+.adm-savebar button{
+  flex:1;min-height:50px;border-radius:12px;border:1px solid transparent;
+  font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;
+}
+.adm-savebar .adm-save{background:var(--adm-gold);color:var(--adm-burgundy)}
+.adm-savebar .adm-save-pub{background:transparent;color:var(--adm-gold);border-color:var(--adm-gold)}
+.adm-savebar .adm-close{flex:none;width:50px;background:transparent;color:var(--adm-cream);border-color:rgba(251,246,236,.3);font-size:1.1rem}
+.adm-savebar button[disabled]{opacity:.55}
+
+/* معاينة داخل التطبيق */
+.adm-preview{
+  position:fixed;inset:0;z-index:90;background:var(--adm-cream);color:var(--adm-ink);
+  overflow:auto;-webkit-overflow-scrolling:touch;
+}
+.adm-preview .adm-preview-bar{
+  position:sticky;top:0;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));
+  background:var(--adm-burgundy);color:var(--adm-cream);
+}
+.adm-preview .adm-preview-bar b{flex:1;font-size:.9rem;font-weight:600}
+.adm-preview .adm-preview-bar button{
+  min-height:42px;padding:0 14px;border-radius:10px;border:1px solid rgba(251,246,236,.3);
+  background:transparent;color:inherit;font:inherit;font-size:.85rem;
+}
+.adm-preview article{max-width:760px;margin:0 auto;padding:20px 18px 60px;line-height:1.95}
+.adm-preview h1{font-size:1.5rem;line-height:1.55;margin:0 0 14px}
+.adm-preview h2{font-size:1.2rem;margin:26px 0 10px;color:#6E5127}
+.adm-preview img{max-width:100%;height:auto;border-radius:10px}
+.adm-preview blockquote{margin:16px 0;padding:12px 16px;border-inline-start:4px solid var(--adm-gold);background:#00000008}
+.adm-preview .adm-preview-img{width:100%;border-radius:12px;margin-bottom:16px}
+
+/* تنبيه أسفل الشاشة (توست) */
+.adm-toast{
+  position:fixed;inset-inline:12px;bottom:calc(var(--adm-bar-h) + env(safe-area-inset-bottom) + 14px);
+  z-index:95;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:14px;
+  background:var(--adm-burgundy);color:var(--adm-cream);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  font-size:.88rem;line-height:1.5;
+  transform:translateY(140%);transition:transform .28s ease;
+}
+.adm-toast.show{transform:translateY(0)}
+.adm-toast b{color:var(--adm-gold)}
+.adm-toast a,.adm-toast button{
+  color:var(--adm-gold);font-weight:700;text-decoration:none;
+  border:1px solid var(--adm-gold);background:transparent;border-radius:9px;
+  padding:8px 12px;font:inherit;font-size:.84rem;
+}
+
+/* زر تثبيت التطبيق داخل اللوحة */
+.adm-install{
+  display:none;align-items:center;gap:10px;margin:0 0 14px;
+  padding:12px 14px;border-radius:12px;
+  background:color-mix(in srgb,var(--adm-gold) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--adm-gold) 45%,transparent);
+  font-size:.86rem;line-height:1.5;
+}
+.adm-install.show{display:flex}
+.adm-install button{
+  flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:0;
+  background:var(--adm-gold);color:var(--adm-burgundy);font:inherit;font-weight:700;font-size:.86rem;
+}
+
+/* تحسين أزرار التابات والحفظ على شاشات لمس */
+@media (hover:none){
+  .adm-app .btn:active,.adm-app .adm-toolbar button:active{transform:scale(.985)}
+}
