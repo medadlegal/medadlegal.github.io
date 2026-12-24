@@ -82,7 +82,7 @@ a.card:hover{border-color:var(--gold);text-decoration:none}
 .cta{background:var(--surface);border:1px solid var(--gold);border-radius:16px;padding:18px;margin:26px 0 10px;text-align:center}
 .cta h2{font-size:1.05rem;margin:0 0 6px;color:var(--heading)}
 .cta p{margin:0 0 12px;color:var(--ink-soft);font-size:.92rem}
-.btn-gold{display:inline-block;background:var(--gold);color:#241019;font-weight:600;border-radius:999px;padding:10px 22px;text-decoration:none}
+.btn-gold{display:inline-block;background:var(--gold);color:#321923;font-weight:600;border-radius:999px;padding:10px 22px;text-decoration:none}
 .btn-ghost{display:inline-block;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 20px;text-decoration:none;margin-inline-start:8px}
 </style>"""
 
@@ -97,7 +97,7 @@ def head(title, desc, url, extra_ld):
         'document.documentElement.setAttribute("data-theme","dark");}</script><meta charset="UTF-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
         '<title>' + E(title) + '</title><meta name="description" content="' + E(desc) + '">\n'
-        '<meta name="robots" content="index,follow"><meta name="theme-color" content="#241019">\n'
+        '<meta name="robots" content="index,follow"><meta name="theme-color" content="#321923">\n'
         '<link rel="canonical" href="' + url + '">\n'
         '<meta property="og:type" content="website"><meta property="og:title" content="' + E(title) + '">'
         '<meta property="og:description" content="' + E(desc) + '"><meta property="og:url" content="' + url + '">'

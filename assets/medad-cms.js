@@ -103,12 +103,9 @@
     if (mail) {
       $$('a[href^="mailto:"]').forEach(function (a) { a.setAttribute('href', 'mailto:' + mail); });
     }
-    var root = document.documentElement;
-    if (s.color_primary && s.color_primary.ar) {
-      root.style.setProperty('--burgundy', s.color_primary.ar);
-      root.style.setProperty('--charcoal', s.color_primary.ar);
-    }
-    if (s.color_accent && s.color_accent.ar) root.style.setProperty('--gold', s.color_accent.ar);
+    /* ألوان الهوية بقت في مكان واحد: assets/medad-brand.css.
+       مفيش override للعنابي/الفحمي/الذهبي من محتوى الداشبورد هنا،
+       عشان القيمة القديمة ما ترجعش تظهر أول ما حد يفتح الصفحة. */
     if (s.seo_title && s.seo_title.ar && isHome()) document.title = s.seo_title.ar;
     if (s.seo_description && s.seo_description.ar) {
       var m = document.querySelector('meta[name="description"]');

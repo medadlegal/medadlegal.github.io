@@ -7,7 +7,7 @@
 .rs-search{display:flex;gap:8px;margin:16px 0 10px}
 .rs-search input[type=search]{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:1rem;color:var(--ink);font-family:inherit}
 .rs-search input[type=search]:focus{outline:2px solid color-mix(in srgb,var(--gold) 55%,transparent);border-color:var(--gold)}
-.rs-btn{background:var(--gold);color:#241019;border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.rs-btn{background:var(--gold);color:#321923;border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit;white-space:nowrap}
 .rs-btn:hover{filter:brightness(1.05)}
 .rs-btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .rs-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
