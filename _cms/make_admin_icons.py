@@ -1,75 +1,57 @@
 #!/usr/bin/env python3
-"""Generate the /admin PWA icons from the MEDAD logo geometry.
+"""Generate the /admin PWA icons from assets/logo.svg.
 
-The logo lives in assets/logo.svg (200x200): a burgundy rounded square with the
-gold bars and the cream "م" mark. This script redraws the same shapes with PIL
-at 4x and downsamples, so the icons are crisp and match the brand exactly.
+assets/logo.svg is the single source of truth: whatever mark is in it (the MH
+monogram today) is what the admin icons get. Nothing here redraws the logo by
+hand any more, so the icons can never drift from the shipped mark again.
 
 Usage:  python3 _cms/make_admin_icons.py
 """
 import os
-from PIL import Image, ImageDraw
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "assets", "logo.svg")
 OUT = os.path.join(ROOT, "admin")
 
 BURGUNDY = (50, 25, 35, 255)
-GOLD = (177, 138, 85, 255)
-CREAM = (237, 229, 217, 255)
 
-# shapes from assets/logo.svg, in the 200x200 viewBox
-BARS = [
-    [(108, 40), (130, 40), (130, 150), (108, 150)],
-    [(152, 40), (174, 40), (174, 150), (152, 150)],
+# file, pixel size, maskable (needs a safe zone: art inset to 80%)
+TARGETS = [
+    ("icon-192.png", 192, False),
+    ("icon-512.png", 512, False),
+    ("icon-maskable-512.png", 512, True),
 ]
-MEEM = [(30, 150), (30, 40), (52, 40), (74, 78), (96, 40), (118, 40),
-        (118, 150), (96, 150), (96, 86), (80, 112), (68, 112), (52, 86), (52, 150)]
-CROSS = (108, 90, 174, 110)
-GLYPH_SHIFT = (-2, 5)
 
 
-def draw(size, art_scale=1.0, rounded=True, ss=4):
-    """Render one icon at `size` px, art scaled to art_scale of the canvas."""
-    big = size * ss
-    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-
-    if rounded:
-        d.rounded_rectangle([0, 0, big - 1, big - 1], radius=int(big * 36 / 200), fill=BURGUNDY)
-    else:
-        d.rectangle([0, 0, big, big], fill=BURGUNDY)
-
-    unit = big / 200.0 * art_scale
-    off = (big - 200 * unit) / 2.0
-    sx, sy = GLYPH_SHIFT
-
-    def pt(p):
-        return (off + (p[0] + sx) * unit, off + (p[1] + sy) * unit)
-
-    for poly in BARS:
-        d.polygon([pt(p) for p in poly], fill=GOLD)
-
-    stroke = max(1, int(5 * unit))
-    d.polygon([pt(p) for p in MEEM], fill=CREAM, outline=BURGUNDY, width=stroke)
-
-    x0, y0, x1, y1 = CROSS
-    d.rectangle([pt((x0, y0)), pt((x1, y1))], fill=GOLD, outline=BURGUNDY, width=stroke)
-
-    return img.resize((size, size), Image.LANCZOS)
+def raster(size, maskable):
+    inner = int(round(size * 0.8)) if maskable else size
+    tmp = tempfile.mktemp(suffix=".png")
+    subprocess.run(
+        ["magick", "-background", "none", "-density", "900", SRC,
+         "-resize", "%dx%d" % (inner, inner), tmp],
+        check=True,
+    )
+    art = Image.open(tmp).convert("RGBA")
+    os.unlink(tmp)
+    if not maskable:
+        return art
+    canvas = Image.new("RGBA", (size, size), BURGUNDY)
+    canvas.paste(art, ((size - inner) // 2, (size - inner) // 2), art)
+    return canvas
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    jobs = [
-        ("icon-192.png", 192, 1.0, True),
-        ("icon-512.png", 512, 1.0, True),
-        ("icon-maskable-512.png", 512, 0.78, False),
-    ]
-    for name, size, scale, rounded in jobs:
-        img = draw(size, art_scale=scale, rounded=rounded)
+    if not os.path.exists(SRC):
+        sys.exit("missing %s" % SRC)
+    for name, size, maskable in TARGETS:
         path = os.path.join(OUT, name)
-        img.save(path, "PNG", optimize=True)
-        print("wrote %s (%dx%d)" % (path, size, size))
+        raster(size, maskable).save(path, "PNG", optimize=True)
+        print("wrote", os.path.relpath(path, ROOT))
 
 
 if __name__ == "__main__":
