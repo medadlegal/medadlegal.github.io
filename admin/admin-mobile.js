@@ -477,7 +477,9 @@
       if (ADM_STATE.edit === null || ADM_STATE.edit === undefined) {
         try { localStorage.removeItem(draftKey(id)); } catch (e) {}
         if (wasPublished && slug) {
-          toast("<b>اتحفظ ونُشر.</b> صفحة المقال بتظهر على الموقع خلال ٥ دقايق تقريبًا.", true);
+          toast("<b>اتحفظ ونُشر.</b> " + (id
+            ? "التعديل بيظهر على الموقع خلال دقايق."
+            : "صفحة المقال بتظهر على الموقع خلال ٥ دقايق تقريبًا."), true);
           var a = doc.createElement("a");
           a.href = "https://medadlegal.github.io/articles/" + slug + "/";
           a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح الصفحة";
@@ -485,7 +487,7 @@
           var b = doc.createElement("button");
           b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
           toastEl.appendChild(b);
-          watchLive(slug, title);
+          if (!id) watchLive(slug, title);   // a new page: follow it until it is live
         } else {
           toast("<b>اتحفظ.</b> المقال محفوظ كمسودة.", false);
         }
@@ -499,6 +501,7 @@
     _paintAdmin.apply(this, arguments);
     var root = doc.getElementById("admRoot");
     if (!root) return;
+    document.title = "مِداد — لوحة التحكم";
     if (!doc.getElementById("admInstallBox")) {
       var box = doc.createElement("div");
       box.className = "adm-install" + (deferredPrompt ? " show" : "");
