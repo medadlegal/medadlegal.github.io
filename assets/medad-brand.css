@@ -31,3 +31,12 @@ html[data-theme="dark"]{
 html[data-theme="light"]{--gold-text:#6B4E24}
 html[data-theme="light"] :is(.role,.hero-line,.dl-kicker,.srch-lbl,
   .abody .qa strong,.in-rules td:first-child,.in-ww-tbl td.nm){color:var(--gold-text)}
+
+/* الأزرار/الأسطح الذهبية نصها غامق دايماً (العنابي). قاعدة «روابط الوضع الليلي
+   فاتحة» في بعض الصفحات كانت بتغلب نص الزرار الغامق، فالسطر ده بيغلبها. */
+html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),.btn-gold,.btn-g,.skip-link){
+  color:#321923;
+}
+html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),.btn-gold,.btn-g,.skip-link) :is(span,b,strong,small){
+  color:inherit;
+}

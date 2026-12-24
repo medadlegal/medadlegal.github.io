@@ -154,6 +154,7 @@ ul.plain b{color:var(--heading)}
 .card .ic svg{width:20px;height:20px;fill:currentColor}
 .card b{display:block;font-size:.78rem;color:var(--ink-soft);font-weight:600;letter-spacing:.02em;margin-bottom:2px}
 .card span{font-size:.95rem;color:var(--ink);line-height:1.5}
+.card :is(button,a,.btn,.mpay-btn) span,.card :is(button,a,.btn,.mpay-btn) b{color:inherit;font-size:inherit}
 
 /* ---------- شريط الثقة ---------- */
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center}
