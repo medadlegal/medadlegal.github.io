@@ -189,3 +189,8 @@ html body header .brand-txt .brand-lat{
 @media(min-width:900px){
   html body header .brand-txt .brand-lat{font-size:1.16rem!important;letter-spacing:.03em!important}
 }
+
+/* one visible Latin lockup wins at every width, mobile block included */
+html body header .container.nav .brand-txt .brand-ar,
+html body header .container.nav .brand-txt .brand-en{display:none!important}
+html body header .container.nav .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
