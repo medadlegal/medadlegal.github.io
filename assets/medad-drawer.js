@@ -103,7 +103,6 @@
     trigger.setAttribute("aria-label", "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", "medadDrawer");
-    trigger.innerHTML = "&#9776;";
     bar.appendChild(trigger);
   }
 

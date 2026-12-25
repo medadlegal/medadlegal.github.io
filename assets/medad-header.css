@@ -134,3 +134,45 @@ html body header .lu{width:20px!important;height:20px!important}
   html body header .nav-links{gap:6px!important}
   html body header .nav-links a{font-size:.78rem!important}
 }
+
+/* ===== نظام أيقونات واحد: القائمة، البحث، وضع الليل ===== */
+html body header .container.nav .icon-btn,
+html body header .container.nav .md-burger,
+html body header .container.nav .md-searchhead,
+html body header .container.nav .mh-burger{
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+  border:1px solid rgba(177,138,85,.35)!important;border-radius:10px!important;
+  background:transparent!important;color:inherit!important;position:relative!important;flex:none!important;
+}
+html body header .container.nav .icon-btn svg,
+html body header .container.nav .md-burger svg,
+html body header .container.nav .md-searchhead svg,
+html body header .container.nav .mh-burger svg{
+  width:18px!important;height:18px!important;display:block!important;
+  stroke-width:1.7!important;fill:none!important;stroke:currentColor!important;
+}
+html body header .container.nav .md-searchhead svg{transform:translate(.4px,.4px)!important}
+html body header .container.nav .icon-btn:focus-visible,
+html body header .container.nav .md-burger:focus-visible,
+html body header .container.nav .md-searchhead:focus-visible{
+  outline:2px solid var(--gold-text,#6B4E24)!important;outline-offset:2px!important;
+}
+html body header .container.nav .icon-btn .lu{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  display:block!important;width:18px!important;height:18px!important;
+  transition:opacity .1s linear,transform .16s ease!important;
+}
+html body header .container.nav .icon-btn .lu-theme-moon{opacity:1!important;transform:none!important;transition-delay:.1s!important}
+html body header .container.nav .icon-btn .lu-theme-sun{opacity:0!important;transform:scale(.78) rotate(-25deg)!important;transition-delay:0s!important}
+html[data-theme="light"] body header .container.nav .icon-btn .lu-theme-moon{opacity:0!important;transform:scale(.78) rotate(25deg)!important;transition-delay:0s!important}
+html[data-theme="light"] body header .container.nav .icon-btn .lu-theme-sun{opacity:1!important;transform:none!important;transition-delay:.1s!important}
+
+/* mobile-only: burger and search in the bar, same geometry as the theme button */
+html body header .container.nav .md-burger,
+html body header .container.nav .md-searchhead,
+html body header .container.nav .md-themehead{display:none!important}
+@media(max-width:899px){
+  html body header .container.nav .md-burger,
+  html body header .container.nav .md-searchhead{display:grid!important}
+}
