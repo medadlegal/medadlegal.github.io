@@ -217,7 +217,7 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
-  /* top-nav active state (desktop): mirrors the drawer's aria-current */
+  /* top-nav active state (desktop): re-applied after the CMS rebuilds #navLinks */
 function mdTopNavCurrent(){
   try{
     var here=location.pathname.replace(/index\.html$/,"");
@@ -226,8 +226,20 @@ function mdTopNavCurrent(){
       var a=list[k],u=null;
       try{u=new URL(a.getAttribute("href")||"",location.href).pathname.replace(/index\.html$/,"");}catch(e){continue;}
       var on=(u==="/")?(here==="/"):(here.indexOf(u)===0);
-      if(on){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
+      if(on){if(a.getAttribute("aria-current")!=="page")a.setAttribute("aria-current","page");}
+      else if(a.hasAttribute("aria-current")){a.removeAttribute("aria-current");}
     }
   }catch(e){}
 }
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mdTopNavCurrent);}else{mdTopNavCurrent();}
+function mdWatchNav(){
+  mdTopNavCurrent();
+  var nav=document.querySelector("header");
+  if(!nav||!window.MutationObserver)return;
+  var t=null;
+  new MutationObserver(function(){
+    if(t)clearTimeout(t);
+    t=setTimeout(mdTopNavCurrent,60);
+  }).observe(nav,{childList:true,subtree:true});
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mdWatchNav);}else{mdWatchNav();}
+window.addEventListener("load",mdTopNavCurrent);

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   medad-header-luxe.css — النسخة «ب» من نفس الفكرة: نفس البنية، تنفيذ أهدى وأفخم.
+   تُفعّل بإضافة class="hd-luxe" على <html>. مفيش أي عنصر زخرفي جديد.
+   الفرق: هواء أكثر، خط شعرة أرفع، lockup أكبر قليلًا، تباعد أوسع في السطر اللاتيني،
+   ذهب أهدى خطوة، ومحاذاة بصرية مضبوطة مع الختم.
+   ========================================================================== */
+html.hd-luxe{
+  --hd-h:72px;
+  --hd-pad:32px;
+  --hd-seal:42px;
+  --hd-gap:32px;
+  --hd-gold-line:rgba(177,138,85,.22);
+}
+@media(max-width:640px){html.hd-luxe{--hd-h:62px;--hd-pad:20px;--hd-seal:34px;--hd-gap:14px}}
+html.hd-luxe body header .container.nav,
+html.hd-luxe body header .mh-bar,
+html.hd-luxe body header.site-header .header-inner{
+  min-height:var(--hd-h)!important;padding:0 var(--hd-pad)!important;gap:var(--hd-gap)!important;
+  border-bottom-width:1px!important;border-bottom-color:var(--hd-gold-line)!important;
+}
+html.hd-luxe body header .brand,
+html.hd-luxe body header .mh-brand{gap:14px!important}
+html.hd-luxe body header .brand-txt{gap:3px!important}
+html.hd-luxe body header .brand-txt .brand-ar{
+  font-size:1.12rem!important;line-height:1.3!important;font-weight:700!important;
+  letter-spacing:.005em!important;
+  transform:translateY(.5px); /* محاذاة بصرية مع مركز الختم */
+}
+html.hd-luxe body header .brand-txt .brand-en{
+  font-size:.56rem!important;letter-spacing:.34em!important;line-height:1.05!important;
+  color:rgba(107,78,36,.92)!important;
+}
+html.hd-luxe[data-theme="dark"] body header .brand-txt .brand-en{color:rgba(201,160,99,.9)!important}
+html.hd-luxe body header .brand-txt .brand-ar .brand-sep{
+  margin:0 8px!important;opacity:.55!important;font-size:.8em!important;
+}
+html.hd-luxe body header .nav-links,
+html.hd-luxe body header .mh-nav{gap:28px!important}
+html.hd-luxe body header .nav-links a,
+html.hd-luxe body header .mh-nav a{
+  font-size:.86rem!important;font-weight:400!important;letter-spacing:.01em!important;
+  padding:8px 0!important;border-bottom-width:1px!important;
+}
+html.hd-luxe body header .nav-links a[aria-current="page"],
+html.hd-luxe body header .mh-nav a[aria-current="page"]{font-weight:600!important}
+html.hd-luxe body header .icon-btn,
+html.hd-luxe body header .mh-burger{
+  width:36px!important;height:36px!important;border-radius:50%!important;
+  border-color:rgba(177,138,85,.28)!important;
+}
+html.hd-luxe body header .lu{width:18px!important;height:18px!important}
+@media(max-width:1024px){
+  html.hd-luxe body header .nav-links{gap:18px!important}
+  html.hd-luxe body header .nav-links a{font-size:.82rem!important}
+}
+@media(max-width:430px){
+  html.hd-luxe body header .brand-txt .brand-ar{font-size:.98rem!important}
+}
