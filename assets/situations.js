@@ -129,6 +129,20 @@
 
     root.appendChild(el("p", "sit-note", "أسماء المستندات فقط. لا ترسل أي ورقة أو معلومة سرية قبل الاتفاق على الملف."));
 
+    if (s.forms && s.forms.length) {
+      root.appendChild(el("h3", "sit-h3", "نماذج جاهزة للطباعة"));
+      var fw = el("div", "sit-arts");
+      s.forms.forEach(function (f) {
+        var link = el("a", "sit-art");
+        link.href = f.href;
+        link.appendChild(el("span", "sit-art-t", f.title));
+        link.appendChild(el("span", "sit-art-go", "اطبع ←"));
+        fw.appendChild(link);
+      });
+      root.appendChild(fw);
+      root.appendChild(el("p", "sit-note", "نموذج للاسترشاد. راجعه مع محامٍ قبل الاستخدام، والنموذج لا يغني عن استشارة."));
+    }
+
     var cta = el("div", "sit-cta");
     var book = el("a", "btn btn-g", "احجز استشارة");
     book.href = "/book/";
