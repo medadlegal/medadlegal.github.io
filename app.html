@@ -822,6 +822,44 @@ async function admDelBlock(id){
     await admBookLoad();
   }catch(e){alert("فشل الحذف: "+e.message);}
 }
+/* ===== إعدادات متقدمة: كل مفاتيح site_settings ===== */
+const SET_LABELS={
+ phone_primary:"رقم تليفون المكتب",phone_pay:"رقم تليفون الدفع",whatsapp:"رقم واتساب (بصيغة دولية بدون +)",
+ email:"البريد الإلكتروني",address:"العنوان",fee_note:"ملاحظة الرسوم",hero_title:"عنوان الواجهة في الصفحة الرئيسية",
+ site_name:"اسم الموقع",brand_short:"الاسم المختصر",logo_url:"مسار اللوجو",color_primary:"اللون الأساسي",color_accent:"اللون الذهبي",
+ hours_note:"مواعيد العمل (سطر قصير)",seo_title:"عنوان الصفحة في جوجل",seo_description:"وصف الصفحة في جوجل",
+ whatsapp_greeting:"نص رسالة واتساب الجاهزة",reviews_accept:"استقبال آراء العملاء (on/off)",reviews_auto_publish:"نشر الآراء تلقائيًا (on/off)"
+};
+function admSettingsHTML(){
+  const s=ADM_STATE,rows=(s.settings||[]).slice().sort((a,b)=>(SET_LABELS[a.key]?0:1)-(SET_LABELS[b.key]?0:1)||a.key.localeCompare(b.key));
+  if(!rows.length)return `<div class="card"><p style="margin:0">تعذّر تحميل الإعدادات. اضغط «حدّث» أو أعد تسجيل الدخول.</p></div>`;
+  const long=v=>String(v||"").length>70;
+  return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>إعدادات الموقع</h2>
+    <p style="margin:6px 0 0;opacity:.75;font-size:.9rem">أي تعديل هنا بيظهر على الموقع فورًا. الأرقام بالإنجليزي، والواتساب بالصيغة الدولية (٢٠١٠…).</p></div></div>
+    ${rows.map(r=>{const lbl=SET_LABELS[r.key]||r.key;
+      return `<div class="card" style="margin-bottom:14px" id="st-${esc(r.key)}">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px">
+        <div><strong style="font-size:.95rem">${esc(lbl)}</strong> <span style="font-size:.72rem;opacity:.55;direction:ltr;display:inline-block;font-family:Inter,system-ui,sans-serif">${esc(r.key)}</span></div>
+        <span style="font-size:.72rem;opacity:.6">${r.is_public?"ظاهر للزوار":"داخلي"}</span>
+      </div>
+      <div style="display:grid;gap:8px">
+        <label style="font-size:.8rem;opacity:.75">بالعربي</label>
+        ${long(r.value_ar)?`<textarea id="st-${esc(r.key)}-ar" rows="3" dir="rtl" class="search-box" style="width:100%;line-height:1.9">${esc(r.value_ar)}</textarea>`:`<input id="st-${esc(r.key)}-ar" dir="rtl" class="search-box" style="width:100%" value="${esc(r.value_ar)}">`}
+        ${r.value_en&&r.value_en!==r.value_ar?`<label style="font-size:.8rem;opacity:.75">بالإنجليزي</label>
+        ${long(r.value_en)?`<textarea id="st-${esc(r.key)}-en" rows="3" dir="ltr" class="search-box" style="width:100%;line-height:1.9">${esc(r.value_en)}</textarea>`:`<input id="st-${esc(r.key)}-en" dir="ltr" class="search-box" style="width:100%" value="${esc(r.value_en)}">`}`:""}
+        <div><button class="btn btn-primary" style="padding:8px 20px" onclick="admSettingSave('${esc(r.key)}')">حفظ</button> <span id="st-${esc(r.key)}-msg" style="font-size:.82rem;opacity:.75"></span></div>
+      </div></div>`;}).join("")}`;
+}
+async function admSettingSave(key){
+  const g=x=>{const e=document.getElementById("st-"+key+"-"+x);return e?e.value:null;};
+  const body={value_ar:g("ar")};
+  const en=g("en");if(en!==null)body.value_en=en;
+  try{
+    await sbFetch("/rest/v1/site_settings?key=eq."+encodeURIComponent(key),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)});
+    const s=ADM_STATE;(s.settings||[]).forEach(r=>{if(r.key===key){r.value_ar=body.value_ar;if(en!==null)r.value_en=en;}});
+    const m=document.getElementById("st-"+key+"-msg");if(m)m.textContent="اتحفظ ✓";
+  }catch(e){alert("تعذّر الحفظ: "+e.message);}
+}
 /* ===== الفيديوهات: قائمة فيديوهات يوتيوب اللي بتظهر في صفحة الفيديوهات ===== */
 function admVideosHTML(){
   const s=ADM_STATE,rows=s.videos||[];
@@ -1456,9 +1494,11 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="settings"}" class="btn ${s.tab==="settings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('settings')">إعدادات متقدمة</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
+  if(s.tab==="settings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>إعدادات متقدمة</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admSettingsHTML()}`;
   if(s.tab==="videos")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الفيديوهات</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admVideosHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
