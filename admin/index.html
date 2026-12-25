@@ -1024,6 +1024,82 @@ async function admDelReview(id){
     await admReviewsLoad();
   }catch(e){alert("فشل الحذف: "+e.message);}
 }
+/* ===== الأسئلة الشائعة: جدول faqs =====
+   نفس الجدول اللي الرئيسية وصفحات المجالات بتقرأه — التعديل بيظهر فورًا. */
+async function admFaqLoad(){
+  ADM_STATE.faqLoading=false;
+  try{
+    const f=await sbFetch("/rest/v1/faqs?order=sort_order.asc&select=*");
+    ADM_STATE.faqs=f||[];ADM_STATE.faqErr=null;
+  }catch(e){ADM_STATE.faqErr=String((e&&e.message)||e);}
+  paintAdmin();
+}
+function admFaqHTML(){
+  const s=ADM_STATE;
+  if(s.faqErr)return `<div class="card"><p style="margin:0">تعذّر تحميل الأسئلة: ${esc(s.faqErr)}</p><button class="btn btn-ghost" style="margin-top:10px" onclick="admFaqLoad()">جرّب تاني</button></div>`;
+  if(!s.faqs){
+    if(!s.faqLoading){s.faqLoading=true;setTimeout(function(){s.faqLoading=false;admFaqLoad();},0);}
+    return `<div class="card"><p style="margin:0">جارٍ تحميل الأسئلة…</p></div>`;
+  }
+  const rows=s.faqs||[];
+  const cards=rows.map(q=>`<form onsubmit="admSaveFaq(event,'${q.id}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px;margin-top:12px">
+    <div style="display:grid;gap:6px"><strong style="font-size:.88rem">السؤال</strong><input class="search-box" name="question_ar" value="${esc(q.question_ar||"")}" required></div>
+    <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الجواب</strong><textarea class="search-box" name="answer_ar" rows="3" required>${esc(q.answer_ar||"")}</textarea></div>
+    <div style="display:grid;gap:6px;max-width:160px"><strong style="font-size:.88rem">الترتيب</strong><input class="search-box" name="sort_order" type="number" step="1" value="${esc(String(q.sort_order==null?0:q.sort_order))}"></div>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="visible" ${q.visible?"checked":""} style="width:22px;height:22px"> ظاهر في الموقع</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="submit">حفظ</button>
+      <button class="btn btn-ghost" type="button" onclick="admDelFaq('${q.id}')">حذف</button>
+    </div>
+  </form>`).join("");
+  return `<div class="card" style="margin-bottom:22px">
+    <h3 style="margin-top:0">الأسئلة (${rows.length})</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">بتظهر في الرئيسية وصفحات المجالات. الحفظ بيظهر فورًا من غير إعادة نشر.</p>
+    <form onsubmit="admAddFaq(event)" style="display:grid;gap:10px;border:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);border-radius:12px;padding:12px;margin-top:8px">
+      <strong style="font-size:.92rem">سؤال جديد</strong>
+      <input class="search-box" name="question_ar" placeholder="السؤال" required>
+      <textarea class="search-box" name="answer_ar" rows="3" placeholder="الجواب" required></textarea>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">أضف السؤال</button>
+    </form>
+    ${cards||'<p style="opacity:.7">مفيش أسئلة مسجّلة.</p>'}
+  </div>`;
+}
+async function admSaveFaq(ev,id){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/faqs?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      question_ar:f.question_ar.value.trim(),
+      answer_ar:f.answer_ar.value.trim(),
+      sort_order:Number(f.sort_order.value||0),
+      visible:!!f.visible.checked,
+      updated_at:new Date().toISOString()
+    })});
+    alert("تم الحفظ. السؤال اتحدّث على الموقع.");
+    await admFaqLoad();
+  }catch(e){alert("فشل الحفظ: "+e.message);b.disabled=false;}
+}
+async function admAddFaq(ev){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/faqs",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      question_ar:f.question_ar.value.trim(),
+      answer_ar:f.answer_ar.value.trim(),
+      sort_order:999,
+      visible:true
+    })});
+    alert("تمت الإضافة.");
+    await admFaqLoad();
+  }catch(e){alert("فشل الإضافة: "+e.message);b.disabled=false;}
+}
+async function admDelFaq(id){
+  if(!confirm("تحذف السؤال ده؟"))return;
+  try{
+    await sbFetch("/rest/v1/faqs?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+    await admFaqLoad();
+  }catch(e){alert("فشل الحذف: "+e.message);}
+}
 /* ===== الحجوزات (تبويب) ===== */
 const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
 function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
@@ -1220,7 +1296,7 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
@@ -1231,6 +1307,8 @@ function adminPanelHTML(){
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admMenuHTML()}`;
   if(s.tab==="reviews")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>آراء العملاء</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admReviewsHTML()}`;
+  if(s.tab==="faq")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الأسئلة الشائعة</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admFaqHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
