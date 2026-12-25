@@ -155,3 +155,34 @@ body{margin:0}
 .btn-g:hover{background:#C29A62;border-color:#C29A62;color:#321923}
 .btn-o{background:transparent;color:var(--ink);border:1px solid rgba(177,138,85,.55)}
 .btn-o:hover{background:rgba(177,138,85,.12);color:var(--ink)}
+
+/* --- قالب المقال: بلوكات آخر المقال كانت بلا أي تنسيق مشترك --- */
+.avideo{margin:22px 0}
+.avideo:empty{display:none}
+.avideo iframe,.avideo lite-youtube{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.numc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.numc b{display:block;font-size:1.3rem;line-height:1.35;color:var(--gold-text);font-weight:700}
+.numc span{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:4px}
+.bullets{margin:0 0 1.1em;padding-inline-start:22px;list-style:disc}
+.bullets li{margin-bottom:.5em;line-height:1.9}
+.asrc,.arel,.aend,.aconsult{margin-top:28px}
+.asrc,.arel{padding-top:20px;border-top:1px solid var(--line)}
+.asrc h2,.arel h2{font-size:1.1rem;margin:0 0 10px;color:var(--gold-text)}
+.asrc ul,.arel ul{margin:0;padding-inline-start:20px}
+.asrc li,.arel li{font-size:.95rem;line-height:1.85;color:var(--ink-soft);margin-bottom:.45em}
+.arel a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(177,138,85,.5)}
+.arel a:hover{border-bottom-color:var(--gold)}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+.share b{font-size:.95rem;color:var(--ink)}
+.share a.s,.share button.s{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(177,138,85,.45);background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:.9rem;text-decoration:none}
+.share a.s:hover,.share button.s:hover{background:rgba(177,138,85,.14);color:var(--ink);text-decoration:none}
+.share a.s svg,.share button.s svg{width:18px;height:18px;display:block;fill:currentColor;flex:none}
+.author{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.author strong{display:block;font-size:1rem;color:var(--ink)}
+.author span{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.trust-note{font-size:.8rem;line-height:1.8;color:var(--ink-soft);padding:14px 0 22px;text-align:center}
+.only-drawer{display:none}
+.toc li::marker{color:var(--gold);font-weight:600}
+.toc ol{padding-inline-start:1.35em}
