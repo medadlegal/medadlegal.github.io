@@ -6,12 +6,12 @@
    ========================================================================== */
 html.hd-luxe{
   --hd-h:72px;
-  --hd-pad:32px;
+  --hd-pad:36px;
   --hd-seal:42px;
-  --hd-gap:32px;
+  --hd-gap:36px;
   --hd-gold-line:rgba(177,138,85,.22);
 }
-@media(max-width:640px){html.hd-luxe{--hd-h:62px;--hd-pad:20px;--hd-seal:34px;--hd-gap:14px}}
+@media(max-width:640px){html.hd-luxe{--hd-h:64px;--hd-pad:22px;--hd-seal:34px;--hd-gap:16px}}
 html.hd-luxe body header .container.nav,
 html.hd-luxe body header .mh-bar,
 html.hd-luxe body header.site-header .header-inner{
@@ -19,15 +19,15 @@ html.hd-luxe body header.site-header .header-inner{
   border-bottom-width:1px!important;border-bottom-color:var(--hd-gold-line)!important;
 }
 html.hd-luxe body header .brand,
-html.hd-luxe body header .mh-brand{gap:14px!important}
-html.hd-luxe body header .brand-txt{gap:3px!important}
+html.hd-luxe body header .mh-brand{gap:18px!important}
+html.hd-luxe body header .brand-txt{gap:6px!important}
 html.hd-luxe body header .brand-txt .brand-ar{
   font-size:1.12rem!important;line-height:1.3!important;font-weight:700!important;
   letter-spacing:.005em!important;
   transform:translateY(.5px); /* محاذاة بصرية مع مركز الختم */
 }
 html.hd-luxe body header .brand-txt .brand-en{
-  font-size:.56rem!important;letter-spacing:.34em!important;line-height:1.05!important;
+  font-size:.56rem!important;letter-spacing:.26em!important;line-height:1.15!important;margin-top:2px!important;
   color:rgba(107,78,36,.92)!important;
 }
 html.hd-luxe[data-theme="dark"] body header .brand-txt .brand-en{color:rgba(201,160,99,.9)!important}
@@ -54,5 +54,29 @@ html.hd-luxe body header .lu{width:18px!important;height:18px!important}
   html.hd-luxe body header .nav-links a{font-size:.82rem!important}
 }
 @media(max-width:430px){
+  html.hd-luxe body header .brand-txt .brand-ar{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;font-size:.95rem!important;line-height:1.15!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bf{display:none!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bf-m{display:inline!important;order:1!important;white-space:nowrap!important}
+  html.hd-luxe body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;order:2!important;margin:0 3px!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bn{order:3!important;display:inline!important;white-space:nowrap!important}
+  html.hd-luxe body header .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+
+  html.hd-luxe body header .md-themehead{display:none!important}
+  html.hd-luxe body header .md-searchhead,html.hd-luxe body header .md-burger{width:38px!important;height:38px!important}
+
+  html.hd-luxe body header .icon-btn[onclick*="toggleTheme"]{display:none!important}
+
   html.hd-luxe body header .brand-txt .brand-ar{font-size:.98rem!important}
 }
+
+/* ===== موبايل: «مِداد | محمود هشام» ثم MAHMOUD HESHAM ===== */
+@media(max-width:430px){
+  html.hd-luxe body header .brand-txt .brand-ar{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:5px!important;font-size:1rem!important;line-height:1.25!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bf{display:none!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bf-m{display:inline!important;order:1!important;white-space:nowrap!important}
+  html.hd-luxe body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;order:2!important;margin:0 3px!important;opacity:.6!important}
+  html.hd-luxe body header .brand-txt .brand-ar .bn{display:inline!important;order:3!important;white-space:nowrap!important}
+  html.hd-luxe body header .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+  html.hd-luxe body header .md-themehead{display:none!important}
+}
+  html.hd-luxe body header .container.nav .brand .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}

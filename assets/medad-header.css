@@ -5,12 +5,12 @@
    ========================================================================== */
 :root{
   --hd-h:64px;
-  --hd-pad:24px;
+  --hd-pad:28px;
   --hd-seal:40px;
-  --hd-gap:24px;
+  --hd-gap:28px;
   --hd-gold-line:rgba(177,138,85,.35);
 }
-@media(max-width:640px){:root{--hd-h:58px;--hd-pad:16px;--hd-seal:34px;--hd-gap:12px}}
+@media(max-width:640px){:root{--hd-h:60px;--hd-pad:18px;--hd-seal:34px;--hd-gap:14px}}
 
 /* ---- الحاوية ---- */
 html body header,
@@ -29,9 +29,9 @@ html body header{position:relative!important;z-index:60!important}
 
 /* ---- الشعار: ختم + الاسم بالعربي + سطر إنجليزي ---- */
 html body header .brand,
-html body header .mh-brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;text-decoration:none!important}
+html body header .mh-brand{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important;text-decoration:none!important}
 html body header .brand-seal{width:var(--hd-seal)!important;height:var(--hd-seal)!important;flex:none!important}
-html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-width:0!important}
 html body header .brand-txt .brand-ar{
   display:block!important;
   font-family:'Amiri','Noto Naskh Arabic',serif!important;
@@ -47,7 +47,7 @@ html body header .brand-txt .brand-ar .brand-sep{
 }
 html body header .brand-txt .brand-en{
   font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;
-  font-size:.58rem!important;letter-spacing:.24em!important;line-height:1.1!important;
+  font-size:.58rem!important;letter-spacing:.2em!important;line-height:1.15!important;margin-top:1px!important;
   color:var(--gold-text,#6B4E24)!important;white-space:nowrap!important;
 }
 @media(max-width:860px){
@@ -55,6 +55,18 @@ html body header .brand-txt .brand-en{
   html body header .brand-txt .brand-en{font-size:.52rem!important;letter-spacing:.18em!important}
 }
 @media(max-width:430px){
+  html body header .brand-txt .brand-ar{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;font-size:.95rem!important;line-height:1.15!important}
+  html body header .brand-txt .brand-ar .bf{display:none!important}
+  html body header .brand-txt .brand-ar .bf-m{display:inline!important;order:1!important;white-space:nowrap!important}
+  html body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;order:2!important;margin:0 3px!important}
+  html body header .brand-txt .brand-ar .bn{order:3!important;display:inline!important;white-space:nowrap!important}
+  html body header .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+
+  html body header .md-themehead{display:none!important}
+  html body header .md-searchhead,html body header .md-burger{width:38px!important;height:38px!important}
+
+  html body header .icon-btn[onclick*="toggleTheme"]{display:none!important}
+
   html body header .brand-txt .brand-ar{font-size:.95rem!important;line-height:1.2!important}
   html body header .brand-txt .brand-ar .bn,
   html body header .brand-txt .brand-ar .bf{display:block!important}
@@ -95,3 +107,15 @@ html body header .lu{width:20px!important;height:20px!important}
   html body header .nav-links{gap:14px!important}
   html body header .nav-links a{font-size:.85rem!important}
 }
+
+/* ===== موبايل: «مِداد | محمود هشام» ثم MAHMOUD HESHAM ===== */
+@media(max-width:430px){
+  html body header .brand-txt .brand-ar{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;font-size:.95rem!important;line-height:1.2!important}
+  html body header .brand-txt .brand-ar .bf{display:none!important}
+  html body header .brand-txt .brand-ar .bf-m{display:inline!important;order:1!important;white-space:nowrap!important}
+  html body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;order:2!important;margin:0 3px!important;opacity:.6!important}
+  html body header .brand-txt .brand-ar .bn{display:inline!important;order:3!important;white-space:nowrap!important}
+  html body header .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+  html body header .md-themehead{display:none!important}
+}
+  html body header .container.nav .brand .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
