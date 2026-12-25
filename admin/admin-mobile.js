@@ -110,38 +110,64 @@
   window.admTriggerPublish = triggerPublish;
 
   /* --------------------------------------- متابعة ظهور المقال على الموقع */
+  // النجاح مش «اتحفظ»: النجاح إن الصفحة نفسها ردّت 200 (والتعديل بان فيها).
   var pollTimers = {};
-  function watchLive(slug, title) {
-    var url = "https://medadlegal.github.io/articles/" + slug + "/";
-    if (pollTimers[slug]) return;
+  var LIVE_LIMIT = 5 * 60 * 1000;
+  function liveUrl(slug) { return "https://medadlegal.github.io/articles/" + slug + "/"; }
+  function liveStop(slug) { if (pollTimers[slug]) { clearInterval(pollTimers[slug]); delete pollTimers[slug]; } }
+  function liveDone(slug) {
+    var t = toast("<b>ظهر على الموقع.</b> الصفحة بترد على الزوار دلوقتي.", true);
+    t.classList.remove("adm-err");
+    var a = doc.createElement("a");
+    a.href = liveUrl(slug); a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح المقال";
+    t.appendChild(a);
+    var b = doc.createElement("button");
+    b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
+    t.appendChild(b);
+  }
+  function liveFail(kind, slug) {
+    var html;
+    if (kind === "nopage") {
+      html = "<b>المقال محفوظ، بس مش هيتنشر كده.</b> الموقع بيبني صفحة لكل مقال، والصفحة دي لسه مش موجودة بعد ٥ دقايق. أشهر سبب: نص المقال أقل من ٢٠٠ حرف. السبب التاني: الرابط (slug) فيه حروف مش مسموحة. اللي كتبته محفوظ ومش ضايع — زوّده واحفظ تاني.";
+    } else if (kind === "stale") {
+      html = "<b>الصفحة موجودة، بس التعديل لسه مش باين عليها.</b> استنى دقيقة وحدّث، ولو فضل ناقص قول للمساعد.";
+    } else {
+      html = "<b>معرفتش أتأكد إن الصفحة ظهرت</b> (مشكلة اتصال). المقال محفوظ في القاعدة — افتح اللينك واتأكد بنفسك.";
+    }
+    var t = toast(html, true);
+    t.classList.add("adm-err");
+    var a = doc.createElement("a");
+    a.href = liveUrl(slug); a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح اللينك";
+    t.appendChild(a);
+    var b = doc.createElement("button");
+    b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
+    t.appendChild(b);
+  }
+  function watchLive(slug, marker) {
+    if (!slug) return;
+    liveStop(slug);
     var started = Date.now();
     function attempt() {
-      fetch(url, { cache: "no-store", mode: "cors" })
+      fetch(liveUrl(slug) + "?v=" + Date.now(), { cache: "no-store", mode: "cors" })
         .then(function (r) {
-          if (r.ok) {
-            clearInterval(pollTimers[slug]);
-            delete pollTimers[slug];
-            toast("<b>ظهر على الموقع.</b> المقال بقى متاح للزوار.", true);
-            var t = toastEl;
-            var a = doc.createElement("a");
-            a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح المقال";
-            t.appendChild(a);
-            var b = doc.createElement("button");
-            b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
-            t.appendChild(b);
-            return;
+          if (!r.ok) {
+            if (Date.now() - started > LIVE_LIMIT) { liveStop(slug); liveFail(r.status === 404 ? "nopage" : "late", slug); }
+            return null;
           }
-          if (Date.now() - started > 20 * 60 * 1000) {
-            clearInterval(pollTimers[slug]);
-            delete pollTimers[slug];
-            toast("المقال لسه مش ظاهر على الموقع بعد ٢٠ دقيقة. جرّب تحديث الصفحة، ولو فضل ناقص ابعت للمساعد.", true);
-          }
+          if (!marker) { liveStop(slug); liveDone(slug); return null; }
+          return r.text().then(function (t) {
+            if (t.indexOf(marker) >= 0) { liveStop(slug); liveDone(slug); }
+            else if (Date.now() - started > LIVE_LIMIT) { liveStop(slug); liveFail("stale", slug); }
+          });
         })
-        .catch(function () { /* اتصال مؤقت — نكمل المحاولة */ });
+        .catch(function () {
+          if (Date.now() - started > LIVE_LIMIT) { liveStop(slug); liveFail("net", slug); }
+        });
     }
     attempt();
-    pollTimers[slug] = setInterval(attempt, 15000);
+    pollTimers[slug] = setInterval(attempt, 8000);
   }
+  window.admWatchLive = watchLive;
 
   /* ----------------------------------------------------- نقل عربي → لاتيني */
   var MAP = {
@@ -410,7 +436,7 @@
         '<button type="button" onclick="cmsPreview()">معاينة</button>' +
         "</div>" +
         '<div class="adm-body-wrap"><textarea name="body_ar" rows="14" placeholder="اكتب المقال هنا. تقدر تستخدم الأزرار فوق.">' + v("body_ar") + "</textarea></div>",
-        "HTML بسيط مسموح: &lt;p&gt; &lt;h2&gt; &lt;strong&gt; &lt;blockquote&gt; &lt;ul&gt;") +
+        "HTML بسيط مسموح: &lt;p&gt; &lt;h2&gt; &lt;strong&gt; &lt;blockquote&gt; &lt;ul&gt;" + '<div class="adm-len" id="admLenNote"></div>') +
       field("الصورة الرئيسية",
         '<div class="adm-img-preview">' +
         '<img id="admImgThumb" alt="" onerror="this.style.display=\'none\'"' + (a.image_path ? "" : ' style="display:none"') + ">" +
@@ -468,6 +494,19 @@
       updateImgPreview(txt(a.image_path));
       wireImage(f, a.id);
       wireAutosave(f, a.id);
+      (function () {
+        var ta = f.body_ar, note = q("#admLenNote");
+        if (!ta || !note) return;
+        function upd() {
+          var n = plainLen(ta.value);
+          note.textContent = n < 200
+            ? "نص المقال " + n + " حرف — الموقع محتاج ٢٠٠ حرف على الأقل عشان ينشئ صفحة المقال."
+            : "نص المقال " + n + " حرف — كفاية للنشر.";
+          note.className = "adm-len" + (n < 200 ? " adm-len-short" : " adm-len-ok");
+        }
+        ta.addEventListener("input", upd);
+        upd();
+      })();
       var pubBtn = q("#admSavePublish");
       if (pubBtn) {
         pubBtn.addEventListener("click", function () {
@@ -485,36 +524,52 @@
     return html;
   };
 
-  /* ----------------------------------------- بعد الحفظ: توست ومتابعة النشر */
+  /* ------------------------------- بعد الحفظ: نقول الحقيقة مش الوعد */
+  function startPublish(slug, marker) {
+    if (!slug) return;
+    var t = toast("<b>اتحفظ.</b> بنتحقق إن الصفحة ظهرت على الموقع…", true);
+    t.classList.remove("adm-err");
+    var a = doc.createElement("a");
+    a.href = liveUrl(slug); a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح اللينك";
+    t.appendChild(a);
+    triggerPublish();
+    watchLive(slug, marker);
+  }
+  function plainLen(html) {
+    if (typeof window.admPlainText === "function") return window.admPlainText(html).length;
+    return String(html || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().length;
+  }
   var _admSave = window.admSave;
   window.admSave = function (ev, id) {
     var f = ev.target;
     var wasPublished = f.published ? f.published.checked : false;
     var slug = f.slug ? txt(f.slug.value).trim() : "";
-    var title = f.title_ar ? txt(f.title_ar.value).trim() : "";
+    var bodyText = f.body_ar ? txt(f.body_ar.value) : "";
+    var len = plainLen(bodyText);
+    var short = wasPublished && len < 200 ? len : 0;
     var p = _admSave.call(this, ev, id);
     if (!p || !p.then) return p;
     return p.then(function () {
-      // نجاح = المحرر اتقفل (admSave بيعمل ADM_STATE.edit=null)
-      if (ADM_STATE.edit === null || ADM_STATE.edit === undefined) {
-        try { localStorage.removeItem(draftKey(id)); } catch (e) {}
-        if (wasPublished && slug) {
-          toast("<b>اتحفظ ونُشر.</b> " + (id
-            ? "التعديل بيظهر على الموقع خلال دقيقة إلى دقيقتين."
-            : "صفحة المقال بتظهر على الموقع خلال دقيقة إلى دقيقتين."), true);
-          var a = doc.createElement("a");
-          a.href = "https://medadlegal.github.io/articles/" + slug + "/";
-          a.target = "_blank"; a.rel = "noopener"; a.textContent = "افتح الصفحة";
-          toastEl.appendChild(a);
+      // الحفظ نجح بس لو المحرر اتقفل (admSave بتعمل ADM_STATE.edit = null)
+      if (ADM_STATE.edit !== null && ADM_STATE.edit !== undefined) return;
+      try { localStorage.removeItem(draftKey(id)); } catch (e) {}
+      if (!wasPublished) {
+        toast("<b>اتحفظ.</b> المقال محفوظ كمسودة ومش ظاهر للزوار.", false);
+        return;
+      }
+      var marker = (window.__admSaveInfo && window.__admSaveInfo.marker) || bodyText.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 24);
+      if (!short) { startPublish(slug, marker); return; }
+      // نص قصير: لو الصفحة موجودة أصلًا فهي بتتحدث عادي؛ لو مش موجودة مش هتتنشئ.
+      fetch(liveUrl(slug) + "?v=" + Date.now(), { cache: "no-store", mode: "cors" })
+        .then(function (r) {
+          if (r.ok) { startPublish(slug, marker); return; }
+          var t = toast("<b>اتحفظ بس مش هيتنشر.</b> نص المقال " + short + " حرف، والموقع بيبني صفحة المقال من ٢٠٠ حرف على الأقل. زوّد النص واحفظ تاني — اللي كتبته محفوظ ومش ضايع.", true);
+          t.classList.add("adm-err");
           var b = doc.createElement("button");
           b.type = "button"; b.textContent = "تم"; b.onclick = hideToast;
-          toastEl.appendChild(b);
-          triggerPublish();                  // ask the Worker to build the page now
-          if (!id) watchLive(slug, title);   // a new page: follow it until it is live
-        } else {
-          toast("<b>اتحفظ.</b> المقال محفوظ كمسودة.", false);
-        }
-      }
+          t.appendChild(b);
+        })
+        .catch(function () { startPublish(slug, marker); });
     });
   };
 

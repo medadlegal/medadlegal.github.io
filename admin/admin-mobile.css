@@ -214,3 +214,16 @@ body.adm-is-offline .adm-offline{display:block}
 @media (hover:none){
   .adm-app .btn:active,.adm-app .adm-toolbar button:active{transform:scale(.985)}
 }
+
+/* ---------- التوست ما يمنعش الضغط على الأزرار اللي تحته ---------- */
+.adm-toast{pointer-events:none}
+.adm-toast a,.adm-toast button{pointer-events:auto}
+
+/* ---------- توست الخطأ (مش نجاح) ---------- */
+.adm-toast.adm-err{background:#4a1414;border:1px solid #b4483f}
+.adm-toast.adm-err b{color:#f0b8b0}
+
+/* ---------- عدّاد نص المقال في المحرر ---------- */
+.adm-len{font-size:.78rem;line-height:1.6;margin-top:4px;opacity:.75}
+.adm-len-short{color:#e8a08f;opacity:1}
+.adm-len-ok{color:#9ec49a;opacity:1}
