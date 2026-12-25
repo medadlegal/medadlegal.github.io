@@ -80,7 +80,7 @@
   }
 
   /* ---------------------------------------------------------------- الفهرس */
-  var index = { items: null, at: 0, loading: null };
+  var index = { items: null, at: 0, loading: null, full: false };
 
   function bookingItem(b) {
     var date = arDate(b.day);
@@ -136,38 +136,69 @@
     } catch (e) { return null; }
   }
 
-  async function build() {
+  /* اللي اللوحة محمّلاها أصلًا: يبقى البحث شغال من غير أي طلب شبكة */
+  function stateItems() {
     var items = [];
-    var bookings = fromState("bookings");
-    var articles = fromState("articles");
-    var files = fromState("files");
-    var reqs = null, msgs = null;
-    try { reqs = await sb("/rest/v1/consultation_requests?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,subject,message,status,created_at"); } catch (e) { reqs = []; }
-    try { msgs = await sb("/rest/v1/contact_messages?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,message,status,created_at"); } catch (e) { msgs = []; }
-    if (!bookings) { try { bookings = await sb("/rest/v1/bookings?order=created_at.desc&limit=" + LIMIT + "&select=*"); } catch (e) { bookings = []; } }
-    if (!articles) { try { articles = await sb("/rest/v1/articles?order=created_at.desc&limit=" + LIMIT + "&select=*"); } catch (e) { articles = []; } }
-    if (!files) { try { files = await sb("/rest/v1/library_files?order=created_at.desc&limit=" + LIMIT + "&select=*"); } catch (e) { files = []; } }
-
-    (bookings || []).forEach(function (b) { items.push(bookingItem(b)); });
-    (articles || []).forEach(function (a) { items.push(articleItem(a)); });
-    (reqs || []).forEach(function (m) { items.push(messageItem(m, "طلب استشارة")); });
-    (msgs || []).forEach(function (m) { items.push(messageItem(m, "رسالة تواصل")); });
-    (files || []).forEach(function (f) { items.push(fileItem(f)); });
-
-    index.items = items;
-    index.at = Date.now();
+    (fromState("bookings") || []).forEach(function (b) { items.push(bookingItem(b)); });
+    (fromState("articles") || []).forEach(function (a) { items.push(articleItem(a)); });
+    (fromState("files") || []).forEach(function (f) { items.push(fileItem(f)); });
     return items;
+  }
+
+  /* الباقي (رسائل وطلبات + أي جدول مش محمّل) بيتجاب مرة واحدة، بالتوازي، بمهلة قصيرة */
+  async function extraItems() {
+    var jobs = [
+      sb("/rest/v1/consultation_requests?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,subject,message,status,created_at"),
+      sb("/rest/v1/contact_messages?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,message,status,created_at"),
+      fromState("bookings") ? Promise.resolve(null) : sb("/rest/v1/bookings?order=created_at.desc&limit=" + LIMIT + "&select=*"),
+      fromState("articles") ? Promise.resolve(null) : sb("/rest/v1/articles?order=created_at.desc&limit=" + LIMIT + "&select=*"),
+      fromState("files") ? Promise.resolve(null) : sb("/rest/v1/library_files?order=created_at.desc&limit=" + LIMIT + "&select=*")
+    ];
+    var res = await Promise.all(jobs.map(function (p) {
+      return Promise.resolve(p).catch(function () { return null; });
+    }));
+    var items = [];
+    (res[0] || []).forEach(function (m) { items.push(messageItem(m, "طلب استشارة")); });
+    (res[1] || []).forEach(function (m) { items.push(messageItem(m, "رسالة تواصل")); });
+    (res[2] || []).forEach(function (b) { items.push(bookingItem(b)); });
+    (res[3] || []).forEach(function (a) { items.push(articleItem(a)); });
+    (res[4] || []).forEach(function (f) { items.push(fileItem(f)); });
+    return items;
+  }
+
+  function merge(base, extra) {
+    var seen = {};
+    var out = [];
+    (base || []).concat(extra || []).forEach(function (it) {
+      var k = it.type + ":" + it.id;
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(it);
+    });
+    return out;
   }
 
   function ensureIndex() {
     if (index.items && Date.now() - index.at < FRESH_MS) return Promise.resolve(index.items);
-    if (index.loading) return index.loading;
-    index.loading = build().then(function (x) { index.loading = null; return x; }, function (e) {
+    if (index.loading) return Promise.resolve(index.items || []);
+    // ١) فهرس فوري من اللي اللوحة محمّلاه
+    index.items = stateItems();
+    index.at = Date.now();
+    index.full = false;
+    // ٢) الباقي في الخلفية، وبعدها بيتحدّث العرض لوحده
+    index.loading = extraItems().then(function (extra) {
+      index.items = merge(index.items, extra);
+      index.at = Date.now();
+      index.full = true;
       index.loading = null;
-      if (!index.items) index.items = [];
+      if (input && input.value.trim() && panel && !panel.hidden) run();
+      return index.items;
+    }, function () {
+      index.loading = null;
+      index.full = true;
       return index.items;
     });
-    return index.loading;
+    return Promise.resolve(index.items);
   }
 
   /* ---------------------------------------------------------------- البحث */
