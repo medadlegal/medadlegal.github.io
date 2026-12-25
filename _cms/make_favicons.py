@@ -20,8 +20,8 @@ BURGUNDY = (50, 25, 35, 255)
 
 # crop boxes as fractions of the seal, square-corrected afterwards
 CROPS = {
-    "m": (0.38, 0.36, 0.62, 0.68),      # the M and its scales, for 16px
-    "shield": (0.30, 0.30, 0.70, 0.74),  # shield + M, for 32/48px
+    "m": (0.34, 0.34, 0.66, 0.72),      # the M and its scales, for 16px
+    "shield": (0.24, 0.24, 0.76, 0.78),  # shield + M, for 32/48px
 }
 
 

@@ -253,7 +253,7 @@ html body header .brand{
    sits under it, and the Latin name is a quiet second line. */
 html body header .brand,html body header .container.nav .brand {align-items:center!important;gap:9px!important}
 html body header .brand-seal,html body header .brand-seal,html body header .container.nav .brand .brand-seal{display:block!important;flex:0 0 auto!important;
-  width:40px!important;height:40px!important;min-width:0!important;line-height:0!important;
+  width:44px!important;height:44px!important;min-width:0!important;line-height:0!important;
   background:url(/assets/seal.png?v=1) center/contain no-repeat}
 html body header .brand-txt,html body header .container.nav .brand .brand-txt{display:flex!important;flex-direction:column!important;
   align-items:flex-start!important;justify-content:center!important;gap:2px!important;line-height:1.12!important;min-width:0}
@@ -262,7 +262,7 @@ html body header .brand-txt .brand-en,html body header .container.nav .brand .br
   letter-spacing:.16em!important;line-height:1.2!important;text-transform:uppercase!important;color:inherit!important;
   height:auto!important;align-self:auto!important;white-space:nowrap}
 @media (max-width:520px){
-  html body header .brand-seal,html body header .brand-seal,html body header .container.nav .brand .brand-seal{width:32px!important;height:32px!important}
+  html body header .brand-seal,html body header .container.nav .brand .brand-seal{width:36px!important;height:36px!important}
   html body header .brand-txt .brand-en,
   html body header .container.nav .brand .brand-txt .brand-en{font-size:12px!important;letter-spacing:.12em!important;
     white-space:normal!important;line-height:1.1!important;max-width:100%}
@@ -307,3 +307,10 @@ html body .md-brand b{font-family:"Cormorant Garamond",Georgia,"Times New Roman"
   font-weight:600!important;font-size:15px!important;letter-spacing:.14em!important;text-transform:uppercase!important;
   line-height:1.15!important;display:block!important}
 html body .md-brand img{width:30px!important;height:30px!important}
+
+/* the seal is shown whole: no corner rounding, no cover-crop anywhere */
+html body header .brand-seal,
+html body .mh .hero-seal{overflow:visible!important;border-radius:0!important}
+html body footer .brand img,
+html body footer img[src*="seal"],
+html body .md-brand img{border-radius:0!important;object-fit:contain!important;overflow:visible!important}
