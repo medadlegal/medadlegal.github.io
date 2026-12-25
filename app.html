@@ -464,7 +464,7 @@ const WA_GENERIC="السلام عليكم، أريد حجز استشارة قا�
 function applyWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waURL(WA_GENERIC);});document.querySelectorAll("[data-consult]").forEach(a=>{a.href="#/contact";a.removeAttribute("target");a.removeAttribute("rel");a.addEventListener("click",()=>{setTimeout(()=>{const p=document.getElementById("pay");if(p)p.scrollIntoView({block:"start"});},220);});});
  const tb=document.getElementById("tb");if(tb){const ar=(document.documentElement.lang||"ar")==="ar";tb.innerHTML=(ar?"للاستشارات: ":"Consultations: ")+'<a href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener">WhatsApp '+esc(phoneDisp())+'</a>';}
  const fw=document.getElementById("footWaNum");if(fw)fw.textContent=phoneDisp();}
-function ctaBox(){return `<div class="cta-box"><h3>تحتاج استشارة قانونية؟</h3><p>اكتب لنا تفاصيل موقفك وسنرد عليك عبر واتساب.</p>
+function ctaBox(){return `<div class="cta-box"><h3>تحتاج استشارة قانونية؟</h3><p>اكتب موقفك تفاصيل موقفك وسنرد عليك عبر واتساب.</p>
  <form class="cta-form" onsubmit="consultSend(event)">
   <input class="search-box" name="n" placeholder="الاسم" required>
   <select class="search-box" name="k" aria-label="نوع الطلب"><option>استشارة قانونية</option><option>مراجعة أو صياغة عقد</option><option>استفسار عام</option><option>تعاون أو شراكة</option></select>
@@ -1763,7 +1763,7 @@ const I18N={
    cta1:"اكتشف المعرفة",cta2:"تصفح المكتبة",cta3:"استكشف الدورات",
    sections:"الأقسام الرئيسية",latest:"أحدث المقالات",allArticles:"كل المقالات ←",
    founderT:"عن المؤسس",newsT:"النشرة البريدية",newsP:"ملخص أسبوعي بأهم ما يُنشر في مِداد، بلا إزعاج.",
-   newsSoon:"ستُفعَّل قريبًا مع لوحة التحكم",credit:"مِداد للمحاماة © 2026 — جميع الحقوق محفوظة. صُنع بإتقان في مصر",
+   newsSoon:"ستُفعَّل قريبًا مع لوحة التحكم",credit:"مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.",
    footTag:"مِداد القانون.",
    nav:{home:"الرئيسية",about:"عن مِداد",services:"الخدمات القانونية",journal:"المقالات",library:"المكتبة",projects:"المشروعات",academy:"الأكاديمية",contact:"تواصل",market:"السوق",founder:"المؤسس"},
    sec:{journal:{t:"مجلة مِداد",d:"مقالات وتحليلات وأفكار في القانون والأعمال والتكنولوجيا وريادة الأعمال والتطوير المهني."},
@@ -1772,7 +1772,7 @@ const I18N={
         market:{t:"سوق مِداد",d:"متجر المنتجات الرقمية: كتب، نماذج قانونية، قوالب أعمال وإنتاجية."},
         projects:{t:"مشروعات مِداد",d:"معرض المشروعات والتجارب الرقمية التي بُنيت ونُشرت فعلًا."},
         about:{t:"عن مِداد",d:"الرؤية، والمؤسس، ولماذا وُجدت هذه المنصة."}},
-   soon:"قريبًا",live:"يعمل الآن",scope:"نستقبل الطلبات من كل محافظات مصر، وتتوقف إمكانية تنفيذ كل خدمة على طبيعة العمل والجهة المختصة.",
+   soon:"قريبًا",live:"يعمل الآن",scope:"أستقبل الطلبات من كل محافظات مصر. تنفيذ أي خدمة يتوقف على طبيعة العمل والجهة المختصة.",
    libTitle:"مكتبة مِداد",libSoon:"المكتبة قيد الإعداد. سننشر هنا ملفات PDF قانونية ومعرفية للتحميل المجاني فور اعتمادها. لا توجد ملفات منشورة حاليًا.",
    acadTitle:"أكاديمية مِداد",acadSoon:"مسار مستقبلي يهتم بالتعلم والتطوير المعرفي، من خلال محتوى تعليمي ومسارات تدريبية في المجالات القانونية والمهنية. هذا القسم قيد التخطيط. سيُعلن عن البرامج التعليمية والتطوير المهني هنا عند اعتمادها. لا توجد دورات أو خيارات دفع حاليًا.",
    mktTitle:"سوق مِداد",mktSoon:"السوق قادم مع نظام المدفوعات: كتب إلكترونية، نماذج قانونية، قوالب أعمال، واشتراكات.",
@@ -1780,7 +1780,7 @@ const I18N={
    aboutP1:"مِداد مكتب محاماة مصري، شغله الاستشارات القانونية وصياغة المستندات والعقود وتجهيز الملفات والترافع، بمعرفة قانونية وطريقة عمل منظمة. بدأ من فكرة إن العميل محتاج يعرف مركزه القانوني بلغة مفهومة، ويعرف الخطوة الجاية قبل ما يبدأ.",
    aboutP2:"المكتب بيمسك الاستشارة والصياغة والمتابعة، وبيشتغل على ملفات العملاء بمعرفة قانونية وطريقة عمل منظمة.",
    founderName:"محمود هشام محمود أبو الفضل",founderRole:"مؤسس مِداد",
-   founderBio:"محامٍ مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي. وبيبني مِداد على أساس إن المعرفة القانونية لازم تبقى عملية، وبهدف إن الممارسة القانونية تبقى مهنية وتكبر بالمسؤولية والتعلم المستمر.",
+   founderBio:"محامي مصري ومؤسس مِداد. يهتم بالقانون والتشريعات والعقود ومجالات الأعمال والتكنولوجيا والذكاء الاصطناعي. وبيبني مِداد على أساس إن المعرفة القانونية لازم تبقى عملية، وبهدف إن الممارسة القانونية تبقى مهنية وتكبر بالمسؤولية والتعلم المستمر.",
    projTitle:"مشروعات مِداد",projNote:"هذه مشروعات حقيقية منشورة وتعمل — جرّبها بنفسك. هذا هو معيار مِداد: لا وظائف شكلية.",
    visit:"زيارة المشروع ←",notFound:"الصفحة غير موجودة",notFoundP:"يبدو أنك وصلت إلى رابط غير صحيح."},
  en:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
@@ -1831,8 +1831,8 @@ function seo(){
   if(!view){title=homeT;desc=homeD;}
   else if(x){title=(ar?x.ar:x.en)+" | "+B;desc=(ar?x.dAr:x.dEn)+(ar?" اطلب استشارة عبر واتساب.":" Book a consultation on WhatsApp.");canon=ROOT+"legal/"+x.id+"/";}
   else if(view==="legal"){title=(ar?"مجالات العمل القانوني":"Legal practice areas")+" | "+B;desc=ar?"مجالات عمل مِداد للمحاماة في القانون المصري: التقاضي، والجرائم الإلكترونية، والجنائي، والمدني، والأسرة، والشركات، والعقارات، والعمل وغيرها.":"MEDAD Legal practice areas in Egyptian law: litigation, cybercrime, criminal, civil, family, corporate, real estate, labour and more.";canon=ROOT+"legal/";}
-  else if(view==="founder"){title=(ar?"محمود هشام، محامٍ مصري ومؤسس مِداد":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD");desc=ar?"محمود هشام محامٍ مصري ومؤسس مِداد للمحاماة. ليسانس الحقوق من جامعة سوهاج.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. LL.B., Faculty of Law, Sohag University.";canon=ROOT+"founder/";}
-  else if(view==="mahmoud-hesham"){title=(ar?"المحامي محمود هشام | محامٍ مصري ومؤسس مِداد للمحاماة":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD Legal");desc=(ar?"المحامي محمود هشام: محامٍ مصري ومؤسس مِداد للمحاماة. مجالات العمل: العقارات والإخلاء، والشيكات، والمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والمطالبات المدنية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. Practice areas: property and eviction, cheques, documents signed in blank, messaging evidence and civil claims.");canon=ROOT+"mahmoud-hesham.html";}
+  else if(view==="founder"){title=(ar?"محمود هشام، محامي مصري ومؤسس مِداد":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD");desc=ar?"محمود هشام محامي مصري ومؤسس مِداد للمحاماة. ليسانس الحقوق من جامعة سوهاج.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. LL.B., Faculty of Law, Sohag University.";canon=ROOT+"founder/";}
+  else if(view==="mahmoud-hesham"){title=(ar?"المحامي محمود هشام | محامي مصري ومؤسس مِداد للمحاماة":"Mahmoud Hesham, Egyptian lawyer and founder of MEDAD Legal");desc=(ar?"المحامي محمود هشام: محامي مصري ومؤسس مِداد للمحاماة. مجالات العمل: العقارات والإخلاء، والشيكات، والمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والمطالبات المدنية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. Practice areas: property and eviction, cheques, documents signed in blank, messaging evidence and civil claims.");canon=ROOT+"mahmoud-hesham.html";}
   else{const n=(T().nav&&T().nav[view])||(T().nav2&&T().nav2[view])||"";title=(n?n+" | ":"")+B;desc=homeD;}
   if(!ar&&canon===ROOT)canon+="?lang=en";
   document.title=title;
@@ -1951,7 +1951,7 @@ function ctaBox2(kind){
   const ar=lang==="ar";
   const col=kind==="collab";
   const h=col?(ar?"استفسار عن تعاون":"Collaboration inquiry"):(ar?"طلب استشارة أو تواصل عام":"Consultation request or general contact");
-  const p=col?(ar?"اكتب لنا فكرة التعاون، وسنرد عليك عبر واتساب.":"Tell us about the collaboration idea and we will reply on WhatsApp."):(ar?"اكتب تفاصيل موقفك أو رسالتك وسنرد عليك عبر واتساب.":"Write your situation or message and we will reply on WhatsApp.");
+  const p=col?(ar?"اكتب موقفك فكرة التعاون، وسنرد عليك عبر واتساب.":"Tell us about the collaboration idea and we will reply on WhatsApp."):(ar?"اكتب تفاصيل موقفك أو رسالتك وسنرد عليك عبر واتساب.":"Write your situation or message and we will reply on WhatsApp.");
   return `<div class="cta-box"><h3>${h}</h3><p>${p}</p>
   <form class="cta-form" onsubmit="contactSend(event,'${kind}')">
    <input class="search-box" name="n" placeholder="${ar?"الاسم":"Name"}" required>
@@ -2010,7 +2010,7 @@ function copyPayNum(btn){
 function contactBlock(){
   const ar=lang==="ar";
   return `<p class="scope" style="margin-top:0">${T().scope}</p>
-  <p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>
+  <p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامي وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>
   <div class="facts" style="margin-top:20px">${contactLinksHTML()}<div><b>${ar?"العنوان":"ADDRESS"}</b><span>${addrDisp()}</span></div></div>
   <div class="grid grid-2">${ctaBox2("consult")}${ctaBox2("collab")}</div>`;
 }
@@ -2018,12 +2018,12 @@ function contactBlock(){
 const V={
  home(){
   const t=T(),ar=lang==="ar";
-  return `<section class="mh"><div class="container"><div class="hp"><img src="${PHOTO2}" alt="${ar?"محمود هشام":"Mahmoud Hesham"}" width="300" height="300"><span>${ar?"محمود هشام · محامٍ مصري ومؤسس مِداد":"Mahmoud Hesham · Egyptian lawyer and founder of MEDAD"}</span></div><div class="in fade">
+  return `<section class="mh"><div class="container"><div class="hp"><img src="${PHOTO2}" alt="${ar?"محمود هشام":"Mahmoud Hesham"}" width="300" height="300"><span>${ar?"محمود هشام · محامي مصري ومؤسس مِداد":"Mahmoud Hesham · Egyptian lawyer and founder of MEDAD"}</span></div><div class="in fade">
     <div class="kick">MEDAD LEGAL</div>
     <h1>MEDAD<span class="srt"> مِداد للمحاماة</span></h1>
     <div class="en">${ar?"مِداد للمحاماة":"MEDAD LEGAL"}</div>
     <div class="ar">${sVal("hero_title",ar,ar?"حلول قانونية مدروسة. وتمثيل قانوني مسؤول.":"Considered legal solutions. Responsible legal representation.")}</div>
-    <p class="hsub">${ar?"التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات، في جميع فروع القانون المصري.":"Litigation and court representation, cybercrime and stolen phones, contracts and consultation, across all branches of Egyptian law."}</p>
+    <p class="hsub">${ar?"أعمل في التقاضي أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات.":"Litigation and court representation, cybercrime and stolen phones, contracts and consultation, across all branches of Egyptian law."}</p>
     <div class="rule"></div>
     <div class="btns"><a class="btn btn-g" href="/book/">${ar?"احجز استشارة":"Book a consultation"}</a><a class="btn btn-o" href="#/legal">${ar?"مجالات العمل":"Practice areas"}</a><a class="btn btn-o" href="#/founder">${ar?"تعرّف على المؤسس":"Meet the Founder"}</a></div>
   </div></div></section>
@@ -2042,8 +2042,8 @@ const V={
    <div class="grid grid-3">${["litigation","cybercrime","criminal","civil","family","corporate"].map(id=>LEGAL.find(x=>x.id===id)).filter(Boolean).map(x=>`<a class="card" href="#/legal/${x.id}"><h3>${ar?x.ar:x.en}</h3><p>${ar?x.dAr:x.dEn}</p></a>`).join("")}</div>
    <p class="scope">${T().scope}</p></div></section>
 
-  <section class="section container"><div class="section-head"><div><span class="eyebrow">HOW IT WORKS</span><h2>${ar?"كيف نبدأ":"How to Start"}</h2></div></div>
-   <div class="grid grid-3">${[["1",ar?"اكتب لنا":"Write to us",ar?"اشرح موقفك باختصار عبر واتساب.":"Explain your situation briefly on WhatsApp."],["2",ar?"نراجع ونرد":"We review and reply",ar?"نراجع ما كتبته ونرد عليك بالخطوة المناسبة.":"We review what you wrote and reply with the right next step."],["3",ar?"نتفق صراحةً":"We agree explicitly",ar?"لا تنشأ علاقة بين محامٍ وموكل إلا بعد اتفاق صريح.":"No lawyer-client relationship exists until we agree on it explicitly."]].map(x=>`<div class="card"><span class="stepn">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div></section>
+  <section class="section container"><div class="section-head"><div><span class="eyebrow">HOW IT WORKS</span><h2>${ar?"خطوات الطلب":"How to Start"}</h2></div></div>
+   <div class="grid grid-3">${[["1",ar?"اكتب موقفك":"Write to us",ar?"اشرح موقفك باختصار عبر واتساب.":"Explain your situation briefly on WhatsApp."],["2",ar?"أراجعه وأرد عليك":"We review and reply",ar?"نراجع ما كتبته ونرد عليك بالخطوة المناسبة.":"We review what you wrote and reply with the right next step."],["3",ar?"نتفق قبل البدء":"We agree explicitly",ar?"المراسلة أو الحجز لا ينشئان علاقة بين محامي وموكل. تنشأ بالاتفاق الصريح على نطاق العمل وأتعابه.":"No lawyer-client relationship exists until we agree on it explicitly."]].map(x=>`<div class="card"><span class="stepn">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div></section>
 
   <section class="section container"><div class="section-head"><div><span class="eyebrow">YOUTUBE</span><h2>${ar?"فيديوهات مِداد على يوتيوب":"MEDAD on YouTube"}</h2></div></div>
    <p class="lead" style="max-width:820px">${ar?"شروحات قانونية مبسطة على قناة مِداد.":"Plain explanations of legal topics on the MEDAD channel."}</p>
@@ -2053,7 +2053,7 @@ const V={
     <div><span class="eyebrow">FOUNDER</span><h2 style="font-size:2rem;margin:8px 0 6px">${t.founderName}</h2>
      <span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${t.founderRole}</span>
      <p class="lead" style="margin-top:18px;font-size:1.12rem;line-height:2">${t.founderBio}</p>
-     <ul class="ffacts"><li>${ar?"محامٍ مصري":"Egyptian lawyer"}</li><li>${ar?"ليسانس الحقوق، جامعة سوهاج":"LL.B., Faculty of Law, Sohag University"}</li></ul>
+     <ul class="ffacts"><li>${ar?"محامي مصري":"Egyptian lawyer"}</li><li>${ar?"ليسانس الحقوق، جامعة سوهاج":"LL.B., Faculty of Law, Sohag University"}</li></ul>
      <p style="margin-top:20px"><a class="btn btn-ghost" href="#/founder">${ar?"الملف المهني":"Professional profile"}</a></p></div>
     <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="420" height="525" loading="lazy" style="max-width:420px">
   </div></div></section>
@@ -2062,7 +2062,7 @@ const V={
    <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/members">${ar?"الأعضاء":"Members"}</a><a class="btn btn-ghost" href="#/founder">${ar?"الأعضاء":"Members"}</a></p></div></section>
 
   <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"احجز استشارة":"Book a consultation"}</h2></div></div>
-   <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
+   <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامي وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
 
   <section class="band"><div class="section container">
     <div class="section-head"><div><span class="eyebrow">LEGAL INSIGHTS</span><h2>${ar?"أحدث المقالات القانونية":"Featured Insights"}</h2></div><a class="more" href="#/journal">${t.allArticles}</a></div>
@@ -2177,8 +2177,8 @@ const V={
     <div class="section-head"><div><span class="eyebrow">PROFILE</span><h2>${ar?"المحامي محمود هشام":"Mahmoud Hesham, Lawyer"}</h2></div></div>
     <div class="two">
       <div>
-        <span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${ar?"محامٍ مصري · مؤسس مِداد للمحاماة":"Egyptian lawyer · Founder of MEDAD Legal"}</span>
-        <p class="lead" style="margin-top:12px">${ar?"محمود هشام محامٍ مصري ومؤسس مِداد للمحاماة. يهتم بالقضايا المدنية والعقارية، وبالمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والشيكات، والجرائم الإلكترونية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. His work focuses on civil and property disputes, documents signed in blank, digital messaging evidence, cheques and cybercrime."}</p>
+        <span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${ar?"محامي مصري · مؤسس مِداد للمحاماة":"Egyptian lawyer · Founder of MEDAD Legal"}</span>
+        <p class="lead" style="margin-top:12px">${ar?"محمود هشام محامي مصري ومؤسس مِداد للمحاماة. يهتم بالقضايا المدنية والعقارية، وبالمستندات الموقّعة على بياض، وأدلة المحادثات الرقمية، والشيكات، والجرائم الإلكترونية.":"Mahmoud Hesham is an Egyptian lawyer and the founder of MEDAD Legal. His work focuses on civil and property disputes, documents signed in blank, digital messaging evidence, cheques and cybercrime."}</p>
         <div class="facts">${facts.map(([b,v])=>`<div><b>${b}</b>${v}</div>`).join("")}</div>
         <p class="lead" style="margin-top:14px">${ar?"يكتب في مِداد عن القانون المصري بلغة مبسّطة، ويشرح الإجراءات والميعاد القانوني والعقوبة في كل موضوع، مع الرجوع إلى نصوص القانون وأحكام المحاكم.":"He writes on MEDAD about Egyptian law in plain language, explaining procedure, deadlines and penalties for each topic, grounded in the text of the law and court rulings."}</p>
       </div>
@@ -2259,7 +2259,7 @@ const V={
  },
 
  notice(){const ar=lang==="ar";return `<section class="section container"><div class="section-head"><div><span class="eyebrow">LEGAL NOTICE</span><h2>${ar?"إشعار قانوني":"Legal Notice"}</h2></div></div>
-  ${ar?`<p class="lead" style="max-width:820px">المحتوى المنشور على موقع مِداد مخصص للأغراض المعرفية والتثقيفية العامة، ولا يُعد بذاته استشارة قانونية فردية أو رأيًا قانونيًا بشأن نزاع محدد.</p><p class="lead" style="max-width:820px">تختلف الأحكام والإجراءات القانونية باختلاف الوقائع والمستندات والاختصاص والظروف الخاصة بكل حالة.</p><p class="lead" style="max-width:820px">ولا يترتب على تصفح الموقع أو التواصل من خلاله، بذاته، نشوء علاقة محامٍ وموكل أو التزام بتمثيل قانوني.</p>`:`<p class="lead" style="max-width:820px">The content published on MEDAD is intended for general educational and informational purposes. It does not, by itself, constitute individual legal advice or a legal opinion concerning a specific dispute.</p><p class="lead" style="max-width:820px">Applicable legal rules and procedures may vary depending on the facts, documents, jurisdiction, and circumstances of each matter.</p><p class="lead" style="max-width:820px">Accessing this website or communicating through it does not, by itself, establish an attorney-client relationship or create an obligation of legal representation.</p>`}
+  ${ar?`<p class="lead" style="max-width:820px">المحتوى المنشور على موقع مِداد مخصص للأغراض المعرفية والتثقيفية العامة، ولا يُعد بذاته استشارة قانونية فردية أو رأيًا قانونيًا بشأن نزاع محدد.</p><p class="lead" style="max-width:820px">تختلف الأحكام والإجراءات القانونية باختلاف الوقائع والمستندات والاختصاص والظروف الخاصة بكل حالة.</p><p class="lead" style="max-width:820px">ولا يترتب على تصفح الموقع أو التواصل من خلاله، بذاته، نشوء علاقة محامي وموكل أو التزام بتمثيل قانوني.</p>`:`<p class="lead" style="max-width:820px">The content published on MEDAD is intended for general educational and informational purposes. It does not, by itself, constitute individual legal advice or a legal opinion concerning a specific dispute.</p><p class="lead" style="max-width:820px">Applicable legal rules and procedures may vary depending on the facts, documents, jurisdiction, and circumstances of each matter.</p><p class="lead" style="max-width:820px">Accessing this website or communicating through it does not, by itself, establish an attorney-client relationship or create an obligation of legal representation.</p>`}
   <p class="scope">${ar?"مِداد مكتب محاماة.":"MEDAD is a law office."}</p>
   <p class="scope"><b>${ar?"حقوق المحتوى:":"Content rights:"}</b> ${ar?"جميع محتويات هذا الموقع، من نصوص ومقالات وتصميم وشعار وصور، مملوكة لمِداد، ولا يجوز نسخها أو إعادة نشرها أو استخدامها دون إذن كتابي مسبق.":"All content on this website, including texts, articles, design, logo and images, is owned by MEDAD and may not be copied, republished or used without prior written permission."}</p></section>`;},
  privacy(){const ar=lang==="ar";const L=ar?[
