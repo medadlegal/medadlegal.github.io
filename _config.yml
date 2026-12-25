@@ -1,0 +1,19 @@
+# إعدادات بناء الموقع على GitHub Pages.
+# الملفات الداخلية (SQL، سكربتات البناء، ملاحظات النشر، سجل التغييرات)
+# مش بتتنشر مع الموقع: بتفضل في المستودع بس.
+exclude:
+  - sql
+  - scripts
+  - _cms
+  - _auto
+  - _video
+  - DEPLOY.md
+  - CHANGES.md
+  - README.md
+  - admin/README.md
+  - apps/README.md
+  - sitemap.xml.rej
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
