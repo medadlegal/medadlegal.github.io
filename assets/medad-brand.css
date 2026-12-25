@@ -40,3 +40,10 @@ html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),
 html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),.btn-gold,.btn-g,.skip-link) :is(span,b,strong,small){
   color:inherit;
 }
+/* a11y: footer text was taking light-theme colours on a band that is not light — raised contrast, same look */
+footer .credit{opacity:1 !important;color:#4A3F37 !important}
+footer #footWaNum>span{color:#3F352C !important}
+footer small[data-i18n="footTag"]{color:#5A3F1C !important}
+html[data-theme="dark"] footer .credit{color:#D8CDBE !important}
+html[data-theme="dark"] footer #footWaNum>span{color:#E4D9C7 !important}
+html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#D8CDBE !important}

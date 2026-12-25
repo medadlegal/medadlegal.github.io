@@ -134,7 +134,7 @@ def card_html(row):
         img = ('<img%s src="%s" alt="%s" width="1200" height="675" loading="lazy" decoding="async">'
                % (srcset, src, title))
     excerpt = row.get("excerpt_ar") or ""
-    return ('<a class="acard" href="%s/articles/%s/">%s<div class="acard-b"><h3>%s</h3>'
+    return ('<a class="acard" href="%s/articles/%s/">%s<div class="acard-b"><h2>%s</h2>'
             '<p>%s</p><span class="acard-l">اقرأ المقال ←</span></div></a>'
             % (SITE, slug, img, title, excerpt))
 
