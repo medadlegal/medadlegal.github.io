@@ -500,6 +500,7 @@ function phoneDisp(){return sVal("phone_primary",true,"01035718878");}
 function emailAddr(){return sVal("email",false,"mahmoud2014hesham@gmail.com");}
 function addrDisp(){const ar=lang==="ar";return sVal("address",ar,ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag");}
 let CLINKS=[];
+let VID=[];
 const CLINKS_FALLBACK=[
  {label_ar:"واتساب",label_en:"WhatsApp",url:"https://wa.me/201035718878",kind:"whatsapp"},
  {label_ar:"البريد الإلكتروني",label_en:"Email",url:"mailto:mahmoud2014hesham@gmail.com",kind:"email"},
@@ -598,6 +599,7 @@ async function refreshArticles(){
     if(r.ok){const rows=await r.json();if(Array.isArray(rows)&&rows.length)DBA=rows.map(mapRow);}
   }catch(e){}
   try{const r2=await fetch(SB.url+"/rest/v1/library_files?published=eq.true&order=created_at.desc&select=*",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});if(r2.ok){const f=await r2.json();if(Array.isArray(f))LIB=f;}}catch(e){}
+  try{const r3=await fetch(SB.url+"/rest/v1/videos?published=eq.true&order=sort_order.asc,created_at.asc&select=*",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});if(r3.ok){const v=await r3.json();if(Array.isArray(v)&&v.length)VID=v.map(r=>({id:r.yt_id,title_ar:r.title_ar,title_en:r.title_en,desc_ar:r.desc_ar,desc_en:r.desc_en}));}}catch(e){}
   ARTS_DONE=true;
   render(true);
 }
@@ -694,7 +696,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -702,6 +704,7 @@ async function adminLoad(){
     ADM_STATE.files=await sbFetch("/rest/v1/library_files?order=created_at.desc&select=*");
     ADM_STATE.settings=await sbFetch("/rest/v1/site_settings?select=*");
     ADM_STATE.links=await sbFetch("/rest/v1/contact_links?order=sort_order.asc&select=*");
+    ADM_STATE.videos=await sbFetch("/rest/v1/videos?order=sort_order.asc,created_at.asc&select=*").catch(()=>null);
     ADM_STATE.blocks=await (async()=>{let out=[],off=0;
       for(;;){const chunk=await sbFetch("/rest/v1/site_blocks?order=page.asc,sort_order.asc,id.asc&select=*&limit=1000&offset="+off);
         if(!chunk||!chunk.length)break;out=out.concat(chunk);if(chunk.length<1000)break;off+=1000;if(off>20000)break;}
@@ -835,6 +838,87 @@ async function admDelBlock(id){
     await sbFetch("/rest/v1/availability_blocks?id=eq."+encodeURIComponent(id),{method:"DELETE"});
     await admBookLoad();
   }catch(e){alert("فشل الحذف: "+e.message);}
+}
+/* ===== الفيديوهات: قائمة فيديوهات يوتيوب اللي بتظهر في صفحة الفيديوهات ===== */
+function admVideosHTML(){
+  const s=ADM_STATE,rows=s.videos||[];
+  if(s.videos===null)return `<div class="card"><p style="margin:0">جارٍ تحميل الفيديوهات…</p></div>`;
+  const card=(v,i)=>`<div class="card" style="margin-bottom:14px" id="vd-${v.id}">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <strong style="font-size:.95rem">فيديو ${i+1}${v.published?"":" <span style='font-size:.72rem;background:#B18A55;color:#2A1B12;padding:2px 8px;border-radius:999px'>مخفي</span>"}</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="https://www.youtube.com/watch?v=${esc(v.yt_id)}" target="_blank" rel="noopener">افتح على يوتيوب</a>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admVidMove('${v.id}',-1)">↑</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admVidMove('${v.id}',1)">↓</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admVidToggle('${v.id}',${!v.published})">${v.published?"إخفاء":"إظهار"}</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem;color:#b3261e" onclick="admVidDelete('${v.id}')">حذف</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:8px">
+      <label style="font-size:.8rem;opacity:.75">كود الفيديو على يوتيوب (١١ حرف بعد v=)</label>
+      <input id="vd-${v.id}-yt" dir="ltr" class="search-box" style="width:100%" value="${esc(v.yt_id)}">
+      <label style="font-size:.8rem;opacity:.75">العنوان بالعربي</label>
+      <input id="vd-${v.id}-ta" dir="rtl" class="search-box" style="width:100%" value="${esc(v.title_ar)}">
+      <label style="font-size:.8rem;opacity:.75">العنوان بالإنجليزي</label>
+      <input id="vd-${v.id}-te" dir="ltr" class="search-box" style="width:100%" value="${esc(v.title_en)}">
+      <label style="font-size:.8rem;opacity:.75">الوصف بالعربي</label>
+      <textarea id="vd-${v.id}-da" rows="2" dir="rtl" class="search-box" style="width:100%;line-height:1.9">${esc(v.desc_ar)}</textarea>
+      <label style="font-size:.8rem;opacity:.75">الوصف بالإنجليزي</label>
+      <textarea id="vd-${v.id}-de" rows="2" dir="ltr" class="search-box" style="width:100%;line-height:1.9">${esc(v.desc_en)}</textarea>
+      <div><button class="btn btn-primary" style="padding:8px 20px" onclick="admVidSave('${v.id}')">حفظ</button> <span id="vd-${v.id}-msg" style="font-size:.82rem;opacity:.75"></span></div>
+    </div></div>`;
+  return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>فيديوهات صفحة الفيديوهات</h2>
+    <p style="margin:6px 0 0;opacity:.75;font-size:.9rem">أي تعديل هنا بيظهر على صفحة الفيديوهات في الموقع فورًا.</p></div>
+    <button class="btn btn-primary" onclick="admVidAdd()">+ فيديو جديد</button></div>
+    ${rows.length?rows.map(card).join(""):`<div class="empty"><p>مفيش فيديوهات في القائمة.</p></div>`}`;
+}
+function _vidSet(id,patch){
+  const s=ADM_STATE;const v=(s.videos||[]).filter(x=>x.id===id)[0];if(!v)return;
+  Object.keys(patch).forEach(k=>{v[k]=patch[k];});
+}
+async function admVidSave(id){
+  const g=x=>{const e=document.getElementById("vd-"+id+"-"+x);return e?e.value:"";};
+  const yt=g("yt").trim();
+  if(!/^[A-Za-z0-9_-]{11}$/.test(yt)){alert("كود الفيديو لازم ١١ حرف بالظبط (اللي بعد v= في اللينك).");return;}
+  const body={yt_id:yt,title_ar:g("ta").trim(),title_en:g("te").trim(),desc_ar:g("da").trim(),desc_en:g("de").trim()};
+  try{
+    await sbFetch("/rest/v1/videos?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)});
+    _vidSet(id,body);
+    const m=document.getElementById("vd-"+id+"-msg");if(m)m.textContent="اتحفظ ✓";
+  }catch(e){alert("تعذّر الحفظ: "+e.message);}
+}
+async function admVidAdd(){
+  const yt=prompt("كود الفيديو على يوتيوب (١١ حرف بعد v=):","");
+  if(yt===null)return;
+  const code=yt.trim();
+  if(!/^[A-Za-z0-9_-]{11}$/.test(code)){alert("الكود لازم ١١ حرف بالظبط.");return;}
+  const title=prompt("عنوان الفيديو بالعربي:","")||"";
+  const maxOrder=(ADM_STATE.videos||[]).reduce((a,v)=>Math.max(a,v.sort_order||0),0);
+  try{
+    await sbFetch("/rest/v1/videos",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({yt_id:code,title_ar:title,sort_order:maxOrder+1,published:true})});
+    await adminLoad();
+  }catch(e){alert("تعذّر الإضافة: "+e.message);}
+}
+async function admVidToggle(id,pub){
+  try{await sbFetch("/rest/v1/videos?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({published:!!pub})});
+    _vidSet(id,{published:!!pub});paintAdmin();}catch(e){alert("تعذّر التغيير: "+e.message);}
+}
+async function admVidDelete(id){
+  if(!confirm("تحذف الفيديو ده من صفحة الفيديوهات؟"))return;
+  try{await sbFetch("/rest/v1/videos?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+    ADM_STATE.videos=(ADM_STATE.videos||[]).filter(v=>v.id!==id);paintAdmin();}catch(e){alert("تعذّر الحذف: "+e.message);}
+}
+async function admVidMove(id,dir){
+  const rows=(ADM_STATE.videos||[]).slice();
+  const i=rows.findIndex(v=>v.id===id);const j=i+dir;
+  if(i<0||j<0||j>=rows.length)return;
+  const a=rows[i],b=rows[j];
+  const ao=a.sort_order||0,bo=b.sort_order||0;
+  try{
+    await sbFetch("/rest/v1/videos?id=eq."+encodeURIComponent(a.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({sort_order:bo})});
+    await sbFetch("/rest/v1/videos?id=eq."+encodeURIComponent(b.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({sort_order:ao})});
+    a.sort_order=bo;b.sort_order=ao;rows[i]=b;rows[j]=a;ADM_STATE.videos=rows;paintAdmin();
+  }catch(e){alert("تعذّر الترتيب: "+e.message);}
 }
 /* ===== القوائم والتنقل: روابط الهيدر والفوتر =====
    نفس جدول menus اللي كل صفحة بتقراه من public_content — التعديل بيبان
@@ -1389,9 +1473,11 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
+  if(s.tab==="videos")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الفيديوهات</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admVideosHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admContentHTML()}`;
   if(s.tab==="book")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الحجز والمواعيد</h2></div>
@@ -2053,7 +2139,7 @@ const V={
  library(){const t=T();return `<section class="section container">
    <div class="section-head"><div><span class="eyebrow">MEDAD LIBRARY</span><h2><img src="/assets/logo.svg?v=2" alt="" width="44" height="44" style="border-radius:10px;vertical-align:middle;margin-inline-end:10px">${t.libTitle}</h2></div></div>
    ${LIB.length?`<div class="grid grid-3">${LIB.map(x=>`<div class="card"><h3>${esc(lang==="ar"?x.title_ar:(x.title_en||x.title_ar))}</h3><p>${esc(x.description_ar||"")}</p><a class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" href="${pubFileURL(x.storage_path)}" target="_blank" rel="noopener">${lang==="ar"?"تحميل PDF":"Download PDF"}</a></div>`).join("")}</div>`:`<div class="empty"><div class="big">📚</div><p style="max-width:560px;margin:0 auto">${t.libSoon}</p></div>`}${ctaBox()}</section>`;},
- videos(){const ar=lang==="ar";const ok=VIDEOS.filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||""));
+ videos(){const ar=lang==="ar";const ok=((VID&&VID.length)?VID:VIDEOS).filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||""));
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD VIDEOS</span><h2>${ar?"فيديوهات مِداد":"MEDAD Videos"}</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="${YT_CHANNEL}?sub_confirmation=1" target="_blank" rel="noopener">${ar?"اشترك في القناة":"Subscribe"}</a><a class="btn btn-ghost" href="${YT_CHANNEL}" target="_blank" rel="noopener">${ar?"قناتنا على يوتيوب":"Our YouTube channel"}</a></div></div>
    ${ok.length?`<div class="grid grid-3">${ok.map(v=>`<div class="card"><div class="vposter"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${esc(ar?v.title_ar:(v.title_en||v.title_ar))}" loading="lazy"><a class="vplay" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="${ar?"تشغيل الفيديو":"Play video"}" onclick="return ytPlay(this,'${v.id}')"><span>▶</span></a></div><p style="margin:10px 0 0"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${ar?"شاهد على يوتيوب":"Watch on YouTube"}</a></p><h3 style="margin-top:12px">${esc(ar?v.title_ar:(v.title_en||v.title_ar))}</h3><p>${esc((ar?v.desc_ar:(v.desc_en||v.desc_ar))||"")}</p></div>`).join("")}</div>`:`<div class="empty"><div class="big">▶</div><span class="badge">${ar?"قريبًا":"Coming soon"}</span><br><p style="max-width:560px;margin:0 auto">${ar?"قناة مِداد على يوتيوب قيد التجهيز. سننشر هنا الفيديوهات القانونية التعريفية فور إتاحتها.":"The MEDAD YouTube channel is being prepared. Legal explainer videos will appear here as soon as they are public."}</p></div>`}
   </section>`;},
