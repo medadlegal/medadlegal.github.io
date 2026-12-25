@@ -207,6 +207,34 @@ body{margin:0}
 /* lite-youtube-embed: صورة الغلاف عندنا فيها عنوان الفيديو مطبوع،
    فشريط العنوان اللي المكتبة بتحطه فوق الصورة بيكرر العنوان فوق بعضه. */
 .avideo lite-youtube::before{display:none}
+
+/* --- «اعرف موقفك»: صفحة الأسئلة والنتيجة --- */
+.sit-intro{max-width:62ch;margin:0 0 22px;color:var(--ink-soft)}
+.sit-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.sit-card{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;padding:18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:border-color .15s,transform .15s}
+.sit-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sit-card-go{color:var(--gold-text);font-weight:700}
+.sit-progress{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.sit-step{font-size:.85rem;color:var(--ink-soft)}
+.sit-back{border:0;background:none;color:var(--gold-text);font:inherit;font-size:.9rem;cursor:pointer;padding:6px 4px}
+.sit-q{font-size:1.25rem;margin:0 0 16px;color:var(--ink)}
+.sit-opts{display:grid;gap:10px;max-width:560px}
+.sit-opt{text-align:start;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;cursor:pointer;transition:border-color .15s}
+.sit-opt:hover{border-color:var(--gold)}
+.sit-lead{max-width:62ch;color:var(--ink-soft);margin:0 0 18px}
+.sit-arts{display:grid;gap:10px;margin:0 0 16px}
+.sit-art{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.sit-art:hover{border-color:var(--gold);text-decoration:none}
+.sit-art-t{font-weight:600}
+.sit-art-go{color:var(--gold-text);font-size:.9rem;white-space:nowrap}
+.sit-tool{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border:1px solid rgba(177,138,85,.55);border-radius:12px;background:rgba(177,138,85,.08);color:var(--ink);text-decoration:none;margin:0 0 22px}
+.sit-tool:hover{text-decoration:none}
+.sit-h3{font-size:1.05rem;margin:0 0 8px}
+.sit-docs{margin:0 0 10px;padding-inline-start:22px}
+.sit-docs li{margin-bottom:.4em;line-height:1.8}
+.sit-note{font-size:.9rem;color:var(--ink-soft);margin:0 0 20px;max-width:62ch}
+.sit-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sit-disclaimer{font-size:.85rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;margin-top:8px;max-width:62ch}
 /* ===== أساس مِداد المشترك =====
    الكتلة اللي كانت <style> جوه index.html وكل الصفحات كانت ناقصاها:
    الخلفية والألوان في الوضعين، الخطوط، الروابط، الأزرار، الكروت،
