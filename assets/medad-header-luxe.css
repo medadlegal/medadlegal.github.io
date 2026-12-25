@@ -80,3 +80,17 @@ html.hd-luxe body header .lu{width:18px!important;height:18px!important}
   html.hd-luxe body header .md-themehead{display:none!important}
 }
   html.hd-luxe body header .container.nav .brand .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+
+/* ---- theme button: a real seat in the bar ---- */
+@media(min-width:431px){
+  html.hd-luxe body header .nav-links{position:relative!important;padding-left:0!important}
+  html.hd-luxe body header .nav-links .icon-btn{position:static!important;order:99!important;margin:0!important}
+}
+@media(min-width:431px) and (max-width:1240px){
+  html.hd-luxe body header .nav-links{gap:14px!important}
+  html.hd-luxe body header .nav-links a{font-size:.82rem!important}
+}
+@media(min-width:431px) and (max-width:980px){
+  html.hd-luxe body header .nav-links{gap:4px!important}
+  html.hd-luxe body header .nav-links a{font-size:.74rem!important}
+}

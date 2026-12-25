@@ -39,6 +39,7 @@ html body header .brand-txt .brand-ar{
   color:var(--ink,#2A1B12)!important;letter-spacing:0!important;white-space:nowrap!important;
 }
 html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
+html body header .brand-txt .brand-ar .bf-m{display:none!important}
 html body header .brand-txt .brand-ar .bn,
 html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
 html body header .brand-txt .brand-ar .brand-sep{
@@ -119,3 +120,17 @@ html body header .lu{width:20px!important;height:20px!important}
   html body header .md-themehead{display:none!important}
 }
   html body header .container.nav .brand .brand-txt .brand-en{display:block!important;font-size:.55rem!important;letter-spacing:.18em!important;margin-top:3px!important}
+
+/* ---- theme button: a real seat in the bar instead of absolute pinning ---- */
+@media(min-width:431px){
+  html body header .nav-links{position:relative!important;padding-left:0!important}
+  html body header .nav-links .icon-btn{position:static!important;order:99!important;margin:0!important}
+}
+@media(min-width:431px) and (max-width:1180px){
+  html body header .nav-links{gap:12px!important}
+  html body header .nav-links a{font-size:.84rem!important}
+}
+@media(min-width:431px) and (max-width:980px){
+  html body header .nav-links{gap:6px!important}
+  html body header .nav-links a{font-size:.78rem!important}
+}
