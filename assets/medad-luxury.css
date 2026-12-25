@@ -98,9 +98,15 @@ html body :is(.btn,.wa-btn,.btn-g,.btn-o,.btn-ghost,button.btn){
   min-height:48px!important;
   padding:14px 28px!important;
   border-radius:2px!important;
-  transition:transform 160ms var(--lux-ease-f),box-shadow 160ms var(--lux-ease-f),
-             background-color 160ms var(--lux-ease-f),border-color 160ms var(--lux-ease-f),
-             color 160ms var(--lux-ease-f)!important;
+}
+@media (prefers-reduced-motion:no-preference){
+  html body :is(.btn,.wa-btn,.btn-g,.btn-o,.btn-ghost,button.btn){
+    transition:transform 160ms var(--lux-ease-f),box-shadow 160ms var(--lux-ease-f),
+               background-color 160ms var(--lux-ease-f),border-color 160ms var(--lux-ease-f),
+               color 160ms var(--lux-ease-f)!important;
+  }
+  html body header{transition:background-color 180ms ease-out!important}
+  html body header .nav{transition:height 180ms ease-out,padding 180ms ease-out!important}
 }
 html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:2px solid #B18A55!important;
@@ -109,8 +115,6 @@ html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
 html body :is(.btn,.wa-btn):active{transform:translateY(1px)!important;box-shadow:none!important}
 
 /* ---------- ١١ — هيدر ينكمش بهدوء (الصف اللي بيتغيّر: الارتفاع والخلفية بس) ---------- */
-html body header{transition:background-color 180ms ease-out!important}
-html body header .nav{transition:height 180ms ease-out,padding 180ms ease-out!important}
 html body header.lux-scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
 html body header.lux-scrolled .nav{
   height:52px!important;
