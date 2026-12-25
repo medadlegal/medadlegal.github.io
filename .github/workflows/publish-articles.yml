@@ -1,0 +1,80 @@
+name: publish-articles
+
+# Regenerates the article pages in /articles from the Supabase articles table.
+# With --create it also builds the page for a newly published row (dashboard publish).
+# The database is the source of truth for article content; this job copies it
+# into the static pages. With --create a published row that has no page yet gets
+# one (this is how publishing from the phone reaches the live site), but only for
+# a safe slug and a body with real text; frozen pages are never touched. It never
+# writes a row with an empty body and commits only when something really changed.
+
+on:
+  # مؤقتاً موقوف (٢٥ ديسمبر ١٧:٢٠) لحد ما الهوية الجديدة تنزل على main.
+  # يتفك بعد الـmerge وتشغيل publish-articles مباشرة.
+  # schedule:
+  #   - cron: "*/5 * * * *"
+  workflow_dispatch:
+  # instant publish: a server-side trigger commits this one file after a
+  # dashboard publish, so the page is built in seconds instead of waiting for cron
+  push:
+    paths:
+      - _auto/publish-trigger.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate article pages from Supabase
+        # The key is the public anon key that the site already ships in app.html.
+        # It can only read rows with published = true; it cannot write anything.
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/build_articles.py --create
+
+      - name: Re-render the homepage reviews from the same table /reviews/ reads
+        # نفس مصدر صفحة /reviews/ (public_content). الصفحة الرئيسية كانت فيها كارت
+        # تقييم مكتوب بالإيد، وكان ممكن يختلف عن الصفحة. دلوقتي بيتولد من القاعدة.
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/render_reviews.py
+
+      - name: Refresh the dashboard-managed page blocks (its own step, its own writer)
+        # صفحات اللوحة (الرئيسية، المؤسس، الحجز، مجالات العمل، التطبيقات، …) بتتكتب
+        # من `_cms/sync_pages.py` هنا لوحده. مولّد المقالات مابيكتبهاش خلاص، عشان
+        # تشغيله لأي سبب ما يرجعش صفحة لمحتوى قديم من غير ما حد يقصد.
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/sync_pages.py || true
+
+      - name: Commit changed pages
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- articles index.html founder book legal apps about members library search contact reviews; then
+            echo "Nothing changed. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add articles index.html founder book legal apps about members library search contact reviews
+          git commit -m "articles: regenerate from the database"
+          git push
+          echo "Committed:"
+          git --no-pager show --stat --oneline HEAD
