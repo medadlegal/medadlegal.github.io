@@ -3,7 +3,7 @@
    - مبيتعاملش مع أي طلب خارج /admin/ (صفحات الموقع العامة زي ما هي)
    - network-first: أي تعديل بيظهر فورًا، والكاش للطوارئ بس
    ========================================================================== */
-const CACHE = "medad-admin-v2";
+const CACHE = "medad-admin-v3";
 const SHELL = [
   "/admin/",
   "/admin/admin-mobile.css",
@@ -79,7 +79,7 @@ self.addEventListener("push", function (event) {
   var opts = {
     body: data.body || "وصل طلب حجز جديد على الموقع.",
     icon: "/admin/icon-192.png",
-    badge: "/admin/icon-192.png",
+    badge: "/admin/badge-96.png",
     dir: "rtl",
     lang: "ar",
     tag: data.tag || "medad-booking",
