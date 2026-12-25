@@ -81,3 +81,16 @@ html[data-theme="light"] .lu-theme-moon{display:none}
 @media (min-width:431px) and (max-width:779px){
   .container.nav .brand .lg{width:32px !important;height:32px !important}
 }
+
+/* --- coherence: one type rhythm and one button geometry across the site --- */
+:root{--medad-lh:1.85}
+body,.card p,.card li{line-height:var(--medad-lh)}
+h3{font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+a.btn,.btn,button.btn{
+  border-radius:12px;
+  padding:15px 20px;
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.4;
+}
+.hero-actions .btn,.hero-actions a.btn{padding:16px 20px}
