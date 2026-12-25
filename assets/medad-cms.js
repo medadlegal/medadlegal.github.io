@@ -285,6 +285,27 @@
       }
       icons.forEach(function (a) { foot.appendChild(a); });
     }
+    gateLibraryLink();
+  }
+
+  /* مكتبة الملفات: لينك الفوتر بيظهر بس لو فيه ملف PDF منشور فعلًا.
+     القاعدة عرضية بالكامل: مفيش تعديل بيانات، وأول ما ينشر ملف بيرجع يظهر لوحده. */
+  function gateLibraryLink() {
+    var links = $$('footer a[href]').filter(function (a) {
+      var h = String(a.getAttribute('href') || '').replace(/\/+$/, '');
+      return h === '/library' || h === 'library' || /\/library$/.test(h);
+    });
+    if (!links.length) return;
+    fetch(SB.url + '/rest/v1/library_files?select=id&published=eq.true&limit=1', {
+      headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key }
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      if (!rows) return;                       /* لو الداتابيز ما ردتش، اللينك يفضل زي ما هو */
+      var hasFiles = rows.length > 0;
+      links.forEach(function (a) {
+        if (hasFiles) { a.removeAttribute('hidden'); a.style.removeProperty('display'); }
+        else { a.setAttribute('hidden', ''); a.style.display = 'none'; }
+      });
+    }).catch(function () {});
   }
 
   var REVIEW_CAP = 3;
