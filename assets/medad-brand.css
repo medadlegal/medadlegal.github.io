@@ -60,3 +60,19 @@ html[data-theme="light"] .lu-theme-moon{display:none}
 
 /* identity: the person's name leads, the office name sits under it */
 .brand small{letter-spacing:0 !important;display:block !important}
+
+/* header balance on phones: tight brand cluster at the right, icons evenly spaced at the left */
+@media (max-width:520px){
+  .container.nav{flex-wrap:nowrap !important;height:60px;padding:6px 14px;gap:8px;align-items:center}
+  .container.nav .brand{min-width:0;gap:10px !important;flex:0 1 auto;align-items:center;overflow:visible}
+  .container.nav .brand span{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.15;min-width:0;overflow:visible;height:auto !important;align-self:center}
+  .container.nav .brand span > span{font-size:1rem;line-height:1.1}
+  .container.nav .brand span br{display:none !important}
+  .container.nav .brand small{display:block !important;margin:2px 0 0 !important;font-size:.5rem !important;letter-spacing:0 !important;white-space:nowrap;line-height:1.2}
+  .md-burger,.md-themehead,.md-searchhead{margin:0 !important;flex:none}
+}
+@media (max-width:360px){
+  .container.nav{padding:6px 10px;gap:6px}
+  .container.nav .brand span > span{font-size:.92rem}
+  .container.nav .brand{gap:8px !important}
+}
