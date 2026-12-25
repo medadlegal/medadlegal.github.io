@@ -1,0 +1,97 @@
+/* ==========================================================================
+   medad-header.css — طبقة الهيدر الموحّدة (نسخة 1)
+   هيدر واحد بصريًا لكل عائلات الصفحات: container nav / mh-bar / site-header
+   كل القيم من مقياس واحد: ارتفاع 64 (ديسكتوب) و58 (موبايل)، شبكة 8px، ذهب من خطوتين.
+   ========================================================================== */
+:root{
+  --hd-h:64px;
+  --hd-pad:24px;
+  --hd-seal:40px;
+  --hd-gap:24px;
+  --hd-gold-line:rgba(177,138,85,.35);
+}
+@media(max-width:640px){:root{--hd-h:58px;--hd-pad:16px;--hd-seal:34px;--hd-gap:12px}}
+
+/* ---- الحاوية ---- */
+html body header,
+html body header.mh-header{background:transparent!important}
+html body header .container.nav,
+html body header .mh-bar,
+html body header.site-header .header-inner{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:var(--hd-gap)!important;
+  min-height:var(--hd-h)!important;height:auto!important;
+  padding:0 var(--hd-pad)!important;
+  max-width:1240px!important;margin:0 auto!important;
+  border-bottom:1px solid var(--hd-gold-line)!important;
+}
+html body header{position:relative!important;z-index:60!important}
+
+/* ---- الشعار: ختم + الاسم بالعربي + سطر إنجليزي ---- */
+html body header .brand,
+html body header .mh-brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;text-decoration:none!important}
+html body header .brand-seal{width:var(--hd-seal)!important;height:var(--hd-seal)!important;flex:none!important}
+html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+html body header .brand-txt .brand-ar{
+  display:block!important;
+  font-family:'Amiri','Noto Naskh Arabic',serif!important;
+  font-size:1.06rem!important;line-height:1.25!important;font-weight:700!important;
+  color:var(--ink,#2A1B12)!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
+html body header .brand-txt .brand-ar .bn,
+html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
+html body header .brand-txt .brand-ar .brand-sep{
+  display:inline-block!important;color:var(--gold-text,#6B4E24)!important;opacity:.75!important;
+  margin:0 6px!important;font-family:'Cairo',system-ui,sans-serif!important;font-size:.85em!important;
+}
+html body header .brand-txt .brand-en{
+  font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;
+  font-size:.58rem!important;letter-spacing:.24em!important;line-height:1.1!important;
+  color:var(--gold-text,#6B4E24)!important;white-space:nowrap!important;
+}
+@media(max-width:860px){
+  html body header .brand-txt .brand-ar{font-size:.98rem!important}
+  html body header .brand-txt .brand-en{font-size:.52rem!important;letter-spacing:.18em!important}
+}
+@media(max-width:430px){
+  html body header .brand-txt .brand-ar{font-size:.95rem!important;line-height:1.2!important}
+  html body header .brand-txt .brand-ar .bn,
+  html body header .brand-txt .brand-ar .bf{display:block!important}
+  html body header .brand-txt .brand-ar .brand-sep{display:none!important}
+  html body header .brand-txt .brand-en{display:none!important}
+}
+
+/* ---- التنقل ---- */
+html body header .nav-links,
+html body header .mh-nav{display:flex!important;align-items:center!important;gap:20px!important}
+html body header .nav-links a,
+html body header .mh-nav a{
+  font-family:'Cairo',system-ui,sans-serif!important;font-size:.9rem!important;font-weight:500!important;
+  color:var(--ink,#2A1B12)!important;text-decoration:none!important;padding:6px 0!important;
+  border-bottom:2px solid transparent!important;transition:color .18s,border-color .18s!important;white-space:nowrap!important;
+}
+html[data-theme="dark"] header .nav-links a,
+html[data-theme="dark"] header .mh-nav a{color:#EFE4D4!important}
+html body header .nav-links a:hover,
+html body header .mh-nav a:hover{color:var(--gold-text,#6B4E24)!important}
+html body header .nav-links a[aria-current="page"],
+html body header .mh-nav a[aria-current="page"]{
+  color:var(--gold-text,#6B4E24)!important;font-weight:700!important;border-bottom-color:currentColor!important;
+}
+
+/* ---- الأزرار ---- */
+html body header .icon-btn,
+html body header .mh-burger{
+  width:38px!important;height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(177,138,85,.35)!important;border-radius:10px!important;background:transparent!important;
+  color:inherit!important;cursor:pointer!important;flex:none!important;
+}
+html body header .icon-btn:hover,html body header .mh-burger:hover{border-color:rgba(177,138,85,.7)!important}
+html body header .lu{width:20px!important;height:20px!important}
+
+/* ---- الفواصل على الشاشات المتوسطة ---- */
+@media(max-width:1024px){
+  html body header .nav-links{gap:14px!important}
+  html body header .nav-links a{font-size:.85rem!important}
+}

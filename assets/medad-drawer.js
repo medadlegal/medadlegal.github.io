@@ -217,3 +217,17 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+  /* top-nav active state (desktop): mirrors the drawer's aria-current */
+function mdTopNavCurrent(){
+  try{
+    var here=location.pathname.replace(/index\.html$/,"");
+    var list=document.querySelectorAll("header .nav-links a, header .mh-nav a");
+    for(var k=0;k<list.length;k++){
+      var a=list[k],u=null;
+      try{u=new URL(a.getAttribute("href")||"",location.href).pathname.replace(/index\.html$/,"");}catch(e){continue;}
+      var on=(u==="/")?(here==="/"):(here.indexOf(u)===0);
+      if(on){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
+    }
+  }catch(e){}
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mdTopNavCurrent);}else{mdTopNavCurrent();}
