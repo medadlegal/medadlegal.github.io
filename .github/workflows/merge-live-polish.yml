@@ -1,0 +1,99 @@
+name: merge-live-polish
+
+# One-off: merge the live-polish branch (the new seal + identity) into main,
+# keep the Latin name styled after the CMS flattens its <span>, then regenerate
+# every generated page from the database so the page text comes from site_blocks.
+# Runs in the publish-articles concurrency group so it never races the cron.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: merge the branch
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git fetch origin live-polish
+          git merge --no-ff -X theirs origin/live-polish -m "merge live-polish: الختم والهوية الجديدة"
+          git --no-pager log --oneline -1
+
+      - name: keep the Latin name styled when the CMS flattens its span
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io
+          p = 'assets/medad-luxury.css'
+          s = io.open(p, encoding='utf-8').read()
+          old = 'html body .mh-name{'
+          extra = ('html body [data-cms="home.founder.title"],'
+                   'html body [data-cms="members.founder.name"],'
+                   'html body [data-cms="legal.founder.name"],')
+          if extra in s:
+              print('css already patched')
+              raise SystemExit(0)
+          assert old in s, 'css marker missing'
+          s = s.replace(old, extra + old, 1)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('css patched')
+          PY
+
+      - name: regenerate the pages from the database
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+          GITHUB_ACTIONS: "false"
+        run: |
+          set -euo pipefail
+          python3 _cms/build_articles.py
+          python3 _cms/sync_pages.py
+
+      - name: bump the stylesheet cache key
+        run: |
+          set -euo pipefail
+          grep -rl 'medad-luxury.css?v=6' --include='*.html' . | while read -r f; do
+            sed -i 's|medad-luxury.css?v=6|medad-luxury.css?v=7|g' "$f"
+          done
+          grep -rl 'medad-luxury.css?v=7' --include='*.html' . | wc -l
+
+      - name: commit and push
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing else to commit"
+          else
+            git commit -m "site: الهوية الجديدة بعد الدمج — إعادة توليد الصفحات من قاعدة البيانات"
+          fi
+          git push origin main
+          git --no-pager log --oneline -3
+
+      - name: what the pages now say
+        run: |
+          set -euo pipefail
+          echo '--- legal/criminal founder heading ---'
+          grep -o 'data-cms="legal.founder.name"[^>]*>[^<]*' legal/criminal/index.html || true
+          echo '--- home founder title ---'
+          grep -o 'data-cms="home.founder.title"[^>]*>[^<]*' index.html || true
+          echo '--- seal refs on home ---'
+          grep -o '/assets/seal[^"]*' index.html | sort -u | head -5
+          echo '--- luxury css version ---'
+          grep -o 'medad-luxury.css?v=[0-9]*' index.html | head -2
