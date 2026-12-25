@@ -921,6 +921,109 @@ async function admDelMenu(id){
     await admMenuLoad();
   }catch(e){alert("فشل الحذف: "+e.message);}
 }
+/* ===== آراء العملاء: جدول testimonials =====
+   نفس الجدول اللي /reviews/ والرئيسية بيقرأوه — الاعتماد والنشر بيظهر فورًا. */
+const REV_ST={published:"معتمد وظاهر",pending:"مستني المراجعة",rejected:"مرفوض"};
+async function admReviewsLoad(){
+  ADM_STATE.revLoading=false;
+  try{
+    const r=await sbFetch("/rest/v1/testimonials?order=featured.desc,sort_order.asc,created_at.desc&select=*");
+    ADM_STATE.reviews=r||[];ADM_STATE.revErr=null;
+  }catch(e){ADM_STATE.revErr=String((e&&e.message)||e);}
+  paintAdmin();
+}
+function admReviewsHTML(){
+  const s=ADM_STATE;
+  if(s.revErr)return `<div class="card"><p style="margin:0">تعذّر تحميل الآراء: ${esc(s.revErr)}</p><button class="btn btn-ghost" style="margin-top:10px" onclick="admReviewsLoad()">جرّب تاني</button></div>`;
+  if(!s.reviews){
+    if(!s.revLoading){s.revLoading=true;setTimeout(function(){s.revLoading=false;admReviewsLoad();},0);}
+    return `<div class="card"><p style="margin:0">جارٍ تحميل الآراء…</p></div>`;
+  }
+  const rows=s.reviews||[];
+  const pub=rows.filter(r=>r.status==="published").length;
+  const cards=rows.map(r=>`<form onsubmit="admSaveReview(event,'${r.id}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px;margin-top:12px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الاسم</strong><input class="search-box" name="name_ar" value="${esc(r.name_ar||"")}" required></div>
+      <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الصفة</strong><input class="search-box" name="role_ar" value="${esc(r.role_ar||"")}" placeholder="موكل"></div>
+    </div>
+    <div style="display:grid;gap:6px"><strong style="font-size:.88rem">نص الرأي</strong><textarea class="search-box" name="quote_ar" rows="3" required>${esc(r.quote_ar||"")}</textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="display:grid;gap:6px"><strong style="font-size:.88rem">التقييم</strong>
+        <select class="search-box" name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}"${Number(r.rating)===n?" selected":""}>${n} نجوم</option>`).join("")}</select></div>
+      <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الخدمة</strong><input class="search-box" name="service_ar" value="${esc(r.service_ar||"")}" placeholder="استشارة قانونية"></div>
+      <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الترتيب</strong><input class="search-box" name="sort_order" type="number" step="1" value="${esc(String(r.sort_order==null?0:r.sort_order))}"></div>
+    </div>
+    <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الحالة</strong>
+      <select class="search-box" name="status">${Object.keys(REV_ST).map(k=>`<option value="${k}"${r.status===k?" selected":""}>${REV_ST[k]}</option>`).join("")}</select></div>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="featured" ${r.featured?"checked":""} style="width:22px;height:22px"> مميّز (يظهر في الرئيسية)</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="submit">حفظ</button>
+      <button class="btn btn-ghost" type="button" onclick="admDelReview('${r.id}')">حذف</button>
+    </div>
+  </form>`).join("");
+  return `<div class="card" style="margin-bottom:22px">
+    <h3 style="margin-top:0">الآراء (${rows.length}) — معتمد: ${pub}</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">المعتمد بيظهر على /reviews/ وعلى الرئيسية لو «مميّز». الحفظ بيظهر فورًا من غير إعادة نشر.</p>
+    <form onsubmit="admAddReview(event)" style="display:grid;gap:10px;border:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);border-radius:12px;padding:12px;margin-top:8px">
+      <strong style="font-size:.92rem">إضافة رأي جديد</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input class="search-box" name="name_ar" placeholder="الاسم" required>
+        <input class="search-box" name="role_ar" placeholder="الصفة (موكل)">
+      </div>
+      <textarea class="search-box" name="quote_ar" rows="3" placeholder="نص الرأي" required></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <select class="search-box" name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} نجوم</option>`).join("")}</select>
+        <input class="search-box" name="service_ar" placeholder="الخدمة">
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">أضف الرأي</button>
+    </form>
+    ${cards}
+  </div>`;
+}
+async function admSaveReview(ev,id){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/testimonials?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      name_ar:f.name_ar.value.trim(),
+      role_ar:f.role_ar.value.trim(),
+      quote_ar:f.quote_ar.value.trim(),
+      rating:Number(f.rating.value),
+      service_ar:f.service_ar.value.trim()||null,
+      sort_order:Number(f.sort_order.value||0),
+      status:f.status.value,
+      featured:!!f.featured.checked,
+      updated_at:new Date().toISOString()
+    })});
+    alert("تم الحفظ. الرأي اتحدّث على الموقع.");
+    await admReviewsLoad();
+  }catch(e){alert("فشل الحفظ: "+e.message);b.disabled=false;}
+}
+async function admAddReview(ev){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/testimonials",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      name_ar:f.name_ar.value.trim(),
+      role_ar:f.role_ar.value.trim(),
+      quote_ar:f.quote_ar.value.trim(),
+      rating:Number(f.rating.value),
+      service_ar:f.service_ar.value.trim()||null,
+      status:"pending",
+      featured:false,
+      sort_order:0
+    })});
+    alert("تمت الإضافة. الرأي مستني اعتماد قبل ما يظهر.");
+    await admReviewsLoad();
+  }catch(e){alert("فشل الإضافة: "+e.message);b.disabled=false;}
+}
+async function admDelReview(id){
+  if(!confirm("تحذف الرأي ده نهائيًا؟"))return;
+  try{
+    await sbFetch("/rest/v1/testimonials?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+    await admReviewsLoad();
+  }catch(e){alert("فشل الحذف: "+e.message);}
+}
 /* ===== الحجوزات (تبويب) ===== */
 const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
 function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
@@ -1117,7 +1220,7 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
@@ -1126,6 +1229,8 @@ function adminPanelHTML(){
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookHTML()}`;
   if(s.tab==="menu")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>القوائم والتنقل</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admMenuHTML()}`;
+  if(s.tab==="reviews")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>آراء العملاء</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admReviewsHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
