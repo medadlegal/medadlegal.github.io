@@ -565,3 +565,18 @@ html body header .brand-txt>.brand-ar{display:block!important;white-space:nowrap
   html body section[data-section="hero"] .in>.kick{display:none!important}
   html body section[data-section="hero"] .in{padding-top:0!important}
 }
+
+/* --- ضبط نهائي: البرجر موبايل فقط، وحجم الاسم العربي --- */
+@media(min-width:861px){
+  html body header .md-burger{display:none!important}
+}
+@media(max-width:860px){
+  html body section[data-section="hero"] h1.hero-name-ar{
+    font-size:47px!important;line-height:1.42!important;margin:6px 0 2px!important;
+  }
+}
+@media(min-width:900px){
+  html body section[data-section="hero"] h1.hero-name-ar{
+    font-size:78px!important;line-height:1.32!important;
+  }
+}
