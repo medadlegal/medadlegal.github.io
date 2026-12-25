@@ -174,9 +174,10 @@ FAQ_REFS = [473, 474, 476, 504, 531, 534, 534, 534, 534, 533, 537]
 
 def faq_html():
     out = []
-    for (q, a), ref in zip(FAQ, FAQ_REFS):
+    for i, ((q, a), ref) in enumerate(zip(FAQ, FAQ_REFS), 1):
         src = '<a href="#m' + str(ref) + '">المادة ' + str(ref) + '</a>'
-        out.append('<details class="faq"><summary>' + E(q) + '</summary><p>'
+        out.append('<details class="faq"><summary data-cms="laws.cheque.faq' + str(i) + '.q">' + E(q) + '</summary>'
+                   '<p data-cms="laws.cheque.faq' + str(i) + '.a">'
                    + fixrefs(E(a), link=False) + '</p><p class="fsrc">مصدر الإجابة: '
                    + src + '</p></details>')
     return '\n'.join(out)
@@ -221,8 +222,8 @@ def law_page():
         '<nav class="breadcrumb" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span>'
         '<a href="/library/">المكتبة</a><span>/</span><a href="/library/laws/">مكتبة القوانين</a>'
         '<span>/</span><span>قانون الشيك</span></nav>\n'
-        '<section class="page-head"><h1>قانون الشيك</h1>'
-        '<p class="sub">نصوص المواد ٤٧٢–٥٣٩ من قانون التجارة المصري، بنصها ومصدرها، مع بيان التعديلات.</p></section>\n'
+        '<section class="page-head"><h1 data-cms="laws.cheque.title">قانون الشيك</h1>'
+        '<p class="sub" data-cms="laws.cheque.sub">نصوص المواد ٤٧٢–٥٣٩ من قانون التجارة المصري، بنصها ومصدرها، مع بيان التعديلات.</p></section>\n'
         '<ul class="chips"><li class="chip">القانون: <b>التجارة رقم ١٧ لسنة ١٩٩٩</b></li>'
         '<li class="chip">الفصل: <b>الثالث — الشيك</b></li>'
         '<li class="chip">المواد: <b>٤٧٢–٥٣٩</b></li>'
@@ -244,7 +245,7 @@ def law_page():
         '<p>الأحكام الخاصة بالشيك معمول بها من <b>١ أكتوبر ٢٠٠٥</b> (المادة الثالثة من مواد الإصدار، '
         'بعد تعديلها بالقانون ١٥٨ لسنة ٢٠٠٣)، والشيكات اللي تاريخها ثابت قبل ١ أكتوبر ٢٠٠٦ بتطبق عليها الأحكام القديمة.</p></div>\n'
         + ''.join(body) +
-        '<section class="sec" id="faq"><h2>أسئلة شائعة عن قانون الشيك</h2>\n' + faq_html() + '</section>\n'
+        '<section class="sec" id="faq"><h2 data-cms="laws.cheque.faq_title">أسئلة شائعة عن قانون الشيك</h2>\n' + faq_html() + '</section>\n'
         '<div class="box" id="amend"><h2>التعديلات على الفصل</h2><ul>'
         '<li>قانون رقم ١٥٨ لسنة ٢٠٠٣ (ج.ر العدد ٢٧، ٣ يوليو ٢٠٠٣) — عدّل المادة الأولى والثالثة من مواد الإصدار، يعني تاريخ العمل بأحكام الشيك (بقى ١ أكتوبر ٢٠٠٥ بدل ٢٠٠٣)، ومش مواد الفصل نفسه؛ عشان كده مفيش مادة في الفصل متعلّمة بيه.</li>'
         '<li>قانون رقم ١٥٦ لسنة ٢٠٠٤ (ج.ر العدد ٢٨ مكرر (أ)، ١٤ يوليو ٢٠٠٤) — استبدل ميعاد تقديم الشيك '
