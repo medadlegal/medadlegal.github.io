@@ -314,3 +314,22 @@ html body .mh .hero-seal{overflow:visible!important;border-radius:0!important}
 html body footer .brand img,
 html body footer img[src*="seal"],
 html body .md-brand img{border-radius:0!important;object-fit:contain!important;overflow:visible!important}
+
+/* ── theme-aware seal: gold art on the dark theme, ink art on the light ──
+   Both copies live in the markup and CSS shows exactly one, so the swap follows
+   the data-theme attribute the theme toggle writes (never prefers-color-scheme):
+   a manual switch changes the seal with it, and there is no flash on load.
+   The header selectors carry the same .container.nav .brand chain as the sizing
+   rule above, so they outrank it instead of losing to it. */
+html:not([data-theme="light"]) body header .container.nav .brand .brand-seal.seal-ink,
+html:not([data-theme="light"]) body .mh .hero-seal.seal-ink,
+html:not([data-theme="light"]) body footer img.seal-ink,
+html:not([data-theme="light"]) body .md-brand img.seal-ink{display:none!important}
+html[data-theme="light"] body header .container.nav .brand .brand-seal.seal-gold,
+html[data-theme="light"] body .mh .hero-seal.seal-gold,
+html[data-theme="light"] body footer img.seal-gold,
+html[data-theme="light"] body .md-brand img.seal-gold{display:none!important}
+html[data-theme="light"] body header .container.nav .brand .brand-seal.seal-ink,
+html[data-theme="light"] body .mh .hero-seal.seal-ink{display:block!important}
+html[data-theme="light"] body footer img.seal-ink,
+html[data-theme="light"] body .md-brand img.seal-ink{display:inline-block!important}
