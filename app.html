@@ -618,6 +618,7 @@ async function adminLogin(ev){
     const d=await r.json();
     if(!r.ok)throw new Error(d.error_description||d.msg||("HTTP "+r.status));
     sbSaveAuth({access:d.access_token,refresh_token:d.refresh_token,exp:Date.now()+d.expires_in*1000});
+    admRecordSignin(f.email.value);
   }catch(err){alert("فشل تسجيل الدخول: "+err.message);btn.disabled=false;return;}
   render();
 }
@@ -690,7 +691,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -705,6 +706,7 @@ async function adminLoad(){
         if(!chunk||!chunk.length)break;out=out.concat(chunk);if(chunk.length<1000)break;off+=1000;if(off>20000)break;}
       return out;})().catch(()=>null);
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
+    ADM_STATE.signins=await sbFetch("/rest/v1/admin_signins?order=at.desc&limit=20&select=id,at,device,method").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
     ADM_STATE.topics=await sbFetch("/rest/v1/auto_topics?order=created_at.desc&limit=200&select=*").catch(e=>{ADM_STATE.autoErr=String((e&&e.message)||e);return null;});
@@ -1356,6 +1358,29 @@ function bkWaUrl(b){
   let p=String(b.phone||"").replace(/\D/g,"").replace(/^0/,"20");
   return "https://wa.me/"+p+"?text="+encodeURIComponent(t);
 }
+function bkTelUrl(b){
+  let p=String(b.phone||"").replace(/\D/g,"");
+  if(p.startsWith("00"))p=p.slice(2);
+  if(p.startsWith("20"))return "tel:+"+p;
+  if(p.startsWith("0"))return "tel:+20"+p.slice(1);
+  if(p.length===10)return "tel:+20"+p;
+  return p?"tel:"+p:"";
+}
+async function admBkNote(id){
+  const ta=document.querySelector('[data-bk-note="'+id+'"]');
+  const st=document.querySelector('[data-bk-note-state="'+id+'"]');
+  if(!ta)return;
+  const val=ta.value.trim();
+  try{
+    await sbFetch("/rest/v1/bookings?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({internal_notes:val||null})});
+    const b=(ADM_STATE.bookings||[]).find(x=>x.id===id);if(b)b.internal_notes=val||null;
+    if(st)st.textContent="اتحفظت "+new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+  }catch(e){if(st)st.textContent="تعذّر الحفظ: "+e.message;}
+}
+document.addEventListener("click",function(e){
+  const t=e.target&&e.target.closest?e.target.closest("[data-bk-note-save]"):null;
+  if(t)admBkNote(t.getAttribute("data-bk-note-save"));
+});
 function admBookingsHTML(){
   const rows=ADM_STATE.bookings;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الحجوزات. تأكد من تنفيذ ملف SQL الخاص بالحجوزات وأنك مسجّل بحساب الأدمن.</p></div>';
@@ -1364,12 +1389,92 @@ function admBookingsHTML(){
     <td style="text-align:right">${esc(b.service)}<br><small>${esc(b.day)} · ${esc(b.slot)}</small>${b.notes?'<br><small style="opacity:.75">'+esc(b.notes)+'</small>':''}</td>
     <td><small>${esc(new Date(b.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small></td>
     <td><select aria-label="الحالة" data-bk-id="${esc(b.id)}" class="bk-st">${Object.keys(BK_ST).map(k=>`<option value="${k}"${b.status===k?" selected":""}>${BK_ST[k]}</option>`).join("")}</select></td>
-    <td><a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="${esc(bkWaUrl(b))}" target="_blank" rel="noopener">واتساب</a></td></tr>`).join("");
+    <td><div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="${esc(bkWaUrl(b))}" target="_blank" rel="noopener">واتساب</a>
+      <a class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" href="${esc(bkTelUrl(b))}">اتصال</a>
+    </div></td>
+    <td style="min-width:210px"><textarea class="bk-note" data-bk-note="${esc(b.id)}" rows="2" placeholder="ملاحظة داخلية (تظهر لك وحدك)" style="min-height:56px">${esc(b.internal_notes||"")}</textarea>
+      <button type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem;margin-top:6px" data-bk-note-save="${esc(b.id)}">حفظ الملاحظة</button>
+      <small data-bk-note-state="${esc(b.id)}" style="display:block;opacity:.7;margin-top:4px"></small></td></tr>`).join("");
   const nNew=rows.filter(b=>b.status==="new").length;
-  return `<div class="card" style="margin-bottom:26px"><h3 style="margin-top:0">الحجوزات (${rows.length}) — جديد: ${nNew}</h3>
+  return `<div class="card" style="margin-bottom:26px">
+    <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">الحجوزات (${rows.length}) — جديد: ${nNew}</h3>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost" style="padding:6px 14px;font-size:.8rem" onclick="admExportBookings('csv')">تصدير CSV</button>
+        <button class="btn btn-ghost" style="padding:6px 14px;font-size:.8rem" onclick="admExportBookings('json')">تصدير JSON</button>
+      </span></div>
     ${rows.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${body}</table></div>`:'<p style="opacity:.7">لا توجد حجوزات بعد.</p>'}</div>`;
 }
 document.addEventListener("change",function(e){const t=e.target;if(t&&t.classList&&t.classList.contains("bk-st"))admBkStatus(t.getAttribute("data-bk-id"),t.value);});
+/* ===== التصدير من اللوحة (ملفات CSV/JSON على جهاز المستشار) ===== */
+function admCsvCell(v){const x=v==null?"":String(v);return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}
+function admDownload(name,mime,text){
+  const blob=new Blob(["\ufeff"+text],{type:mime});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(a.href);}catch(e){}a.remove();},600);
+}
+function admExportCSV(name,cols,rows){
+  const head=cols.map(c=>admCsvCell(c[1])).join(",");
+  const body=rows.map(r=>cols.map(c=>admCsvCell(typeof c[2]==="function"?c[2](r):r[c[0]])).join(",")).join("\r\n");
+  admDownload(name,"text/csv;charset=utf-8",head+"\r\n"+body);
+  return rows.length;
+}
+function admExportJSON(name,data){admDownload(name,"application/json;charset=utf-8",JSON.stringify(data,null,2));}
+function admStamp(){const d=new Date();const p=n=>String(n).padStart(2,"0");return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());}
+function admCairo(ts){try{return ts?new Date(ts).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}):"";}catch(e){return ts||"";}}
+const BK_EXPORT_COLS=[["created_at","التاريخ",r=>admCairo(r.created_at)],["name","الاسم"],["phone","الموبايل"],["service","الخدمة"],["day","اليوم"],["slot","الموعد"],["status","الحالة",r=>BK_ST[r.status]||r.status||""],["notes","ملاحظات العميل"],["internal_notes","ملاحظات داخلية"]];
+const ART_EXPORT_COLS=[["created_at","تاريخ الإنشاء",r=>admCairo(r.created_at)],["slug","الرابط"],["title_ar","العنوان"],["category","القسم"],["published","منشور",r=>r.published?"نعم":"لا"],["updated_at","آخر تعديل",r=>admCairo(r.updated_at)],["url","لينك المقال",r=>"https://medadlegal.github.io/articles/"+r.slug+"/"]];
+function admExportBookings(fmt){
+  const rows=ADM_STATE.bookings||[];
+  if(!rows.length){alert("مفيش حجوزات تتصدّر.");return;}
+  if(fmt==="json")admExportJSON("medad-bookings-"+admStamp()+".json",rows);
+  else admExportCSV("medad-bookings-"+admStamp()+".csv",BK_EXPORT_COLS,rows);
+  alert("اتصدّر "+rows.length+" حجز. الملف نزل على جهازك.");
+}
+function admExportArticles(fmt){
+  const rows=ADM_STATE.articles||[];
+  if(!rows.length){alert("مفيش مقالات تتصدّر.");return;}
+  if(fmt==="json")admExportJSON("medad-articles-"+admStamp()+".json",rows);
+  else admExportCSV("medad-articles-"+admStamp()+".csv",ART_EXPORT_COLS,rows);
+  alert("اتصدّر "+rows.length+" مقال. الملف نزل على جهازك.");
+}
+
+/* ===== سجل الدخول ===== */
+function admDeviceName(){
+  const ua=navigator.userAgent||"";
+  const m=ua.match(/Android|iPhone|iPad|Windows|Macintosh|Linux/i);
+  const b=ua.match(/(Edg|Chrome|Firefox|Safari)\/[\d.]+/);
+  const dev=m?(m[0]==="Macintosh"?"Mac":m[0]):"جهاز غير معروف";
+  const br=b?b[1]:"متصفح";
+  return dev+" · "+br;
+}
+async function admRecordSignin(email){
+  try{
+    const t=await sbToken();if(!t)return;
+    await fetch(SB.url+"/rest/v1/admin_signins",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+t,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify([{email:(email||"").trim(),device:admDeviceName(),ua:(navigator.userAgent||"").slice(0,400),method:"password"}])});
+  }catch(e){/* السجل مش حرج — ميمنعش الدخول */}
+}
+function admSigninsHTML(){
+  const rows=ADM_STATE.signins;
+  if(rows===null)return `<div class="card" style="margin-bottom:26px"><h3 style="margin-top:0">سجل الدخول</h3><p style="opacity:.75;margin:0;font-size:.88rem">تعذّر تحميل السجل. لو أول مرة، نفّذ ملف SQL الخاص بسجل الدخول.</p></div>`;
+  const list=(rows||[]).slice(0,20).map(r=>`<tr><td style="text-align:right"><small>${esc(admCairo(r.at))}</small></td><td style="text-align:right">${esc(r.device||"—")}</td></tr>`).join("");
+  return `<div class="card" style="margin-bottom:26px">
+    <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">سجل الدخول</h3>
+      <button class="btn btn-ghost" style="padding:6px 14px;font-size:.8rem" onclick="admClearSignins()">تفريغ السجل</button></div>
+    <p style="font-size:.85rem;opacity:.75;margin:0 0 10px">آخر ${(rows||[]).length} دخول للوحة. يظهر لك وحدك.</p>
+    ${(rows||[]).length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="text-align:right;font-size:.8rem;opacity:.7">الوقت</th><th style="text-align:right;font-size:.8rem;opacity:.7">الجهاز</th></tr></thead><tbody>${list}</tbody></table>`:'<p style="opacity:.7;margin:0">مفيش دخول مسجل بعد.</p>'}
+  </div>`;
+}
+async function admClearSignins(){
+  if(!confirm("تمسح سجل الدخول كله؟"))return;
+  try{await sbFetch("/rest/v1/admin_signins?id=gt.0",{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    ADM_STATE.signins=[];paintAdmin();
+  }catch(e){alert("تعذّر التفريغ: "+e.message);}
+}
+
 /* ===== الأتمتة: موضوع → توليد → مراجعة → موافقة → نشر ===== */
 const AUTO_ST={pending:"مستني التشغيل",queued:"في الطابور",generating:"بيتولّد",running:"بيتولّد",ready:"جاهز للموافقة",needs_fix:"محتاج تصليح",approved:"اتوافق عليه",publishing:"بيتشر",published:"اتنشر",failed:"فشل"};
 const AUTO_AREAS=[["family","أحوال شخصية"],["criminal","جنائي"],["civil","مدني"],["labour","عمل"],["commercial","تجاري"],["realestate","عقاري"],["business","شركات"]];
@@ -1566,9 +1671,14 @@ function adminPanelHTML(){
   ${tabs}${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
-      <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button>
+        <button class="btn btn-ghost" style="padding:8px 14px;font-size:.8rem" onclick="admExportArticles('csv')">تصدير CSV</button>
+        <button class="btn btn-ghost" style="padding:8px 14px;font-size:.8rem" onclick="admExportArticles('json')">تصدير JSON</button>
+      </span></div>
     ${rows.length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem">${artRows}</table>`:'<p style="opacity:.7">لا توجد مقالات بعد.</p>'}
   </div>
+  ${admSigninsHTML()}
   <div class="card" style="margin-bottom:26px">
     <h3 style="margin-top:0">إشعارات الحجز</h3>
     <div id="admPushQuiet" style="font-size:.88rem;line-height:1.7">جارٍ التحقق…</div>
