@@ -9,10 +9,10 @@ name: publish-articles
 # writes a row with an empty body and commits only when something really changed.
 
 on:
-  # identity work is on main and the article pages are regenerated from the
-  # corrected template, so the fallback net is back on (25 Dec, 19:25)
-  schedule:
-    - cron: "*/5 * * * *"
+  # paused for the live repairs on the night of 25 Dec, so no commit can land
+  # on main while the fixes are being verified. Restore after verification.
+  # schedule:
+  #   - cron: "*/5 * * * *"
   workflow_dispatch:
   # instant publish: a server-side trigger commits this one file after a
   # dashboard publish, so the page is built in seconds instead of waiting for cron
