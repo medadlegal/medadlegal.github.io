@@ -159,7 +159,10 @@ body{margin:0}
 /* --- قالب المقال: بلوكات آخر المقال كانت بلا أي تنسيق مشترك --- */
 .avideo{margin:22px 0}
 .avideo:empty{display:none}
-.avideo iframe,.avideo lite-youtube{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+.avideo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+.avideo lite-youtube{width:100%;max-width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;display:block}
+.avideo .avmeta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:10px 0 0;font-size:.875rem;color:var(--ink-soft)}
+.avideo .avlabel{color:var(--gold-text);font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
 .numc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
 .numc b{display:block;font-size:1.3rem;line-height:1.35;color:var(--gold-text);font-weight:700}
@@ -200,3 +203,7 @@ body{margin:0}
    فالخط الذهبي كان بيمتد على العرض كله. هنا اللينك inline عشان الخط يلزم النص. */
 .arel li a{display:inline;min-height:0;border-bottom:1px solid rgba(177,138,85,.5)}
 .arel li a:hover{border-bottom-color:var(--gold)}
+
+/* lite-youtube-embed: صورة الغلاف عندنا فيها عنوان الفيديو مطبوع،
+   فشريط العنوان اللي المكتبة بتحطه فوق الصورة بيكرر العنوان فوق بعضه. */
+.avideo lite-youtube::before{display:none}
