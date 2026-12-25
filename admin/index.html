@@ -1412,6 +1412,10 @@ function adminPanelHTML(){
     ${rows.length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem">${artRows}</table>`:'<p style="opacity:.7">لا توجد مقالات بعد.</p>'}
   </div>
   <div class="card" style="margin-bottom:26px">
+    <h3 style="margin-top:0">إشعارات الحجز</h3>
+    <div id="admPushQuiet" style="font-size:.88rem;line-height:1.7">جارٍ التحقق…</div>
+  </div>
+  <div class="card" style="margin-bottom:26px">
     <h3 style="margin-top:0">إعدادات الموقع</h3>
     <p style="font-size:.85rem;opacity:.75;margin-top:0">هذه القيم تظهر في صفحات الموقع. اترك الحقل كما هو إن لم ترغب في تغييره.</p>
     <form onsubmit="admSaveSettings(event)" style="display:grid;gap:12px">

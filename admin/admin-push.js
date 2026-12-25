@@ -115,23 +115,50 @@
     return b;
   }
 
+  /* الشريط فوق بيظهر بس لما الجهاز محتاج يتفعّل.
+     لما الإشعارات شغالة، الشريط بيختفي خالص والتحكم بيفضل في تبويب «الإدارة». */
   function render(state, msg) {
     if (!mount()) return;
-    if (!loggedIn()) { bar.style.display = "none"; return; }
+    if (!loggedIn()) { bar.style.display = "none"; quiet(""); return; }
+
+    if (state === "on") {
+      bar.style.display = "none";
+      bar.innerHTML = "";
+      quiet('<span>إشعارات الحجز شغالة على الجهاز ده ✓</span>');
+      return;
+    }
+
     bar.style.display = "flex";
     bar.innerHTML = "";
     var text = document.createElement("div");
     css(text, { flex: "1 1 190px", minWidth: "0" });
     text.innerHTML = msg;
-
-    if (state === "on") {
-      bar.appendChild(text);
-      bar.appendChild(btn("إيقاف", false, function () { toggle(false); }));
-    } else if (state === "can") {
-      bar.appendChild(text);
+    bar.appendChild(text);
+    if (state === "can") {
       bar.appendChild(btn("تشغيل إشعارات الحجز", true, function () { toggle(true); }));
+      quiet('<span>الإشعارات مش مفعّلة على الجهاز ده.</span>');
     } else {
-      bar.appendChild(text);
+      quiet('<span>' + msg + '</span>');
+    }
+  }
+
+  /* بطاقة صغيرة في تبويب «الإدارة»: الحالة + زرار التشغيل/الإيقاف */
+  function quiet(html) {
+    var host = document.getElementById("admPushQuiet");
+    if (!host) return;
+    var st = state.last;
+    var action = "";
+    if (st === "on") action = '<button type="button" data-push-toggle="off">إيقاف الإشعارات</button>';
+    else if (st === "can") action = '<button type="button" data-push-toggle="on">تشغيل إشعارات الحجز</button>';
+    host.innerHTML = html + (action ? ' <span style="display:inline-block">' + action + "</span>" : "");
+    var b = host.querySelector("button[data-push-toggle]");
+    if (b) {
+      css(b, {
+        minHeight: "38px", padding: "6px 14px", borderRadius: "10px", cursor: "pointer",
+        fontFamily: "inherit", fontSize: ".82rem", fontWeight: "700",
+        border: "1px solid #B18A55", background: "transparent", color: "#B18A55"
+      });
+      b.addEventListener("click", function () { toggle(b.getAttribute("data-push-toggle") === "on"); });
     }
   }
 
@@ -159,6 +186,7 @@
 
   async function refresh() {
     var st = await state();
+    state.last = st.s;
     render(st.s, st.msg);
   }
 
@@ -204,7 +232,7 @@
       render("can", "تعذّر تشغيل الإشعارات: " + String((e && e.message) || e).slice(0, 120));
     }
     busy = false;
-    setTimeout(refresh, 800);
+    setTimeout(refresh, 500);
   }
 
   /* الشريط بيتبني بعد ما لوحة التحكم ترسم، وبيتحدّث لو المستخدم سجّل خروج/دخول */
@@ -214,7 +242,7 @@
     if (document.querySelector(".adm-appbar")) {
       clearInterval(timer);
       refresh();
-      setInterval(refresh, 5000);
+      setInterval(refresh, 15000);
     } else if (tries > 60) {
       clearInterval(timer);
     }
