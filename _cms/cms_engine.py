@@ -270,13 +270,6 @@ for _page in pages_extra.PAGES:
 
 def save(page, soup):
     html = str(soup)
-    # طبقة التصميم v2: لازم تتطبّق هنا بالظبط، لأن الصفحة دي بتتكتب من الداشبورد
-    # كل ربع ساعة وأي تعديل HTML مباشر عليها بيتمسح.
-    try:
-        import v2 as v2_layer
-        html = v2_layer.apply_html(html, v2_layer.kind_for_page(page))
-    except Exception as exc:
-        print('v2 layer skipped: %s' % exc)
     with open(page_path(page), 'w', encoding='utf-8') as fh:
         fh.write(html)
 
