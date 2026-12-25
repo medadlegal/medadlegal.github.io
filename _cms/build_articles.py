@@ -398,17 +398,25 @@ def lite_youtube(html):
 HERO_IMG_RE = re.compile(r'<img id="heroimg" src="([^"]+\.jpg)"([^>]*)>')
 
 def hero_picture(html):
-    """غلاف المقال: AVIF ثم WebP ثم JPG، مع preload لأخف صيغة (الـLCP)."""
+    """غلاف المقال: AVIF ثم WebP ثم JPG، بثلاث مقاسات + preload لأخف صيغة (الـLCP)."""
     m = HERO_IMG_RE.search(html)
     if not m:
         return html
     src, rest = m.group(1), m.group(2)
-    avif, webp = src[:-4] + ".avif", src[:-4] + ".webp"
-    pic = ('<picture><source type="image/avif" srcset="%s"><source type="image/webp" srcset="%s">'
-           '<img id="heroimg" src="%s"%s></picture>' % (avif, webp, src, rest))
+    stem = src[:-4]
+    avif = stem + ".avif"
+    webp = stem + ".webp"
+    avif_set = "%s-640.avif 640w, %s-960.avif 960w, %s 1280w" % (stem, stem, avif)
+    webp_set = "%s-640.webp 640w, %s-960.webp 960w, %s 1280w" % (stem, stem, webp)
+    sizes = "(max-width: 780px) calc(100vw - 32px), 760px"
+    pic = ('<picture><source type="image/avif" srcset="%s" sizes="%s">'
+           '<source type="image/webp" srcset="%s" sizes="%s">'
+           '<img id="heroimg" src="%s"%s></picture>' % (avif_set, sizes, webp_set, sizes, src, rest))
     html = html[:m.start()] + pic + html[m.end():]
     if 'rel="preload" as="image"' not in html:
-        html = html.replace('</head>', '<link rel="preload" as="image" href="%s" type="image/avif" fetchpriority="high"></head>' % avif, 1)
+        pre = ('<link rel="preload" as="image" href="%s-640.avif" type="image/avif" '
+               'imagesrcset="%s" imagesizes="%s" fetchpriority="high">' % (stem, avif_set, sizes))
+        html = html.replace('</head>', pre + '</head>', 1)
     return html
 
 def render(r, tpl):
