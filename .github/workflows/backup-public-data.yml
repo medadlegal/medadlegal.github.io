@@ -1,0 +1,41 @@
+name: backup-public-data
+
+# نسخة احتياطية أسبوعية من بيانات الموقع العامة (نفس البيانات اللي الصفحات بتتبني منها).
+# بتتحفظ كـ artifact على GitHub — مجانًا، ومش بتتنشر على الموقع.
+# اللي مش داخل هنا: الحجوزات ورسائل التواصل وسجل الدخول (دي بيانات عملاء ومقروءة للأدمن بس)،
+# نسختها بتتعمل من زر «تصدير JSON» في لوحة التحكم.
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the public tables
+        run: |
+          set -euo pipefail
+          mkdir -p backup
+          URL="https://xwkyiuuxccdrnipveoto.supabase.co"
+          KEY="sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR"
+          for t in site_settings contact_links site_blocks articles library_files videos menus faqs page_seo; do
+            code=$(curl -sS -m 40 -o "backup/$t.json" -w "%{http_code}" \
+              "$URL/rest/v1/$t?select=*" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+            echo "$t -> HTTP $code, $(wc -c < "backup/$t.json") bytes"
+            test "$code" = "200"
+          done
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > backup/TAKEN_AT.txt
+          ls -l backup
+
+      - name: Keep it as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-data-backup
+          path: backup/
+          retention-days: 90
+          if-no-files-found: error
