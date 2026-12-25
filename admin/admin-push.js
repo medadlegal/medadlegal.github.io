@@ -184,11 +184,28 @@
     return { s: "can", msg: "تشغيل إشعارات الحجز: هيوصلك إشعار على الموبايل أول ما يجي حجز جديد." };
   }
 
+  var lastState = null, lastMsg = "", moTimer = null;
+
   async function refresh() {
     var st = await state();
+    lastState = st.s;
+    lastMsg = st.msg;
     state.last = st.s;
     render(st.s, st.msg);
   }
+
+  /* اللوحة بتعيد رسم نفسها كتير؛ نعيد رسم الشريط/البطاقة من آخر حالة معروفة
+     من غير أي طلب شبكة، عشان البطاقة ما تفضلش «جارٍ التحقق…» */
+  function repaintSoon() {
+    clearTimeout(moTimer);
+    moTimer = setTimeout(function () {
+      if (lastState) render(lastState, lastMsg);
+    }, 250);
+  }
+  try {
+    var root = document.getElementById("admRoot") || document.body;
+    new MutationObserver(repaintSoon).observe(root, { childList: true, subtree: true });
+  } catch (e) {}
 
   async function toggle(on) {
     if (busy) return;
