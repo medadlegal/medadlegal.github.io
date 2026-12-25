@@ -449,6 +449,11 @@ def main():
             continue
         out = add_breadcrumb(digits(render(record(row), tpl)), "articles/%s" % slug)
         out = jsonld.apply_html("articles/%s/index.html" % slug, out)
+        try:
+            import v2 as v2_layer
+            out = v2_layer.apply_html(out, "article")
+        except Exception as exc:
+            print("v2 layer skipped: %s" % exc)
         old = ""
         if os.path.exists(path):
             old = open(path, encoding="utf-8").read()
