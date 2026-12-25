@@ -347,3 +347,10 @@ html body .mh .ar-row .hero-role{font-family:"Amiri","Noto Naskh Arabic",Georgia
 @media (max-width:600px){
   html body .mh .ar-row .hero-role{font-size:1rem!important;line-height:1.7!important}
 }
+
+/* سطر التعريف القديم تحت صورة الهيرو: مخفي — السطر الرسمي بقى .hero-role (المفتاح home.hero.badge لسه شغال في اللوحة) */
+html body section[data-section="hero"] .hp span{display:none!important}
+
+/* صفحة المؤسس: المسمّى بنفس خط الهيرو (Amiri) */
+html body main p.role{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:1.35rem;line-height:1.8;letter-spacing:0;margin:.5rem 0 0}
+@media(max-width:640px){html body main p.role{font-size:1rem;line-height:1.7}}
