@@ -259,6 +259,15 @@ def og_image(row, slug):
     return SITE + "/assets/img/thumbs/" + slug + ".jpg"
 
 
+
+BRAND_SUFFIX = " — محمود هشام محامي | مِداد للمحاماة"
+
+def brand_title(title):
+    """صيغة التايتل المعتمدة: «<الموضوع> — محمود هشام محامي | مِداد للمحاماة»."""
+    t = (title or "").strip()
+    t = re.sub(r"\s*\|\s*مِداد للمحاماة\s*$", "", t)
+    return t + BRAND_SUFFIX
+
 def record(row):
     slug = row["slug"]
     src = row.get("sources_ar")
@@ -287,7 +296,7 @@ def record(row):
         # a row published from the phone may carry no SEO fields: fall back to the
         # headline and the excerpt so <title>, og: and the meta description are
         # never empty on the live page
-        "seo_title": row.get("seo_title_ar") or plain(h1),
+        "seo_title": brand_title(row.get("seo_title_ar") or plain(h1)),
         "seo_desc": (row.get("seo_desc_ar") or plain(row.get("excerpt_ar") or "")
                      or plain(body)[:155]),
         "canonical": SITE + "/articles/" + slug + "/",
@@ -370,6 +379,21 @@ def faq_block(r):
     return out
 
 
+
+YT_IFRAME_RE = re.compile(
+    r'<div style="position:relative;padding-top:56\.25%;margin:20px 0">'
+    r'<iframe src="https://www\.youtube-nocookie\.com/embed/([A-Za-z0-9_-]{11})"([^>]*)></iframe></div>')
+
+def lite_youtube(html):
+    """استبدال إطار يوتيوب المباشر ببلوك lite-youtube-embed (صورة غلاف + تشغيل عند الضغط)."""
+    def rep(m):
+        vid, attrs = m.group(1), m.group(2)
+        tm = re.search(r'title="([^"]*)"', attrs)
+        title = tm.group(1) if tm else ""
+        return ('<lite-youtube videoid="%s" title="%s" playlabel="تشغيل الفيديو" '
+                'params="rel=0&playsinline=1" style="margin:20px 0;max-width:100%%"></lite-youtube>' % (vid, title))
+    return YT_IFRAME_RE.sub(rep, html)
+
 def render(r, tpl):
     vals = {
         "SEO_TITLE": r["seo_title"], "SEO_DESC": r["seo_desc"], "CANONICAL": r["canonical"],
@@ -380,7 +404,7 @@ def render(r, tpl):
                      if r["hero_src"] else ""),
         "KICKER": r["kicker"], "H1": r["h1"], "READ_MINUTES": r["read_minutes"],
         "TOC": "".join("<li>" + x + "</li>" for x in r["toc"]),
-        "VIDEO_ID": r["video_id"], "HERO_ALT": r["hero_alt"], "NUMS": r["nums"], "BODY": r["body_html"] + faq_block(r), "CTA": cta(r),
+        "VIDEO_ID": r["video_id"], "HERO_ALT": r["hero_alt"], "NUMS": r["nums"], "BODY": lite_youtube(r["body_html"] + faq_block(r)), "CTA": cta(r),
         "RELATED": "".join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in r["related"]),
         "SHARE_WA": "https://wa.me/?text=" + quote(r["share_title"] + " | " + SITE_NAME + " " + r["canonical"], safe=""),
         "SHARE_TG": ("https://t.me/share/url?url=" + quote(r["canonical"], safe="") +
