@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /research/review/
+Disallow: /research/plan/
 Sitemap: https://medadlegal.github.io/sitemap.xml

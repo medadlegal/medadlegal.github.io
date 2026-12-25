@@ -95,7 +95,7 @@ STATUS = {"ok": "متاح", "ratelimit": "حدّد الطلبات", "server_erro
           "error": "خطأ من الخادم", "unchecked": "غير متحقق"}
 
 
-def head(title, desc, path, extra_ld=None):
+def head(title, desc, path, extra_ld=None, noindex=False):
     url = SITE + path
     graph = [{"@type": "Organization", "@id": SITE + "/#organization", "name": "مِداد للمحاماة"},
              {"@type": "WebSite", "@id": SITE + "/#website", "name": "مِداد للمحاماة", "url": SITE + "/"}]
@@ -108,7 +108,7 @@ def head(title, desc, path, extra_ld=None):
         'document.documentElement.setAttribute("data-theme","dark");}</script><meta charset="UTF-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
         "<title>" + E(title) + '</title><meta name="description" content="' + E(desc) + '">\n'
-        '<meta name="robots" content="index,follow"><meta name="theme-color" content="#321923">\n'
+        '<meta name="robots" content="' + ('noindex,nofollow' if noindex else 'index,follow') + '"><meta name="theme-color" content="#321923">\n'
         '<link rel="canonical" href="' + url + '">\n'
         '<meta property="og:type" content="website"><meta property="og:title" content="' + E(title) + '">'
         '<meta property="og:description" content="' + E(desc) + '"><meta property="og:url" content="' + url + '">'
@@ -124,8 +124,8 @@ def head(title, desc, path, extra_ld=None):
         '<body data-rs="' + (extra_ld and "" or "") + '">')
 
 
-def page(title, desc, path, body, mode, ld=None):
-    h = head(title, desc, path, ld).replace('<body data-rs="">', '<body data-rs="' + mode + '">')
+def page(title, desc, path, body, mode, ld=None, noindex=False):
+    h = head(title, desc, path, ld, noindex=noindex).replace('<body data-rs="">', '<body data-rs="' + mode + '">')
     return (h + CHROME + '<main id="main-content" data-pagefind-body>' + body + "</main>\n" + TAIL +
             '\n<script src="/research/assets/research.js?v=1" defer></script>\n</body></html>\n')
 
@@ -231,10 +231,8 @@ def build_search_page(ix):
   <div class="rs-cards">
     <a class="rs-card" href="/research/sources/"><h3>قاعدة المصادر</h3><p>%d مصدر بفلترة بالدولة والنوع والتخصص والموثوقية وحالة الفحص.</p></a>
     <a class="rs-card" href="/library/laws/"><h3>مكتبة القوانين</h3><p>نصوص المواد مادة مادة بمصدرها — أولها قانون الشيك، المواد ٤٧٢–٥٣٩.</p></a>
-    <a class="rs-card" href="/research/review/"><h3>مراجعة المصادر</h3><p>المصادر المكتشفة حديثًا بانتظار اعتماد المسؤول قبل ما تدخل القاعدة.</p></a>
-    <a class="rs-card" href="/research/plan/"><h3>خطة المشروع</h3><p>اللي اتنفذ، واللي جاي، واللي محتاج سيرفر أو اشتراك — بالصراحة.</p></a>
   </div>
-  <div class="rs-warn"><b>حدود المركز دلوقتي:</b> مفيش بحث داخل نصوص الأحكام أو الكتب، لأن المحتوى ده مش متاح عندنا ولا مفهرس. مفيش مساعد ذكاء اصطناعي شغال — الواجهة والبنية موجودين، بس التشغيل محتاج مزود LLM مدفوع ووظيفة على سيرفر. راجع <a href="/research/plan/">الخطة</a>.</div>
+  <div class="rs-warn"><b>حدود المركز دلوقتي:</b> مفيش بحث داخل نصوص الأحكام أو الكتب، لأن المحتوى ده مش متاح عندنا ولا مفهرس. مفيش مساعد ذكاء اصطناعي شغال — الواجهة والبنية موجودين، بس التشغيل محتاج مزود LLM مدفوع ووظيفة على سيرفر. الخطة الداخلية للمكتب محفوظة عند الإدارة.</div>
 </div></section>
 """ % (len(src), len(LAWS["articles"]), stats_html, last or "—", pending, len(src))
     return page("مركز مِداد للبحث القانوني | مِداد للمحاماة",
@@ -291,7 +289,7 @@ def build_review_page():
 """
     return page("مراجعة المصادر | مركز مِداد للبحث القانوني",
                 "مراجعة المصادر المكتشفة حديثًا في مركز مِداد قبل اعتمادها في قاعدة المصادر.",
-                "/research/review/", body, "review")
+                "/research/review/", body, "review", noindex=True)
 
 
 def _tbl(rows, head=("البند", "ينفع ستاتيك؟", "محتاج backend/DB؟", "محتاج AI مدفوع؟", "البيانات متاحة؟", "الحكم")):
@@ -335,7 +333,7 @@ def build_plan_page():
 """
     return page("خطة مركز البحث — إيه اللي اتنفذ وإيه اللي محتاج فلوس | مِداد للمحاماة",
                 "خطة مركز مِداد للبحث القانوني: ما تم تنفيذه، وما يحتاج سيرفر أو ذكاء اصطناعي مدفوع أو بيانات غير متاحة.",
-                "/research/plan/", body, "plan")
+                "/research/plan/", body, "plan", noindex=True)
 
 
 def validate_outputs(files):
