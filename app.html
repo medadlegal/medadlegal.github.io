@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co https://medad-search-api.elatsh.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'"><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co https://medad-search-api.elatsh.workers.dev https://medad-publish.elatsh.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'"><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://medadlegal.github.io/">
 <link rel="alternate" hreflang="ar" href="https://medadlegal.github.io/">
@@ -597,6 +597,17 @@ async function sbToken(){
     const d=await r.json();a={access:d.access_token,refresh_token:d.refresh_token,exp:Date.now()+d.expires_in*1000};sbSaveAuth(a);
   }
   return a.access;
+}
+/* نشر فوري: بنبلّغ Worker «medad-publish» بعد الحفظ عشان بناء الموقع يبدأ على طول
+   بدل ما يستنى الجدولة (كان ممكن يتأخر ساعة). لو الـWorker وقع، الحفظ بيكمل عادي
+   والنشر بيحصل بالجدولة زي الأول — النداء ده مش بيمنع الحفظ ولا بيفشّله. */
+function medadPublishNow(){
+  try{
+    sbToken().then(function(t){
+      if(!t)return;
+      fetch("https://medad-publish.elatsh.workers.dev/",{method:"POST",headers:{Authorization:"Bearer "+t},keepalive:true}).catch(function(){});
+    }).catch(function(){});
+  }catch(e){}
 }
 async function adminLogin(ev){
   ev.preventDefault();
@@ -1703,6 +1714,7 @@ async function admSave(ev,id){
   try{
     if(id)await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(body)});
     else await sbFetch("/rest/v1/articles",{method:"POST",body:JSON.stringify(body)});
+    if(body.published)medadPublishNow();
     ADM_STATE.edit=null;DBA=null;
     await adminLoad();
   }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
@@ -1713,7 +1725,7 @@ async function admDelArticle(id){
   catch(e){alert("فشل الحذف: "+e.message);}
 }
 async function admToggleArticle(id,val){
-  try{await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({published:val})});DBA=null;await adminLoad();}
+  try{await sbFetch("/rest/v1/articles?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({published:val})});if(val)medadPublishNow();DBA=null;await adminLoad();}
   catch(e){alert("فشل التحديث: "+e.message);}
 }
 async function admUpload(ev){
