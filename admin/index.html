@@ -833,6 +833,94 @@ async function admDelBlock(id){
     await admBookLoad();
   }catch(e){alert("فشل الحذف: "+e.message);}
 }
+/* ===== القوائم والتنقل: روابط الهيدر والفوتر =====
+   نفس جدول menus اللي كل صفحة بتقراه من public_content — التعديل بيبان
+   على كل صفحات الموقع فورًا من غير إعادة نشر. */
+const MENU_LOCS=[["top","قائمة الهيدر (أعلى الموقع)"],["footer","روابط الفوتر (أسفل الموقع)"]];
+async function admMenuLoad(){
+  ADM_STATE.menuLoading=false;
+  try{
+    const m=await sbFetch("/rest/v1/menus?order=location.asc,sort_order.asc&select=*");
+    ADM_STATE.menus=m||[];ADM_STATE.menuErr=null;
+  }catch(e){ADM_STATE.menuErr=String((e&&e.message)||e);}
+  paintAdmin();
+}
+function admMenuHTML(){
+  const s=ADM_STATE;
+  if(s.menuErr)return `<div class="card"><p style="margin:0">تعذّر تحميل القوائم: ${esc(s.menuErr)}</p><button class="btn btn-ghost" style="margin-top:10px" onclick="admMenuLoad()">جرّب تاني</button></div>`;
+  if(!s.menus){
+    if(!s.menuLoading){s.menuLoading=true;setTimeout(function(){s.menuLoading=false;admMenuLoad();},0);}
+    return `<div class="card"><p style="margin:0">جارٍ تحميل القوائم…</p></div>`;
+  }
+  const rows=(s.menus||[]);
+  const group=loc=>{
+    const list=rows.filter(m=>m.location===loc);
+    const name=(MENU_LOCS.filter(x=>x[0]===loc)[0]||[loc,loc])[1];
+    return `<div class="card" style="margin-bottom:22px">
+      <h3 style="margin-top:0">${esc(name)} <small style="opacity:.6">(${list.length})</small></h3>
+      <p style="font-size:.85rem;opacity:.75;margin-top:0">النص والرابط والترتيب. التعديل بيظهر على كل صفحات الموقع فورًا.</p>
+      ${list.map(m=>`<form onsubmit="admSaveMenu(event,'${m.id}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px;margin-top:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="display:grid;gap:6px"><strong style="font-size:.88rem">النص</strong><input class="search-box" name="label_ar" value="${esc(m.label_ar||"")}" required></div>
+          <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الترتيب</strong><input class="search-box" name="sort_order" type="number" step="1" value="${esc(String(m.sort_order==null?0:m.sort_order))}"></div>
+        </div>
+        <div style="display:grid;gap:6px"><strong style="font-size:.88rem">الرابط</strong><input class="search-box" dir="ltr" name="url" value="${esc(m.url||"")}" required></div>
+        <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="visible" ${m.visible?"checked":""} style="width:22px;height:22px"> ظاهر</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit">حفظ</button>
+          <button class="btn btn-ghost" type="button" onclick="admDelMenu('${m.id}')">حذف</button>
+        </div>
+      </form>`).join("")||'<p style="opacity:.7">مفيش روابط في القائمة دي.</p>'}
+      <form onsubmit="admAddMenu(event,'${loc}')" style="display:grid;gap:10px;border-top:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);padding-top:12px;margin-top:14px">
+        <strong style="font-size:.9rem">إضافة رابط جديد</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input class="search-box" name="label_ar" placeholder="النص" required>
+          <input class="search-box" name="sort_order" type="number" step="1" placeholder="الترتيب">
+        </div>
+        <input class="search-box" dir="ltr" name="url" placeholder="/page/" required>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">أضف</button>
+      </form>
+    </div>`;
+  };
+  return MENU_LOCS.map(x=>group(x[0])).join("");
+}
+async function admSaveMenu(ev,id){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/menus?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      label_ar:f.label_ar.value.trim(),
+      url:f.url.value.trim(),
+      sort_order:Number(f.sort_order.value||0),
+      visible:!!f.visible.checked,
+      updated_at:new Date().toISOString()
+    })});
+    alert("تم الحفظ. القائمة اتحدّثت على كل صفحات الموقع.");
+    await admMenuLoad();
+  }catch(e){alert("فشل الحفظ: "+e.message);b.disabled=false;}
+}
+async function admAddMenu(ev,loc){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/menus",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      location:loc,
+      label_ar:f.label_ar.value.trim(),
+      url:f.url.value.trim(),
+      sort_order:Number(f.sort_order.value||(999)),
+      visible:true
+    })});
+    alert("تمت الإضافة.");
+    await admMenuLoad();
+  }catch(e){alert("فشل الإضافة: "+e.message);b.disabled=false;}
+}
+async function admDelMenu(id){
+  if(!confirm("تحذف الرابط ده من القائمة؟"))return;
+  try{
+    await sbFetch("/rest/v1/menus?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+    await admMenuLoad();
+  }catch(e){alert("فشل الحذف: "+e.message);}
+}
 /* ===== الحجوزات (تبويب) ===== */
 const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
 function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
@@ -1029,13 +1117,15 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admContentHTML()}`;
   if(s.tab==="book")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الحجز والمواعيد</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookHTML()}`;
+  if(s.tab==="menu")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>القوائم والتنقل</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admMenuHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
