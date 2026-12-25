@@ -184,3 +184,35 @@
 
   syncTheme();
 })();
+
+/* --- Arabic eyebrows: dashboard content can still write English eyebrow labels,
+   so translate the known ones at runtime. Brand names (MEDAD, MEDAD LEGAL) are left alone. --- */
+(function(){
+  var MAP={'FOUNDER':'المؤسس','FAQ':'أسئلة شائعة','MORE':'المزيد','SCOPE':'ما نعمل عليه',
+    'WHAT TO BRING':'المستندات المطلوبة','WHAT AFFECTS IT':'ما يؤثر في المدة والتكلفة',
+    'HOW WE WORK':'طريقة عملنا','WHERE IT GOES':'الجهة المختصة','ILLUSTRATIVE EXAMPLES':'أمثلة توضيحية',
+    'FEES':'الأتعاب','SERVICES':'خدماتنا','HOW IT WORKS':'كيف تعمل','CONTACT':'تواصل',
+    'CASE TYPES':'أنواع القضايا','TOOLS':'الأدوات','LEGAL INSIGHTS':'مقالات قانونية',
+    'CONSULTATION':'استشارة','ABOUT':'عن مِداد','PRACTICE AREAS':'مجالات العمل','REVIEWS':'آراء العملاء',
+    'YOUTUBE':'يوتيوب','KNOWLEDGE RESOURCES':'مصادر معرفية','CURRENT PROJECTS':'مشروعات حالية',
+    'INTRODUCTION':'مقدمة','CYBERCRIME':'الجرائم الإلكترونية'};
+  function fix(){
+    var els=document.querySelectorAll('.eyebrow,.kick,.kicker');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.closest('.brand')) continue;
+      for(var j=0;j<e.childNodes.length;j++){
+        var n=e.childNodes[j];
+        if(n.nodeType!==3) continue;
+        var t=n.nodeValue.trim(), up=t.toUpperCase();
+        if(MAP[up]) n.nodeValue=n.nodeValue.replace(t,MAP[up]);
+      }
+    }
+  }
+  function start(){
+    fix();
+    try{ new MutationObserver(function(){ fix(); }).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+    setTimeout(fix,600); setTimeout(fix,1800); setTimeout(fix,4000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
