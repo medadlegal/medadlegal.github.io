@@ -472,6 +472,8 @@ def render(r, tpl):
                      'margin:0 0 22px;display:block" fetchpriority="high" decoding="async">'
                      if r["hero_src"] else ""),
         "KICKER": r["kicker"], "H1": r["h1"], "READ_MINUTES": r["read_minutes"],
+        "UPDATED_ISO": r.get("date_modified") or r.get("date_published") or "",
+        "UPDATED_LABEL": cairo_date(r.get("updated_at") or r.get("published_at") or r.get("created_at")),
         "READ_LABEL": read_label(r["read_minutes"]),
         "TOC": "".join("<li>" + x + "</li>" for x in r["toc"]),
         "VIDEO_ID": r["video_id"], "HERO_ALT": r["hero_alt"], "NUMS": r["nums"], "BODY": lite_youtube(r["body_html"] + faq_block(r)), "CTA": cta(r),

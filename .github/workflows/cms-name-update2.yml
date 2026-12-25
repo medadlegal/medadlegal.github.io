@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY'
           import io, os
           old = '© 2026 مِداد — كل الحقوق محفوظة.'
-          new = 'محمود هشام حافظ عثمان — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.'
+          new = 'محمود هشام محمود أبو الفضل — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.'
           hits = 0
           for root, dirs, names in os.walk('.'):
               dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('pagefind', 'node_modules')]
