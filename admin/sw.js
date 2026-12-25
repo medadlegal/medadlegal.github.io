@@ -3,7 +3,7 @@
    - مبيتعاملش مع أي طلب خارج /admin/ (صفحات الموقع العامة زي ما هي)
    - network-first: أي تعديل بيظهر فورًا، والكاش للطوارئ بس
    ========================================================================== */
-const CACHE = "medad-admin-v1";
+const CACHE = "medad-admin-v2";
 const SHELL = [
   "/admin/",
   "/admin/admin-mobile.css",
@@ -63,3 +63,47 @@ async function networkFirst(req) {
     throw err;
   }
 }
+
+/* ==========================================================================
+   Web Push: إشعار حجز جديد بيوصل من السيرفر (VAPID) والتطبيق مقفول.
+   الاشتراك بيتسجّل من زرار «تشغيل إشعارات الحجز» في admin-push.js.
+   ========================================================================== */
+self.addEventListener("push", function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    try { data = { body: event.data ? event.data.text() : "" }; } catch (e2) { data = {}; }
+  }
+  var title = data.title || "حجز جديد على مِداد";
+  var opts = {
+    body: data.body || "وصل طلب حجز جديد على الموقع.",
+    icon: "/admin/icon-192.png",
+    badge: "/admin/icon-192.png",
+    dir: "rtl",
+    lang: "ar",
+    tag: data.tag || "medad-booking",
+    renotify: true,
+    requireInteraction: false,
+    data: { url: data.url || "/admin/#/admin", at: Date.now() },
+    vibrate: [90, 60, 90]
+  };
+  event.waitUntil(self.registration.showNotification(title, opts));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "/admin/#/admin";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url.indexOf("/admin/") !== -1) {
+          try { c.navigate(target); } catch (e) {}
+          return c.focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(target);
+    })
+  );
+});
