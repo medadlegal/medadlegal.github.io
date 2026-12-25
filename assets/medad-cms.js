@@ -11,6 +11,16 @@
 
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function digits(v) { return String(v || '').replace(/\D/g, ''); }
+  /* روابط القوائم جاية من لوحة التحكم بمسارات نسبية زي "legal/"، ومن صفحة
+     زي /book/ كانت بتتحول لـ /book/legal/ وتعمل 404. نحوّلها دايمًا لمسار
+     من جذر الموقع. */
+  function rootHref(u) {
+    u = String(u == null ? '' : u).trim();
+    if (!u) return '/';
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u)) return u;
+    return '/' + u.replace(/^\.?\/*/, '');
+  }
+
 
   /* تنظيف أي HTML جاي من الداتابيز قبل عرضه: وسوم مسموحة بس،
      بدون on* ولا style ولا javascript: */
@@ -224,7 +234,7 @@
       var frag = document.createDocumentFragment();
       menus.top.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (m) {
         var a = document.createElement('a');
-        a.setAttribute('href', m.url || './');
+        a.setAttribute('href', rootHref(m.url));
         a.textContent = m.label || '';
         frag.appendChild(a);
       });
@@ -252,7 +262,7 @@
       var f2 = document.createDocumentFragment();
       menus.footer.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (m) {
         var a = document.createElement('a');
-        a.setAttribute('href', m.url || './');
+        a.setAttribute('href', rootHref(m.url));
         a.textContent = m.label || '';
         f2.appendChild(a);
       });

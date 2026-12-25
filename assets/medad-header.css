@@ -199,3 +199,18 @@ html body header .container.nav .brand-txt .brand-lat{display:block!important;wh
 html body header .container.nav .brand .brand-txt .brand-ar,
 html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
 html body header .container.nav .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
+
+/* ===== إصلاح 2026-12-25: القائمة الرئيسية تتحول لزر القائمة على الشاشات الصغيرة
+   زي باقي صفحات الموقع، بدل ما الهيدر يفضل عريض ويطلع المحتوى برة الشاشة ===== */
+@media(max-width:860px){
+  html body header .mh-nav{display:none!important}
+}
+
+/* ===== إصلاح 2026-12-25: سطر لاتيني واحد ظاهر في الهيدر على كل المقاسات،
+   والعربي مكانه aria-label و alt والبيانات المنظمة ===== */
+html body header .mh-brand .brand-txt .brand-ar,
+html body header .mh-brand .brand-txt .brand-en,
+html body header .brand .brand-txt .brand-ar,
+html body header .brand .brand-txt .brand-en{display:none!important}
+html body header .mh-brand .brand-txt .brand-lat,
+html body header .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}

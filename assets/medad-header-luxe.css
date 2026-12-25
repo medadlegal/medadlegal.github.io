@@ -164,3 +164,14 @@ html.hd-luxe body header .container.nav .brand-txt .brand-lat{display:block!impo
 html.hd-luxe body header .container.nav .brand .brand-txt .brand-ar,
 html.hd-luxe body header .container.nav .brand .brand-txt .brand-en{display:none!important}
 html.hd-luxe body header .container.nav .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
+
+/* ===== إصلاح 2026-12-25: نفس قواعد الهيدر، بصيغة أقوى عشان تكسب نسخة luxe ===== */
+@media(max-width:860px){
+  html.hd-luxe body header .mh-nav{display:none!important}
+}
+html.hd-luxe body header .mh-brand .brand-txt .brand-ar,
+html.hd-luxe body header .mh-brand .brand-txt .brand-en,
+html.hd-luxe body header .brand .brand-txt .brand-ar,
+html.hd-luxe body header .brand .brand-txt .brand-en{display:none!important}
+html.hd-luxe body header .mh-brand .brand-txt .brand-lat,
+html.hd-luxe body header .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
