@@ -57,6 +57,36 @@ def plain(h):
     return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", h or "")).strip()
 
 
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def read_minutes(raw):
+    """رقم الدقايق بس، بأرقام لاتينية. أي صيغة تانية (زي «8 دقايق قراية») بتتحول لرقم."""
+    s = str(raw or "").translate(AR_DIGITS)
+    m = re.search(r"\d+", s)
+    return m.group(0) if m else ""
+
+
+def read_label(raw):
+    n = read_minutes(raw)
+    return ("قراءة " + n + " دقائق · مِداد للمحاماة") if n else "مِداد للمحاماة"
+
+
+def clean_sources(html):
+    """يشيل أي <li> فاضي أو فيه شرطات بس — بيانات القاعدة ساعات بتحط «--» كعنصر مؤقت."""
+    def repl(m):
+        inner = plain(m.group(2))
+        if not inner or re.fullmatch(r"[-\u2013\u2014\u2212\s]+", inner):
+            return ""
+        return m.group(0)
+    return re.sub(r"(<li[^>]*>)(.*?)(</li>)", repl, html or "", flags=re.S)
+
+
+def strip_dup_toc(body):
+    """«في السطور دي» بتتكتب في القالب كعنوان الفهرس، وساعات بتيجي كمان أول سطر في نص المقال."""
+    return re.sub(r"^\s*<h2[^>]*>\s*في السطور دي\s*</h2>\s*", "", body or "", count=1)
+
+
 def fetch_rows():
     url = (SUPABASE_URL + "/rest/v1/articles?select=*&published=eq.true"
            "&order=published_at.asc.nullslast,created_at.asc")
@@ -326,11 +356,11 @@ def record(row):
         "hero_src": row.get("image_path") or "",
         "hero_alt": plain(h1),
         "kicker": row.get("kicker_ar") or "",
-        "read_minutes": row.get("read_minutes_ar") or "",
+        "read_minutes": read_minutes(row.get("read_minutes_ar")),
         "toc": toc,
-        "body_html": row.get("body_ar") or "",
+        "body_html": strip_dup_toc(row.get("body_ar") or ""),
         "note_html": src.get("note") or "",
-        "sources_html": src.get("html") or "",
+        "sources_html": clean_sources(src.get("html") or ""),
         "related": related,
         "nums": src.get("nums") or "",
         "share_title": row.get("share_title_ar") or plain(h1),
@@ -442,6 +472,7 @@ def render(r, tpl):
                      'margin:0 0 22px;display:block" fetchpriority="high" decoding="async">'
                      if r["hero_src"] else ""),
         "KICKER": r["kicker"], "H1": r["h1"], "READ_MINUTES": r["read_minutes"],
+        "READ_LABEL": read_label(r["read_minutes"]),
         "TOC": "".join("<li>" + x + "</li>" for x in r["toc"]),
         "VIDEO_ID": r["video_id"], "HERO_ALT": r["hero_alt"], "NUMS": r["nums"], "BODY": lite_youtube(r["body_html"] + faq_block(r)), "CTA": cta(r),
         "RELATED": "".join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in r["related"]),
