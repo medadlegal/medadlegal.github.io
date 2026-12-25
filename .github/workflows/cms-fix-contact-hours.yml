@@ -1,0 +1,82 @@
+name: cms-fix-contact-hours
+
+# One-off: the contact page has three .fact blocks (WhatsApp / address / hours),
+# but the block definitions still looked for a fourth one, so contact.hours1 and
+# contact.hours2 matched nothing and never reached the page.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: patch the contact selectors
+        run: |
+          python3 - <<'PY'
+          import io
+          p = '_cms/pages_extra.py'
+          s = io.open(p, encoding='utf-8').read()
+
+          PICK = "    def pick(self, key, root, csses, kind, label, hint=''):\n"
+          PICK += "        # like add(), but try several selectors and take the first single match\n"
+          PICK += "        if root is None:\n"
+          PICK += "            self.problems.append('%s: no root (%s)' % (key, csses))\n"
+          PICK += "            return\n"
+          PICK += "        for css in csses:\n"
+          PICK += "            els = root.select(css)\n"
+          PICK += "            if len(els) == 1:\n"
+          PICK += "                self.items.append((key, els[0], kind, label, hint))\n"
+          PICK += "                return\n"
+          PICK += "        self.problems.append('%s: no match (%s)' % (key, ' | '.join(csses)))\n"
+          PICK += "\n"
+
+          marker = "    def each(self, fmt, root, css, kind, label, hint=''):"
+          assert marker in s, 'each() marker missing'
+          assert 'def pick(' not in s, 'pick() already there'
+          s = s.replace(marker, PICK + marker, 1)
+
+          reps = [
+              ("    b.add('contact.addr', facts, '.fact:nth-of-type(3) div span:nth-of-type(1)', 'text',",
+               "    b.pick('contact.addr', facts, ('[data-cms=\"contact.addr\"]', '.fact:nth-of-type(2) div span:nth-of-type(1)'), 'text',"),
+              ("    b.add('contact.hours1', facts, '.fact:nth-of-type(4) div span:nth-of-type(1)', 'text',",
+               "    b.pick('contact.hours1', facts, ('[data-cms=\"contact.hours1\"]', '.fact:nth-of-type(3) div span:nth-of-type(1)'), 'text',"),
+              ("    b.add('contact.hours2', facts, '.fact:nth-of-type(4) div span:nth-of-type(2)', 'text',",
+               "    b.pick('contact.hours2', facts, ('[data-cms=\"contact.hours2\"]', '.fact:nth-of-type(3) div span:nth-of-type(2)'), 'text',"),
+          ]
+          for a, b in reps:
+              assert a in s, 'missing: ' + a[:40]
+              s = s.replace(a, b, 1)
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('patched pages_extra.py')
+          PY
+          python3 -c "import ast,io; ast.parse(io.open('_cms/pages_extra.py',encoding='utf-8').read()); print('syntax ok')"
+          grep -n "contact.hours1\|contact.hours2\|contact.addr\|def pick" _cms/pages_extra.py
+
+      - name: commit the source change
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add _cms/pages_extra.py
+          git commit -m "cms: point the contact hours blocks at the real elements"
+          git push
+
+      - name: regenerate the pages
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: |
+          set -euo pipefail
+          python3 _cms/sync_pages.py
+          echo "--- contact page after the run ---"
+          grep -o 'data-cms="contact\.\(addr\|hours1\|hours2\)">[^<]*' contact/index.html || true
