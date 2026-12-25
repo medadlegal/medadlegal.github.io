@@ -394,6 +394,23 @@ def lite_youtube(html):
                 'params="rel=0&playsinline=1" style="margin:20px 0;max-width:100%%"></lite-youtube>' % (vid, title))
     return YT_IFRAME_RE.sub(rep, html)
 
+
+HERO_IMG_RE = re.compile(r'<img id="heroimg" src="([^"]+\.jpg)"([^>]*)>')
+
+def hero_picture(html):
+    """غلاف المقال: AVIF ثم WebP ثم JPG، مع preload لأخف صيغة (الـLCP)."""
+    m = HERO_IMG_RE.search(html)
+    if not m:
+        return html
+    src, rest = m.group(1), m.group(2)
+    avif, webp = src[:-4] + ".avif", src[:-4] + ".webp"
+    pic = ('<picture><source type="image/avif" srcset="%s"><source type="image/webp" srcset="%s">'
+           '<img id="heroimg" src="%s"%s></picture>' % (avif, webp, src, rest))
+    html = html[:m.start()] + pic + html[m.end():]
+    if 'rel="preload" as="image"' not in html:
+        html = html.replace('</head>', '<link rel="preload" as="image" href="%s" type="image/avif" fetchpriority="high"></head>' % avif, 1)
+    return html
+
 def render(r, tpl):
     vals = {
         "SEO_TITLE": r["seo_title"], "SEO_DESC": r["seo_desc"], "CANONICAL": r["canonical"],
@@ -471,7 +488,7 @@ def main():
         if slug in frozen:
             skipped.append((slug, "frozen: %s" % frozen[slug]))
             continue
-        out = add_breadcrumb(digits(render(record(row), tpl)), "articles/%s" % slug)
+        out = add_breadcrumb(digits(hero_picture(render(record(row), tpl))), "articles/%s" % slug)
         out = jsonld.apply_html("articles/%s/index.html" % slug, out)
         old = ""
         if os.path.exists(path):
