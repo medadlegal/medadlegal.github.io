@@ -2143,6 +2143,7 @@ function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();
 window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
 /* ===== محتوى الصفحات: تعديل نصوص الموقع من اللوحة ===== */
 const CONTENT_PAGES={home:"الرئيسية",founder:"صفحة المؤسس",book:"صفحة الحجز",
+ "tools":"الأدوات القانونية","tools/deadlines":"أداة — حاسبة الميعاد","tools/inheritance":"أداة — حاسبة الميراث",
  "legal/criminal":"مجالات العمل — القانون الجنائي","legal/family":"مجالات العمل — قانون الأسرة",
  "legal/civil":"مجالات العمل — القانون المدني","legal/corporate":"مجالات العمل — قانون الشركات",
  "legal/realestate":"مجالات العمل — القانون العقاري","legal/labour":"مجالات العمل — قانون العمل",
