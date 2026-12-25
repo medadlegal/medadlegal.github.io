@@ -22,3 +22,22 @@
     if (txt && !ar.test(txt)) els[i].classList.add('lux-latin');
   }
 })();
+
+/* حقل التاريخ في صفحة الحجز: بديل عربي بدل mm/dd/yyyy */
+(function () {
+  var d = document.getElementById('bk-d');
+  if (!d || !d.parentNode || d.parentNode.classList.contains('lux-date-wrap')) return;
+  var w = document.createElement('span');
+  w.className = 'lux-date-wrap';
+  d.parentNode.insertBefore(w, d);
+  w.appendChild(d);
+  var ph = document.createElement('span');
+  ph.className = 'lux-date-ph';
+  ph.setAttribute('aria-hidden', 'true');
+  ph.textContent = 'يوم / شهر / سنة';
+  w.appendChild(ph);
+  function sync() { w.classList.toggle('is-empty', !d.value); }
+  d.addEventListener('input', sync);
+  d.addEventListener('change', sync);
+  sync();
+})();

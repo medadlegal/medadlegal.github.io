@@ -172,3 +172,62 @@ html body .afilter{margin:26px 0 0}
   html body main:has(.acards){padding:56px 20px 56px}
   html body .acards{gap:20px}
 }
+
+/* ---------- العنوان الفرعي اللاتيني في هيرو الصفحات الداخلية: 0.14em ---------- */
+html body .mh .kick{letter-spacing:.14em!important}
+
+/* ---------- صفحة الحجز /book/ ---------- */
+html body .form{margin-inline:auto!important}
+html body .page-head{text-align:center}
+html body .page-head p{margin-inline:auto}
+@media (min-width:900px){
+  html body .form{
+    grid-template-columns:1fr 1fr!important;
+    max-width:760px!important;
+    gap:16px 20px!important;
+  }
+  html body .form>div:has(textarea),
+  html body .form>p.note,
+  html body .form>.bk-hp,
+  html body .form>button{grid-column:1/-1!important}
+  html body .form>.bk-hp{height:0;margin:0;padding:0;overflow:hidden}
+  html body .form>div:has(#bk-t){grid-column:1/-1!important}
+}
+/* حقل التاريخ: بديل عربي بدل mm/dd/yyyy */
+html body .lux-date-wrap{position:relative;display:block}
+html body .lux-date-ph{
+  position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--ink-soft);font-size:.95rem;
+}
+html body .lux-date-wrap.is-empty:not(:focus-within) input[type="date"]::-webkit-datetime-edit{color:transparent}
+html body .lux-date-wrap:not(.is-empty) .lux-date-ph,
+html body .lux-date-wrap:focus-within .lux-date-ph{display:none}
+html body .form>div:has(.lux-date-wrap) small.hint{display:none!important}
+
+/* ---------- صفحة التواصل /contact/ ---------- */
+@media (min-width:900px){
+  html body .facts{grid-template-columns:repeat(3,1fr)!important}
+}
+html body main:has(.facts) .section{padding-block:88px 72px!important}
+
+/* ---------- الهيدر: اللوجو والاسم في أقصى اليمين وأعلى الهيدر ---------- */
+html body header .container.nav{
+  max-width:none!important;
+  padding-block:0!important;
+  padding-inline-start:10px!important;
+  padding-inline-end:52px!important;
+}
+html body header .brand{
+  align-self:flex-start!important;
+  margin-block-start:0!important;
+  margin-inline-start:0!important;
+  margin-inline-end:auto!important;
+  padding-block:0!important;
+  gap:6px!important;
+}
+@media (max-width:779px){
+  html body header .container.nav{padding-inline-start:9px!important;padding-inline-end:44px!important}
+}
+@media (max-width:429px){
+  html body header .container.nav{padding-inline-start:8px!important;padding-inline-end:40px!important}
+}
