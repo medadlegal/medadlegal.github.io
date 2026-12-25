@@ -63,10 +63,20 @@
   async function sb(path) {
     var t = await token();
     if (!t) throw new Error("no session");
-    var r = await fetch(SB_URL + path, { headers: { apikey: SB_KEY, Authorization: "Bearer " + t } });
-    if (!r.ok) throw new Error(String(r.status));
-    var j = await r.json();
-    return Array.isArray(j) ? j : [];
+    // مهلة قصيرة: البحث ما يعلّقش لو النت بطيء أو الداتابيز مش رادة
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); }, 7000);
+    try {
+      var r = await fetch(SB_URL + path, {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + t },
+        signal: ctl.signal
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      var j = await r.json();
+      return Array.isArray(j) ? j : [];
+    } finally {
+      clearTimeout(to);
+    }
   }
 
   /* ---------------------------------------------------------------- الفهرس */
@@ -274,7 +284,10 @@
 
   function render(hits, q) {
     if (!hits.length) {
-      panel.innerHTML = '<div class="empty">مفيش نتايج لـ«' + esc(q) + '».</div>';
+      var msg = (index.items && index.items.length)
+        ? 'مفيش نتايج لـ«' + esc(q) + '».'
+        : 'مفيش بيانات متاحة دلوقتي (النت أو الداتابيز مش رادة). جرّب تاني بعد لحظة.';
+      panel.innerHTML = '<div class="empty">' + msg + '</div>';
       panel.hidden = false;
       return;
     }
