@@ -258,7 +258,8 @@ html[data-theme="light"] :is(.band,.hs-band,.fband) .card p{color:#D8CDBE}
 
 /* الكارت المميز: واحد بس في القسم */
 .card.feat{border-color:rgba(177,138,85,.75);background:linear-gradient(180deg,rgba(177,138,85,.14),rgba(177,138,85,.04))}
-.card.feat h3{color:var(--ink)}
+.card.feat h3{color:var(--ink);flex-wrap:wrap;row-gap:6px;column-gap:8px}
+.feat-tag{flex:none}
 .feat-tag{
   display:block;width:fit-content;margin:0 0 6px;
   font-size:.6875rem;font-weight:700;line-height:1.7;padding:1px 8px;border-radius:var(--r-pill);
@@ -484,7 +485,7 @@ html[data-theme="light"] .numc b{color:var(--burgundy)}
   .mh .hp{order:2;flex-direction:column;align-items:center;text-align:center;gap:12px}
   .mh .hp img{width:clamp(200px,20vw,258px);height:clamp(240px,24vw,320px);object-fit:cover;object-position:50% 15%;border-radius:18px;border-width:1px;box-shadow:0 0 0 7px rgba(177,138,85,.06)}
   .mh .hp span{font-size:.875rem;max-width:26ch}
-  .svc{grid-template-columns:repeat(4,1fr)}
+  .svc{grid-template-columns:1.22fr 1fr 1fr 1fr}
   .v2.article .mh .in{padding-block:clamp(32px,4vw,52px)}
   .amain{padding-inline:var(--pad)}
   .abody{max-width:70ch;margin-inline:auto}
