@@ -7,7 +7,7 @@
    ========================================================================== */
 
 /* ---------- 1. التوكنز ---------- */
-:root{
+html[data-theme="dark"],:root{
   --burgundy:#321923;
   --burgundy-deep:#2A151D;
   --charcoal:#201C1D;
@@ -143,7 +143,7 @@ header{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 9
   position:relative;overflow:hidden;
   background:
     radial-gradient(90% 70% at 88% 0%,rgba(177,138,85,.16),transparent 62%),
-    var(--bg);
+    var(--bg-2);            /* شريط الهيرو خمري، والأساس فحمي */
   color:var(--ink);
   border-bottom:1px solid var(--hair);
 }
@@ -213,6 +213,7 @@ html[data-theme="light"] .mh .btn-o{color:var(--ivory);border-color:rgba(251,246
 }
 .section-head > div{min-width:0}
 .eyebrow{
+  unicode-bidi:isolate;
   display:inline-flex;align-items:center;gap:10px;
   font-family:"Inter",sans-serif;font-size:.6875rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
   color:var(--gold-text);margin:0 0 10px;
@@ -240,9 +241,14 @@ html[data-theme="light"] .mh .btn-o{color:var(--ivory);border-color:rgba(251,246
 .card p{margin:0;font-size:.9375rem;line-height:1.8;color:var(--ink-2)}
 .card .ico{
   display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;border-radius:10px;margin-bottom:12px;
-  background:rgba(177,138,85,.14);color:var(--gold);
+  width:38px;height:38px;border-radius:10px;margin:0;
+  background:rgba(177,138,85,.14);color:var(--gold);flex:none;
 }
+/* الأيقونة والعنوان على سطر واحد: الأيقونة في بداية السطر (يمين) والعنوان جنبها */
+.card{display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;display:flex;align-items:center;gap:10px;min-height:38px}
+.card:has(.ico) h3{padding-inline-start:48px}
+.card:has(.ico) .ico{position:absolute;inset-inline-start:clamp(18px,2.2vw,24px);top:clamp(18px,2.2vw,24px)}
 .card .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :is(.band,.hs-band,.fband) .card{background:var(--surface-2);border-color:rgba(251,246,236,.14)}
 :is(.band,.hs-band,.fband) .card p{color:var(--on-band-2)}
