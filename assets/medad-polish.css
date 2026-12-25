@@ -33,3 +33,6 @@ html body :is(.section-head .eyebrow,.eyebrow,.kick){letter-spacing:.06em!import
     @keyframes mdRise{from{opacity:.001;transform:translateY(16px)}to{opacity:1;transform:none}}
   }
 }
+
+/* الكارت المميّز (الأولوية) يحتفظ بحدّه الذهبي الواضح — من غير ما اللمسة تسطّحه */
+html body .card.feat,html body .svc .card.feat{border-color:var(--gold)!important;box-shadow:0 18px 40px -26px rgba(177,138,85,.55)!important}
