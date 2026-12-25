@@ -685,7 +685,10 @@ async function adminLoad(){
     ADM_STATE.files=await sbFetch("/rest/v1/library_files?order=created_at.desc&select=*");
     ADM_STATE.settings=await sbFetch("/rest/v1/site_settings?select=*");
     ADM_STATE.links=await sbFetch("/rest/v1/contact_links?order=sort_order.asc&select=*");
-    ADM_STATE.blocks=await sbFetch("/rest/v1/site_blocks?order=page.asc,sort_order.asc&select=*").catch(()=>null);
+    ADM_STATE.blocks=await (async()=>{let out=[],off=0;
+      for(;;){const chunk=await sbFetch("/rest/v1/site_blocks?order=page.asc,sort_order.asc,id.asc&select=*&limit=1000&offset="+off);
+        if(!chunk||!chunk.length)break;out=out.concat(chunk);if(chunk.length<1000)break;off+=1000;if(off>20000)break;}
+      return out;})().catch(()=>null);
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
