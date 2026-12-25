@@ -111,7 +111,7 @@
   var headTheme = document.createElement("button");
   headTheme.type = "button";
   headTheme.className = "md-themehead";
-  headTheme.setAttribute("aria-label", "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0635\u0628\u0627\u062d\u064a");
+  headTheme.setAttribute("aria-label", "\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a");
   if (bar && trigger.parentNode === bar) {
     bar.insertBefore(headTheme, trigger);
   } else if (bar) {
@@ -122,7 +122,7 @@
   var headSearch = document.createElement("a");
   headSearch.className = "md-searchhead";
   headSearch.setAttribute("href", "/search/");
-  headSearch.setAttribute("aria-label", "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639");
+  headSearch.setAttribute("aria-label", "\u0627\u0644\u0628\u062d\u062b");
   headSearch.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>';
   if (bar && headTheme.parentNode === bar) {
     bar.insertBefore(headSearch, headTheme);
@@ -137,7 +137,7 @@
     var dark = document.documentElement.getAttribute("data-theme") !== "light";
     sw.setAttribute("data-on", dark ? "true" : "false");
     themeRow.setAttribute("aria-pressed", dark ? "true" : "false");
-    headTheme.setAttribute("aria-label", dark ? "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0635\u0628\u0627\u062d\u064a" : "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a");
+    headTheme.setAttribute("aria-label", dark ? "\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a" : "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a");
     headTheme.innerHTML = '<svg class="lu" aria-hidden="true"><use href="/assets/lucide-sprite.svg#' + (dark ? "moon" : "sun") + '"/></svg>';
   }
 
