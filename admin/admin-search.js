@@ -79,6 +79,26 @@
     }
   }
 
+  async function sbPost(path, body) {
+    var t = await token();
+    if (!t) throw new Error("no session");
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); }, 7000);
+    try {
+      var r = await fetch(SB_URL + path, {
+        method: "POST",
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+        signal: ctl.signal
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      var j = await r.json();
+      return Array.isArray(j) ? j : [];
+    } finally {
+      clearTimeout(to);
+    }
+  }
+
   /* ---------------------------------------------------------------- الفهرس */
   var index = { items: null, at: 0, loading: null, full: false };
 
@@ -148,8 +168,8 @@
   /* الباقي (رسائل وطلبات + أي جدول مش محمّل) بيتجاب مرة واحدة، بالتوازي، بمهلة قصيرة */
   async function extraItems() {
     var jobs = [
-      sb("/rest/v1/consultation_requests?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,subject,message,status,created_at"),
-      sb("/rest/v1/contact_messages?order=created_at.desc&limit=" + LIMIT + "&select=id,name,phone,email,message,status,created_at"),
+      // رسائل وطلبات التواصل: دالة للأدمن بس (الجدولين مالهمش صلاحية قراءة للأدمن)
+      sbPost("/rest/v1/rpc/admin_search_messages", { p_limit: LIMIT }),
       fromState("bookings") ? Promise.resolve(null) : sb("/rest/v1/bookings?order=created_at.desc&limit=" + LIMIT + "&select=*"),
       fromState("articles") ? Promise.resolve(null) : sb("/rest/v1/articles?order=created_at.desc&limit=" + LIMIT + "&select=*"),
       fromState("files") ? Promise.resolve(null) : sb("/rest/v1/library_files?order=created_at.desc&limit=" + LIMIT + "&select=*")
@@ -158,11 +178,10 @@
       return Promise.resolve(p).catch(function () { return null; });
     }));
     var items = [];
-    (res[0] || []).forEach(function (m) { items.push(messageItem(m, "طلب استشارة")); });
-    (res[1] || []).forEach(function (m) { items.push(messageItem(m, "رسالة تواصل")); });
-    (res[2] || []).forEach(function (b) { items.push(bookingItem(b)); });
-    (res[3] || []).forEach(function (a) { items.push(articleItem(a)); });
-    (res[4] || []).forEach(function (f) { items.push(fileItem(f)); });
+    (res[0] || []).forEach(function (m) { items.push(messageItem(m, m.kind || "رسالة")); });
+    (res[1] || []).forEach(function (b) { items.push(bookingItem(b)); });
+    (res[2] || []).forEach(function (a) { items.push(articleItem(a)); });
+    (res[3] || []).forEach(function (f) { items.push(fileItem(f)); });
     return items;
   }
 
