@@ -46,6 +46,7 @@ if (!location.hash || location.hash === "#" || location.hash === "#/") {
 BODY_BLOCK = BODY_BEGIN + """
 <script src="/admin/admin-mobile.js" defer></script>
 <script src="/admin/admin-push.js" defer></script>
+<script src="/admin/admin-search.js" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
