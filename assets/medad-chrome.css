@@ -239,3 +239,38 @@ html[data-theme="light"] .md-ctaband p{color:#2A1B12}
 @media(max-width:430px){.md-ctaband{padding:24px 14px}.md-ctaband p{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.md-ctaband a{transition:none}}
 @media print{.md-ctaband{display:none}}
+
+/* ===== أيقونات السبرايت + هوية الهيدر (تصحيح: كانت الأيقونة بلا مقاس على بعض الصفحات) ===== */
+.lu{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.25em;display:inline-block}
+.lu-sm{width:16px;height:16px;vertical-align:-0.2em}
+.lu-lg{width:24px;height:24px}
+.lu-theme-sun{display:none}
+html[data-theme="light"] .lu-theme-sun{display:inline-block}
+html[data-theme="light"] .lu-theme-moon{display:none}
+.icon-btn .lu{vertical-align:middle}
+.md-burger .lu{width:22px;height:22px}
+
+/* ===== هوية الهيدر: «محمود هشام | مِداد للمحاماة» بجانب الختم ===== */
+html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px!important;min-width:0!important}
+html body header .brand-txt .brand-ar{display:block!important;font-family:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif!important;font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;color:var(--ink,#2A1B12)!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+html body header .brand-txt .brand-ar .bn,
+html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
+html body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;color:#B18A55!important;opacity:.85!important;margin:0 5px!important;font-family:'Cairo',system-ui,sans-serif!important;font-size:.9em!important}
+html body header .brand-txt .brand-en{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:.6rem!important;letter-spacing:.22em!important;line-height:1.2!important;color:#B18A55!important;font-weight:600!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
+@media(max-width:860px){
+  html body header .brand-txt .brand-ar{font-size:.9rem!important}
+  html body header .brand-txt .brand-en{font-size:.52rem!important;letter-spacing:.16em!important}
+}
+@media(max-width:430px){
+  html body header .brand-txt .brand-ar{font-size:.86rem!important;line-height:1.18!important}
+  html body header .brand-txt .brand-ar .bn,
+  html body header .brand-txt .brand-ar .bf{display:block!important}
+  html body header .brand-txt .brand-ar .brand-sep{display:none!important}
+  html body header .brand-txt .brand-en{display:none!important}
+}
+
+/* ختم واحد فقط في هيدر الصفحات القديمة (كان يظهر ختم ذهبي وحبر معًا) */
+html[data-theme="light"] header .mh-brand .brand-seal.seal-gold{display:none!important}
+html[data-theme="light"] header .mh-brand .brand-seal.seal-ink{display:inline-block!important}
+html:not([data-theme="light"]) header .mh-brand .brand-seal.seal-ink{display:none!important}

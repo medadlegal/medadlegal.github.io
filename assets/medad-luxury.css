@@ -354,3 +354,43 @@ html body section[data-section="hero"] .hp span{display:none!important}
 /* صفحة المؤسس: المسمّى بنفس خط الهيرو (Amiri) */
 html body main p.role{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:1.35rem;line-height:1.8;letter-spacing:0;margin:.5rem 0 0}
 @media(max-width:640px){html body main p.role{font-size:1rem;line-height:1.7}}
+
+/* ===== هوية الهيدر: «محمود هشام | مِداد للمحاماة» بجانب الختم، في كل الصفحات ===== */
+html body header .brand-txt,
+html body header .container.nav .brand .brand-txt{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:1px!important;min-width:0!important;
+}
+html body header .brand-txt .brand-ar{
+  display:block!important;
+  font-family:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;
+  color:var(--ink)!important;letter-spacing:0!important;white-space:nowrap!important;
+  overflow:visible!important;text-overflow:clip!important;max-width:none!important;
+}
+html body header .brand-txt .brand-ar .bn,
+html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
+html body header .brand-txt .brand-ar .brand-sep{
+  display:inline-block!important;
+  color:#B18A55!important;opacity:.85!important;margin:0 5px!important;
+  font-family:'Cairo',system-ui,sans-serif!important;font-size:.9em!important;
+}
+html body header .brand-txt .brand-en{
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-size:.6rem!important;letter-spacing:.22em!important;line-height:1.2!important;
+  color:#B18A55!important;font-weight:600!important;white-space:nowrap!important;
+  overflow:visible!important;text-overflow:clip!important;max-width:none!important;
+}
+@media(max-width:860px){
+  html body header .brand-txt .brand-ar{font-size:.9rem!important}
+  html body header .brand-txt .brand-en{font-size:.52rem!important;letter-spacing:.16em!important}
+}
+@media(max-width:430px){
+  html body header .brand-txt .brand-ar,
+  html body header .container.nav .brand .brand-txt .brand-ar{font-size:.86rem!important;line-height:1.18!important}
+  html body header .brand-txt .brand-ar .bn,
+  html body header .brand-txt .brand-ar .bf{display:block!important}
+  html body header .brand-txt .brand-ar .brand-sep{display:none!important}
+  html body header .brand-txt .brand-en,
+  html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
+}
