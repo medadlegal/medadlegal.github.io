@@ -1,0 +1,72 @@
+name: cms-name-update2
+
+# One-off: the four /apps/ pages carry their own © line without the full name.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: put the full name in the apps © line
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, os
+          old = '© 2026 مِداد — كل الحقوق محفوظة.'
+          new = 'محمود هشام حافظ عثمان — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.'
+          hits = 0
+          for root, dirs, names in os.walk('.'):
+              dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('pagefind', 'node_modules')]
+              for n in names:
+                  if not n.endswith('.html'):
+                      continue
+                  f = os.path.join(root, n)
+                  s = io.open(f, encoding='utf-8').read()
+                  if old in s:
+                      io.open(f, 'w', encoding='utf-8').write(s.replace(old, new))
+                      hits += 1
+                      print('patched', f)
+          print('files patched: %d' % hits)
+          PY
+
+      - name: regenerate the pages from the database
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: |
+          set -euo pipefail
+          python3 _cms/build_articles.py
+          python3 _cms/sync_pages.py
+
+      - name: commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing left to commit"; else
+            git commit -m "site: الاسم الرباعي في سطر الحقوق على صفحات التطبيقات"
+          fi
+          git push origin main
+          git --no-pager log --oneline -2
+
+      - name: check
+        run: |
+          set -euo pipefail
+          grep -o '©[^<]\{0,70\}' apps/index.html | head -2
