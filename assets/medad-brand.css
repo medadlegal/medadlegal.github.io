@@ -59,4 +59,4 @@ html[data-theme="light"] .lu-theme-moon{display:none}
 .md-burger .lu{width:22px;height:22px}
 
 /* identity: the person's name leads, the office name sits under it */
-.brand small{letter-spacing:0 !important}
+.brand small{letter-spacing:0 !important;display:block !important}
