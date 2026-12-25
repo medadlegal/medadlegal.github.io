@@ -1,3 +1,17 @@
+/* ── the name, set in Cormorant Garamond (self-hosted, latin subset) ──
+   Used wherever Mahmoud Hesham appears as a name: header, hero, founder
+   page, bylines, footer blocks. Arabic content keeps its own faces. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;
+  src:url(/assets/fonts/cormorant-garamond-400.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;
+  src:url(/assets/fonts/cormorant-garamond-600.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+html body .mh-name{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;text-transform:uppercase!important;letter-spacing:.12em!important;
+  font-style:normal!important;line-height:1.15!important}
+
 /* ============================================================
    مِداد — طبقة الفخامة (دليل التنفيذ، 25 ديسمبر 2026)
    CSS فقط. مفيش تغيير في النصوص المعتمدة، ولا ألوان الهوية،
@@ -238,27 +252,20 @@ html body header .brand{
    one file: no header rebuild. Next to it the Arabic name leads, «محامٍ»
    sits under it, and the Latin name is a quiet second line. */
 html body header .brand,html body header .container.nav .brand {align-items:center!important;gap:9px!important}
-html body header .brand-seal,html body header .brand brand-seal,html body header .container.nav .brand .brand-seal{display:block!important;flex:0 0 auto!important;
+html body header .brand-seal,html body header .brand-seal,html body header .container.nav .brand .brand-seal{display:block!important;flex:0 0 auto!important;
   width:40px!important;height:40px!important;min-width:0!important;line-height:0!important;
-  background:url(/assets/seal.svg?v=1) center/contain no-repeat}
+  background:url(/assets/seal.png?v=1) center/contain no-repeat}
 html body header .brand-txt,html body header .container.nav .brand .brand-txt{display:flex!important;flex-direction:column!important;
   align-items:flex-start!important;justify-content:center!important;gap:2px!important;line-height:1.12!important;min-width:0}
-html body header .brand-txt .brand-ar,html body header .container.nav .brand .brand-txt .brand-ar{display:block!important;font-size:1.02rem!important;
-  font-weight:700!important;letter-spacing:0!important;line-height:1.14!important;color:inherit!important;
-  height:auto!important;align-self:flex-start!important}
-html body header .brand-txt .brand-sub,html body header .container.nav .brand .brand-txt .brand-sub{display:flex!important;flex-direction:row!important;
-  align-items:baseline!important;justify-content:flex-start!important;gap:7px!important;line-height:1.15!important;
-  height:auto!important;align-self:flex-start!important}
-html body header .brand-txt .brand-role,html body header .container.nav .brand .brand-txt .brand-role{display:inline-block!important;font-size:.72rem!important;
-  font-weight:500!important;letter-spacing:.01em!important;line-height:1.15!important;color:#B18A55!important;
-  height:auto!important;align-self:auto!important}
-html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:inline-block!important;font-size:.53rem!important;
-  font-weight:500!important;letter-spacing:.2em!important;line-height:1.15!important;text-transform:uppercase!important;
-  height:auto!important;align-self:auto!important;color:color-mix(in srgb,currentColor 60%,transparent)!important}
+html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:inline-block!important;
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;font-size:16px!important;font-weight:600!important;
+  letter-spacing:.16em!important;line-height:1.2!important;text-transform:uppercase!important;color:inherit!important;
+  height:auto!important;align-self:auto!important;white-space:nowrap}
 @media (max-width:520px){
-  html body header .brand-seal,html body header .brand brand-seal,html body header .container.nav .brand .brand-seal{width:32px!important;height:32px!important}
-  html body header .brand-txt .brand-ar,html body header .container.nav .brand .brand-txt .brand-ar{font-size:.95rem!important}
-  html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
+  html body header .brand-seal,html body header .brand-seal,html body header .container.nav .brand .brand-seal{width:32px!important;height:32px!important}
+  html body header .brand-txt .brand-en,
+  html body header .container.nav .brand .brand-txt .brand-en{font-size:12px!important;letter-spacing:.12em!important;
+    white-space:normal!important;line-height:1.1!important;max-width:100%}
 }
 
 /* ── hero identity: seal slot beside the title line ──────────────────
@@ -269,7 +276,7 @@ html body header .brand-txt .brand-en,html body header .container.nav .brand .br
 html body .mh .ar-row{display:flex!important;align-items:center!important;gap:14px!important;justify-content:flex-start!important}
 html body .mh .ar-row .ar{margin-block:0!important}
 html body .mh .hero-seal{display:block!important;flex:0 0 auto!important;width:44px!important;height:44px!important;line-height:0!important;
-  background:url(/assets/seal.svg?v=1) center/contain no-repeat}
+  background:url(/assets/seal.png?v=1) center/contain no-repeat}
 html body .mh .hero-en{display:block!important;margin:6px 0 0!important;font-size:.72rem!important;font-weight:500!important;
   letter-spacing:.26em!important;text-transform:uppercase!important;color:#B18A55!important;line-height:1.3!important}
 @media (max-width:600px){
@@ -277,3 +284,26 @@ html body .mh .hero-en{display:block!important;margin:6px 0 0!important;font-siz
   html body .mh .hero-seal{width:34px!important;height:34px!important}
   html body .mh .hero-en{font-size:.6rem!important;letter-spacing:.2em!important;margin-block-start:4px!important}
 }
+
+/* ── hero name ──────────────────────────────────────────────────────
+   The visible hero name is Latin; the Arabic name stays in the page's h1
+   (visually hidden) so search engines and screen readers keep it. */
+html body .mh .hero-name{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;text-transform:uppercase!important;letter-spacing:.12em!important;
+  font-size:clamp(1.45rem,7.9vw,3.35rem)!important;line-height:1.06!important;white-space:nowrap!important;
+  margin:6px 0 4px!important;color:inherit!important}
+@media (max-width:600px){
+  html body .mh .hero-name{letter-spacing:.1em!important}
+}
+
+/* visually hidden text (keeps the Arabic name in the page for SEO and screen
+   readers while the visible name is set in Latin) */
+html body .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+  margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;
+  white-space:nowrap!important;border:0!important}
+
+/* mobile drawer brand: the same seal + Latin name as the header */
+html body .md-brand b{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;font-size:15px!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+  line-height:1.15!important;display:block!important}
+html body .md-brand img{width:30px!important;height:30px!important}
