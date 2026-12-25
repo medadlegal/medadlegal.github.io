@@ -718,6 +718,7 @@ async function adminLoad(){
 const WD_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function hhmm(t){return String(t||"").slice(0,5);}
 async function admBookLoad(){
+  ADM_STATE.bookLoading=false;
   try{
     const t=await sbFetch("/rest/v1/consult_types?order=sort_order.asc&select=*");
     const h=await sbFetch("/rest/v1/availability_hours?order=weekday.asc&select=*");
@@ -729,7 +730,10 @@ async function admBookLoad(){
 function admBookHTML(){
   const s=ADM_STATE;
   if(s.bookErr)return `<div class="card"><p style="margin:0">تعذّر تحميل بيانات المواعيد: ${esc(s.bookErr)}</p><button class="btn btn-ghost" style="margin-top:10px" onclick="admBookLoad()">جرّب تاني</button></div>`;
-  if(!s.bookTypes)return `<div class="card"><p style="margin:0">جارٍ تحميل المواعيد…</p></div>`;
+  if(!s.bookTypes){
+    if(!s.bookLoading){s.bookLoading=true;setTimeout(function(){s.bookLoading=false;admBookLoad();},0);}
+    return `<div class="card"><p style="margin:0">جارٍ تحميل المواعيد…</p></div>`;
+  }
   const types=(s.bookTypes||[]).map(t=>`<form onsubmit="admSaveConsult(event,'${t.id}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px;margin-top:12px">
     <div style="display:grid;gap:6px">
       <strong style="font-size:.9rem">النوع</strong>
