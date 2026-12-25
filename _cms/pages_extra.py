@@ -59,6 +59,18 @@ class Builder(object):
         if len(els) == 1:
             self.items.append((key, els[0], kind, label, hint))
 
+    def pick(self, key, root, csses, kind, label, hint=''):
+        # like add(), but try several selectors and take the first single match
+        if root is None:
+            self.problems.append('%s: no root (%s)' % (key, csses))
+            return
+        for css in csses:
+            els = root.select(css)
+            if len(els) == 1:
+                self.items.append((key, els[0], kind, label, hint))
+                return
+        self.problems.append('%s: no match (%s)' % (key, ' | '.join(csses)))
+
     def each(self, fmt, root, css, kind, label, hint=''):
         if root is None:
             return
@@ -161,10 +173,10 @@ def _contact(soup):
     b.add('contact.lead', head, 'p:nth-of-type(1)', 'longtext', 'الجملة تحت العنوان')
     b.add('contact.cta', head, 'p:nth-of-type(2) a', 'link', 'رابط «اطلب استشارة أونلاين»')
     facts = wrap.select_one('section:nth-of-type(2)')
-    b.add('contact.addr', facts, '.fact:nth-of-type(3) div span:nth-of-type(1)', 'text', 'العنوان')
-    b.add('contact.hours1', facts, '.fact:nth-of-type(4) div span:nth-of-type(1)', 'text',
+    b.pick('contact.addr', facts, ('[data-cms="contact.addr"]', '.fact:nth-of-type(2) div span:nth-of-type(1)'), 'text', 'العنوان')
+    b.pick('contact.hours1', facts, ('[data-cms="contact.hours1"]', '.fact:nth-of-type(3) div span:nth-of-type(1)'), 'text',
           'مواعيد العمل — السبت للخميس')
-    b.add('contact.hours2', facts, '.fact:nth-of-type(4) div span:nth-of-type(2)', 'text',
+    b.pick('contact.hours2', facts, ('[data-cms="contact.hours2"]', '.fact:nth-of-type(3) div span:nth-of-type(2)'), 'text',
           'مواعيد العمل — الجمعة')
     form = wrap.select_one('section:nth-of-type(3)')
     b.add('contact.form.title', form, 'h2', 'text', 'عنوان نموذج التواصل')
