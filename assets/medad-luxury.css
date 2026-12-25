@@ -145,3 +145,11 @@ html[data-theme="dark"] ::selection{background:color-mix(in srgb,#B18A55 28%,tra
 html body .svc .card{padding:22px 20px 20px!important}
 html body .svc .card p{font-size:16.5px!important;line-height:1.75!important}
 html body .svc .card h3{font-size:1.25rem!important;line-height:1.4!important}
+
+/* ---------- هيرو بزر واحد (طلب المستشار ٢٥ ديسمبر) ---------- */
+html body .hero-actions{grid-template-columns:1fr!important;max-width:420px!important;margin-inline:auto!important}
+html body .hero-actions .hero-primary{width:100%!important;max-width:none!important;margin:0!important}
+
+/* ---------- «تعرّف على المؤسس» في آخر الصفحة قبل الفوتر ---------- */
+html body .end-founder{text-align:center;margin:30px 0 0}
+html body .end-founder a.more{font-size:15px}
