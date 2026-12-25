@@ -1,0 +1,356 @@
+/* ── the name, set in Cormorant Garamond (self-hosted, latin subset) ──
+   Used wherever Mahmoud Hesham appears as a name: header, hero, founder
+   page, bylines, footer blocks. Arabic content keeps its own faces. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;
+  src:url(/assets/fonts/cormorant-garamond-400.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;
+  src:url(/assets/fonts/cormorant-garamond-600.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+html body .mh-name{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;text-transform:uppercase!important;letter-spacing:.12em!important;
+  font-style:normal!important;line-height:1.15!important}
+
+/* ============================================================
+   مِداد — طبقة الفخامة (دليل التنفيذ، 25 ديسمبر 2026)
+   CSS فقط. مفيش تغيير في النصوص المعتمدة، ولا ألوان الهوية،
+   ولا ترتيب الأقسام. الأرقام مرقّمة بترتيب التعديلات في الدليل.
+   ============================================================ */
+
+:root{
+  --sh-1:0 1px 2px rgba(50,25,35,.06);
+  --sh-2:0 18px 44px rgba(50,25,35,.14);
+  --lux-ease:cubic-bezier(.2,.7,.2,1);
+  --lux-ease-f:cubic-bezier(.2,0,0,1);
+  --lux-hair:color-mix(in srgb,#B18A55 38%,transparent);
+}
+
+/* ---------- ١ — تباعد الحروف على العربية = صفر ---------- */
+html body .eyebrow{
+  letter-spacing:0!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.5!important;
+}
+
+/* العنوان الفرعي اللاتيني (SERVICES, MAIN AREAS): التباعد مسموح عليه بحد 0.14em */
+html body .eyebrow.lux-latin{letter-spacing:.14em!important}
+
+/* ---------- ٢ — نص المقال: 18px / 1.85، وعرض العمود 41rem ---------- */
+html body :is(.abody,.article-body){max-width:41rem!important}
+html body :is(.abody,.article-body) p,
+html body :is(.abody,.article-body) li{
+  font-size:1.125rem!important;
+  line-height:1.85!important;
+}
+
+/* ---------- ٣ — حركة الدخول: 480ms، إزاحة 10px، وتأخير 60ms ----------
+   الأقسام بتظهر بالشفافية بس (بدون إزاحة) عشان الحركة الكلية ما تتضاعفش،
+   والكروت جوه القسم هي اللي بترتفع 10px بالتعاقب.
+   fill-mode: backwards مش both — عشان الظل والرفع على hover يفضلوا شغالين بعد الحركة. */
+@media (prefers-reduced-motion:no-preference){
+  html body [data-mo].mo-in{animation:luxFade .48s var(--lux-ease) both!important}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>*{animation:luxRise .48s var(--lux-ease) backwards}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(2){animation-delay:.06s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(3){animation-delay:.12s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(4){animation-delay:.18s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(5){animation-delay:.24s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(6){animation-delay:.3s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(7){animation-delay:.36s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(8){animation-delay:.42s}
+}
+@keyframes luxFade{from{opacity:0}to{opacity:1}}
+@keyframes luxRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+
+/* ---------- ٤ — إيقاع مسافات واحد على كل الصفحات ---------- */
+html body .section{padding-block:120px!important}
+html body .section-head{margin-bottom:48px!important}
+@media (max-width:900px){
+  html body .section{padding-block:88px!important}
+  html body .section-head{margin-bottom:40px!important}
+}
+@media (max-width:640px){
+  html body .section{padding-block:64px!important}
+  html body .section-head{margin-bottom:32px!important}
+}
+/* الفاصل الرفيع: ذهبي 38% بس */
+html body .section+.section{border-top:1px solid var(--lux-hair)!important}
+
+/* ---------- ٥ — عرض سطر النص التعريفي ---------- */
+html body .lead{max-width:640px!important}
+
+/* ---------- ٦ — بطاقة الرأي المفردة ---------- */
+html body [data-section="reviews"] .grid{
+  max-width:760px!important;
+  margin-inline:auto!important;
+  grid-template-columns:1fr!important;
+}
+html body [data-section="reviews"] .card{text-align:center}
+html body [data-section="reviews"] .rev-home-stars{justify-content:center!important}
+
+/* ---------- ٧ — أسئلة شائعة ---------- */
+html body .faq{max-width:880px!important;margin-inline:auto!important}
+html body .faq-item{padding:0!important}
+html body .faq-item summary{
+  padding-block:20px!important;
+  font-size:17px!important;
+  font-weight:600!important;
+}
+html body .faq-item summary::after{font-size:20px!important;color:#B18A55!important}
+
+/* ---------- ٨ — رفع موحد 2px ---------- */
+html body :is(.card,.article-card,.svc .card):hover{transform:translateY(-2px)!important}
+html body :is(.svc,.grid):hover{transform:none!important;box-shadow:none!important}
+
+/* ---------- ٩ — ظلّان فقط ---------- */
+html body :is(.card,.article-card,.svc .card){box-shadow:var(--sh-1)!important}
+html body :is(.card,.article-card,.svc .card):hover{box-shadow:var(--sh-2)!important}
+
+/* ---------- ١٠ — أزرار موحدة + حالات التفاعل ---------- */
+html body :is(.btn,.wa-btn,.btn-g,.btn-o,.btn-ghost,button.btn){
+  min-height:48px!important;
+  padding:14px 28px!important;
+  border-radius:2px!important;
+}
+@media (prefers-reduced-motion:no-preference){
+  html body :is(.btn,.wa-btn,.btn-g,.btn-o,.btn-ghost,button.btn){
+    transition:transform 160ms var(--lux-ease-f),box-shadow 160ms var(--lux-ease-f),
+               background-color 160ms var(--lux-ease-f),border-color 160ms var(--lux-ease-f),
+               color 160ms var(--lux-ease-f)!important;
+  }
+  html body header{transition:background-color 180ms ease-out!important}
+  html body header .nav{transition:height 180ms ease-out,padding 180ms ease-out!important}
+}
+html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid #B18A55!important;
+  outline-offset:3px!important;
+}
+html body :is(.btn,.wa-btn):active{transform:translateY(1px)!important;box-shadow:none!important}
+
+/* ---------- ١١ — هيدر ينكمش بهدوء (الصف اللي بيتغيّر: الارتفاع والخلفية بس) ---------- */
+html body header.lux-scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
+html body header.lux-scrolled .nav{
+  height:52px!important;
+  min-height:52px!important;
+  padding-block:2px!important;
+}
+@media (max-width:429px){
+  html body header.lux-scrolled .nav{height:56px!important;min-height:56px!important}
+}
+
+/* ---------- ١٢ — أبعاد محجوزة للصور ---------- */
+html body :is(#heroimg,.abody img,img.art){aspect-ratio:16/9;object-fit:cover}
+
+/* ---------- ١٣ — تسريع أول رسم (content-visibility) ----------
+   متعمّدش تنفيذها: بتكسر القفز للروابط الداخلية (#faq، #consult).
+   القياس: قبل التعديل القسم كان بيوصل على 110px من أعلى الشاشة،
+   وبعد ما اتحطت بقى -32px و824px. اتشالت، والتقرير فيه التفاصيل. */
+
+/* ---------- ١٤ — تفاصيل الإحساس ---------- */
+html{scroll-padding-top:96px}
+/* الموقع بيحط scroll-margin-top:120px على كل قسم؛ لو سبناها بتتجمع مع الـ96
+   فالرابط بيقف على 216px. بنصفّرها عشان القفزة تبقى 96px بالظبط. */
+html body :is(section[id],div[id],[id]){scroll-margin-top:0!important}
+::selection{background:color-mix(in srgb,#321923 18%,transparent)}
+html[data-theme="dark"] ::selection{background:color-mix(in srgb,#B18A55 28%,transparent)}
+
+/* ---------- قراءة الكارت على الرئيسية (مرجع 4.2) ---------- */
+html body .svc .card{padding:22px 20px 20px!important}
+html body .svc .card p{font-size:16.5px!important;line-height:1.75!important}
+html body .svc .card h3{font-size:1.25rem!important;line-height:1.4!important}
+
+/* ---------- هيرو بزر واحد (طلب المستشار ٢٥ ديسمبر) ---------- */
+html body .hero-actions{grid-template-columns:1fr!important;max-width:420px!important;margin-inline:auto!important}
+html body .hero-actions .hero-primary{width:100%!important;max-width:none!important;margin:0!important}
+
+/* ---------- «تعرّف على المؤسس» في آخر الصفحة قبل الفوتر ---------- */
+html body .end-founder{text-align:center;margin:30px 0 0}
+html body .end-founder a.more{font-size:15px}
+/* ---------- فهرس المقالات (/articles/): نفس نظام الكروت والمسافات ---------- */
+html body main:has(.acards){max-width:1060px;padding:80px 24px 72px}
+html body main:has(.acards)>p{max-width:680px}
+html body .acards{gap:28px;margin-top:34px}
+html body .acard{
+  border-radius:4px;
+  border:1px solid var(--lux-hair);
+  border-top:2px solid var(--gold);
+  box-shadow:var(--sh-1);
+  transition:transform 200ms var(--lux-ease),box-shadow 200ms var(--lux-ease),border-color 200ms var(--lux-ease);
+}
+html body .acard:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--gold)}
+html body .acard-b{padding:20px 18px 20px}
+html body .acard-b h3,html body .acard-b h2{font-size:1.15rem;line-height:1.55}
+html body .afilter{margin:26px 0 0}
+@media (max-width:640px){
+  html body main:has(.acards){padding:56px 20px 56px}
+  html body .acards{gap:20px}
+}
+
+/* ---------- العنوان الفرعي اللاتيني في هيرو الصفحات الداخلية: 0.14em ---------- */
+html body .mh .kick{letter-spacing:.14em!important}
+
+/* ---------- صفحة الحجز /book/ ---------- */
+html body .form{margin-inline:auto!important}
+html body .page-head{text-align:center}
+html body .page-head p{margin-inline:auto}
+@media (min-width:900px){
+  html body .form{
+    grid-template-columns:1fr 1fr!important;
+    max-width:760px!important;
+    gap:16px 20px!important;
+  }
+  html body .form>div:has(textarea),
+  html body .form>p.note,
+  html body .form>.bk-hp,
+  html body .form>button{grid-column:1/-1!important}
+  html body .form>.bk-hp{height:0;margin:0;padding:0;overflow:hidden}
+  html body .form>div:has(#bk-t){grid-column:1/-1!important}
+}
+/* حقل التاريخ: بديل عربي بدل mm/dd/yyyy */
+html body .lux-date-wrap{position:relative;display:block}
+html body .lux-date-ph{
+  position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--ink-soft);font-size:.95rem;
+}
+html body .lux-date-wrap.is-empty:not(:focus-within) input[type="date"]::-webkit-datetime-edit{color:transparent}
+html body .lux-date-wrap:not(.is-empty) .lux-date-ph,
+html body .lux-date-wrap:focus-within .lux-date-ph{display:none}
+html body .form>div:has(.lux-date-wrap) small.hint{display:none!important}
+
+/* ---------- صفحة التواصل /contact/ ---------- */
+@media (min-width:900px){
+  html body .facts{grid-template-columns:repeat(3,1fr)!important}
+}
+html body main:has(.facts) .section{padding-block:88px 72px!important}
+
+/* ---------- الهيدر: اللوجو والاسم في أقصى اليمين وأعلى الهيدر ---------- */
+html body header .container.nav{
+  max-width:none!important;
+  padding-block:0!important;
+  padding-inline-start:10px!important;
+  padding-inline-end:52px!important;
+}
+html body header .brand{
+  align-self:flex-start!important;
+  margin-block-start:0!important;
+  margin-inline-start:0!important;
+  margin-inline-end:auto!important;
+  padding-block:0!important;
+  gap:6px!important;
+}
+@media (max-width:779px){
+  html body header .container.nav{padding-inline-start:9px!important;padding-inline-end:44px!important}
+}
+@media (max-width:429px){
+  html body header .container.nav{padding-inline-start:8px!important;padding-inline-end:40px!important}
+}
+
+/* ── brand identity: seal slot + name lockup ────────────────────────
+   The seal is one independent element, fixed at 40px (32px on phones) and
+   painted from assets/seal.svg, so the client seal lands by replacing that
+   one file: no header rebuild. Next to it the Arabic name leads, «محامٍ»
+   sits under it, and the Latin name is a quiet second line. */
+html body header .brand,html body header .container.nav .brand {align-items:center!important;gap:9px!important}
+html body header .brand-seal,html body header .brand-seal,html body header .container.nav .brand .brand-seal{display:block!important;flex:0 0 auto!important;
+  width:44px!important;height:44px!important;min-width:0!important;line-height:0!important;
+  background:none!important;object-fit:contain!important;border-radius:0!important}
+html body header .brand-txt,html body header .container.nav .brand .brand-txt{display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;gap:2px!important;line-height:1.12!important;min-width:0}
+html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:inline-block!important;
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;font-size:16px!important;font-weight:600!important;
+  letter-spacing:.16em!important;line-height:1.2!important;text-transform:uppercase!important;color:inherit!important;
+  height:auto!important;align-self:auto!important;white-space:nowrap}
+@media (max-width:520px){
+  html body header .brand-seal,html body header .container.nav .brand .brand-seal{width:36px!important;height:36px!important}
+  html body header .brand-txt .brand-en,
+  html body header .container.nav .brand .brand-txt .brand-en{font-size:12px!important;letter-spacing:.12em!important;
+    white-space:normal!important;line-height:1.1!important;max-width:100%}
+}
+
+/* ── hero identity: seal slot beside the title line ──────────────────
+   The slot is an independent element painted from assets/seal.svg, so the
+   client seal lands by replacing that one file. The Arabic name keeps its
+   full width and stays dominant; the Latin name sits under it as the quiet
+   line, and the seal stands at the end of the «محامٍ» line. */
+html body .mh .ar-row{display:flex!important;align-items:center!important;gap:14px!important;justify-content:flex-start!important}
+html body .mh .ar-row .ar{margin-block:0!important}
+html body .mh .hero-seal{display:block!important;flex:0 0 auto!important;width:44px!important;height:44px!important;line-height:0!important;
+  background:none!important;object-fit:contain!important;border-radius:0!important}
+html body .mh .hero-en{display:block!important;margin:6px 0 0!important;font-size:.72rem!important;font-weight:500!important;
+  letter-spacing:.26em!important;text-transform:uppercase!important;color:#B18A55!important;line-height:1.3!important}
+@media (max-width:600px){
+  html body .mh .ar-row{gap:10px!important}
+  html body .mh .hero-seal{width:34px!important;height:34px!important}
+  html body .mh .hero-en{font-size:.6rem!important;letter-spacing:.2em!important;margin-block-start:4px!important}
+}
+
+/* ── hero name ──────────────────────────────────────────────────────
+   The visible hero name is Latin; the Arabic name stays in the page's h1
+   (visually hidden) so search engines and screen readers keep it. */
+html body .mh .hero-name{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;text-transform:uppercase!important;letter-spacing:.12em!important;
+  font-size:clamp(1.45rem,7.9vw,3.35rem)!important;line-height:1.06!important;white-space:nowrap!important;
+  margin:6px 0 4px!important;color:inherit!important}
+@media (max-width:600px){
+  html body .mh .hero-name{letter-spacing:.1em!important}
+}
+
+/* visually hidden text (keeps the Arabic name in the page for SEO and screen
+   readers while the visible name is set in Latin) */
+html body .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+  margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;
+  white-space:nowrap!important;border:0!important}
+
+/* mobile drawer brand: the same seal + Latin name as the header */
+html body .md-brand b{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;font-size:15px!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+  line-height:1.15!important;display:block!important}
+html body .md-brand img{width:30px!important;height:30px!important}
+
+/* the seal is shown whole: no corner rounding, no cover-crop anywhere */
+html body header .brand-seal,
+html body .mh .hero-seal{overflow:visible!important;border-radius:0!important}
+html body footer .brand img,
+html body footer img[src*="seal"],
+html body .md-brand img{border-radius:0!important;object-fit:contain!important;overflow:visible!important}
+
+/* ── theme-aware seal: gold art on the dark theme, ink art on the light ──
+   Both copies live in the markup and CSS shows exactly one, so the swap follows
+   the data-theme attribute the theme toggle writes (never prefers-color-scheme):
+   a manual switch changes the seal with it, and there is no flash on load.
+   The header selectors carry the same .container.nav .brand chain as the sizing
+   rule above, so they outrank it instead of losing to it. */
+html:not([data-theme="light"]) body header .container.nav .brand .brand-seal.seal-ink,
+html:not([data-theme="light"]) body .mh .hero-seal.seal-ink,
+html:not([data-theme="light"]) body footer img.seal-ink,
+html:not([data-theme="light"]) body .md-brand img.seal-ink{display:none!important}
+html[data-theme="light"] body header .container.nav .brand .brand-seal.seal-gold,
+html[data-theme="light"] body .mh .hero-seal.seal-gold,
+html[data-theme="light"] body footer img.seal-gold,
+html[data-theme="light"] body .md-brand img.seal-gold{display:none!important}
+html[data-theme="light"] body header .container.nav .brand .brand-seal.seal-ink,
+html[data-theme="light"] body .mh .hero-seal.seal-ink{display:block!important}
+html[data-theme="light"] body footer img.seal-ink,
+html[data-theme="light"] body .md-brand img.seal-ink{display:inline-block!important}
+
+/* -- Arabic display faces for the hero role line (self-hosted, no external call) -- */
+@font-face{font-family:"Amiri";src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Aref Ruqaa";src:url(/assets/fonts/arefruqaa-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Noto Naskh Arabic";src:url(/assets/fonts/notonaskh-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+/* the line under the Latin name: a signature line, not a caption */
+html body .mh .ar-row{margin-block-start:.5rem!important}
+html body .mh .ar-row .hero-role{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif!important;
+  font-size:clamp(1.1rem,2.1vw,1.35rem)!important;font-weight:400!important;line-height:1.8!important;padding-block:.06em!important;
+  letter-spacing:normal!important;color:#B18A55!important;max-width:none!important;margin:0!important}
+@media (max-width:600px){
+  html body .mh .ar-row .hero-role{font-size:1rem!important;line-height:1.7!important}
+}
+
+/* سطر التعريف القديم تحت صورة الهيرو: مخفي — السطر الرسمي بقى .hero-role (المفتاح home.hero.badge لسه شغال في اللوحة) */
+html body section[data-section="hero"] .hp span{display:none!important}
+
+/* صفحة المؤسس: المسمّى بنفس خط الهيرو (Amiri) */
+html body main p.role{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:1.35rem;line-height:1.8;letter-spacing:0;margin:.5rem 0 0}
+@media(max-width:640px){html body main p.role{font-size:1rem;line-height:1.7}}

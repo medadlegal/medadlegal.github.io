@@ -60,7 +60,7 @@
   var head = document.createElement("div");
   head.className = "md-head";
   head.innerHTML =
-    '<a class="md-brand" href="/" aria-label="\u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629 \u2014 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"><img src="/assets/medad-mark.svg" alt="" width="30" height="30"><b>\u0645\u062d\u0645\u0648\u062f \u0647\u0634\u0627\u0645<small>\u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629</small></b></a>' +
+    '<a class="md-brand" href="/" aria-label="\u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629 \u2014 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"><img class="seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="30px" alt="" width="30" height="30" decoding="async"><img class="seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="30px" alt="" width="30" height="30" decoding="async"><b>MAHMOUD HESHAM</b></a>' +
     '<button class="md-close" type="button" aria-label="\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629">&times;</button>';
 
   var foot = document.createElement("div");
