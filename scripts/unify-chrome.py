@@ -91,7 +91,7 @@ def header_html(section):
 def footer_html():
     links = "".join('<a href="%s">%s</a>' % (h, l) for h, l in FOOT)
     links += WA + YT
-    links += '<a href="/legal-notice/">إشعار قانوني</a><a href="/privacy.html">سياسة الخصوصية</a>'
+    links += '<a href="/privacy.html">إشعار قانوني</a><a href="/privacy.html">سياسة الخصوصية</a>'
     return ('<footer><div class="container"><div class="foot">'
             '<div><a class="brand" href="/">' +
             SEALS.replace('class="brand-seal seal-gold"', 'class="lk seal-gold"').replace('class="brand-seal seal-ink"', 'class="lk seal-ink"') +
