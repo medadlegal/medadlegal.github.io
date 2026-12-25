@@ -81,6 +81,7 @@ BLOCKS = [
     ('home.hero.desc', 'home', 'section[data-section="hero"] .hsub', 'longtext', 'الوصف تحت الجملة', ''),
     ('home.hero.btn1', 'home', 'section[data-section="hero"] a.hero-primary', 'link', 'زر «اطلب استشارة»', ''),
     ('home.hero.btn2', 'home', 'section[data-section="hero"] a.hero-link', 'link', 'زر «تعرّف على المؤسس»', ''),
+    ('home.hero.note', 'home', 'section[data-section="hero"] .trust-line', 'longtext', 'السطر أسفل الزر', ''),
 
     ('home.services.eyebrow', 'home', 'section[data-section="services"] .eyebrow', 'text', 'عنوان القسم الصغير', ''),
     ('home.services.title', 'home', 'section[data-section="services"] h2', 'text', 'عنوان القسم', ''),
