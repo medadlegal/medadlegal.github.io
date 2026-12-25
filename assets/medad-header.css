@@ -176,3 +176,16 @@ html body header .container.nav .md-themehead{display:none!important}
   html body header .container.nav .md-burger,
   html body header .container.nav .md-searchhead{display:grid!important}
 }
+
+/* ===== visible identity: one Latin line, Arabic kept for machines ===== */
+html body header .brand-txt .brand-ar,
+html body header .brand-txt .brand-en{display:none!important}
+html body header .brand-txt .brand-lat{
+  display:block!important;
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-weight:500!important;letter-spacing:.02em!important;line-height:1.15!important;
+  font-size:1.02rem!important;white-space:nowrap!important;color:inherit!important;
+}
+@media(min-width:900px){
+  html body header .brand-txt .brand-lat{font-size:1.16rem!important;letter-spacing:.03em!important}
+}
