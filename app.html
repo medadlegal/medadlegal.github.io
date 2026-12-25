@@ -2259,7 +2259,7 @@ const V={
     <p>${LEGAL.map(x=>ar?x.ar:x.en).join(ar?"، ":", ")}.</p>
     <p class="scope">${t.scope}</p>
     <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/mahmoud-hesham">${ar?"الملف المهني الكامل":"Full professional profile"}</a><a class="btn btn-ghost" href="#/journal">${ar?"المقالات والمنشورات":"Articles & publications"}</a><a class="btn btn-ghost" href="#/projects">${ar?"المشروعات":"Projects"}</a></div>
-    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${emailAddr()}">${emailAddr()}</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">${phoneDisp()}</a></div></div>
+    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a>${emailAddr()?`<a href="mailto:${emailAddr()}">${emailAddr()}</a>`:""}<a data-wa="generic" target="_blank" rel="noopener" dir="ltr">${phoneDisp()}</a></div></div>
     <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="340" height="425"></div><div class="team"><span class="eyebrow">${ar?"الأعضاء":"MEMBERS"}</span><h3 class="tp">${ar?"العمل على الملفات":"Working on files"}</h3><p class="tj">${ar?"كل ملف بيتشتغل عليه المكتب من قراءة الأوراق لحد الجلسات":"Every client file is handled by the office, from reading the papers to the hearings."}</p></div></section>`;
  },
  members(){
@@ -2403,11 +2403,11 @@ const V={
   ["ما الذي يجمعه الموقع","لا يوجد في الموقع ملفات تتبع إعلانية ولا خدمات تحليلات خارجية. نموذج التواصل لا يرسل بياناتك إلى خوادم الموقع؛ عند الضغط على الإرسال تُفتح محادثة واتساب بالنص الذي كتبته لتراجعه ثم ترسله بنفسك. ما يحدث بعد ذلك يخضع لسياسة واتساب."],
   ["ما الذي يُحفظ في متصفحك","يحفظ الموقع في متصفحك تفضيلين فقط: اللغة والمظهر (فاتح أو داكن). ويحفظ جلسة الدخول لمن يسجل دخولًا إلى لوحة الإدارة فقط، وهي خاصة بالمشرف."],
   ["الخدمات الخارجية","يُستضاف الموقع على GitHub Pages، وقد تسجل الاستضافة بيانات اتصال تقنية مثل عنوان IP. تُحمَّل الخطوط من Google Fonts، فيتصل متصفحك بخوادم Google لتحميلها. تُقرأ المقالات والملفات العامة من خدمة Supabase، ولا يُطلب منك حساب."],
-  ["الاتصال بنا",`للاستفسار عن الخصوصية: ${emailAddr()} أو واتساب ${phoneDisp()}.`]]:[
+  ["الاتصال بنا",`للاستفسار عن الخصوصية: ${emailAddr()?emailAddr()+" أو ":""}واتساب ${phoneDisp()}.`]]:[
   ["What the site collects","There are no advertising trackers and no external analytics services on this site. The contact form does not send your data to the website's servers; pressing send opens a WhatsApp chat with the text you typed, which you review and send yourself. What happens next is governed by WhatsApp's own policy."],
   ["What is stored in your browser","The site stores two preferences in your browser: language and theme (light or dark). It stores a login session only for someone who signs in to the admin panel, which is for the administrator."],
   ["External services","The site is hosted on GitHub Pages, which may log technical connection data such as IP address. Fonts load from Google Fonts, so your browser contacts Google servers. The Videos page, once videos are published, embeds YouTube videos using the privacy-enhanced youtube-nocookie.com domain, which contacts Google servers when a video is loaded. Public articles and files are read from Supabase; no account is asked of you."],
-  ["Contact",`For privacy questions: ${emailAddr()} or WhatsApp ${phoneDisp()}.`]];
+  ["Contact",`For privacy questions: ${emailAddr()?emailAddr()+" or ":""}WhatsApp ${phoneDisp()}.`]];
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">PRIVACY</span><h2>${ar?"سياسة الخصوصية":"Privacy Policy"}</h2></div></div>${L.map(([h,p])=>`<h3 style="margin:22px 0 8px;color:var(--accent)">${h}</h3><p class="lead" style="max-width:820px">${p}</p>`).join("")}</section>`;},
  notfound(){const t=T();return `<section class="section container"><div class="empty"><div class="big">٤٠٤</div><h2>${t.notFound}</h2><p>${t.notFoundP}</p></div></section>`;}
 };
