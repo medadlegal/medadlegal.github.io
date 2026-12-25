@@ -1,0 +1,89 @@
+name: cms-name-update
+
+# One-off: the footer © line carries the full legal name on every page,
+# and the booking page / bio pick up the new site_blocks values.
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: put the full name in the © line on every page
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, os
+          old = 'مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.'
+          new = 'محمود هشام حافظ عثمان — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.'
+          files = []
+          for root, dirs, names in os.walk('.'):
+              dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('pagefind', 'node_modules')]
+              for n in names:
+                  if n.endswith('.html'):
+                      files.append(os.path.join(root, n))
+          hits = 0
+          for f in files:
+              s = io.open(f, encoding='utf-8').read()
+              if old in s:
+                  io.open(f, 'w', encoding='utf-8').write(s.replace(old, new))
+                  hits += 1
+          t = '_cms/article.html'
+          s = io.open(t, encoding='utf-8').read()
+          if old in s:
+              io.open(t, 'w', encoding='utf-8').write(s.replace(old, new))
+              print('template patched')
+          else:
+              print('template: string not found')
+          print('html files patched: %d of %d' % (hits, len(files)))
+          PY
+
+      - name: regenerate the pages from the database
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: |
+          set -euo pipefail
+          python3 _cms/build_articles.py
+          python3 _cms/sync_pages.py
+
+      - name: commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing left to commit"
+          else
+            git commit -m "site: الاسم الرباعي في سطر الحقوق، وعنوان الحجز والنبذة من قاعدة البيانات"
+          fi
+          git push origin main
+          git --no-pager log --oneline -3
+
+      - name: what the pages now say
+        run: |
+          set -euo pipefail
+          echo '--- home credit ---'
+          grep -o 'class="credit"[^>]*>[^<]*' index.html | head -2
+          echo '--- book title ---'
+          grep -o 'data-cms="book.title"[^>]*>[^<]*' book/index.html | head -1
+          echo '--- book disclaimer ---'
+          grep -o 'data-cms="book.disclaimer"[^>]*>[^<]*' book/index.html | head -1
+          echo '--- founder bio ---'
+          grep -o 'data-cms="founder.bio1"[^>]*>.\{0,80\}' founder/index.html | head -1
