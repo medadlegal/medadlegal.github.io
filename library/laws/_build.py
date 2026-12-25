@@ -140,7 +140,8 @@ def art_block(n):
            'الجريدة الرسمية، العدد ١٩ مكرر، ١٧ مايو ١٩٩٩')
     if a['amend']:
         src += ' · التعديل: <a href="' + L156 + '" target="_blank" rel="noopener">قانون ١٥٦ لسنة ٢٠٠٤، ج.ر ٢٨ مكرر (أ)، ١٤ يوليو ٢٠٠٤</a>'
-    ps = '\n'.join('<p>' + E(p) + '</p>' for p in a['paras'])
+    ps = '\n'.join('<p data-cms="laws.cheque.m' + str(n) + '.p' + str(i + 1) + '">' + E(p) + '</p>'
+                  for i, p in enumerate(a['paras']))
     return ('<article class="art" id="m' + str(n) + '">\n<h3><a href="#m' + str(n) + '">المادة ' + ar(n) + '</a>' + badge + '</h3>\n' + ps +
             '\n<p class="src">' + src + '</p>\n</article>\n')
 
