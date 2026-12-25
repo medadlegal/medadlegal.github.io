@@ -108,6 +108,26 @@ def latest_update(rows):
 
 
 
+CATEGORY_BY_SLUG = {
+    "alimony-amount-egypt-guide": "family",
+    "custody-egypt": "family",
+    "khul-egypt": "family",
+    "muta-amount-egypt": "family",
+    "arrest-rights-egypt": "crime",
+    "crime-types-egypt": "crime",
+    "sab-qazf-facebook-egypt": "crime",
+    "trust-receipt-egypt": "crime",
+    "fasl-taasofi": "labour",
+    "old-rent-law-164-2025-egypt": "rent",
+    "tenant-eviction-egypt": "rent",
+    "cyber-extortion-egypt": "cyber",
+    "whatsapp-evidence-egypt": "cyber",
+    "bounced-cheque-egypt": "commercial",
+    "deadlines": "procedure",
+    "blank-signature-egypt": "procedure"
+}
+
+
 def card_html(row):
     """One /articles/ card for a published row, or '' when it has no page yet."""
     slug = row.get("slug") or ""
@@ -134,9 +154,11 @@ def card_html(row):
         img = ('<img%s src="%s" alt="%s" width="1200" height="675" loading="lazy" decoding="async">'
                % (srcset, src, title))
     excerpt = row.get("excerpt_ar") or ""
-    return ('<a class="acard" href="%s/articles/%s/">%s<div class="acard-b"><h2>%s</h2>'
+    cat = CATEGORY_BY_SLUG.get(slug, "")
+    cat_attr = (' data-cat="%s"' % cat) if cat else ""
+    return ('<a class="acard"%s href="%s/articles/%s/">%s<div class="acard-b"><h2>%s</h2>'
             '<p>%s</p><span class="acard-l">اقرأ المقال ←</span></div></a>'
-            % (SITE, slug, img, title, excerpt))
+            % (cat_attr, SITE, slug, img, title, excerpt))
 
 
 def stamp_cards(rows, check):
@@ -398,25 +420,17 @@ def lite_youtube(html):
 HERO_IMG_RE = re.compile(r'<img id="heroimg" src="([^"]+\.jpg)"([^>]*)>')
 
 def hero_picture(html):
-    """غلاف المقال: AVIF ثم WebP ثم JPG، بثلاث مقاسات + preload لأخف صيغة (الـLCP)."""
+    """غلاف المقال: AVIF ثم WebP ثم JPG، مع preload لأخف صيغة (الـLCP)."""
     m = HERO_IMG_RE.search(html)
     if not m:
         return html
     src, rest = m.group(1), m.group(2)
-    stem = src[:-4]
-    avif = stem + ".avif"
-    webp = stem + ".webp"
-    avif_set = "%s-640.avif 640w, %s-960.avif 960w, %s 1280w" % (stem, stem, avif)
-    webp_set = "%s-640.webp 640w, %s-960.webp 960w, %s 1280w" % (stem, stem, webp)
-    sizes = "(max-width: 780px) calc(100vw - 32px), 760px"
-    pic = ('<picture><source type="image/avif" srcset="%s" sizes="%s">'
-           '<source type="image/webp" srcset="%s" sizes="%s">'
-           '<img id="heroimg" src="%s"%s></picture>' % (avif_set, sizes, webp_set, sizes, src, rest))
+    avif, webp = src[:-4] + ".avif", src[:-4] + ".webp"
+    pic = ('<picture><source type="image/avif" srcset="%s"><source type="image/webp" srcset="%s">'
+           '<img id="heroimg" src="%s"%s></picture>' % (avif, webp, src, rest))
     html = html[:m.start()] + pic + html[m.end():]
     if 'rel="preload" as="image"' not in html:
-        pre = ('<link rel="preload" as="image" href="%s-640.avif" type="image/avif" '
-               'imagesrcset="%s" imagesizes="%s" fetchpriority="high">' % (stem, avif_set, sizes))
-        html = html.replace('</head>', pre + '</head>', 1)
+        html = html.replace('</head>', '<link rel="preload" as="image" href="%s" type="image/avif" fetchpriority="high"></head>' % avif, 1)
     return html
 
 def render(r, tpl):
