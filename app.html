@@ -972,7 +972,7 @@ async function admSaveReview(ev,id){
       role_ar:f.role_ar.value.trim(),
       quote_ar:f.quote_ar.value.trim(),
       rating:Number(f.rating.value),
-      service_ar:f.service_ar.value.trim()||null,
+      service_ar:f.service_ar.value.trim()||"",
       sort_order:Number(f.sort_order.value||0),
       status:f.status.value,
       featured:!!f.featured.checked,
@@ -991,7 +991,7 @@ async function admAddReview(ev){
       role_ar:f.role_ar.value.trim(),
       quote_ar:f.quote_ar.value.trim(),
       rating:Number(f.rating.value),
-      service_ar:f.service_ar.value.trim()||null,
+      service_ar:f.service_ar.value.trim()||"",
       status:"pending",
       featured:false,
       sort_order:0
