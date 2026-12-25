@@ -67,6 +67,12 @@ def strip_blocks(html):
 def build(src_html):
     html = strip_blocks(src_html)
 
+    # app.html carries the public site's manifest. In the admin copy it must go:
+    # the browser uses the first manifest it meets, and the site manifest would
+    # replace the admin one (start_url "/", display "browser") and break the
+    # installed dashboard app. HEAD_BLOCK adds /admin/manifest.webmanifest below.
+    html = re.sub(r'<link rel="manifest" href="/site\.webmanifest">\s*', "", html)
+
     # title
     html, n = re.subn(r"<title>.*?</title>", "<title>" + TITLE + "</title>", html, count=1, flags=re.S)
     if not n:
