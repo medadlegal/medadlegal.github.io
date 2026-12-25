@@ -1,5 +1,7 @@
 /* مِداد — انكماش الهيدر بهدوء عند التمرير (تعديل ١١ في دليل الفخامة).
    مفيش تغيير في ترتيب الروابط: الارتفاع والخلفية بس. */
+/* حماية من التأطير: لو الصفحة اتحطت جوّه إطار على موقع تاني */
+try{if(window.self!==window.top){try{window.top.location.href=window.self.location.href;}catch(e){document.documentElement.style.display="none";}}}catch(e){}
 (function () {
   var h = document.querySelector('header');
   if (!h) return;

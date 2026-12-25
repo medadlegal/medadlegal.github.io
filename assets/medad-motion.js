@@ -4,6 +4,8 @@
    الصفحة مقروءة بالكامل لو الجافاسكريبت متعطل: كل الإخفاء بيتحط من هنا،
    والجافاسكريبت بيشتغل بس على العناصر اللي تحت الشاشة أصلاً.
    ============================================================ */
+/* حماية من التأطير: لو الصفحة اتحطت جوّه إطار على موقع تاني */
+try{if(window.self!==window.top){try{window.top.location.href=window.self.location.href;}catch(e){document.documentElement.style.display="none";}}}catch(e){}
 (function () {
   var d = document, w = window;
   if (!('IntersectionObserver' in w)) return;
