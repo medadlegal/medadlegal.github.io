@@ -260,9 +260,14 @@
     if (foot && menus.footer && menus.footer.length) {
       var icons = $$('a', foot).filter(function (a) { return a.querySelector('svg'); });
       var f2 = document.createDocumentFragment();
+      var seenFoot = {};
       menus.footer.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (m) {
+        var href = rootHref(m.url);
+        var key = String(href || '').replace(/\/+$/, '');
+        if (!key || seenFoot[key]) return;   /* نفس الوجهة مرتين في الفوتر: مرة واحدة بس */
+        seenFoot[key] = 1;
         var a = document.createElement('a');
-        a.setAttribute('href', rootHref(m.url));
+        a.setAttribute('href', href);
         a.textContent = m.label || '';
         f2.appendChild(a);
       });
