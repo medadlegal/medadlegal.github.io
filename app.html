@@ -695,6 +695,123 @@ async function adminLoad(){
   paintAdmin();
 }
 
+/* ===== الحجز والمواعيد: أسعار الاستشارات + ساعات العمل + أيام مغلقة =====
+   نفس الجداول اللي صفحة /book/ بتقراها (consult_types, availability_hours,
+   availability_blocks) عن طريق public_content — فالحفظ بيبان على الصفحة فورًا. */
+const WD_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function hhmm(t){return String(t||"").slice(0,5);}
+async function admBookLoad(){
+  try{
+    const t=await sbFetch("/rest/v1/consult_types?order=sort_order.asc&select=*");
+    const h=await sbFetch("/rest/v1/availability_hours?order=weekday.asc&select=*");
+    const b=await sbFetch("/rest/v1/availability_blocks?order=day.asc&select=*");
+    ADM_STATE.bookTypes=t||[];ADM_STATE.bookHours=h||[];ADM_STATE.bookBlocks=b||[];ADM_STATE.bookErr=null;
+  }catch(e){ADM_STATE.bookErr=String((e&&e.message)||e);}
+  paintAdmin();
+}
+function admBookHTML(){
+  const s=ADM_STATE;
+  if(s.bookErr)return `<div class="card"><p style="margin:0">تعذّر تحميل بيانات المواعيد: ${esc(s.bookErr)}</p><button class="btn btn-ghost" style="margin-top:10px" onclick="admBookLoad()">جرّب تاني</button></div>`;
+  if(!s.bookTypes)return `<div class="card"><p style="margin:0">جارٍ تحميل المواعيد…</p></div>`;
+  const types=(s.bookTypes||[]).map(t=>`<form onsubmit="admSaveConsult(event,'${t.id}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px;margin-top:12px">
+    <div style="display:grid;gap:6px">
+      <strong style="font-size:.9rem">النوع</strong>
+      <input class="search-box" name="label_ar" value="${esc(t.label_ar||"")}" required>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="display:grid;gap:6px"><strong style="font-size:.9rem">السعر (جنيه)</strong>
+        <input class="search-box" name="price_egp" type="number" min="0" step="1" value="${esc(String(t.price_egp==null?"":t.price_egp))}" required></div>
+      <div style="display:grid;gap:6px"><strong style="font-size:.9rem">الترتيب</strong>
+        <input class="search-box" name="sort_order" type="number" step="1" value="${esc(String(t.sort_order==null?0:t.sort_order))}"></div>
+    </div>
+    <div style="display:grid;gap:6px"><strong style="font-size:.9rem">ملاحظة تظهر للزائر (اختياري)</strong>
+      <input class="search-box" name="note_ar" value="${esc(t.note_ar||"")}"></div>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="visible" ${t.visible?"checked":""} style="width:22px;height:22px"> ظاهر في صفحة الحجز</label>
+    <button class="btn btn-primary" type="submit" style="justify-self:start">حفظ النوع</button>
+  </form>`).join("");
+  const hours=(s.bookHours||[]).map(h=>`<form onsubmit="admSaveHours(event,'${h.id}')" style="display:grid;gap:8px;grid-template-columns:1fr 1fr;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:10px;margin-top:10px">
+    <strong style="grid-column:1/-1;font-size:.92rem">${esc(WD_AR[h.weekday]||("يوم "+h.weekday))}</strong>
+    <div style="display:grid;gap:6px"><small>من</small><input class="search-box" name="start_time" type="time" value="${esc(hhmm(h.start_time))}" required></div>
+    <div style="display:grid;gap:6px"><small>إلى</small><input class="search-box" name="end_time" type="time" value="${esc(hhmm(h.end_time))}" required></div>
+    <label style="grid-column:1/-1;display:flex;align-items:center;gap:8px"><input type="checkbox" name="visible" ${h.visible?"checked":""} style="width:22px;height:22px"> الموقع شغال اليوم ده</label>
+    <button class="btn btn-primary" type="submit" style="justify-self:start">حفظ اليوم</button>
+  </form>`).join("");
+  const blocks=(s.bookBlocks||[]).map(b=>`<div style="display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding:10px 0">
+    <div><strong>${esc(b.day)}</strong>${b.reason_ar?`<br><small style="opacity:.7">${esc(b.reason_ar)}</small>`:""}</div>
+    <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelBlock('${b.id}')">حذف</button>
+  </div>`).join("");
+  return `<div class="card" style="margin-bottom:22px">
+    <h3 style="margin-top:0">أنواع الاستشارة والأسعار</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">دي الأسعار اللي الزائر بيشوفها في /book/ وفي ملخص الحجز. الحفظ بيظهر فورًا من غير إعادة نشر.</p>
+    ${types||'<p style="opacity:.7">مفيش أنواع مسجّلة.</p>'}
+  </div>
+  <div class="card" style="margin-bottom:22px">
+    <h3 style="margin-top:0">ساعات العمل</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">المواعيد اللي الزائر يقدر يختار منها في صفحة الحجز.</p>
+    ${hours||'<p style="opacity:.7">مفيش ساعات مسجّلة.</p>'}
+  </div>
+  <div class="card" style="margin-bottom:22px">
+    <h3 style="margin-top:0">أيام مغلقة</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">أي يوم هنا مش هيظهر للزائر في صفحة الحجز خالص.</p>
+    ${blocks||'<p style="opacity:.7;margin-bottom:10px">مفيش أيام مغلقة.</p>'}
+    <form onsubmit="admAddBlock(event)" style="display:grid;gap:10px;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:12px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="display:grid;gap:6px"><strong style="font-size:.9rem">اليوم</strong><input class="search-box" name="day" type="date" required></div>
+        <div style="display:grid;gap:6px"><strong style="font-size:.9rem">السبب (اختياري)</strong><input class="search-box" name="reason_ar" placeholder="مثال: إجازة"></div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">أضف يوم مغلق</button>
+    </form>
+  </div>`;
+}
+async function admSaveConsult(ev,id){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/consult_types?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      label_ar:f.label_ar.value.trim(),
+      price_egp:Number(f.price_egp.value),
+      note_ar:f.note_ar.value.trim(),
+      sort_order:Number(f.sort_order.value||0),
+      visible:!!f.visible.checked,
+      updated_at:new Date().toISOString()
+    })});
+    alert("تم الحفظ. السعر الجديد ظاهر على صفحة الحجز دلوقتي.");
+    await admBookLoad();
+  }catch(e){alert("فشل الحفظ: "+e.message);b.disabled=false;}
+}
+async function admSaveHours(ev,id){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/availability_hours?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      start_time:f.start_time.value,
+      end_time:f.end_time.value,
+      visible:!!f.visible.checked,
+      updated_at:new Date().toISOString()
+    })});
+    alert("تم الحفظ. مواعيد اليوم ده اتحدّثت على صفحة الحجز.");
+    await admBookLoad();
+  }catch(e){alert("فشل الحفظ: "+e.message);b.disabled=false;}
+}
+async function admAddBlock(ev){
+  ev.preventDefault();
+  const f=ev.target,b=f.querySelector("button[type=submit]");b.disabled=true;
+  try{
+    await sbFetch("/rest/v1/availability_blocks",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+      day:f.day.value,
+      reason_ar:f.reason_ar.value.trim()||null
+    })});
+    alert("تم قفل اليوم. مش هيظهر في صفحة الحجز.");
+    await admBookLoad();
+  }catch(e){alert("فشل الإضافة: "+e.message);b.disabled=false;}
+}
+async function admDelBlock(id){
+  if(!confirm("نفتح اليوم ده تاني للحجز؟"))return;
+  try{
+    await sbFetch("/rest/v1/availability_blocks?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+    await admBookLoad();
+  }catch(e){alert("فشل الحذف: "+e.message);}
+}
 /* ===== الحجوزات (تبويب) ===== */
 const BK_ST={new:"جديد",contacted:"تم التواصل",closed:"مغلق"};
 function admSetTab(t){ADM_STATE.tab=t;paintAdmin();}
@@ -891,11 +1008,13 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="content")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>محتوى الصفحات</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admContentHTML()}`;
+  if(s.tab==="book")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الحجز والمواعيد</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
