@@ -194,3 +194,8 @@ html body header .brand-txt .brand-lat{
 html body header .container.nav .brand-txt .brand-ar,
 html body header .container.nav .brand-txt .brand-en{display:none!important}
 html body header .container.nav .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
+
+/* the older rules chain through .brand, so this one does too, and comes last */
+html body header .container.nav .brand .brand-txt .brand-ar,
+html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
+html body header .container.nav .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
