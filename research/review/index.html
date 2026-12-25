@@ -39,17 +39,17 @@
 </aside>
 <main id="main-content" data-pagefind-body>
 <section class="rs-hero"><div class="wrap">
-  <h1>مراجعة المصادر المكتشفة</h1>
-  <p class="lead">المصادر الجديدة بتتحط هنا بحالة «بانتظار المراجعة» ومابتظهرش في نتايج البحث لحد ما المسؤول يعتمدها.</p>
-  <div class="rs-warn"><b>بصراحة:</b> الصفحة دي شغالة بالملفات، مش بصلاحيات. زرار «اعتمد» بيطلع قرارك في صيغة JSON تنسخها في <code>library/research/sources.json</code> وتدفعها في commit. مفيش هنا تسجيل دخول ولا أدوار مستخدمين. المراجعة الحقيقية بصلاحيات (RLS + دور admin) محتاجة جدول في قاعدة البيانات ومفتاح إدارة — مش متاحين في المرحلة دي. يعني: أي حد يعرف الرابط يقدر يشوف الصفحة، فمفيش فيها أي بيانات خاصة.</div>
+  <h1 data-cms="research.review.title">مراجعة المصادر المكتشفة</h1>
+  <p class="lead" data-cms="research.review.lead">المصادر الجديدة بتتحط هنا بحالة «بانتظار المراجعة» ومابتظهرش في نتايج البحث لحد ما المسؤول يعتمدها.</p>
+  <div class="rs-warn" data-cms="research.review.warn"><b>بصراحة:</b> الصفحة دي شغالة بالملفات، مش بصلاحيات. زرار «اعتمد» بيطلع قرارك في صيغة JSON تنسخها في <code>library/research/sources.json</code> وتدفعها في commit. مفيش هنا تسجيل دخول ولا أدوار مستخدمين. المراجعة الحقيقية بصلاحيات (RLS + دور admin) محتاجة جدول في قاعدة البيانات ومفتاح إدارة — مش متاحين في المرحلة دي. يعني: أي حد يعرف الرابط يقدر يشوف الصفحة، فمفيش فيها أي بيانات خاصة.</div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.1rem;margin:0 0 10px">بانتظار المراجعة <span id="rsReviewCount" class="rs-chip"></span></h2>
   <div class="rs-loading" id="rsLoading">بيحمّل قائمة المراجعة…</div>
   <div class="rs-error" id="rsError" hidden>تعذر تحميل قائمة المراجعة. <button type="button" class="rs-btn rs-btn-ghost" style="padding:6px 14px;font-size:.8rem" id="rsRetry">حاول تاني</button></div>
   <div id="rsReview"></div>
-  <div class="rs-sec"><h2>قرارك (JSON)</h2>
-    <p class="rs-note">انسخ ده والصقه في أداة المراجعة عندك، أو ابعتني بيه وأنا أطبّقه في الملف:</p>
+  <div class="rs-sec"><h2 data-cms="research.review.h22">قرارك (JSON)</h2>
+    <p class="rs-note" data-cms="research.review.note1">انسخ ده والصقه في أداة المراجعة عندك، أو ابعتني بيه وأنا أطبّقه في الملف:</p>
     <textarea id="rsPatch" rows="6" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-family:monospace;font-size:.85rem" placeholder="اختار «اعتمد» أو «ارفض» على مصدر فوق، والقرار هيظهر هنا"></textarea>
   </div>
 </div></section>
