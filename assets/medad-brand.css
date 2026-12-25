@@ -76,3 +76,8 @@ html[data-theme="light"] .lu-theme-moon{display:none}
   .container.nav .brand span > span{font-size:.92rem}
   .container.nav .brand{gap:8px !important}
 }
+
+/* logo 32px at the 430 breakpoint so it does not jump from 40 to 24 */
+@media (min-width:431px) and (max-width:779px){
+  .container.nav .brand .lg{width:32px !important;height:32px !important}
+}
