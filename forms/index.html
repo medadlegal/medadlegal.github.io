@@ -1,58 +1,85 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<title>النماذج القانونية — نموذج | مِداد للمحاماة</title>
-<style>
-:root{--burgundy:#321923;--gold:#B18A55;--ivory:#FBF6EC;--ink:#2A1B12;--soft:#6B5B52;--line:#D9C9AE}
-*{box-sizing:border-box}
-body{margin:0;background:#EDE6D8;color:var(--ink);font-family:"Cairo","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9}
-.page{width:210mm;min-height:297mm;margin:24px auto;background:#fff;padding:22mm 18mm;box-shadow:0 10px 30px rgba(50,25,35,.12)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:26px}
-.brand{font-weight:700;font-size:1.15rem;color:var(--burgundy)}
-.brand small{display:block;font-weight:400;font-size:.8rem;color:var(--soft);margin-top:2px}
-.office{text-align:left;font-size:.78rem;color:var(--soft);line-height:1.7}
-h1{font-size:1.5rem;margin:0 0 6px;color:var(--burgundy)}
-.sub{font-size:.9rem;color:var(--soft);margin:0 0 24px}
-.f{display:grid;grid-template-columns:1fr;gap:14px}
-.row{display:flex;align-items:flex-end;gap:8px}
-.row label{flex:none;font-weight:600;font-size:.95rem}
-.row .ln{flex:1;border-bottom:1.5px dotted #9A8A7A;min-height:26px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:96px;font-size:.9rem;color:var(--soft)}
-.note{margin-top:26px;border-inline-start:3px solid var(--gold);padding:10px 14px;background:#FAF5EA;font-size:.85rem;color:#5A4A40}
-.disc{margin-top:18px;font-size:.78rem;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
-.sig{display:flex;justify-content:space-between;gap:24px;margin-top:40px}
-.sig div{flex:1;text-align:center;font-size:.85rem;color:var(--soft)}
-.sig span{display:block;border-bottom:1.5px dotted #9A8A7A;height:34px;margin-bottom:6px}
-.print{position:fixed;inset-block-start:16px;inset-inline-start:16px;background:var(--burgundy);color:var(--ivory);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-size:.9rem;cursor:pointer}
-@media print{
-  body{background:#fff}
-  .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
-  .print{display:none}
-  @page{size:A4;margin:18mm}
-}
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co https://medad-search-api.elatsh.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>النماذج القانونية | مِداد للمحاماة</title>
+<meta content="نماذج قانونية جاهزة للاسترشاد من مِداد للمحاماة: إنذار بسداد مبلغ، عقد إيجار سكني، ومخالصة باستلام مستحقات." name="description"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#321923" name="theme-color"/>
+<link href="https://medadlegal.github.io/forms/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="النماذج القانونية | مِداد للمحاماة" property="og:title"/>
+<meta content="نماذج قانونية جاهزة للاسترشاد من مِداد للمحاماة: إنذار بسداد مبلغ، عقد إيجار سكني، ومخالصة باستلام مستحقات." property="og:description"/>
+<meta content="https://medadlegal.github.io/forms/" property="og:url"/>
+<meta content="مِداد للمحاماة" property="og:site_name"/>
+<meta content="ar_EG" property="og:locale"/>
+<meta content="https://medadlegal.github.io/og-image.jpg?v=2" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link as="font" crossorigin="" href="/assets/fonts/cairo-arabic.woff2" rel="preload" type="font/woff2"/>
+<link rel="stylesheet" href="/assets/medad-chrome.css?v=1">
+<link href="/assets/medad-profile.css" rel="stylesheet"/>
+<script defer src="/assets/medad-profile.js"></script>
+<link href="/assets/logo.svg?v=2" rel="icon" type="image/svg+xml"/>
+<link rel="stylesheet" href="/assets/medad-motion.css?v=1" media="print" onload="this.media='all'">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/medad-core.css?v=3">
+<style id="forms-index-css">
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.fx-card{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .18s ease,transform .18s ease}
+.fx-card:hover,.fx-card:focus-visible{border-color:#B18A55;transform:translateY(-2px)}
+.fx-card h2{font-size:1.08rem;margin:0;color:var(--ink)}
+.fx-card p{margin:0;font-size:.92rem;line-height:1.8;color:var(--muted)}
+.fx-card .fx-go{margin-top:6px;font-size:.9rem;color:#B18A55;font-weight:600}
+.fx-note{margin-top:26px;border-inline-start:3px solid #B18A55;padding:12px 16px;background:rgba(177,138,85,.10);border-radius:0 10px 10px 0;font-size:.92rem;line-height:1.9;color:var(--ink-soft)}
+@media(max-width:820px){.fx-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<button class="print" onclick="window.print()">طباعة</button>
-<div class="page">
-  <div class="top">
-    <div class="brand">محمود هشام<small>مِداد للمحاماة</small></div>
-    <div class="office">طهطا، سوهاج<br><span dir="ltr">01035718878</span></div>
-  </div>
-
-  <p class="sub"><a href="/situations/">← اعرف موقفك</a></p>
-  <h1>النماذج القانونية</h1>
-  <p class="sub">مسودات للاسترشاد، لم تُنشر بعد.</p>
-  <div class="f">
-    <div><a href="1-inzar-sadad.html">إنذار بسداد مبلغ</a></div>
-    <div><a href="2-ijar-sakani.html">عقد إيجار سكني</a></div>
-    <div><a href="3-mokhalasa.html">مخالصة باستلام مستحقات</a></div>
-  </div>
-  <p class="disc">هذه معلومات عامة وليست استشارة قانونية، وكل حالة تختلف بحسب أوراقها وتفاصيلها.</p>
+<body><a class="skip-link" href="#main-content">تخطّي إلى المحتوى</a>
+<header class="mh-header"><div class="mh-bar no-cta">
+<a aria-label="مِداد للمحاماة — الرئيسية" class="mh-brand" href="/"><img alt="" height="32" src="/assets/logo.svg?v=2" width="32"/><span>محمود هشام<small>مِداد للمحاماة</small></span></a>
+<button aria-controls="mhDrawer" aria-expanded="false" aria-label="فتح القائمة" class="mh-burger" id="mhBurger" type="button">☰</button>
+<nav aria-label="التنقل الرئيسي" class="mh-nav"><a href="/">الرئيسية</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/about/">عن مِداد</a><a href="/contact/">تواصل</a></nav>
+</div></header>
+<main id="main-content">
+<section class="section"><div class="container">
+<p class="eyebrow">نماذج</p>
+<h1 class="section-title">النماذج القانونية</h1>
+<p class="lead">ثلاثة نماذج جاهزة للاسترشاد، مكتوبة بصيغة قابلة للطباعة. راجعها مع محامٍ قبل الاستخدام، لأن كل حالة تختلف بحسب أوراقها وتفاصيلها.</p>
+<div class="fx-grid">
+<a class="fx-card" href="/forms/1-inzar-sadad.html">
+<h2>إنذار بسداد مبلغ</h2>
+<p>إنذار رسمي للمدين بسداد مبلغ مستحق، مع بيان المبلغ وسببه ومدة السداد.</p>
+<span class="fx-go">افتح النموذج ←</span>
+</a>
+<a class="fx-card" href="/forms/2-ijar-sakani.html">
+<h2>عقد إيجار سكني</h2>
+<p>عقد إيجار لوحدة سكنية: الأطراف، مدة الإيجار، القيمة، وطريقة السداد.</p>
+<span class="fx-go">افتح النموذج ←</span>
+</a>
+<a class="fx-card" href="/forms/3-mokhalasa.html">
+<h2>مخالصة باستلام مستحقات</h2>
+<p>إقرار باستلام المستحقات وإنهاء العلاقة المالية بين الطرفين.</p>
+<span class="fx-go">افتح النموذج ←</span>
+</a>
 </div>
-</body>
-</html>
+<p class="fx-note">النماذج دي للاسترشاد بس، ومش بديل عن مراجعة محامٍ قبل التوقيع. لو محتاج نموذج معدّل على حالتك، <a href="/book/">احجز استشارة</a> أو <a href="/situations/">اعرف موقفك</a> الأول.</p>
+</div></section>
+</main>
+<footer class="site-foot">
+<div class="foot-grid">
+<div>
+<div class="foot-brand"><img alt="" height="44" src="/assets/logo.svg?v=2" width="44"/><span>مِداد للمحاماة<small>استشارات وتقاضٍ في مصر</small></span></div>
+<p class="foot-contact">محمود هشام محمود أبو الفضل<br/>شارع الثورة، طهطا، سوهاج</p>
+<div class="foot-actions"><a aria-label="للاتصال على 01035718878" class="foot-ic" href="tel:+201035718878" title="اتصال على 01035718878"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.6 10.8c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.7-.4 1-.2 1.1.4 2.2.6 3.4.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.3.6 3.4.1.4 0 .8-.3 1l-1.9 1.4z"></path></svg><span>للاتصال</span></a></div>
+</div>
+<nav aria-label="روابط الفوتر" class="foot-links"><a href="/sitemap/">خريطة الموقع</a><a href="/">الرئيسية</a><a href="/search/">بحث</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/library/">المكتبة</a><a href="/reviews/">آراء العملاء</a><a href="/members/">الأعضاء</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/contact/">تواصل</a><a href="/privacy.html">سياسة الخصوصية</a></nav>
+</div>
+<p class="disclaimer">مِداد للمحاماة © 2026 — جميع الحقوق محفوظة.</p>
+</footer>
+<script defer src="/assets/medad-track.js?v=2"></script>
+<script defer src="/assets/medad-drawer.js?v=9"></script>
+<script defer src="/assets/medad-bar.js?v=7"></script>
+<script defer src="/assets/medad-motion.js?v=1"></script>
+</body></html>
