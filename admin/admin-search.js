@@ -242,6 +242,8 @@
       ".adm-srch .box{display:flex;align-items:center;gap:8px;background:rgba(251,246,236,.10);border:1px solid rgba(177,138,85,.5);border-radius:12px;padding:0 12px;min-height:46px}" +
       ".adm-srch input{flex:1;min-width:0;background:transparent;border:0;color:#FBF6EC;font:inherit;font-size:.95rem;padding:11px 0;outline:none}" +
       ".adm-srch input::placeholder{color:rgba(251,246,236,.6)}" +
+      ".adm-srch input::-webkit-search-cancel-button,.adm-srch input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}" +
+      ".adm-srch input::-ms-clear{display:none}" +
       ".adm-srch .clr{background:transparent;border:0;color:#B18A55;font:inherit;font-size:1.2rem;line-height:1;padding:6px;cursor:pointer;display:none}" +
       ".adm-srch.has .clr{display:block}" +
       ".adm-srch .panel{background:#FBF6EC;color:#241018;border-radius:12px;margin-top:8px;max-height:min(60vh,420px);overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.35)}" +
@@ -305,8 +307,9 @@
     var q = input.value.trim();
     if (!q) return hide();
     var my = ++seq;
+    var fresh = panel.hidden || !panel.innerHTML;
     panel.hidden = false;
-    panel.innerHTML = '<div class="hint">بيدوّر…</div>';
+    if (fresh) panel.innerHTML = '<div class="hint">بيدوّر…</div>';
     await ensureIndex();
     if (my !== seq) return;
     var hits = search(q);
