@@ -1,0 +1,35 @@
+/* لمسة الفخامة — طبقة أخيرة فوق التصميم الحالي: مسافات أوسع، نص أريح، تفاصيل ذهبية أدق، حركة ناعمة.
+   مفيش تغيير في الأقسام ولا الترتيب ولا الألوان الأساسية ولا الخطوط. */
+:root{
+  --polish-hair:rgba(177,138,85,.20);
+  --polish-shadow:0 20px 46px -30px rgba(0,0,0,.60);
+  --polish-shadow-soft:0 10px 26px -20px rgba(0,0,0,.45);
+}
+/* ١) مسافات أوسع وأنضف */
+html body .section{padding-block:clamp(64px,6.4vw,108px)!important}
+html body .section-head{margin-bottom:clamp(26px,3vw,44px)!important}
+html body :is(.grid,.cards){gap:clamp(16px,1.7vw,26px)!important}
+html body :is(.svc .card,.card,.article-card){padding:clamp(20px,1.6vw,30px)!important}
+/* ٢) نص أريح للقراءة */
+html body :is(.svc .card p,.card p,.article-card p,.faq-item p,.about-body p){font-size:clamp(15.5px,1.02vw,16.5px)!important;line-height:1.9!important}
+html body :is(.ameta,.kick){font-size:13.5px!important;letter-spacing:.03em!important;opacity:.9}
+html body :is(.svc .card h3,.card h3,.article-card h3){font-size:clamp(18px,1.45vw,22px)!important;line-height:1.45!important;letter-spacing:0!important}
+html body .section-head h2{letter-spacing:0!important}
+/* ٣) تفاصيل ذهبية أدق */
+html body .section+.section{border-top:1px solid var(--polish-hair)!important}
+html body :is(.svc .card,.card,.article-card){border:1px solid var(--polish-hair)!important;box-shadow:var(--polish-shadow-soft)!important}
+html body :is(.svc .card,.card,.article-card):hover{box-shadow:var(--polish-shadow)!important;border-color:rgba(177,138,85,.34)!important}
+html body :is(.btn,.btn-g,.btn-o,.btn-ghost){letter-spacing:0!important;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease!important}
+html body :is(.btn,.btn-g,.btn-o,.btn-ghost):hover{transform:translateY(-1px)}
+html body :is(.section-head .eyebrow,.eyebrow,.kick){letter-spacing:.06em!important}
+/* ٤) حركة ناعمة عند التمرير — بتشتغل في المتصفحات اللي بتدعمها وبتتجاهلها الباقية */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    html body [data-section] :is(.card,.article-card,.svc .card){
+      animation: mdRise .01s linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+    @keyframes mdRise{from{opacity:.001;transform:translateY(16px)}to{opacity:1;transform:none}}
+  }
+}
