@@ -99,9 +99,34 @@
     }
 
     root.appendChild(el("h3", "sit-h3", "المستندات التي تحتاجها"));
-    var ul = el("ul", "sit-docs");
-    s.docs.forEach(function (d) { ul.appendChild(el("li", "", d)); });
+    var ul = el("ul", "sit-docs sit-check");
+    var boxes = [];
+    s.docs.forEach(function (d, i) {
+      var li = el("li", "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = true; cb.id = "sitdoc-" + i;
+      var lab = el("label", "", d);
+      lab.setAttribute("for", "sitdoc-" + i);
+      li.appendChild(cb); li.appendChild(lab); ul.appendChild(li);
+      boxes.push({ box: cb, name: d });
+    });
     root.appendChild(ul);
+
+    var wa = el("a", "btn btn-o sit-wa", "أرسل القائمة على واتساب");
+    wa.target = "_blank";
+    wa.rel = "noopener";
+    function waHref() {
+      var chosen = boxes.filter(function (b) { return b.box.checked; }).map(function (b) { return b.name; });
+      var lines = ["موقفي: " + s.label, "", "المستندات التي أحتاجها:"];
+      if (chosen.length) { chosen.forEach(function (d) { lines.push("- " + d); }); }
+      else { lines.push("(لم أحدد مستندات بعد)"); }
+      lines.push("", "من صفحة «اعرف موقفك» — مِداد للمحاماة");
+      return "https://wa.me/201035718878?text=" + encodeURIComponent(lines.join("\n"));
+    }
+    wa.href = waHref();
+    boxes.forEach(function (b) { b.box.addEventListener("change", function () { wa.href = waHref(); }); });
+    root.appendChild(wa);
+
     root.appendChild(el("p", "sit-note", "أسماء المستندات فقط. لا ترسل أي ورقة أو معلومة سرية قبل الاتفاق على الملف."));
 
     var cta = el("div", "sit-cta");
