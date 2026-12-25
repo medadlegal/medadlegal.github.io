@@ -333,3 +333,17 @@ html[data-theme="light"] body header .container.nav .brand .brand-seal.seal-ink,
 html[data-theme="light"] body .mh .hero-seal.seal-ink{display:block!important}
 html[data-theme="light"] body footer img.seal-ink,
 html[data-theme="light"] body .md-brand img.seal-ink{display:inline-block!important}
+
+/* -- Arabic display faces for the hero role line (self-hosted, no external call) -- */
+@font-face{font-family:"Amiri";src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Aref Ruqaa";src:url(/assets/fonts/arefruqaa-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Noto Naskh Arabic";src:url(/assets/fonts/notonaskh-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+/* the line under the Latin name: a signature line, not a caption */
+html body .mh .ar-row{margin-block-start:.5rem!important}
+html body .mh .ar-row .hero-role{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif!important;
+  font-size:clamp(1.1rem,2.1vw,1.35rem)!important;font-weight:400!important;line-height:1.8!important;padding-block:.06em!important;
+  letter-spacing:normal!important;color:#B18A55!important;max-width:none!important;margin:0!important}
+@media (max-width:600px){
+  html body .mh .ar-row .hero-role{font-size:1rem!important;line-height:1.7!important}
+}
