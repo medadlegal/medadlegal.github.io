@@ -53,16 +53,25 @@ jobs:
           SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
         run: python3 _cms/render_reviews.py
 
+      - name: Refresh the dashboard-managed page blocks (its own step, its own writer)
+        # صفحات اللوحة (الرئيسية، المؤسس، الحجز، مجالات العمل، التطبيقات، …) بتتكتب
+        # من `_cms/sync_pages.py` هنا لوحده. مولّد المقالات مابيكتبهاش خلاص، عشان
+        # تشغيله لأي سبب ما يرجعش صفحة لمحتوى قديم من غير ما حد يقصد.
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR
+        run: python3 _cms/sync_pages.py || true
+
       - name: Commit changed pages
         run: |
           set -euo pipefail
-          if git diff --quiet -- articles index.html; then
+          if git diff --quiet -- articles index.html founder book legal apps about members library search contact reviews; then
             echo "Nothing changed. Nothing to commit."
             exit 0
           fi
           git config user.name "medad-publisher"
           git config user.email "medad-publisher@users.noreply.github.com"
-          git add articles index.html
+          git add articles index.html founder book legal apps about members library search contact reviews
           git commit -m "articles: regenerate from the database"
           git push
           echo "Committed:"

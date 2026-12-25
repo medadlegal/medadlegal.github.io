@@ -541,9 +541,10 @@ def main():
     print("skipped: %d" % len(skipped))
     for s, why in skipped:
         print("   - %s: %s" % (s, why))
-    if not check:
-        # Same run, same schedule: refresh the page blocks from the dashboard
-        # content so crawlers get the current text in the HTML itself.
+    if not check and "--with-site-sync" in sys.argv:
+        # صريح ومقصود، مش أثر جانبي: الافتراضي إن المولّد ده بيكتب المقالات
+        # وarticles/index.html بس. صفحات بلوكات اللوحة (index, founder, book,
+        # legal/*, apps/*) ليها مولّدها المستقل `_cms/sync_pages.py`.
         try:
             import sync_pages as site_sync
             site_sync.main([])
