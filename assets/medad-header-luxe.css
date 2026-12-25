@@ -94,3 +94,8 @@ html.hd-luxe body header .lu{width:18px!important;height:18px!important}
   html.hd-luxe body header .nav-links{gap:4px!important}
   html.hd-luxe body header .nav-links a{font-size:.74rem!important}
 }
+
+/* B can also be used as the only layer: hide the mobile «مِداد» above 430 */
+@media(min-width:431px){
+  html.hd-luxe body header .brand-txt .brand-ar .bf-m{display:none!important}
+}
