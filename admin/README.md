@@ -11,7 +11,8 @@
 | `admin-mobile.css` | طبقة التنسيق للموبايل (أحجام لمس، جداول ككروت، شريط حفظ ثابت). |
 | `admin-mobile.js` | محرر المقالات الموبايل، الحفظ التلقائي، المعاينة، رفع الصور، متابعة ظهور المقال. |
 | `manifest.webmanifest` | اسم التطبيق «مِداد — لوحة التحكم»، الأيقونات، `start_url` = `/admin/`، `scope` = `/admin/`. |
-| `sw.js` | Service Worker **مقتصر على `/admin/` فقط**، network-first. |
+| `sw.js` | Service Worker **مقتصر على `/admin/` فقط**، network-first + مستقبل إشعارات (push/notificationclick). |
+| `admin-push.js` | شريط «تشغيل إشعارات الحجز»: إذن الإشعارات + تسجيل الجهاز في Web Push + حفظ الاشتراك في Supabase. |
 | `icon-192.png` `icon-512.png` `icon-maskable-512.png` | أيقونات التطبيق من لوجو مِداد. |
 
 ## إزاي تعيد التوليد
