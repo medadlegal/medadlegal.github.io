@@ -231,3 +231,49 @@ html body header .brand{
 @media (max-width:429px){
   html body header .container.nav{padding-inline-start:8px!important;padding-inline-end:40px!important}
 }
+
+/* ── brand identity: seal slot + name lockup ────────────────────────
+   The seal is one independent element, fixed at 40px (32px on phones) and
+   painted from assets/seal.svg, so the client seal lands by replacing that
+   one file: no header rebuild. Next to it the Arabic name leads, «محامٍ»
+   sits under it, and the Latin name is a quiet second line. */
+html body header .brand,html body header .container.nav .brand {align-items:center!important;gap:9px!important}
+html body header .brand-seal,html body header .brand brand-seal,html body header .container.nav .brand .brand-seal{display:block!important;flex:0 0 auto!important;
+  width:40px!important;height:40px!important;min-width:0!important;line-height:0!important;
+  background:url(/assets/seal.svg?v=1) center/contain no-repeat}
+html body header .brand-txt,html body header .container.nav .brand .brand-txt{display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;gap:2px!important;line-height:1.12!important;min-width:0}
+html body header .brand-txt .brand-ar,html body header .container.nav .brand .brand-txt .brand-ar{display:block!important;font-size:1.02rem!important;
+  font-weight:700!important;letter-spacing:0!important;line-height:1.14!important;color:inherit!important;
+  height:auto!important;align-self:flex-start!important}
+html body header .brand-txt .brand-sub,html body header .container.nav .brand .brand-txt .brand-sub{display:flex!important;flex-direction:row!important;
+  align-items:baseline!important;justify-content:flex-start!important;gap:7px!important;line-height:1.15!important;
+  height:auto!important;align-self:flex-start!important}
+html body header .brand-txt .brand-role,html body header .container.nav .brand .brand-txt .brand-role{display:inline-block!important;font-size:.72rem!important;
+  font-weight:500!important;letter-spacing:.01em!important;line-height:1.15!important;color:#B18A55!important;
+  height:auto!important;align-self:auto!important}
+html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:inline-block!important;font-size:.53rem!important;
+  font-weight:500!important;letter-spacing:.2em!important;line-height:1.15!important;text-transform:uppercase!important;
+  height:auto!important;align-self:auto!important;color:color-mix(in srgb,currentColor 60%,transparent)!important}
+@media (max-width:520px){
+  html body header .brand-seal,html body header .brand brand-seal,html body header .container.nav .brand .brand-seal{width:32px!important;height:32px!important}
+  html body header .brand-txt .brand-ar,html body header .container.nav .brand .brand-txt .brand-ar{font-size:.95rem!important}
+  html body header .brand-txt .brand-en,html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
+}
+
+/* ── hero identity: seal slot beside the title line ──────────────────
+   The slot is an independent element painted from assets/seal.svg, so the
+   client seal lands by replacing that one file. The Arabic name keeps its
+   full width and stays dominant; the Latin name sits under it as the quiet
+   line, and the seal stands at the end of the «محامٍ» line. */
+html body .mh .ar-row{display:flex!important;align-items:center!important;gap:14px!important;justify-content:flex-start!important}
+html body .mh .ar-row .ar{margin-block:0!important}
+html body .mh .hero-seal{display:block!important;flex:0 0 auto!important;width:44px!important;height:44px!important;line-height:0!important;
+  background:url(/assets/seal.svg?v=1) center/contain no-repeat}
+html body .mh .hero-en{display:block!important;margin:6px 0 0!important;font-size:.72rem!important;font-weight:500!important;
+  letter-spacing:.26em!important;text-transform:uppercase!important;color:#B18A55!important;line-height:1.3!important}
+@media (max-width:600px){
+  html body .mh .ar-row{gap:10px!important}
+  html body .mh .hero-seal{width:34px!important;height:34px!important}
+  html body .mh .hero-en{font-size:.6rem!important;letter-spacing:.2em!important;margin-block-start:4px!important}
+}
