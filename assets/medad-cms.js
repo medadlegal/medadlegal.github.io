@@ -264,11 +264,13 @@
       menus.footer.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (m) {
         var href = rootHref(m.url);
         var key = String(href || '').replace(/\/+$/, '');
+        var label = String(m.label || '').trim();
+        if (label === '\u0625\u0634\u0639\u0627\u0631 \u0642\u0627\u0646\u0648\u0646\u064a') return; /* التسمية القديمة اتشالت */
         if (!key || seenFoot[key]) return;   /* نفس الوجهة مرتين في الفوتر: مرة واحدة بس */
         seenFoot[key] = 1;
         var a = document.createElement('a');
         a.setAttribute('href', href);
-        a.textContent = m.label || '';
+        a.textContent = label;
         f2.appendChild(a);
       });
       foot.textContent = '';
