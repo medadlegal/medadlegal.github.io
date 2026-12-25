@@ -186,3 +186,17 @@ body{margin:0}
 .only-drawer{display:none}
 .toc li::marker{color:var(--gold);font-weight:600}
 .toc ol{padding-inline-start:1.35em}
+
+/* صف المشاركة على الموبايل: ستة أزرار مش بيدخلوا في سطر واحد مع الكلام،
+   فالعنوان بياخد سطر لوحده والأزرار بتبقى أيقونات بس في سطر واحد. */
+@media (max-width:520px){
+  .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .share b{flex:1 0 100%;margin-bottom:2px}
+  .share a.s,.share button.s{padding:0;width:44px;min-width:44px}
+  .share button.cp span{display:none}
+}
+
+/* روابط «صفحات مرتبطة»: قاعدة الأهداف 44px بتخلي اللينك flex بعرض السطر،
+   فالخط الذهبي كان بيمتد على العرض كله. هنا اللينك inline عشان الخط يلزم النص. */
+.arel li a{display:inline;min-height:0;border-bottom:1px solid rgba(177,138,85,.5)}
+.arel li a:hover{border-bottom-color:var(--gold)}
