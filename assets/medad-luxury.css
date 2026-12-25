@@ -1,0 +1,143 @@
+/* ============================================================
+   مِداد — طبقة الفخامة (دليل التنفيذ، 25 ديسمبر 2026)
+   CSS فقط. مفيش تغيير في النصوص المعتمدة، ولا ألوان الهوية،
+   ولا ترتيب الأقسام. الأرقام مرقّمة بترتيب التعديلات في الدليل.
+   ============================================================ */
+
+:root{
+  --sh-1:0 1px 2px rgba(50,25,35,.06);
+  --sh-2:0 18px 44px rgba(50,25,35,.14);
+  --lux-ease:cubic-bezier(.2,.7,.2,1);
+  --lux-ease-f:cubic-bezier(.2,0,0,1);
+  --lux-hair:color-mix(in srgb,#B18A55 38%,transparent);
+}
+
+/* ---------- ١ — تباعد الحروف على العربية = صفر ---------- */
+html body .eyebrow{
+  letter-spacing:0!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.5!important;
+}
+
+/* العنوان الفرعي اللاتيني (SERVICES, MAIN AREAS): التباعد مسموح عليه بحد 0.14em */
+html body .eyebrow.lux-latin{letter-spacing:.14em!important}
+
+/* ---------- ٢ — نص المقال: 18px / 1.85، وعرض العمود 41rem ---------- */
+html body :is(.abody,.article-body){max-width:41rem!important}
+html body :is(.abody,.article-body) p,
+html body :is(.abody,.article-body) li{
+  font-size:1.125rem!important;
+  line-height:1.85!important;
+}
+
+/* ---------- ٣ — حركة الدخول: 480ms، إزاحة 10px، وتأخير 60ms ----------
+   الأقسام بتظهر بالشفافية بس (بدون إزاحة) عشان الحركة الكلية ما تتضاعفش،
+   والكروت جوه القسم هي اللي بترتفع 10px بالتعاقب.
+   fill-mode: backwards مش both — عشان الظل والرفع على hover يفضلوا شغالين بعد الحركة. */
+@media (prefers-reduced-motion:no-preference){
+  html body [data-mo].mo-in{animation:luxFade .48s var(--lux-ease) both!important}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>*{animation:luxRise .48s var(--lux-ease) backwards}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(2){animation-delay:.06s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(3){animation-delay:.12s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(4){animation-delay:.18s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(5){animation-delay:.24s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(6){animation-delay:.3s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(7){animation-delay:.36s}
+  html body [data-mo].mo-in :is(.grid,.svc,.cards)>:nth-child(8){animation-delay:.42s}
+}
+@keyframes luxFade{from{opacity:0}to{opacity:1}}
+@keyframes luxRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+
+/* ---------- ٤ — إيقاع مسافات واحد على كل الصفحات ---------- */
+html body .section{padding-block:120px!important}
+html body .section-head{margin-bottom:48px!important}
+@media (max-width:900px){
+  html body .section{padding-block:88px!important}
+  html body .section-head{margin-bottom:40px!important}
+}
+@media (max-width:640px){
+  html body .section{padding-block:64px!important}
+  html body .section-head{margin-bottom:32px!important}
+}
+/* الفاصل الرفيع: ذهبي 38% بس */
+html body .section+.section{border-top:1px solid var(--lux-hair)!important}
+
+/* ---------- ٥ — عرض سطر النص التعريفي ---------- */
+html body .lead{max-width:640px!important}
+
+/* ---------- ٦ — بطاقة الرأي المفردة ---------- */
+html body [data-section="reviews"] .grid{
+  max-width:760px!important;
+  margin-inline:auto!important;
+  grid-template-columns:1fr!important;
+}
+html body [data-section="reviews"] .card{text-align:center}
+html body [data-section="reviews"] .rev-home-stars{justify-content:center!important}
+
+/* ---------- ٧ — أسئلة شائعة ---------- */
+html body .faq{max-width:880px!important;margin-inline:auto!important}
+html body .faq-item{padding:0!important}
+html body .faq-item summary{
+  padding-block:20px!important;
+  font-size:17px!important;
+  font-weight:600!important;
+}
+html body .faq-item summary::after{font-size:20px!important;color:#B18A55!important}
+
+/* ---------- ٨ — رفع موحد 2px ---------- */
+html body :is(.card,.article-card,.svc .card):hover{transform:translateY(-2px)!important}
+html body :is(.svc,.grid):hover{transform:none!important;box-shadow:none!important}
+
+/* ---------- ٩ — ظلّان فقط ---------- */
+html body :is(.card,.article-card,.svc .card){box-shadow:var(--sh-1)!important}
+html body :is(.card,.article-card,.svc .card):hover{box-shadow:var(--sh-2)!important}
+
+/* ---------- ١٠ — أزرار موحدة + حالات التفاعل ---------- */
+html body :is(.btn,.wa-btn,.btn-g,.btn-o,.btn-ghost,button.btn){
+  min-height:48px!important;
+  padding:14px 28px!important;
+  border-radius:2px!important;
+  transition:transform 160ms var(--lux-ease-f),box-shadow 160ms var(--lux-ease-f),
+             background-color 160ms var(--lux-ease-f),border-color 160ms var(--lux-ease-f),
+             color 160ms var(--lux-ease-f)!important;
+}
+html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid #B18A55!important;
+  outline-offset:3px!important;
+}
+html body :is(.btn,.wa-btn):active{transform:translateY(1px)!important;box-shadow:none!important}
+
+/* ---------- ١١ — هيدر ينكمش بهدوء (الصف اللي بيتغيّر: الارتفاع والخلفية بس) ---------- */
+html body header{transition:background-color 180ms ease-out!important}
+html body header .nav{transition:height 180ms ease-out,padding 180ms ease-out!important}
+html body header.lux-scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
+html body header.lux-scrolled .nav{
+  height:52px!important;
+  min-height:52px!important;
+  padding-block:2px!important;
+}
+@media (max-width:429px){
+  html body header.lux-scrolled .nav{height:56px!important;min-height:56px!important}
+}
+
+/* ---------- ١٢ — أبعاد محجوزة للصور ---------- */
+html body :is(#heroimg,.abody img,img.art){aspect-ratio:16/9;object-fit:cover}
+
+/* ---------- ١٣ — تسريع أول رسم (content-visibility) ----------
+   متعمّدش تنفيذها: بتكسر القفز للروابط الداخلية (#faq، #consult).
+   القياس: قبل التعديل القسم كان بيوصل على 110px من أعلى الشاشة،
+   وبعد ما اتحطت بقى -32px و824px. اتشالت، والتقرير فيه التفاصيل. */
+
+/* ---------- ١٤ — تفاصيل الإحساس ---------- */
+html{scroll-padding-top:96px}
+/* الموقع بيحط scroll-margin-top:120px على كل قسم؛ لو سبناها بتتجمع مع الـ96
+   فالرابط بيقف على 216px. بنصفّرها عشان القفزة تبقى 96px بالظبط. */
+html body :is(section[id],div[id],[id]){scroll-margin-top:0!important}
+::selection{background:color-mix(in srgb,#321923 18%,transparent)}
+html[data-theme="dark"] ::selection{background:color-mix(in srgb,#B18A55 28%,transparent)}
+
+/* ---------- قراءة الكارت على الرئيسية (مرجع 4.2) ---------- */
+html body .svc .card{padding:22px 20px 20px!important}
+html body .svc .card p{font-size:16.5px!important;line-height:1.75!important}
+html body .svc .card h3{font-size:1.25rem!important;line-height:1.4!important}
