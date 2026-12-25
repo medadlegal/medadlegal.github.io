@@ -99,6 +99,7 @@
     trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "md-burger";
+    trigger.innerHTML = '<svg class="lu" aria-hidden="true"><use href="/assets/lucide-sprite.svg#menu"/></svg>';
     trigger.setAttribute("aria-label", "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", "medadDrawer");
@@ -137,7 +138,7 @@
     sw.setAttribute("data-on", dark ? "true" : "false");
     themeRow.setAttribute("aria-pressed", dark ? "true" : "false");
     headTheme.setAttribute("aria-label", dark ? "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0635\u0628\u0627\u062d\u064a" : "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a");
-    headTheme.innerHTML = dark ? "&#9789;" : "&#9728;";
+    headTheme.innerHTML = '<svg class="lu" aria-hidden="true"><use href="/assets/lucide-sprite.svg#' + (dark ? "moon" : "sun") + '"/></svg>';
   }
 
   function toggleThemeNow() {

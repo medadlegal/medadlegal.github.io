@@ -47,3 +47,13 @@ footer small[data-i18n="footTag"]{color:#5A3F1C !important}
 html[data-theme="dark"] footer .credit{color:#D8CDBE !important}
 html[data-theme="dark"] footer #footWaNum>span{color:#E4D9C7 !important}
 html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#D8CDBE !important}
+
+/* --- Lucide icons: one family, one stroke weight, aligned to the label --- */
+.lu{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.25em;display:inline-block}
+.lu-sm{width:16px;height:16px;vertical-align:-0.2em}
+.lu-lg{width:24px;height:24px}
+.lu-theme-sun{display:none}
+html[data-theme="light"] .lu-theme-sun{display:inline-block}
+html[data-theme="light"] .lu-theme-moon{display:none}
+.icon-btn .lu{vertical-align:middle}
+.md-burger .lu{width:22px;height:22px}
