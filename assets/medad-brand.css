@@ -147,3 +147,11 @@ body{margin:0}
 /* article lists: ordered-list markers were landing on top of the text in RTL */
 .abody ol,.abody ul{padding-inline-start:26px;margin:0 0 1.1em}
 .abody li{padding-inline-start:2px}
+
+/* --- أزرار المقالات: .btn-g و.btn-o كانوا معرّفين جوه .mh (الرئيسية بس)،
+   فكانوا بيطلعوا على صفحات المقالات مستطيلات فاضية بلا خلفية ولا لون.
+   القواعد دي عامة، و.precedence بتاعة .mh .btn-g على الرئيسية أعلى فمفيش تغيير هناك. --- */
+.btn-g{background:#B18A55;color:#321923;border:1px solid #B18A55}
+.btn-g:hover{background:#C29A62;border-color:#C29A62;color:#321923}
+.btn-o{background:transparent;color:var(--ink);border:1px solid rgba(177,138,85,.55)}
+.btn-o:hover{background:rgba(177,138,85,.12);color:var(--ink)}
