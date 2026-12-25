@@ -2,7 +2,8 @@ name: backup-public-data
 
 # نسخة احتياطية أسبوعية من بيانات الموقع العامة (نفس البيانات اللي الصفحات بتتبني منها).
 # بتتحفظ كـ artifact على GitHub — مجانًا، ومش بتتنشر على الموقع.
-# اللي مش داخل هنا: الحجوزات ورسائل التواصل وسجل الدخول (دي بيانات عملاء ومقروءة للأدمن بس)،
+# كل جدول بيتسحب على صفحات (1000 صف في المرة) لحد ما الصفوف تخلص.
+# اللي مش داخل هنا: الحجوزات ورسائل التواصل وسجل الدخول (بيانات عملاء، مقروءة للأدمن بس)،
 # نسختها بتتعمل من زر «تصدير JSON» في لوحة التحكم.
 
 on:
@@ -17,17 +18,31 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch the public tables
+      - name: Fetch the public tables, page by page
         run: |
           set -euo pipefail
           mkdir -p backup
           URL="https://xwkyiuuxccdrnipveoto.supabase.co"
           KEY="sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR"
           for t in site_settings contact_links site_blocks articles library_files videos menus faqs page_seo; do
-            code=$(curl -sS -m 40 -o "backup/$t.json" -w "%{http_code}" \
-              "$URL/rest/v1/$t?select=*" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
-            echo "$t -> HTTP $code, $(wc -c < "backup/$t.json") bytes"
-            test "$code" = "200"
+            echo '[]' > "backup/$t.json"
+            start=0
+            while : ; do
+              end=$((start+999))
+              code=$(curl -sS -m 60 -o /tmp/page.json -w "%{http_code}" \
+                "$URL/rest/v1/$t?select=*" \
+                -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+                -H "Range: $start-$end")
+              if [ "$code" != "200" ] && [ "$code" != "206" ]; then
+                echo "$t -> HTTP $code at rows $start-$end"; exit 1
+              fi
+              n=$(jq 'length' /tmp/page.json)
+              jq -s 'add' "backup/$t.json" /tmp/page.json > /tmp/merged.json
+              mv /tmp/merged.json "backup/$t.json"
+              if [ "$n" -lt 1000 ]; then break; fi
+              start=$((end+1))
+            done
+            echo "$t -> $(jq 'length' "backup/$t.json") rows, $(wc -c < "backup/$t.json") bytes"
           done
           date -u +"%Y-%m-%dT%H:%M:%SZ" > backup/TAKEN_AT.txt
           ls -l backup
