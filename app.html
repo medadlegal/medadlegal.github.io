@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co https://medad-search-api.elatsh.workers.dev https://medad-publish.elatsh.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'"><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://xwkyiuuxccdrnipveoto.supabase.co https://medad-search-api.elatsh.workers.dev https://medad-publish.elatsh.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'"><script>/* حماية من التأطير: لو الصفحة اتحطت جوّه إطار على موقع تاني */try{if(self!==top){try{top.location.href=self.location.href;}catch(e){document.documentElement.style.display="none";}}}catch(e){}</script><script>try{var t=localStorage.getItem("medad-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://medadlegal.github.io/">
 <link rel="alternate" hreflang="ar" href="https://medadlegal.github.io/">
@@ -480,13 +480,12 @@ let DBA=null,LIB=[],ARTS_DONE=false;
 let SETTINGS={};
 function sVal(k,ar,fb){const s=SETTINGS[k];if(!s)return fb;return (ar?s.ar:s.en)||s.ar||fb;}
 function phoneDisp(){return sVal("phone_primary",true,"01035718878");}
-function emailAddr(){return sVal("email",false,"mahmoud2014hesham@gmail.com");}
+function emailAddr(){return sVal("email",false,"");}
 function addrDisp(){const ar=lang==="ar";return sVal("address",ar,ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag");}
 let CLINKS=[];
 let VID=[];
 const CLINKS_FALLBACK=[
  {label_ar:"واتساب",label_en:"WhatsApp",url:"https://wa.me/201035718878",kind:"whatsapp"},
- {label_ar:"البريد الإلكتروني",label_en:"Email",url:"mailto:mahmoud2014hesham@gmail.com",kind:"email"},
  {label_ar:"يوتيوب",label_en:"YouTube",url:"https://www.youtube.com/@medadlegal",kind:"youtube"}];
 function clinks(){return CLINKS.length?CLINKS:CLINKS_FALLBACK;}
 const LINK_ICONS={
@@ -647,6 +646,7 @@ async function adminReset(ev){
   try{
     const r=await fetch(SB.url+"/auth/v1/user",{method:"PUT",headers:{apikey:SB.key,Authorization:"Bearer "+ADM_RECOVERY.token,"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})});
     if(!r.ok)throw new Error((await r.text()).slice(0,150));
+    try{await fetch(SB.url+"/auth/v1/logout?scope=global",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+ADM_RECOVERY.token}});}catch(e){}
     ADM_RECOVERY=null;alert("تم تغيير كلمة المرور. سجّل دخولك الآن.");render();
   }catch(e){alert("فشل التغيير: "+e.message);btn.disabled=false;}
 }
@@ -658,6 +658,7 @@ async function admChangePassword(ev){
     const t=await sbToken();if(!t)throw new Error("انتهت الجلسة، سجّل الدخول من جديد");
     const r=await fetch(SB.url+"/auth/v1/user",{method:"PUT",headers:{apikey:SB.key,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})});
     if(!r.ok)throw new Error((await r.text()).slice(0,150));
+    try{await fetch(SB.url+"/auth/v1/logout?scope=others",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+t}});}catch(e){}
     f.reset();alert("تم تغيير كلمة المرور بنجاح.");
   }catch(e){alert("فشل التغيير: "+e.message);}
   btn.disabled=false;
@@ -683,7 +684,11 @@ async function handleRecoveryLink(){
     }
   }catch(e){}
 }
-function adminLogout(){localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null};render();}
+async function adminLogout(){
+  const a=sbAuth();
+  if(a&&a.access){try{await fetch(SB.url+"/auth/v1/logout?scope=global",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+a.access}});}catch(e){}}
+  localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null};render();
+}
 async function sbFetch(path,opt){
   opt=opt||{};
   const t=await sbToken();if(!t)throw new Error("انتهت الجلسة، سجّل الدخول من جديد");
@@ -2012,7 +2017,7 @@ function founderHTML(){
       <p>${t.founderBio}</p>
       <div class="links">
         <a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:mahmoud2014hesham@gmail.com">Email</a>
+        <a href="#/contact">${lang==="ar"?"تواصل":"Contact"}</a>
       </div>
     </div></div>`;
 }
