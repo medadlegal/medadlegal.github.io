@@ -47,3 +47,48 @@ a,button,.btn,.chip,.card,summary,.nav-links a{transition:color .14s var(--mo-ea
 
 /* 6) الطباعة: كل حاجة ظاهرة */
 @media print{[data-mo],[data-mo-img]{opacity:1!important;transform:none!important}}
+
+/* 7) هيرو الصفحة الحالي: ظهور سطر بعد سطر، والبرواز بيدخل بنعومة.
+      ده CSS خالص، فلو الجافاسكريبت متعطل كل حاجة بتظهر برضه. */
+@media (prefers-reduced-motion:no-preference){
+  .lx-fig,.lx-en,.lx-name,.lx-role,.lx-spec,.lx-cta,.lx-terms{animation:moHeroIn .5s var(--mo-ease) both}
+  .lx-fig{animation:moHeroFade .7s var(--mo-ease) both}
+  .lx-en{animation-delay:60ms}
+  .lx-name{animation-delay:140ms}
+  .lx-role{animation-delay:230ms}
+  .lx-spec{animation-delay:310ms}
+  .lx-cta{animation-delay:390ms}
+  .lx-terms{animation-delay:470ms}
+}
+
+/* 8) بارالاكس خفيف: البرواز بيتحرك 7 بكسل مع الماوس، والنص 2.5 بكسل في العكس.
+      الحركة بتتحسب من الجافاسكريبت في متغيرات؛ لو مفيش جافاسكريبت القيمة صفر.
+      transform بس، مفيش أي حاجة بتغيّر المقاس، فمفيش layout shift. */
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .lx-fig{transform:translate3d(var(--lx-px,0px),var(--lx-py,0px),0);will-change:transform}
+  .lx-copy{transform:translate3d(calc(var(--lx-px,0px) * -.36),calc(var(--lx-py,0px) * -.36),0)}
+}
+
+/* 9) لمعة ذهبية بطيئة على زر الهيرو: مرة كل 7 ثواني، 12% من الدورة بس.
+      طبقة مطلقة، مش بتاخد مكان ومش بتستقبل ضغط. */
+@media (prefers-reduced-motion:no-preference){
+  .lx-cta{position:relative;overflow:hidden}
+  .lx-cta::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,249,235,.50) 50%,transparent 62%);
+    transform:translateX(-130%);
+    animation:moShimmer 7s var(--mo-ease) 2.4s infinite;
+  }
+  @keyframes moShimmer{
+    0%{transform:translateX(-130%)}
+    14%{transform:translateX(130%)}
+    100%{transform:translateX(130%)}
+  }
+}
+
+/* 10) تقليل الحركة: البارالاكس واللمعة بيتقفلوا تمامًا */
+@media (prefers-reduced-motion:reduce){
+  .lx-fig,.lx-copy{transform:none!important;will-change:auto}
+  .lx-cta::after{display:none!important}
+  .lx-fig,.lx-en,.lx-name,.lx-role,.lx-spec,.lx-cta,.lx-terms{animation:none!important}
+}
