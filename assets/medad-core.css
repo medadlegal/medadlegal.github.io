@@ -588,3 +588,26 @@ html body header{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 100%)!important}
+
+/* ---------------------------------------------------------------
+   The founder portrait on inner pages: one frame language.
+   It was a plain rectangle at up to 300px wide, which on a 390
+   screen reads as a hero image. It becomes a small framed
+   portrait, the same mat + gold hairline as the hero frame.
+   --------------------------------------------------------------- */
+html body img.portrait{
+  display:block;width:100%!important;max-width:168px!important;height:auto;
+  margin:0 auto 18px;padding:6px;box-sizing:border-box;
+  background:linear-gradient(180deg,#4A1019 0%,#2A0D12 100%);
+  border:1px solid rgba(243,223,174,.52)!important;border-radius:3px;
+  box-shadow:0 16px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,246,222,.28);
+  float:none!important;
+}
+html[data-theme="light"] body img.portrait{
+  background:linear-gradient(180deg,#FBF6EC 0%,#F1E4CC 100%);
+  border-color:rgba(138,106,47,.55)!important;
+  box-shadow:0 14px 26px rgba(90,60,20,.22),inset 0 1px 0 #FFFFFF;
+}
+@media(min-width:641px){
+  html body img.portrait{max-width:220px!important;margin-bottom:22px}
+}
