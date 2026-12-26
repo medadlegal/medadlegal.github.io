@@ -549,7 +549,7 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
       ['إجراء أو ميعاد', S.action||'—']
     ];
     var html='<div class="svx-done">'+
-      '<h2>'+(ok?'ملفك اتجهز واتبعت للمكتب':'ملفك اتجهز')+'</h2>'+
+      '<h2>'+(ok?'ملفك جاهز واتبعت للمكتب':'ملفك جاهز')+'</h2>'+
       '<p class="svx-qnote">'+(ok?'إجاباتك وصلت للمكتب، والمحامي هيبقى شايفها وهو بيرد عليك.':'الإرسال التلقائي مش متاح دلوقتي — كلّم على الرقم وقول إنك جاهز ملف مبدئي.')+'</p>'+
       (obs?'<p class="svx-obs">'+obs+'</p>':'')+
       '<p class="svx-line">كلم المحامي محمود هشام، هو اللي هيتابع معاك، هيقول لك النتيجة ويبلغك بكل حاجة.</p>'+
@@ -567,6 +567,7 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
       '<p class="svx-note">الصفحة دي مجهزتش رأي قانوني. المحامي هو اللي بيقول النتيجة ويبلغك بيها. لو محتاج تحسب تاريخ، استخدم <a href="/tools/deadlines/">حاسبة المواعيد</a> بنفسك.</p>'+
       '</div>';
     app.innerHTML=html;
+    var cb=document.querySelector('.svx-callbar'); if(cb){cb.style.display='none';}
     track('intake_submit',{ok:ok,have:have.length,missing:missing.length,obs:obs?1:0});
   }
 

@@ -707,6 +707,7 @@ async function adminLoad(){
         if(!chunk||!chunk.length)break;out=out.concat(chunk);if(chunk.length<1000)break;off+=1000;if(off>20000)break;}
       return out;})().catch(()=>null);
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
+    ADM_STATE.consults=await sbFetch("/rest/v1/consultation_requests?order=created_at.desc&limit=300&select=*").catch(()=>null);
     ADM_STATE.signins=await sbFetch("/rest/v1/admin_signins?order=at.desc&limit=20&select=id,at,device,method").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
@@ -1382,6 +1383,18 @@ document.addEventListener("click",function(e){
   const t=e.target&&e.target.closest?e.target.closest("[data-bk-note-save]"):null;
   if(t)admBkNote(t.getAttribute("data-bk-note-save"));
 });
+function admConsultsHTML(){
+  const rows=ADM_STATE.consults;
+  if(rows===null)return '<div class="card" style="margin-bottom:26px"><p style="opacity:.8;margin:0">تعذّر تحميل طلبات «ملف مبدئي» — لو الحساب مسجّل والقراءة مسموحة هتظهر هنا.</p></div>';
+  const nNew=rows.filter(r=>r.status==="new").length;
+  const body=rows.map(r=>`<tr>
+    <td style="text-align:right"><small>${esc(new Date(r.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small></td>
+    <td style="text-align:right"><strong>${esc(r.subject||"ملف مبدئي")}</strong><br><small>${esc(r.area_slug||"")} · ${esc(r.status||"")}</small></td>
+    <td style="text-align:right;white-space:pre-line;max-width:520px">${esc(r.message||"")}</td></tr>`).join("");
+  return `<div class="card" style="margin-bottom:26px">
+    <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">ملف مبدئي — طلبات (${rows.length}) — جديد: ${nNew}</h3></div>
+    ${rows.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${body}</table></div>`:'<p style="opacity:.7">مفيش طلبات لسه.</p>'}</div>`;
+}
 function admBookingsHTML(){
   const rows=ADM_STATE.bookings;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الحجوزات. تأكد من تنفيذ ملف SQL الخاص بالحجوزات وأنك مسجّل بحساب الأدمن.</p></div>';
@@ -1666,7 +1679,7 @@ function adminPanelHTML(){
   if(s.tab==="home")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الصفحة الرئيسية</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admHomeHTML()}`;
   if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
-    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admConsultsHTML()}${admBookingsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>
   ${tabs}${admStatsHTML()}

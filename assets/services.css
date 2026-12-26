@@ -120,3 +120,20 @@ html[data-theme="dark"] #svc-page{--svx-gap:#D98873;--svx-ok:#7FB08C}
   #svc-page .svx-cols2>div+div{padding-inline-start:0;border-inline-start:0;border-top:1px solid var(--svx-line)}
   #svc-page .svx-actions a{flex:1 1 100%;justify-content:center}
 }
+
+/* 2) مفيش محتوى يختفي تحت الهيدر الثابت أو شريط المكالمة */
+#svc-page section,#svc-page .svx-form,#svc-page .svx-done,#svc-page .svx-callbar,#svc-page [id]{scroll-margin-top:104px}
+html:has(#svc-page){scroll-padding-top:104px}
+@media(max-width:760px){
+  #svc-page section,#svc-page .svx-form,#svc-page .svx-done,#svc-page .svx-callbar,#svc-page [id]{scroll-margin-top:88px}
+  html:has(#svc-page){scroll-padding-top:88px}
+  /* 1) مساحة محجوزة لزر واتساب العائم فوق أي نص */
+  #svc-page .svx-note{padding-bottom:118px}
+  #svc-page .svx-other{padding-bottom:120px}
+}
+
+/* 1) زر واتساب العائم بيتشال في الصفحة دي على الموبايل: المكالمة وواتساب موجودين
+   في الشريط وفي كل خطوة وفي شاشة التسليم، فالزر العائم كان بيغطي نص. */
+@media(max-width:760px){
+  body:has(#svc-page) .md-fab{display:none!important}
+}
