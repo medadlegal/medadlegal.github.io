@@ -191,7 +191,7 @@ html.lx-home .lx-hero::before{ /* damask, dark only */
 }
 html.lx-home .lx-hero-in{
   position:relative;z-index:1;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46%,460px));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);
   gap:clamp(26px,5vw,72px);align-items:center;
   max-width:1120px;margin-inline:auto;
   padding-inline:clamp(16px,4vw,28px);
@@ -251,7 +251,7 @@ html.lx-home[data-theme="light"] .lx-cover{
 }
 
 /* ---------- 5. responsive ---------- */
-@media(max-width:640px){
+@media(max-width:980px){
   html.lx-home .lx-hero-in{grid-template-columns:minmax(0,1fr);gap:clamp(26px,5vw,38px);justify-items:center;text-align:center}
   html.lx-home .lx-fig{grid-column:1;grid-row:1;width:100%}
   html.lx-home .lx-copy{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:center}

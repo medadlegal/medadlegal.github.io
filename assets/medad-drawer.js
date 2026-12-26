@@ -3,21 +3,27 @@
 (function () {
   /* The drawer mirrors the site header (#navLinks) so there is one menu, not two.
      The fallback list only applies if a page has no header for some reason. */
-  /* One menu for the whole site: the same nine links, in the same order as the
-     desktop bar (which the chrome rewrites on every page). The drawer used to
-     mirror #navLinks at build time, so pages that still carry the old four-link
-     nav got a four-link drawer. */
-  var ITEMS = [
+  var FALLBACK = [
     ["/", "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"],
+    ["/search/", "\u0628\u062d\u062b"],
     ["/legal/", "\u0645\u062c\u0627\u0644\u0627\u062a \u0627\u0644\u0639\u0645\u0644"],
     ["/tools/", "\u0627\u0644\u0623\u062f\u0648\u0627\u062a"],
-    ["/apps/", "\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"],
+    ["/situations/", "\u0627\u0639\u0631\u0641 \u0645\u0648\u0642\u0641\u0643"],
     ["/articles/", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a"],
     ["/videos/", "\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a"],
     ["/about/", "\u0639\u0646 \u0645\u0650\u062f\u0627\u062f"],
     ["/founder/", "\u0627\u0644\u0645\u0624\u0633\u0633"],
     ["/contact/", "\u062a\u0648\u0627\u0635\u0644"]
   ];
+  var ITEMS = (function () {
+    var nav = document.getElementById("navLinks");
+    if (!nav) return FALLBACK;
+    var out = [];
+    Array.prototype.forEach.call(nav.querySelectorAll("a[href]"), function (a) {
+      out.push([a.getAttribute("href"), (a.textContent || "").trim()]);
+    });
+    return out.length ? out : FALLBACK;
+  })();
   var WA = "https://wa.me/201035718878?text=" + encodeURIComponent("\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u0623\u0631\u063a\u0628 \u0641\u064a \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u0642\u0627\u0646\u0648\u0646\u064a\u0629 \u0639\u0628\u0631 \u0645\u0650\u062f\u0627\u062f \u0644\u0644\u0645\u062d\u0627\u0645\u0627\u0629.");
   var TEL = "tel:+201035718878";
 

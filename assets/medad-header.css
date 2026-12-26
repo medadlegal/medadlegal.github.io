@@ -214,39 +214,3 @@ html body header .brand .brand-txt .brand-ar,
 html body header .brand .brand-txt .brand-en{display:none!important}
 html body header .mh-brand .brand-txt .brand-lat,
 html body header .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
-/* 429px and below: the brand lockup must stay inside its box. The chrome now
-   draws a two-line .brand-en / .brand-ar lockup, and .brand-lat survives only
-   on /admin/. Only the Latin line is guarded: the Arabic name is identity text
-   and must never be truncated. */
-@media (max-width:429px){
-  html body header .container.nav .brand,
-  html.hd-luxe body header .container.nav .brand{min-width:0!important}
-  html body header .container.nav .brand .brand-txt,
-  html.hd-luxe body header .container.nav .brand .brand-txt{min-width:0!important}
-  html body header .container.nav .brand .brand-txt .brand-en,
-  html body header .container.nav .brand .brand-txt .brand-lat,
-  html.hd-luxe body header .container.nav .brand .brand-txt .brand-en,
-  html.hd-luxe body header .container.nav .brand .brand-txt .brand-lat{
-    min-width:0!important;max-width:100%!important;overflow:hidden!important;
-    text-overflow:ellipsis!important;white-space:nowrap!important}
-}
-
-/* The /tools/ header uses .brand (not .mh-brand), so the per-theme seal rule
-   never matched it and both seals drew side by side. Match .brand as well. */
-html[data-theme="light"] header .brand .brand-seal.seal-gold{display:none!important}
-html[data-theme="light"] header .brand .brand-seal.seal-ink{display:inline-block!important}
-html:not([data-theme="light"]) header .brand .brand-seal.seal-ink{display:none!important}
-html:not([data-theme="light"]) header .brand .brand-seal.seal-gold{display:inline-block!important}
-
-/* Under 360px the lockup runs out of room: the Arabic line overhangs its box
-   and reaches under the seal. Give a little from both sides, seal and Arabic,
-   so the gap comes back without deforming either one. The lockup stays on one
-   line at every width. */
-@media (max-width:359px){
-  html.hd-luxe[data-theme] body header .container.nav .brand .brand-seal.brand-seal,
-  html[data-theme] body header .container.nav .brand .brand-seal.brand-seal{
-    width:30px!important;height:30px!important;min-width:30px!important}
-  html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-ar.brand-ar,
-  html[data-theme] body header .container.nav .brand .brand-txt .brand-ar.brand-ar{
-    font-size:.81rem!important;line-height:1.25!important}
-}

@@ -16,7 +16,7 @@
    "hint": "",
    "kind": "image",
    "order": 1,
-   "ar": "/assets/hero-frame.webp?v=4",
+   "ar": "/assets/mahmoud-hesham-300.webp",
    "en": "",
    "text_ar": "محمود هشام، مؤسس مِداد"
   },
@@ -156,7 +156,7 @@
    "hint": "",
    "kind": "image",
    "order": 26,
-   "ar": "/assets/hero-frame.webp?v=4",
+   "ar": "/assets/mahmoud-hesham-300.webp",
    "en": "",
    "text_ar": "محمود هشام، مؤسس مِداد"
   },
@@ -316,7 +316,7 @@
    "hint": "",
    "kind": "image",
    "order": 59,
-   "ar": "/assets/hero-frame.webp?v=4",
+   "ar": "/assets/mahmoud-hesham-300.webp",
    "en": "",
    "text_ar": "المحامي محمود هشام — صورة شخصية"
   },
@@ -13808,7 +13808,7 @@
   "name_ar": "محمود هشام محمود أبو الفضل",
   "title_ar": "محامٍ مصري · مؤسس مِداد للمحاماة",
   "bio_ar": "محمود هشام محامٍ مصري، ومؤسس مِداد للمحاماة. ليسانس الحقوق، جامعة سوهاج. بدأ من دراسة القانون، ثم عمل على ملفات القانون المدني والتجاري والعقود.\n\nيعمل حاليًا مع مكتب الأستاذ أحمد خلاف، المحامي بالنقض، على ملفات العملاء من قراءة الأوراق إلى الجلسات.",
-  "photo_url": "/assets/hero-frame.webp?v=4",
+  "photo_url": "/assets/mahmoud-hesham-300.webp",
   "quals": [
    "ليسانس الحقوق، جامعة سوهاج"
   ],

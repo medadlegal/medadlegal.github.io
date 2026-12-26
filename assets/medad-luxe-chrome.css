@@ -65,36 +65,8 @@ html.hd-luxe[data-theme] body header .container.nav{
   gap:10px!important;flex-wrap:nowrap!important;align-items:center!important;
   position:relative;
 }
-/* the link row sits in the bar from 981px up, and in the drawer below that */
+/* the link row lives in the drawer only, exactly as on the home page */
 html.hd-luxe body header .container.nav .nav-links{display:none!important}
-@media(min-width:981px){
-  html.hd-luxe body header .container.nav .nav-links{
-    display:flex!important;align-items:center;justify-content:flex-start;
-    flex:1 1 auto;min-width:0;margin:0;padding:0;order:1;
-    gap:clamp(10px,1.35vw,22px)!important;
-  }
-  html.hd-luxe body header .container.nav .nav-links a{
-    font-size:clamp(.76rem,1.02vw,.86rem)!important;
-    font-weight:400!important;letter-spacing:.01em;
-    color:var(--lx-body)!important;text-decoration:none!important;
-    padding:6px 0!important;border-bottom:1px solid transparent;
-    white-space:nowrap;
-  }
-  html.hd-luxe body header .container.nav .nav-links a:hover{
-    color:var(--lx-gold-text)!important;border-bottom-color:var(--lx-icon-border);
-  }
-  html.hd-luxe body header .container.nav .nav-links a[aria-current="page"]{
-    color:var(--lx-name)!important;border-bottom-color:var(--lx-hairline);
-  }
-  /* once the row is in the bar the burger has nothing left to open */
-  html.hd-luxe[data-theme] body header .container.nav button.md-burger{display:none!important}
-  html.hd-luxe body header .container.nav .nav-links{padding-inline-start:clamp(12px,1.6vw,28px)!important}
-  html.hd-luxe body header .container.nav .nav-links a{background:none!important;border-radius:0!important;box-shadow:none!important}
-}
-@media(min-width:981px) and (max-width:1140px){
-  html.hd-luxe body header .container.nav .brand .brand-txt .brand-ar{font-size:.96rem!important}
-  html.hd-luxe body header .container.nav .nav-links{gap:12px!important}
-}
 html.hd-luxe[data-theme] body header .container.nav .brand{
   order:0;margin-inline-end:auto!important;align-self:center!important;
   position:static!important;
@@ -317,36 +289,4 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
   html.hd-luxe body .wrap > section.hero h1{font-size:clamp(1.85rem,8.6vw,2.4rem)!important}
   html.hd-luxe body .mh .ar,html.hd-luxe body .wrap > section.hero .role{font-size:1rem!important}
   html.hd-luxe body .wrap > section.hero{--lx-cover-w:230px}
-}
-
-/* ---------- the founder portrait, everywhere it appears ----------
-   Same mounted frame as the home hero: the asset carries its own plate and
-   transparency, so nothing is painted behind it and the shadow follows the
-   silhouette. Pages that still declare .portrait{aspect-ratio:4/5;object-fit:cover}
-   in their own <style> are overridden here rather than edited one by one. */
-html.hd-luxe body img.portrait.lx-cover{
-  width:min(100%,300px)!important;
-  max-width:300px!important;
-  height:auto!important;
-  aspect-ratio:auto!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:none!important;
-  margin-inline:auto;
-}
-@media(max-width:640px){
-  html.hd-luxe body img.portrait.lx-cover{width:min(100%,230px)!important;max-width:230px!important}
-}
-/* byline avatar: the same frame shrunk, whole frame visible, no circle crop */
-html.hd-luxe body .author img.lx-avatar{
-  width:auto!important;height:56px!important;
-  border-radius:0!important;object-fit:contain!important;
-  border:0!important;background:none!important;flex:none;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.42));
-}
-html.hd-luxe[data-theme="light"] body .author img.lx-avatar{
-  filter:drop-shadow(0 3px 6px rgba(40,24,10,.28));
 }
