@@ -10,16 +10,16 @@
    عشان ترتيب الطبقات يفضل زي ما هو في الوضعين. */
 
 :root{
-  --burgundy:#321923; --burgundy-deep:#321923; --charcoal:#201C1D;
-  --gold:#B18A55; --gold-soft:#D6B77E; --ivory:#FBF6EC; --white:#FBF6EC;
-  --bg:#FBF6EC; --surface:#FBF6EC; --ink:#201C1D;
+  --burgundy:#321923; --burgundy-deep:#2A151D; --charcoal:#201C1D;
+  --gold:#B18A55; --gold-soft:#D3B98F; --ivory:#FBF6EC; --white:#FFFFFF;
+  --bg:#FBF6EC; --surface:#FFFFFF; --ink:#2A2521;
   --ink-soft:#5F564E; --line:#E3D8C6; --accent:var(--burgundy); --accent-ink:var(--white);
   --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
 }
 
 html[data-theme="dark"]{
-  --bg:#321923; --surface:#3B252E; --ink:#FBF6EC;
-  --ink-soft:#C9BDB8; --line:#674A45; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --bg:#321923; --surface:#3C202E; --ink:#FBF6EC;
+  --ink-soft:#C9BCA9; --line:#462936; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -44,9 +44,9 @@ html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),
 footer .credit{opacity:1 !important;color:#4A3F37 !important}
 footer #footWaNum>span{color:#3F352C !important}
 footer small[data-i18n="footTag"]{color:#5A3F1C !important}
-html[data-theme="dark"] footer .credit{color:#C9BDB8 !important}
+html[data-theme="dark"] footer .credit{color:#D8CDBE !important}
 html[data-theme="dark"] footer #footWaNum>span{color:#E4D9C7 !important}
-html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#C9BDB8 !important}
+html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#D8CDBE !important}
 
 /* --- Lucide icons: one family, one stroke weight, aligned to the label --- */
 .lu{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.25em;display:inline-block}
@@ -152,7 +152,7 @@ body{margin:0}
    فكانوا بيطلعوا على صفحات المقالات مستطيلات فاضية بلا خلفية ولا لون.
    القواعد دي عامة، و.precedence بتاعة .mh .btn-g على الرئيسية أعلى فمفيش تغيير هناك. --- */
 .btn-g{background:#B18A55;color:#321923;border:1px solid #B18A55}
-.btn-g:hover{background:#B18A55;border-color:#B18A55;color:#321923}
+.btn-g:hover{background:#C29A62;border-color:#C29A62;color:#321923}
 .btn-o{background:transparent;color:var(--ink);border:1px solid rgba(177,138,85,.55)}
 .btn-o:hover{background:rgba(177,138,85,.12);color:var(--ink)}
 
@@ -249,12 +249,12 @@ html[data-theme="dark"] .sit-check input{color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.8;
   transition:background .3s,color .3s;
 }
-html[dir="ltr"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.35}
+html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Cairo","IBM Plex Sans Arabic","Inter",sans-serif;font-weight:600;line-height:1.35}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 .container{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -281,14 +281,14 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   display:inline-grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
+.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"Inter",sans-serif}
 /* ---------- Hero ---------- */
 .btn{
   display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;font-size:1rem;
   border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--burgundy);color:#FBF6EC}
+.btn-primary{background:var(--burgundy);color:#fff}
 html[data-theme="dark"] .btn-primary{background:var(--gold);color:var(--burgundy-deep)}
 .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 .btn-ghost:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
@@ -318,7 +318,7 @@ html[data-theme="dark"] .card .icon{background:color-mix(in srgb,var(--gold) 12%
   background:color-mix(in srgb,var(--gold) 22%,transparent);color:#8a6d3b;
 }
 html[data-theme="dark"] .badge{color:var(--gold)}
-.badge-live{background:color-mix(in srgb,#B18A55 16%,transparent);color:#B18A55}
+.badge-live{background:color-mix(in srgb,#2e7d4f 16%,transparent);color:#2e7d4f}
 html[data-theme="dark"] .badge-live{color:#7fc79c}
 /* ---------- Articles ---------- */
 .article-card{display:flex;flex-direction:column;gap:10px}
@@ -349,7 +349,7 @@ html[dir="rtl"] .article-body blockquote{border-radius:8px 0 0 8px}
   font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
   background:var(--surface);color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s;
 }
-.chip.active,.chip:hover{background:var(--burgundy);color:#FBF6EC;border-color:var(--burgundy)}
+.chip.active,.chip:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
 html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
 .empty{
   text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:16px;color:var(--ink-soft);
@@ -380,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
 /* ---------- Projects ---------- */
 .project-link{font-size:.875rem;font-weight:600;margin-top:12px;display:inline-block}
 .note{font-size:.875rem;color:var(--ink-soft);margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
-.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#FBF6EC;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
 .wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .wa-head{padding:7px 14px;font-size:.875rem}
 .wa-head{margin-inline-start:auto;flex:none}
@@ -391,8 +391,8 @@ html[data-theme="dark"] .cta-box h3{color:var(--gold)}
 .cta-form{display:grid;gap:10px;max-width:520px;margin:0 auto}
 .foot-wa{margin-top:10px;font-size:.875rem}
 /* ---------- PREVIEW: redesign ---------- */
-h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"Inter",system-ui,sans-serif}
 .section{padding-block:84px}
 @media(max-width:800px){
 .section{padding-block:56px}
@@ -558,10 +558,10 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
    عشان باقي الصفحات تاخد نفس أحجام العناوين والنصوص. */
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#321923}
-html[data-theme="dark"]{--typo-body:#C9BDB8;--typo-head:#FBF6EC}
-html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
+html[data-theme="dark"]{--typo-body:#DCCFBE;--typo-head:#FBF6EC}
+html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
 html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
-html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
+html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
 html:not([data-typo="legacy"]) h1{font-size:clamp(1.9rem,4.6vw,2.45rem);line-height:1.35}
 html:not([data-typo="legacy"]) h2{font-size:1.5rem;line-height:1.45}
 html:not([data-typo="legacy"]) p,html:not([data-typo="legacy"]) li{font-size:1.0625rem;line-height:1.95;text-align:start}
@@ -579,15 +579,15 @@ html:not([data-typo="legacy"]) .abody li,html:not([data-typo="legacy"]) .article
       it was cut by a see-through strip. It gets a solid ground.
    --------------------------------------------------------------- */
 html body a.btn.btn-g[href*="youtube"]{
-  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B18A55 100%)!important;
-  color:#201C1D!important;border-color:rgba(255,246,222,.42)!important;
+  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
+  color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
   box-shadow:inset 0 1px 0 rgba(255,247,215,.75),0 10px 22px rgba(0,0,0,.35)!important;
 }
 html body header{
-  background:linear-gradient(180deg,#321923 0%,#220C13 100%)!important;
+  background:linear-gradient(180deg,#2A1018 0%,#220C13 100%)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 100%)!important}
+html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 100%)!important}
 
 /* ---------------------------------------------------------------
    The founder portrait on inner pages: one frame language.
@@ -606,7 +606,7 @@ html body img.portrait{
 html[data-theme="light"] body img.portrait{
   background:linear-gradient(180deg,#FBF6EC 0%,#F1E4CC 100%);
   border-color:rgba(138,106,47,.55)!important;
-  box-shadow:0 14px 26px rgba(90,60,20,.22),inset 0 1px 0 #FBF6EC;
+  box-shadow:0 14px 26px rgba(90,60,20,.22),inset 0 1px 0 #FFFFFF;
 }
 @media(min-width:641px){
   html body img.portrait{max-width:220px!important;margin-bottom:22px}
@@ -684,10 +684,10 @@ html body .lx-cover{
 .member-plate{
   position:absolute;left:22.7%;width:55.1%;top:88.6%;height:10.4%;
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B18A55 100%);
+  background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B98F52 100%);
   border:1px solid rgba(90,60,10,.42);border-radius:5px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(90,60,10,.35),0 2px 5px rgba(0,0,0,.35);
-  font-family:"Alexandria",Georgia,serif;color:#201C1D;font-weight:400;
+  font-family:"Aref Ruqaa",Georgia,serif;color:#3A2002;font-weight:400;
   font-size:clamp(10px,1.15vw,17px);line-height:1;letter-spacing:.01em;
   text-align:center;white-space:nowrap;pointer-events:none;
 }
@@ -765,158 +765,3 @@ html body .lx-hero{
     background-blend-mode:normal,normal!important;
   }
 }
-
-/* ============================================================
-   DESIGN TOKENS — المصدر الوحيد للحقيقة
-   الثمانية المعتمدة في البريف، وتحتها أي مشتق لازم يبقى مذكور
-   كاشتقاق من واحدة منهم مش لون جديد.
-   ============================================================ */
-:root{
-  /* approved */
-  --md-burgundy:#321923;
-  --md-charcoal:#201C1D;
-  --md-gold:#B18A55;
-  --md-gold-light:#D6B77E;
-  --md-ivory:#FBF6EC;
-  --md-surface:#3B252E;
-  --md-text-2:#C9BDB8;
-  --md-border:#674A45;
-
-  /* derived (documented, never invented) */
-  --md-gold-text:#6B4E24;   /* الذهبي مطموس على الأيبوري للتباين */
-  --md-ink-soft:#5F564E;    /* نص ثانوي على الأيبوري */
-  --md-scrim:rgba(32,28,29,.55);
-
-  /* type */
-  --md-font-ar-head:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --md-font-ar-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --md-font-en-head:"Cormorant Garamond",Georgia,serif;
-  --md-fs-h1:clamp(2rem,1.35rem + 2.2vw,3.05rem);
-  --md-fs-h2:clamp(1.5rem,1.2rem + 1.1vw,2.1rem);
-  --md-fs-body:clamp(.97rem,.94rem + .12vw,1.06rem);
-  --md-lh-body:1.9;
-
-  /* spacing scale */
-  --md-s1:4px; --md-s2:8px; --md-s3:12px; --md-s4:16px; --md-s5:20px;
-  --md-s6:24px; --md-s7:32px; --md-s8:40px; --md-s9:48px; --md-s10:64px; --md-s11:80px;
-
-  /* radii */
-  --md-r-sm:2px; --md-r-md:4px; --md-r-lg:8px;
-
-  /* shadows */
-  --md-sh-1:0 1px 2px rgba(32,28,29,.18);
-  --md-sh-2:0 10px 26px -18px rgba(32,28,29,.50),0 2px 5px -3px rgba(32,28,29,.16);
-  --md-sh-3:0 22px 44px -24px rgba(32,28,29,.65);
-
-  /* containers + z */
-  --md-w-page:1180px; --md-w-prose:68ch;
-  --md-z-header:100; --md-z-drawer:200; --md-z-overlay:300;
-
-  /* motion */
-  --md-ease:cubic-bezier(.22,.61,.36,1); --md-dur:240ms;
-}
-
-/* Alexandria — عناوين عربية. ملف واحد متغيّر لكل نطاق (عربي/لاتيني). */
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url(/assets/fonts/alexandria-ar.woff2) format("woff2");
-  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url(/assets/fonts/alexandria-lat.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-
-/* الهيرو لازم يرجع لبورجوندي المعتمد #321923. الصورة بتتغطى بطبقة بورجوندي
-   عادية (مش multiply) عشان اللون الغالب يبقى هو اللون، والصورة تفضل نسيج تحته. */
-html body .lx-hero{
-  background-image:
-    linear-gradient(90deg,rgba(18,5,8,.48) 0%,rgba(18,5,8,.22) 34%,rgba(18,5,8,0) 58%,rgba(18,5,8,0) 100%),
-    linear-gradient(180deg,rgba(50,25,35,.64) 0%,rgba(50,25,35,.70) 45%,rgba(44,20,29,.78) 100%),
-    url("/assets/hero-courtroom.webp")!important;
-  background-size:cover,cover,cover!important;
-  background-position:center,center,center 42%!important;
-  background-repeat:no-repeat,no-repeat,no-repeat!important;
-  background-blend-mode:normal,normal,normal!important;
-}
-@media (max-width:900px){
-  html body .lx-hero{
-    background-image:
-      linear-gradient(180deg,rgba(50,25,35,.70) 0%,rgba(50,25,35,.74) 40%,rgba(44,20,29,.82) 100%),
-      url("/assets/hero-courtroom.webp")!important;
-    background-size:cover,cover!important;
-    background-position:center,center 55%!important;
-    background-blend-mode:normal,normal!important;
-  }
-}
-
-/* --- الهيرو: قاعة مموّهة تحت ستارة بورجوندي، واللون الغالب = #321923 --- */
-html body .lx-hero{
-  background-image:
-    linear-gradient(90deg,rgba(18,5,8,.52) 0%,rgba(18,5,8,.22) 34%,rgba(18,5,8,0) 58%,rgba(18,5,8,0) 100%),
-    linear-gradient(180deg,rgba(60,31,41,.82) 0%,rgba(58,29,39,.86) 45%,rgba(50,24,33,.90) 100%),
-    url("/assets/hero-courtroom.webp")!important;
-  background-size:cover,cover,cover!important;
-  background-position:center,center,center 42%!important;
-  background-repeat:no-repeat,no-repeat,no-repeat!important;
-  background-blend-mode:normal,normal,normal!important;
-}
-@media (max-width:900px){
-  html body .lx-hero{
-    background-image:
-      linear-gradient(180deg,rgba(60,31,41,.84) 0%,rgba(58,29,39,.88) 45%,rgba(50,24,33,.92) 100%),
-      url("/assets/hero-courtroom.webp")!important;
-    background-size:cover,cover!important;
-    background-position:center,center 58%!important;
-    background-blend-mode:normal,normal!important;
-  }
-}
-
-/* --- البرواز: أصغر 11%، من غير أي هالة أو ظل --- */
-html body .lx-fig{--lx-fw:min(100%,410px)!important;filter:none!important;box-shadow:none!important}
-html body .lx-fig .lx-cover{box-shadow:none!important;filter:none!important}
-@media (max-width:900px){
-  html body .lx-fig{--lx-fw:min(68vw,258px)!important}
-  html body .lx-hero-in{gap:12px!important}
-  html body .lx-copy{gap:2px}
-}
-
-/* --- زرّان في الهيرو: أساسي ذهبي وثانوي بإطار ذهبي --- */
-html body .lx-ctas{display:flex!important;flex-direction:row;gap:12px;flex-wrap:nowrap;justify-content:center;margin-top:18px;width:100%;max-width:640px}
-html body .lx-ctas .lx-cta{margin-top:0!important;width:auto!important;min-width:0!important;flex:1 1 0!important;max-width:260px;min-height:54px;font-size:.98rem;padding:0 12px}
-html body .lx-cta-2{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:56px;padding:0 20px;border-radius:4px;
-  background:transparent!important;color:var(--md-gold-light)!important;
-  border:1px solid rgba(214,183,126,.55)!important;
-  font-weight:600;text-decoration:none;
-  box-shadow:none!important;
-}
-html body .lx-cta-2::after{display:none!important}
-html body .lx-cta-2:hover{border-color:var(--md-gold-light)!important;background:rgba(214,183,126,.08)!important}
-@media (max-width:520px){
-  html body .lx-ctas{flex-direction:column;gap:10px}
-  html body .lx-ctas .lx-cta{flex:0 0 auto;max-width:none;width:100%}
-}
-
-/* --- قسم «ليه مِداد»: خمس بطاقات بنفس لغة الكروت --- */
-html body [data-section="why"] .why-grid{gap:16px}
-html body [data-section="why"] .card{text-align:start}
-html body [data-section="why"] .card .stepn{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;margin-bottom:10px;
-  font-family:var(--md-font-en-head);font-size:1.05rem;letter-spacing:.04em;
-}
-
-/* الهالة حوالين البرواز كانت طبقتين ::before/::after بتزيد 84 بكسل —
-   دي اللي كانت بتخلي البرواز تقيل. اتشالت، والصورة نفسها نزلت 12%. */
-html body .lx-fig::before,html body .lx-fig::after{display:none!important}
-html body .lx-cover{max-width:min(300px,84vw)!important}
-@media (max-width:900px){
-  html body .lx-cover{max-width:min(238px,62vw)!important}
-}
-
-/* الهوم بيستهلك التوكنز فعليًا: المقاسات والمسافات من النظام مش أرقام محلية. */
-html.lx-home body{font-size:var(--md-fs-body);line-height:var(--md-lh-body)}
-html.lx-home .section-head h2{font-size:var(--md-fs-h2)}
-html.lx-home .lx-name{font-size:var(--md-fs-h1)!important}
-html.lx-home .section{padding-block:var(--md-s10)}
-@media (max-width:900px){html.lx-home .section{padding-block:var(--md-s9)}}
-html body .foot-hours{display:block;margin-top:6px;font-size:.85rem;color:var(--md-text-2);opacity:.9}

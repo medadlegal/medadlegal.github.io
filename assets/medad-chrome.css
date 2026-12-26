@@ -1,22 +1,22 @@
-/* Alexandria — مستضاف محليًا (عربي + لاتيني) */
-:root{--font-ar:'Alexandria','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Cairo — مستضاف محليًا (عربي + لاتيني)، أوزان 400/600/700، بدون CDN */
+:root{--font-ar:'Cairo','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
-/* العلامة (شعار النص) تتبع خط العناوين Alexandria — قاعدة .brand كانت بتخسر قدام a{...!important} */
-.brand{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif!important}
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* العلامة (شعار النص) تتبع خط العناوين Cairo — قاعدة .brand كانت بتخسر قدام a{...!important} */
+.brand{font-family:'Cairo','IBM Plex Sans Arabic',system-ui,sans-serif!important}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#321923}
-html[data-theme="dark"]{--typo-body:#C9BDB8;--typo-head:#FBF6EC}
-html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
+html[data-theme="dark"]{--typo-body:#DCCFBE;--typo-head:#FBF6EC}
+html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
 html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
-html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
+html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
 html:not([data-typo="legacy"]) h1{font-size:clamp(1.9rem,4.6vw,2.45rem);line-height:1.35}
 html:not([data-typo="legacy"]) h2{font-size:1.5rem;line-height:1.45}
 html:not([data-typo="legacy"]) p,html:not([data-typo="legacy"]) li{font-size:1.0625rem;line-height:1.95;text-align:start}
@@ -49,9 +49,9 @@ html[dir="rtl"] .card b{letter-spacing:normal}
 .mh-navbackdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110}
 @media(max-width:860px){
   .container.nav .mh-navtoggle{margin-inline-start:auto}
-  .mh-navtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #674A45;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
+  .mh-navtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #462936;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
   .container.nav #navLinks{display:none!important}
-  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#321923;border-inline-end:1px solid #674A45;justify-content:flex-start!important;align-content:flex-start;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
+  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#321923;border-inline-end:1px solid #462936;justify-content:flex-start!important;align-content:flex-start;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
   .container.nav #navLinks.open a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#FBF6EC;background:transparent;border:1px solid rgba(177,138,85,.35);white-space:normal}
   .container.nav #navLinks.open a:hover{background:rgba(177,138,85,.14)}
   .container.nav #navLinks.open .icon-btn{margin-top:10px;align-self:flex-start}
@@ -74,19 +74,19 @@ html[dir="rtl"] .card b{letter-spacing:normal}
 
 /* أيقونة الاتصال في فوتر الصفحات القديمة والمقالات */
 .foot-tel-ic{display:inline-flex;align-items:center;gap:8px;width:auto;min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line,rgba(177,138,85,.35));background:rgba(177,138,85,.10);color:#B18A55;text-decoration:none;vertical-align:middle;white-space:nowrap}
-.foot-tel-ic span{font-size:.875rem;font-weight:500;line-height:1;color:var(--ink-soft,#C9BDB8)}
+.foot-tel-ic span{font-size:.875rem;font-weight:500;line-height:1;color:var(--ink-soft,#C9BCA9)}
 .foot-tel-ic svg{width:20px;height:20px;fill:currentColor}
 .foot-tel-ic:hover{border-color:#B18A55;text-decoration:none}
 
 /* مسار التنقل الظاهر على صفحات المجالات والمقالات.
    بيتولد من _cms/jsonld.py بنفس أسماء BreadcrumbList، فالاتنين ما يختلفوش. */
-.bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.7;color:#C9BDB8;padding-top:12px;padding-bottom:14px}
+.bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.7;color:#C9BCA9;padding-top:12px;padding-bottom:14px}
 html[data-theme="light"] .bc{color:#5F564E}
 .bc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
 .bc a:hover,.bc a:focus-visible{color:#B18A55;border-bottom-color:#B18A55}
 .bc span[aria-hidden]{opacity:.55}
 .bc [aria-current]{color:#FBF6EC}
-html[data-theme="light"] .bc [aria-current]{color:#201C1D}
+html[data-theme="light"] .bc [aria-current]{color:#2A2521}
 @media(max-width:560px){.bc{font-size:.78rem;padding-top:10px;padding-bottom:14px;max-width:100%}}
 
 /* مساحة أمان تحت عناوين الهيرو.
@@ -108,10 +108,10 @@ html .mh h1{line-height:1.2}
   transform:translateX(100%);
   transition:transform .26s cubic-bezier(.22,.61,.36,1);
   overflow:hidden;padding:0;margin:0;
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic",Cairo,system-ui,sans-serif;
 }
 .md-drawer[data-open="true"]{transform:translateX(0)}
-html[data-theme="light"] .md-drawer{background:#FBF6EC;color:#321923;border-inline-end-color:rgba(120,90,40,.28)}
+html[data-theme="light"] .md-drawer{background:#FDF8EF;color:#2A1A22;border-inline-end-color:rgba(120,90,40,.28)}
 html[data-theme="light"] .md-scrim{background:rgba(30,18,24,.45)}
 
 .md-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(177,138,85,.22);flex:none}
@@ -129,7 +129,7 @@ html[data-theme="light"] .md-scrim{background:rgba(30,18,24,.45)}
 .md-row[aria-current="page"]{color:#C9A063}
 html[data-theme="light"] .md-row[aria-current="page"]{color:#8A5A1E}
 .md-theme{position:sticky;bottom:0;z-index:1;margin-top:auto;background:#321923;border-top:1px solid rgba(177,138,85,.22);border-bottom:0}
-html[data-theme="light"] .md-theme{background:#FBF6EC}
+html[data-theme="light"] .md-theme{background:#FDF8EF}
 .md-switch{position:relative;width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(177,138,85,.45);flex:none;transition:background .2s ease}
 html[data-theme="light"] .md-switch{background:rgba(120,90,40,.16)}
 .md-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:18px;height:18px;border-radius:50%;background:#FBF6EC;transition:transform .2s ease}
@@ -145,8 +145,8 @@ html[data-theme="light"] .md-switch{background:rgba(120,90,40,.16)}
 .md-hours span{white-space:nowrap}
 .md-hours span+span::before{content:"\00b7";margin-inline-end:6px;opacity:.6}
 
-.md-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #674A45;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none;margin-inline-start:auto;padding:0}
-html[data-theme="light"] .md-burger{background:#FBF6EC;border-color:rgba(120,90,40,.3);color:#321923}
+.md-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #462936;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none;margin-inline-start:auto;padding:0}
+html[data-theme="light"] .md-burger{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
 @media(max-width:860px){.md-burger{display:inline-flex}}
 
 /* short screens (e.g. 360x640): trim so the whole menu fits without scrolling */
@@ -158,12 +158,12 @@ html[data-theme="light"] .md-burger{background:#FBF6EC;border-color:rgba(120,90,
 }
 
 /* theme toggle in the mobile header (next to the burger); desktop keeps its own button */
-.md-themehead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #674A45;color:#FBF6EC;font-size:1.15rem;line-height:1;cursor:pointer;flex:none;padding:0}
-html[data-theme="light"] .md-themehead{background:#FBF6EC;border-color:rgba(120,90,40,.3);color:#321923}
+.md-themehead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #462936;color:#FBF6EC;font-size:1.15rem;line-height:1;cursor:pointer;flex:none;padding:0}
+html[data-theme="light"] .md-themehead{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#2A1A22}
 .md-themehead:hover,.md-themehead:focus-visible{background:rgba(177,138,85,.18)}
 /* search icon in the mobile header, before the theme button */
-.md-searchhead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #674A45;color:#B18A55;flex:none;padding:0;text-decoration:none}
-html[data-theme="light"] .md-searchhead{background:#FBF6EC;border-color:rgba(120,90,40,.3);color:#8A6A38}
+.md-searchhead{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #462936;color:#B18A55;flex:none;padding:0;text-decoration:none}
+html[data-theme="light"] .md-searchhead{background:#FDF8EF;border-color:rgba(120,90,40,.3);color:#8A6A38}
 .md-searchhead:hover,.md-searchhead:focus-visible{background:rgba(177,138,85,.18);border-color:rgba(177,138,85,.55)}
 .md-searchhead svg{width:20px;height:20px}
 @media(max-width:860px){
@@ -199,7 +199,7 @@ a[href="/"],nav a,.crumb a{min-width:44px;justify-content:center}
 html[data-theme="light"] :is(article b,article strong,.card b,.card strong,main b){color:#6B4E24}
 .bk-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .card.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;position:relative}
-.feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#201C1D}
+.feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#2A1B12}
 .dr-sub{padding-inline-start:28px;font-size:.92rem}
 
 /* العناوين جوه الخلفيات الغامقة (هيرو الصفحة والتوب بار) تاخد لون الخلفية نفسها،
@@ -211,7 +211,7 @@ html[data-theme="light"] :is(.mh,.topbar) .cta-box :is(h1,h2,h3,h4,h5,h6){color:
 .form-err{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(192,57,43,.45);background:rgba(192,57,43,.10);color:#A3251A;font-size:.95rem;line-height:1.9;font-weight:600}
 html[data-theme="dark"] .form-err{color:#F2B8B0;border-color:rgba(242,184,176,.45);background:rgba(192,57,43,.18)}
 .form-err[data-show="true"]{display:block}
-input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#321923!important;box-shadow:0 0 0 1px #321923 inset}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C0392B!important;box-shadow:0 0 0 1px #C0392B inset}
 
 /* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
@@ -220,22 +220,22 @@ body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visib
 .md-fab{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#B18A55;color:#321923;box-shadow:0 6px 18px rgba(50,25,35,.32);z-index:80;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 .md-fab.is-on{opacity:1;visibility:visible;transform:none}
 .md-fab svg{width:20px;height:20px;fill:currentColor;display:block}
-.md-fab:hover{background:#B18A55;text-decoration:none}
-.md-fab:active{background:#B18A55}
+.md-fab:hover{background:#C29A62;text-decoration:none}
+.md-fab:active{background:#9C7746}
 .md-fab:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.md-fab{transition:none}}
 @media print{.md-fab{display:none}}
 
 /* ===== بانر «احجز استشارة» فوق الفوتر — كل الصفحات ===== */
-.md-ctaband{background:#321923;border-top:1px solid rgba(177,138,85,.42);padding:30px 16px}
+.md-ctaband{background:#2A151D;border-top:1px solid rgba(177,138,85,.42);padding:30px 16px}
 .md-ctaband-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .md-ctaband p{margin:0;color:#FBF6EC;font-size:1.05rem;font-weight:700;line-height:1.7}
 .md-ctaband a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:#B18A55;color:#321923;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
-.md-ctaband a:hover{background:#B18A55;text-decoration:none}
-.md-ctaband a:active{background:#B18A55}
+.md-ctaband a:hover{background:#C29A62;text-decoration:none}
+.md-ctaband a:active{background:#9C7746}
 .md-ctaband a:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
 html[data-theme="light"] .md-ctaband{background:#F4EAD8;border-top-color:rgba(177,138,85,.55)}
-html[data-theme="light"] .md-ctaband p{color:#201C1D}
+html[data-theme="light"] .md-ctaband p{color:#2A1B12}
 @media(max-width:430px){.md-ctaband{padding:24px 14px}.md-ctaband p{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.md-ctaband a{transition:none}}
 @media print{.md-ctaband{display:none}}
@@ -252,12 +252,10 @@ html[data-theme="light"] .lu-theme-moon{display:none}
 
 /* ===== هوية الهيدر: «محمود هشام | مِداد للمحاماة» بجانب الختم ===== */
 html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px!important;min-width:0!important}
-/* استثناء واحد معلن: نص العلامة في الهيدر بس بيستخدم Aref Ruqaa الخط الكاليجرافي،
-   لأنه لوك-أب زخرفي بحت. أي نص تاني في الموقع كله أليكساندريا. */
-html body header .brand-txt .brand-ar{display:block!important;font-family:'Aref Ruqaa','Alexandria','Noto Naskh Arabic',serif!important;font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;color:var(--ink,#201C1D)!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+html body header .brand-txt .brand-ar{display:block!important;font-family:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif!important;font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;color:var(--ink,#2A1B12)!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
 html body header .brand-txt .brand-ar .bn,
 html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
-html body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;color:var(--gold-text,#6B4E24)!important;opacity:.85!important;margin:0 5px!important;font-family:'Alexandria',system-ui,sans-serif!important;font-size:.9em!important}
+html body header .brand-txt .brand-ar .brand-sep{display:inline-block!important;color:var(--gold-text,#6B4E24)!important;opacity:.85!important;margin:0 5px!important;font-family:'Cairo',system-ui,sans-serif!important;font-size:.9em!important}
 html body header .brand-txt .brand-en{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:.6rem!important;letter-spacing:.22em!important;line-height:1.2!important;color:var(--gold-text,#6B4E24)!important;font-weight:600!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
 html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
 @media(max-width:860px){
@@ -276,4 +274,3 @@ html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
 html[data-theme="light"] header .mh-brand .brand-seal.seal-gold{display:none!important}
 html[data-theme="light"] header .mh-brand .brand-seal.seal-ink{display:inline-block!important}
 html:not([data-theme="light"]) header .mh-brand .brand-seal.seal-ink{display:none!important}
-

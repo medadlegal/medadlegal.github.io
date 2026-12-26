@@ -335,13 +335,13 @@ html[data-theme="light"] body footer img.seal-ink,
 html[data-theme="light"] body .md-brand img.seal-ink{display:inline-block!important}
 
 /* -- Arabic display faces for the hero role line (self-hosted, no external call) -- */
-@font-face{font-family:"Alexandria";src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-@font-face{font-family:"Alexandria";src:url(/assets/fonts/arefruqaa-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Amiri";src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Aref Ruqaa";src:url(/assets/fonts/arefruqaa-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Noto Naskh Arabic";src:url(/assets/fonts/notonaskh-400-arabic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 
 /* the line under the Latin name: a signature line, not a caption */
 html body .mh .ar-row{margin-block-start:.5rem!important}
-html body .mh .ar-row .hero-role{font-family:"Alexandria",Georgia,serif!important;
+html body .mh .ar-row .hero-role{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif!important;
   font-size:clamp(1.1rem,2.1vw,1.35rem)!important;font-weight:400!important;line-height:1.8!important;padding-block:.06em!important;
   letter-spacing:normal!important;color:var(--gold-text,#6B4E24)!important;max-width:none!important;margin:0!important}
 @media (max-width:600px){
@@ -351,8 +351,8 @@ html body .mh .ar-row .hero-role{font-family:"Alexandria",Georgia,serif!importan
 /* سطر التعريف القديم تحت صورة الهيرو: مخفي — السطر الرسمي بقى .hero-role (المفتاح home.hero.badge لسه شغال في اللوحة) */
 html body section[data-section="hero"] .hp span{display:none!important}
 
-/* صفحة المؤسس: المسمّى بنفس خط الهيرو (Alexandria) */
-html body main p.role{font-family:'Alexandria','Noto Naskh Arabic',serif!important;font-size:1.35rem;line-height:1.8;letter-spacing:0;margin:.5rem 0 0}
+/* صفحة المؤسس: المسمّى بنفس خط الهيرو (Amiri) */
+html body main p.role{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:1.35rem;line-height:1.8;letter-spacing:0;margin:.5rem 0 0}
 @media(max-width:640px){html body main p.role{font-size:1rem;line-height:1.7}}
 
 /* ===== هوية الهيدر: «محمود هشام | مِداد للمحاماة» بجانب الختم، في كل الصفحات ===== */
@@ -363,7 +363,7 @@ html body header .container.nav .brand .brand-txt{
 }
 html body header .brand-txt .brand-ar{
   display:block!important;
-  font-family:'Alexandria','Noto Naskh Arabic',serif!important;
+  font-family:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif!important;
   font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;
   color:var(--ink)!important;letter-spacing:0!important;white-space:nowrap!important;
   overflow:visible!important;text-overflow:clip!important;max-width:none!important;
@@ -373,7 +373,7 @@ html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:n
 html body header .brand-txt .brand-ar .brand-sep{
   display:inline-block!important;
   color:var(--gold-text,#6B4E24)!important;opacity:.85!important;margin:0 5px!important;
-  font-family:'Alexandria',system-ui,sans-serif!important;font-size:.9em!important;
+  font-family:'Cairo',system-ui,sans-serif!important;font-size:.9em!important;
 }
 html body header .brand-txt .brand-en{
   font-family:'Cormorant Garamond',Georgia,serif!important;
@@ -519,5 +519,5 @@ html body [data-section="founder"] .two > p > a.btn-ghost{
   box-shadow:none!important;
 }
 html body [data-section="founder"] .two > p > a.btn-ghost:hover{
-  border-color:transparent!important;background:none!important;color:var(--gold-soft,#D6B77E)!important;
+  border-color:transparent!important;background:none!important;color:var(--gold-soft,#D3B98F)!important;
 }

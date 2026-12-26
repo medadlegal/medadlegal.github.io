@@ -10,39 +10,39 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;
   src:url(/assets/fonts/cormorant-garamond-600.woff2) format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;
+@font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;
   src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");
   unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
 
 /* El Messiri — the display face for the name in the header, the hero and the
    plate. Free (SIL OFL), self-hosted, Arabic and Latin designed as one family.
    One variable file per script, weight 400-700. */
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;
   src:url(/assets/fonts/el-messiri-700-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;
   src:url(/assets/fonts/el-messiri-700-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* Aref Ruqaa 700 — the calligraphic face of the engraved plate. */
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;
+@font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:400;font-display:swap;
   src:url(/assets/fonts/arefruqaa-400-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:400;font-display:swap;
+@font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:400;font-display:swap;
   src:url(/assets/fonts/arefruqaa-400-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Cinzel";font-style:normal;font-weight:400;font-display:swap;
   src:url(/assets/fonts/cinzel-400-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Cinzel";font-style:normal;font-weight:500;font-display:swap;
   src:url(/assets/fonts/cinzel-500-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:700;font-display:swap;
+@font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;font-display:swap;
   src:url(/assets/fonts/arefruqaa-700-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-@font-face{font-family:"Alexandria";font-style:normal;font-weight:700;font-display:swap;
+@font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;font-display:swap;
   src:url(/assets/fonts/arefruqaa-700-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ---------- 1. tokens ---------- */
 html.lx-home{
   /* the frame: fixed values, never touched by the theme switch */
   --lux-gold-1:#f3dfae;
-  --lux-gold-2:#B18A55;
+  --lux-gold-2:#c9a45c;
   --lux-gold-3:#8a6a2f;
-  --lux-gold-4:#D6B77E;
+  --lux-gold-4:#e8cf93;
   --lux-mat-1:#4a1019;
   --lux-mat-2:#2a0d12;
   --lux-hairline:rgba(243,223,174,.92);
@@ -54,7 +54,7 @@ html.lx-home{
 
 /* dark: burgundy fading to black, faint damask, pale gold arch, glow + big shadow */
 html.lx-home[data-theme="dark"],html.lx-home:not([data-theme]){
-  --lx-hero-bg:radial-gradient(1200px 620px at 50% -10%,#3b1119 0%,#321923 45%,#160609 100%);
+  --lx-hero-bg:radial-gradient(1200px 620px at 50% -10%,#3b1119 0%,#2a0b12 45%,#160609 100%);
   --lx-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%23f3dfae' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M66 4 128 66 66 128 4 66Z'/%3E%3Cpath d='M66 26 106 66 66 106 26 66Z'/%3E%3Ccircle cx='66' cy='66' r='7'/%3E%3Cpath d='M66 44c8 0 14 6 14 14M66 88c-8 0-14-6-14-14'/%3E%3Cpath d='M0 0 14 14M132 0 118 14M0 132 14 118M132 132 118 118'/%3E%3C/g%3E%3C/svg%3E");
   --lx-arch:rgba(255,246,222,.98);
   --lx-arch-glow:rgba(240,206,140,.72);
@@ -62,28 +62,28 @@ html.lx-home[data-theme="dark"],html.lx-home:not([data-theme]){
   --lx-frame-shadow:0 44px 86px rgba(0,0,0,.72),0 14px 34px rgba(0,0,0,.5);
   --lx-frame-glow:0 0 110px rgba(201,164,92,.46),0 0 34px rgba(232,207,147,.24);
   --lx-name:#FBF6EC;
-  --lx-gold-text:#D6B77E;
+  --lx-gold-text:#D3B98F;
   --lx-body:#D8CCBC;
   --lx-muted:#B6A695;
   --lx-head-bg:linear-gradient(180deg,rgba(42,11,18,.96),rgba(34,9,15,.92));
   --lx-head-shadow:0 10px 30px rgba(0,0,0,.38);
   --lx-icon-bg:rgba(243,223,174,.05);
   --lx-icon-border:rgba(201,164,92,.46);
-  --lx-icon-color:#D6B77E;
+  --lx-icon-color:#E8CF93;
   --lx-icon-glow:0 0 14px rgba(201,164,92,.14);
   --lx-seal-ring:rgba(201,164,92,.55);
 }
 
 /* light: ivory page, slightly deeper gold arch, softer shadow, no glow */
 html.lx-home[data-theme="light"]{
-  --lx-hero-bg:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 55%,#FBF6EC 100%);
+  --lx-hero-bg:linear-gradient(180deg,#f4ead6 0%,#efe3cb 55%,#e9dcc0 100%);
   --lx-damask:none;
   --lx-arch:rgba(150,116,52,.85);
   --lx-arch-glow:rgba(150,116,52,0);
   --lx-arch-bloom:rgba(150,116,52,0);
   --lx-frame-shadow:0 26px 54px rgba(90,60,20,.26),0 8px 18px rgba(90,60,20,.16);
   --lx-frame-glow:none;
-  --lx-name:#321923;
+  --lx-name:#2A151D;
   --lx-gold-text:#6B4E24;
   --lx-body:#4A3A2C;
   --lx-muted:#6B5A48;
@@ -134,13 +134,13 @@ html.lx-home[data-theme] body header .container.nav .brand .brand-txt{
 }
 html.lx-home[data-theme] body header .container.nav .brand .brand-txt .brand-en{
   display:block!important;
-  font-family:"Alexandria",Georgia,serif;font-weight:600;
+  font-family:"El Messiri",Georgia,serif;font-weight:600;
   font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;
   color:var(--lx-gold-text);white-space:nowrap;margin:0!important;line-height:1.2;
 }
 html.lx-home[data-theme] body header .container.nav .brand .brand-txt .brand-ar{
   display:block!important;flex-direction:row!important;white-space:nowrap!important;
-  font-family:"Alexandria",serif;font-weight:700;
+  font-family:"El Messiri","Cairo",serif;font-weight:700;
   font-size:1rem;letter-spacing:0;color:var(--lx-name);white-space:nowrap;
   margin:0;line-height:1.25;
 }
@@ -200,17 +200,17 @@ html.lx-home .lx-copy{grid-column:1;grid-row:1;min-width:0}
 html.lx-home .lx-fig{grid-column:2;grid-row:1;min-width:0}
 
 html.lx-home .lx-en{
-  margin:0 0 10px;font-family:"Alexandria",Georgia,serif;font-weight:600;
+  margin:0 0 10px;font-family:"El Messiri",Georgia,serif;font-weight:600;
   font-size:clamp(.72rem,1.5vw,.88rem);letter-spacing:.34em;text-transform:uppercase;
   color:var(--lx-gold-text);direction:ltr;text-align:start;
 }
 html.lx-home .lx-name{
-  margin:0;font-family:"Alexandria",serif;font-weight:700;
+  margin:0;font-family:"El Messiri","Cairo",serif;font-weight:700;
   font-size:clamp(2.7rem,6.8vw,4.7rem);line-height:1.12;letter-spacing:0;
   color:var(--lx-name);
 }
 html.lx-home .lx-role{
-  margin:14px 0 0;font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:500;
+  margin:14px 0 0;font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:500;
   font-size:clamp(1.02rem,2.1vw,1.32rem);line-height:1.6;color:var(--lx-gold-text);
 }
 html.lx-home .lx-spec{
@@ -222,9 +222,9 @@ html.lx-home .lx-cta{
   margin-top:clamp(22px,3vw,30px);min-height:62px;padding:0 clamp(34px,6vw,64px);
   min-width:min(100%,320px);
   border-radius:7px;border:1px solid rgba(255,248,223,.62);
-  background:linear-gradient(160deg,#f3dfae 0%,#B18A55 42%,#a8833f 68%,#D6B77E 100%);
+  background:linear-gradient(160deg,#f3dfae 0%,#c9a45c 42%,#a8833f 68%,#e8cf93 100%);
   color:#321923;text-decoration:none;
-  font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.12rem;
+  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.12rem;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(90,60,10,.35),
              0 12px 26px rgba(0,0,0,.30),0 0 22px rgba(201,164,92,.22);
   transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;

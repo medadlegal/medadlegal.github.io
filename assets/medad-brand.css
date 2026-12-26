@@ -10,16 +10,16 @@
    عشان ترتيب الطبقات يفضل زي ما هو في الوضعين. */
 
 :root{
-  --burgundy:#321923; --burgundy-deep:#321923; --charcoal:#201C1D;
-  --gold:#B18A55; --gold-soft:#D6B77E; --ivory:#FBF6EC; --white:#FBF6EC;
-  --bg:#FBF6EC; --surface:#FBF6EC; --ink:#201C1D;
+  --burgundy:#321923; --burgundy-deep:#2A151D; --charcoal:#201C1D;
+  --gold:#B18A55; --gold-soft:#D3B98F; --ivory:#FBF6EC; --white:#FFFFFF;
+  --bg:#FBF6EC; --surface:#FFFFFF; --ink:#2A2521;
   --ink-soft:#5F564E; --line:#E3D8C6; --accent:var(--burgundy); --accent-ink:var(--white);
   --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
 }
 
 html[data-theme="dark"]{
-  --bg:#321923; --surface:#3B252E; --ink:#FBF6EC;
-  --ink-soft:#C9BDB8; --line:#674A45; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --bg:#321923; --surface:#3C202E; --ink:#FBF6EC;
+  --ink-soft:#C9BCA9; --line:#462936; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -44,9 +44,9 @@ html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),
 footer .credit{opacity:1 !important;color:#4A3F37 !important}
 footer #footWaNum>span{color:#3F352C !important}
 footer small[data-i18n="footTag"]{color:#5A3F1C !important}
-html[data-theme="dark"] footer .credit{color:#C9BDB8 !important}
+html[data-theme="dark"] footer .credit{color:#D8CDBE !important}
 html[data-theme="dark"] footer #footWaNum>span{color:#E4D9C7 !important}
-html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#C9BDB8 !important}
+html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#D8CDBE !important}
 
 /* --- Lucide icons: one family, one stroke weight, aligned to the label --- */
 .lu{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.25em;display:inline-block}
@@ -152,7 +152,7 @@ body{margin:0}
    فكانوا بيطلعوا على صفحات المقالات مستطيلات فاضية بلا خلفية ولا لون.
    القواعد دي عامة، و.precedence بتاعة .mh .btn-g على الرئيسية أعلى فمفيش تغيير هناك. --- */
 .btn-g{background:#B18A55;color:#321923;border:1px solid #B18A55}
-.btn-g:hover{background:#B18A55;border-color:#B18A55;color:#321923}
+.btn-g:hover{background:#C29A62;border-color:#C29A62;color:#321923}
 .btn-o{background:transparent;color:var(--ink);border:1px solid rgba(177,138,85,.55)}
 .btn-o:hover{background:rgba(177,138,85,.12);color:var(--ink)}
 
