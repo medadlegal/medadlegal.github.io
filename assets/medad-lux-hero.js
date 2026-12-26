@@ -156,3 +156,26 @@
   window.addEventListener('load', orderIcons);
   setTimeout(orderIcons, 600);
 })();
+
+/* «أ/» جزء ثابت من القالب، مش من المحتوى: أي تحديث CMS بيكتب نص الـh1 من
+   الداتابيز ويمسح الأبناء، فبنتأكد إن البادئة موجودة بعده. */
+(function(){
+  var PREFIX = 'أ/';
+  function ensure(){
+    var h = document.getElementById('lx-hero-name') || document.querySelector('.lx-copy h1');
+    if (!h) return;
+    if (h.querySelector('.lx-hon')) return;
+    var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t.indexOf(PREFIX) === 0) t = t.slice(PREFIX.length).trim();
+    var s = document.createElement('span');
+    s.className = 'lx-hon';
+    s.textContent = PREFIX;
+    h.textContent = '';
+    h.appendChild(s);
+    if (t) h.appendChild(document.createTextNode(' ' + t));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure);
+  ensure();
+  setTimeout(ensure, 600); setTimeout(ensure, 1800); setTimeout(ensure, 3500);
+  try { new MutationObserver(ensure).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
