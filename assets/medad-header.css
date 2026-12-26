@@ -214,3 +214,20 @@ html body header .brand .brand-txt .brand-ar,
 html body header .brand .brand-txt .brand-en{display:none!important}
 html body header .mh-brand .brand-txt .brand-lat,
 html body header .brand .brand-txt .brand-lat{display:block!important;white-space:nowrap!important}
+
+/* الهيدر على الموبايل: القفل بين الاسم والأيقونات والختم مايتلاقاش، والعربي مايتقصّش.
+   تحت 400 بكسل الذيل «| مِداد للمحاماة» بينزل، والختم هو اللي بيحمل العلامة المؤسسية. */
+@media (max-width:430px){
+  html body header .brand{min-width:0!important;overflow:hidden!important;flex:0 1 auto!important}
+  html body header .brand-txt{min-width:0!important;overflow:hidden!important}
+  html body header .brand-ar{font-size:.84rem!important;letter-spacing:0!important;line-height:1.2!important;white-space:nowrap!important}
+  html body header .brand-main{white-space:nowrap!important;display:inline-block!important}
+  html body header .brand-tail{display:none!important}
+  html body header .brand-en{font-size:.46rem!important;letter-spacing:.10em!important}
+  html body header .brand-seal{width:30px!important;height:30px!important}
+  html body header button{flex:0 0 auto!important}
+}
+@media (max-width:360px){
+  html body header .brand-ar{font-size:.86rem!important}
+  html body header .brand-en{display:none!important}
+}
