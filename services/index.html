@@ -551,14 +551,27 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
       ['التحصيل', S.collect||'—'],
       ['إجراء أو ميعاد', S.action||'—']
     ];
+    var waMsg=[
+      'السلام عليكم، بعت «ملف مبدئي» على الموقع.',
+      'الموقف: '+(S.situation||'مش محدد'),
+      '1) الورقة: '+(S.paper||'—'),
+      '2) اللي عليه الالتزام: '+(S.party||'—'),
+      '3) التحصيل: '+(S.collect||'—'),
+      '4) إجراء أو ميعاد: '+(S.action||'—'),
+      'معاه: '+(have.length?have.join(' / '):'مفيش حاجة معلّمة'),
+      'ناقصه: '+(missing.length?missing.join(' / '):'مفيش'),
+      'عايز أكمل مع المحامي.'
+    ].join('\n');
+    var waLink='https://wa.me/201035718878?text='+encodeURIComponent(waMsg);
     var html='<div class="svx-done">'+
       '<h2>'+(ok?'ملفك جاهز واتبعت للمكتب':'ملفك جاهز')+'</h2>'+
       '<p class="svx-qnote">'+(ok?'إجاباتك وصلت للمكتب، والمحامي هيبقى شايفها وهو بيرد عليك.':'الإرسال التلقائي مش متاح دلوقتي — كلّم على الرقم وقول إنك جاهز ملف مبدئي.')+'</p>'+
       (obs?'<p class="svx-obs">'+obs+'</p>':'')+
       '<p class="svx-line">كلم المحامي محمود هشام، هو اللي هيتابع معاك، هيقول لك النتيجة ويبلغك بكل حاجة.</p>'+
+      '<p class="svx-line"><strong>ابعت الملف على واتساب المكتب</strong> — الرسالة جاهزة وفيها إجاباتك، وهو هيشوف رقمك على طول.</p>'+
       '<div class="svx-actions">'+
-        '<a class="primary" href="'+TEL+'" data-track="call" data-from="done">كلّم — 01035718878</a>'+
-        '<a class="wa" href="'+WA+'" target="_blank" rel="noopener" data-track="whatsapp" data-from="done">واتساب</a>'+
+        '<a class="primary" href="'+waLink+'" target="_blank" rel="noopener" data-track="whatsapp" data-from="done">ابعت ملفك على واتساب</a>'+
+        '<a class="wa" href="'+TEL+'" data-track="call" data-from="done">أو كلّم — 01035718878</a>'+
       '</div>'+
       '<div class="svx-cols2">'+
         '<div><h3>اللي معاك</h3><ul>'+(have.length?have.map(function(x){return '<li>'+x+'</li>';}).join(''):'<li>مفيش حاجة معلّمة</li>')+'</ul></div>'+
