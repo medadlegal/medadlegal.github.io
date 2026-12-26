@@ -1,0 +1,268 @@
+/* medad-luxe-chrome.css — the home page's header and hero band, applied site-wide.
+   Scope: html.hd-luxe (every page already carries it). Loaded after medad-header*.css. */
+
+/* ---------- tokens (same values as the home hero) ---------- */
+html.hd-luxe{
+  --lx-gold-1:#f3dfae;
+  --lx-gold-2:#c9a45c;
+  --lx-gold-3:#8a6a2f;
+  --lx-hairline:rgba(243,223,174,.92);
+}
+html.hd-luxe[data-theme="dark"],html.hd-luxe:not([data-theme]){
+  --lx-hero-bg:radial-gradient(1200px 620px at 50% -10%,#3b1119 0%,#2a0b12 45%,#160609 100%);
+  --lx-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%23f3dfae' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M66 4 128 66 66 128 4 66Z'/%3E%3Cpath d='M66 26 106 66 66 106 26 66Z'/%3E%3Ccircle cx='66' cy='66' r='7'/%3E%3Cpath d='M66 44c8 0 14 6 14 14M66 88c-8 0-14-6-14-14'/%3E%3Cpath d='M0 0 14 14M132 0 118 14M0 132 14 118M132 132 118 118'/%3E%3C/g%3E%3C/svg%3E");
+  --lx-name:#FBF6EC;
+  --lx-gold-text:#D3B98F;
+  --lx-body:#D8CCBC;
+  --lx-muted:#B6A695;
+  --lx-head-bg:linear-gradient(180deg,rgba(42,11,18,.96),rgba(34,9,15,.92));
+  --lx-head-shadow:0 10px 30px rgba(0,0,0,.38);
+  --lx-icon-bg:rgba(243,223,174,.05);
+  --lx-icon-border:rgba(201,164,92,.46);
+  --lx-icon-color:#E8CF93;
+  --lx-icon-glow:0 0 14px rgba(201,164,92,.14);
+  --lx-seal-ring:rgba(201,164,92,.55);
+  --lx-cover-shadow:0 30px 56px -16px rgba(0,0,0,.66),0 10px 22px -8px rgba(0,0,0,.42);
+  --lx-cta-bg:linear-gradient(180deg,#E4CB92 0%,#D3B37A 42%,#B78F51 100%);
+  --lx-cta-ink:#2A1512;
+}
+html.hd-luxe[data-theme="light"]{
+  --lx-hero-bg:linear-gradient(180deg,#f4ead6 0%,#efe3cb 55%,#e9dcc0 100%);
+  --lx-damask:none;
+  --lx-name:#2A151D;
+  --lx-gold-text:#6B4E24;
+  --lx-body:#4A3A2C;
+  --lx-muted:#6B5A48;
+  --lx-head-bg:linear-gradient(180deg,rgba(251,246,236,.97),rgba(244,234,214,.95));
+  --lx-head-shadow:0 8px 22px rgba(90,60,20,.10);
+  --lx-icon-bg:rgba(138,106,47,.05);
+  --lx-icon-border:rgba(138,106,47,.38);
+  --lx-icon-color:#6B4E24;
+  --lx-icon-glow:0 0 12px rgba(138,106,47,.10);
+  --lx-seal-ring:rgba(138,106,47,.42);
+  --lx-cover-shadow:0 30px 56px -18px rgba(40,24,10,.40),0 10px 22px -10px rgba(40,24,10,.26);
+  --lx-cta-bg:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%);
+  --lx-cta-ink:#2A1512;
+}
+
+/* ---------- header: same bar as the home page ---------- */
+html.hd-luxe body header{
+  position:sticky!important;top:0;z-index:80;
+  background:var(--lx-head-bg)!important;
+  -webkit-backdrop-filter:saturate(1.1) blur(10px);
+  backdrop-filter:saturate(1.1) blur(10px);
+  border-bottom:1px solid rgba(201,164,92,.42)!important;
+  box-shadow:var(--lx-head-shadow)!important;
+}
+html.hd-luxe body header::after{
+  content:"";display:block;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,207,147,.55),transparent);
+}
+html.hd-luxe[data-theme] body header .container.nav{
+  max-width:1200px;margin-inline:auto;
+  height:64px!important;min-height:64px!important;
+  padding:0 clamp(14px,3vw,28px)!important;
+  gap:10px!important;flex-wrap:nowrap!important;align-items:center!important;
+  position:relative;
+}
+/* the link row lives in the drawer only, exactly as on the home page */
+html.hd-luxe body header .container.nav .nav-links{display:none!important}
+html.hd-luxe[data-theme] body header .container.nav .brand{
+  order:0;margin-inline-end:auto!important;align-self:center!important;
+  position:static!important;
+  gap:12px!important;align-items:center!important;min-width:0;
+  color:var(--lx-name)!important;text-decoration:none!important;
+}
+html.hd-luxe[data-theme] body header .container.nav .brand .brand-seal{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border-radius:50%!important;object-fit:contain;
+  box-shadow:0 0 0 1px var(--lx-seal-ring);
+  background:transparent!important;
+}
+html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;line-height:1.16;gap:1px;min-width:0;width:auto;height:auto;
+}
+html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-en,
+html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-lat{
+  display:block!important;
+  font-family:"El Messiri",Georgia,serif;font-weight:600;
+  font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--lx-gold-text)!important;white-space:nowrap;margin:0!important;line-height:1.2;
+}
+html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-ar{
+  display:block!important;flex-direction:row!important;white-space:nowrap!important;
+  font-family:"El Messiri","Cairo",serif;font-weight:700;
+  font-size:1rem;letter-spacing:0;color:var(--lx-name)!important;
+  margin:0!important;line-height:1.25;
+}
+html.hd-luxe[data-theme] body header .container.nav .md-burger,
+html.hd-luxe[data-theme] body header .container.nav .md-themehead,
+html.hd-luxe[data-theme] body header .container.nav .md-searchhead{
+  display:grid!important;place-items:center;
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border-radius:10px!important;border:1px solid var(--lx-icon-border)!important;
+  background:var(--lx-icon-bg)!important;color:var(--lx-icon-color)!important;
+  box-shadow:var(--lx-icon-glow)!important;
+  margin:0!important;padding:0!important;flex:none;cursor:pointer;
+  position:static!important;transform:none!important;
+}
+html.hd-luxe[data-theme] body header .container.nav .md-burger{order:3}
+html.hd-luxe[data-theme] body header .container.nav .md-themehead{order:2}
+html.hd-luxe[data-theme] body header .container.nav .md-searchhead{order:1}
+html.hd-luxe body header .container.nav .md-burger:hover,
+html.hd-luxe body header .container.nav .md-themehead:hover,
+html.hd-luxe body header .container.nav .md-searchhead:hover{
+  border-color:var(--lx-icon-color)!important;
+  background:rgba(201,164,92,.14)!important;
+  box-shadow:0 0 18px rgba(201,164,92,.28)!important;
+}
+html.hd-luxe body header .container.nav .md-burger svg,
+html.hd-luxe body header .container.nav .md-themehead svg,
+html.hd-luxe body header .container.nav .md-searchhead svg{
+  width:18px;height:18px;stroke-width:1.75;display:block;
+  fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+}
+html.hd-luxe body header .container.nav .md-searchhead svg{transform:none!important}
+
+/* ---------- hero band: same ground as the home hero ---------- */
+html.hd-luxe body main > .mh,
+html.hd-luxe body main > .wrap > .mh,
+html.hd-luxe body .rs-hero,
+html.hd-luxe body .dl-hero,
+html.hd-luxe body .page-head,
+html.hd-luxe body .wrap > section.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100vw!important;max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  box-sizing:border-box;
+  background:var(--lx-hero-bg)!important;
+  border:0!important;border-top:0!important;border-bottom:0!important;
+  box-shadow:none!important;
+  padding:clamp(34px,5vw,62px) 0 clamp(38px,5.5vw,68px)!important;
+  text-align:center!important;
+}
+html.hd-luxe body main > .mh::before,
+html.hd-luxe body main > .wrap > .mh::before,
+html.hd-luxe body .rs-hero::before,
+html.hd-luxe body .dl-hero::before,
+html.hd-luxe body .page-head::before,
+html.hd-luxe body .wrap > section.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background-image:var(--lx-damask);background-size:132px 132px;
+  pointer-events:none;
+}
+html.hd-luxe body .mh .in,
+html.hd-luxe body .rs-hero .wrap,
+html.hd-luxe body .dl-hero,
+html.hd-luxe body .page-head,
+html.hd-luxe body .wrap > section.hero{max-width:900px;margin-inline:auto}
+html.hd-luxe body .mh .in{padding:0 clamp(16px,4vw,28px)}
+
+html.hd-luxe body .mh h1,
+html.hd-luxe body .rs-hero h1,
+html.hd-luxe body .dl-hero h1,
+html.hd-luxe body .page-head h1,
+html.hd-luxe body .wrap > section.hero h1{
+  font-family:"El Messiri","Cairo",serif!important;font-weight:700!important;
+  color:var(--lx-name)!important;
+  font-size:clamp(2rem,4.2vw,3.15rem)!important;line-height:1.24!important;
+  letter-spacing:0!important;margin:6px 0 0!important;text-align:center!important;
+}
+html.hd-luxe body .mh .kick,
+html.hd-luxe body .page-head .kick,
+html.hd-luxe body .wrap > section.hero .kick{
+  font-family:"El Messiri",Georgia,serif!important;font-weight:600!important;
+  font-size:.7rem!important;letter-spacing:.26em!important;text-transform:uppercase;
+  color:var(--lx-gold-text)!important;margin:0 0 4px!important;
+}
+html.hd-luxe body .mh .ar,
+html.hd-luxe body .mh .hero-role,
+html.hd-luxe body .wrap > section.hero .role{
+  font-family:"El Messiri","Cairo",serif!important;font-weight:600!important;
+  color:var(--lx-gold-text)!important;font-size:1.12rem!important;
+  margin:10px 0 0!important;text-align:center!important;
+}
+html.hd-luxe body .mh .hsub,
+html.hd-luxe body .page-head p,
+html.hd-luxe body .wrap > section.hero .quals,
+html.hd-luxe body .rs-hero .lead,
+html.hd-luxe body .dl-hero p{
+  color:var(--lx-muted)!important;font-size:clamp(.92rem,1.5vw,.99rem)!important;
+  line-height:1.9!important;margin:12px auto 0!important;max-width:62ch;text-align:center!important;
+}
+html.hd-luxe body .mh .rule,
+html.hd-luxe body .wrap > section.hero .rule{
+  width:min(340px,72%);height:1px;margin:22px auto 0!important;
+  background:linear-gradient(90deg,transparent,rgba(201,164,92,.75),transparent)!important;
+  border:0!important;
+}
+html.hd-luxe body .mh .btns,
+html.hd-luxe body .page-head .btns{
+  display:flex!important;flex-wrap:wrap;gap:14px;justify-content:center!important;
+  margin-top:26px!important;
+}
+html.hd-luxe body .mh .btn-g,
+html.hd-luxe body .page-head .btn-g,
+html.hd-luxe body .dl-hero .btn-g{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:0 34px;border-radius:10px;
+  border:1px solid rgba(58,32,2,.5)!important;
+  background:var(--lx-cta-bg)!important;color:var(--lx-cta-ink)!important;
+  font-family:"El Messiri","Cairo",serif!important;font-weight:700!important;font-size:1.02rem!important;
+  box-shadow:inset 0 1px 0 rgba(255,247,215,.75),0 10px 22px rgba(0,0,0,.35);
+  text-decoration:none!important;
+}
+html.hd-luxe body .mh .btn-o,
+html.hd-luxe body .page-head .btn-o{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:0 26px;border-radius:10px;
+  border:1px solid var(--lx-icon-border)!important;background:transparent!important;
+  color:var(--lx-gold-text)!important;font-family:"El Messiri","Cairo",serif!important;font-weight:600!important;
+  text-decoration:none!important;
+}
+
+
+/* bands that sit inside a max-width wrapper go full-bleed, like the home hero */
+html.hd-luxe body main > .wrap > .mh,
+html.hd-luxe body .wrap > section.hero,
+html.hd-luxe body .wrap > .page-head,
+html.hd-luxe body .wrap > .rs-hero{
+  width:100vw!important;max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  padding-inline:clamp(16px,4vw,28px)!important;
+  box-sizing:border-box;
+}
+html.hd-luxe body main > .wrap > .mh .in{max-width:900px;margin-inline:auto}
+
+/* ---------- a mounted picture, same as the home hero ---------- */
+html.hd-luxe body .lx-cover{
+  display:block;width:min(100%,var(--lx-cover-w,300px));height:auto;
+  margin:0 auto;border:0;
+  box-shadow:var(--lx-cover-shadow);
+}
+
+/* the founder portrait becomes the mounted frame */
+html.hd-luxe body .wrap > section.hero{--lx-cover-w:290px}
+html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
+
+@media(max-width:640px){
+  html.hd-luxe[data-theme] body header .container.nav{height:58px!important;min-height:58px!important;gap:8px!important}
+  html.hd-luxe[data-theme] body header .container.nav .brand{gap:9px!important}
+  html.hd-luxe[data-theme] body header .container.nav .brand .brand-seal{width:34px!important;height:34px!important;min-width:34px!important}
+  html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-en,
+  html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-lat{font-size:.54rem!important;letter-spacing:.22em!important}
+  html.hd-luxe[data-theme] body header .container.nav .brand .brand-txt .brand-ar{font-size:.88rem!important}
+  html.hd-luxe[data-theme] body header .container.nav .md-burger,
+  html.hd-luxe[data-theme] body header .container.nav .md-themehead,
+  html.hd-luxe[data-theme] body header .container.nav .md-searchhead{width:36px!important;height:36px!important;min-width:36px!important;border-radius:9px!important}
+  html.hd-luxe[data-theme] body header .container.nav .md-burger svg,
+  html.hd-luxe[data-theme] body header .container.nav .md-themehead svg,
+  html.hd-luxe[data-theme] body header .container.nav .md-searchhead svg{width:17px;height:17px}
+  html.hd-luxe body .mh h1,
+  html.hd-luxe body .rs-hero h1,
+  html.hd-luxe body .page-head h1,
+  html.hd-luxe body .wrap > section.hero h1{font-size:clamp(1.85rem,8.6vw,2.4rem)!important}
+  html.hd-luxe body .mh .ar,html.hd-luxe body .wrap > section.hero .role{font-size:1rem!important}
+  html.hd-luxe body .wrap > section.hero{--lx-cover-w:230px}
+}
