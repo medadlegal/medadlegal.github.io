@@ -93,7 +93,7 @@ a.btn,.btn,button.btn{
   font-weight:600;
   line-height:1.4;
 }
-.hero-actions .btn,.hero-actions a.btn{padding:16px 20px}
+.hero-actions .btn,.hero-actions a.btn{padding:14px 26px}
 
 /* --- coherence 2: one card box, one article measure and paragraph rhythm --- */
 .card{padding:24px}
@@ -180,7 +180,7 @@ body{margin:0}
 .share b{font-size:.95rem;color:var(--ink)}
 .share a.s,.share button.s{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(177,138,85,.45);background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:.9rem;text-decoration:none}
 .share a.s:hover,.share button.s:hover{background:rgba(177,138,85,.14);color:var(--ink);text-decoration:none}
-.share a.s svg,.share button.s svg{width:18px;height:18px;display:block;fill:currentColor;flex:none}
+.share a.s svg,.share button.s svg{width:16px;height:16px;display:block;fill:currentColor;flex:none}
 .author{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
 .author strong{display:block;font-size:1rem;color:var(--ink)}

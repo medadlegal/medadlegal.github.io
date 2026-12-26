@@ -269,7 +269,7 @@ html.lx-home[data-theme="light"] .lx-cover{
   html.lx-home body header .container.nav .md-searchhead{width:36px;height:36px;min-width:36px;border-radius:9px}
   html.lx-home body header .container.nav .md-burger svg,
   html.lx-home body header .container.nav .md-themehead svg,
-  html.lx-home body header .container.nav .md-searchhead svg{width:17px;height:17px}
+  html.lx-home body header .container.nav .md-searchhead svg{width:20px;height:20px}
   html.lx-home .lx-fig{--lx-fw:min(100%,460px)}
   /* the whole hero has to land in the first screen: name + booking button */
   html.lx-home .lx-hero{padding-top:10px;padding-bottom:44px}
@@ -304,7 +304,7 @@ html.lx-home[data-theme="light"] .lx-cover{
   html.lx-home[data-theme] body header .container.nav .md-searchhead{width:32px;height:32px;min-width:32px;border-radius:8px}
   html.lx-home[data-theme] body header .container.nav .md-burger svg,
   html.lx-home[data-theme] body header .container.nav .md-themehead svg,
-  html.lx-home[data-theme] body header .container.nav .md-searchhead svg{width:15px;height:15px}
+  html.lx-home[data-theme] body header .container.nav .md-searchhead svg{width:20px;height:20px}
 }
 
 /* ---------- 6. the search panel (built by medad-lux-hero.js) ---------- */

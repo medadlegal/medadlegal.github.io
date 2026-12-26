@@ -219,7 +219,7 @@ body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visib
 /* ===== زرار واتساب العائم (دائري 52px، تحت على الشمال) ===== */
 .md-fab{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#B18A55;color:#321923;box-shadow:0 6px 18px rgba(50,25,35,.32);z-index:80;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 .md-fab.is-on{opacity:1;visibility:visible;transform:none}
-.md-fab svg{width:26px;height:26px;fill:currentColor;display:block}
+.md-fab svg{width:20px;height:20px;fill:currentColor;display:block}
 .md-fab:hover{background:#C29A62;text-decoration:none}
 .md-fab:active{background:#9C7746}
 .md-fab:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}

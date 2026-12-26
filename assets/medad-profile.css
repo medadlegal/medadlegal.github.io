@@ -118,9 +118,9 @@ a:hover{text-decoration:underline}
 @media(min-width:640px){.avatar{width:120px;height:120px}}
 .hero h1{font-size:clamp(1.6rem,6.6vw,2.15rem);line-height:1.22;margin:0 0 4px;color:var(--heading);font-weight:700}
 .role{color:var(--gold-text);font-weight:600;font-size:1rem;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:.95rem;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:4px;border:1px solid transparent;font-weight:700;font-size:.95rem;font-family:inherit}
 .btn:hover{text-decoration:none}
-.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
 .btn-gold{background:var(--gold);color:#2A1B12;box-shadow:0 6px 18px rgba(177,138,85,.28)}
 .btn-gold:hover{filter:brightness(1.06)}
 .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
@@ -216,7 +216,7 @@ a.card-link .more{display:block;margin-top:6px;font-size:.85rem;font-weight:700;
 @media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}
 .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
 .fact .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold-text)}
-.fact .ic svg{width:18px;height:18px;fill:currentColor}
+.fact .ic svg{width:16px;height:16px;fill:currentColor}
 .fact b{display:block;font-size:.78rem;color:var(--ink-soft);font-weight:600;margin-bottom:2px}
 .fact span,.fact a{font-size:.95rem;color:var(--ink);line-height:1.5}
 .prose p{max-width:68ch}
