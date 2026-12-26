@@ -31,3 +31,48 @@ html.force-desktop .mh-navtoggle{
 }
 html.force-desktop .md-searchhead,
 html.force-desktop .md-themehead{display:none!important}
+
+/* ---------------------------------------------------------------
+   تخطيط الديسكتوب نفسه (مش الهيدر بس) تحت force-desktop.
+   القواعد دي بتغلب بلوكات الموبايل في lux-hero/core/site لأنها
+   آخر ملف في الترتيب وبتستخدم !important وتخصيص أعلى.
+   --------------------------------------------------------------- */
+/* الهيرو: عمودين — النص والبرواز — زي الكمبيوتر */
+html.force-desktop.lx-home .lx-hero-in{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,min(460px,44%))!important;
+  gap:clamp(20px,3.4vw,56px)!important;align-items:center!important;
+  justify-items:stretch!important;text-align:start!important;
+  max-width:1120px!important;margin-inline:auto!important;
+  padding-inline:clamp(16px,3vw,28px)!important;
+}
+html.force-desktop.lx-home .lx-copy{grid-column:1!important;grid-row:1!important;display:block!important;align-items:initial!important;text-align:start!important}
+html.force-desktop.lx-home .lx-fig{grid-column:2!important;grid-row:1!important;width:auto!important;max-width:100%!important}
+html.force-desktop.lx-home .lx-en,
+html.force-desktop.lx-home .lx-spec,
+html.force-desktop.lx-home .lx-terms{text-align:start!important;margin-inline:0!important}
+html.force-desktop.lx-home .lx-cta{width:auto!important;max-width:none!important;min-height:0!important;font-size:1rem!important;padding:16px 34px!important}
+html.force-desktop.lx-home .lx-name{font-size:clamp(2.2rem,3.4vw,3.35rem)!important}
+html.force-desktop.lx-home .lx-spec{font-size:1.02rem!important;line-height:1.9!important}
+html.force-desktop.lx-home .lx-terms{font-size:.86rem!important}
+html.force-desktop body header .container.nav{height:66px!important;min-height:66px!important;flex-wrap:nowrap!important}
+/* الأقسام والشبكات */
+html.force-desktop .section{padding-block:96px!important}
+html.force-desktop .section-head{margin-bottom:48px!important}
+html.force-desktop .container{padding-inline:clamp(20px,3vw,40px)!important}
+html.force-desktop .card{padding:32px!important}
+html.force-desktop .grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+html.force-desktop .grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))!important}
+html.force-desktop .founder{grid-template-columns:132px 1fr!important;text-align:start!important}
+html.force-desktop .foot{flex-wrap:nowrap!important;align-items:center!important}
+html.force-desktop .article-body p{max-width:none!important}
+/* شاشة ضيقة جدًا في وضع الديسكتوب: نضيّق الهيدر عشان التسعة بنود تدخل */
+@media(max-width:1050px){
+  html.force-desktop body header .container.nav .nav-links a{font-size:.6rem!important;padding:6px 6px!important}
+  html.force-desktop body header .container.nav{gap:4px!important}
+  html.force-desktop body header .container.nav .brand .brand-en{font-size:.5rem!important;letter-spacing:.14em!important}
+}
+@media(max-width:1050px){
+  html.force-desktop header .brand-l1{font-size:.6rem!important;letter-spacing:.02em!important;white-space:nowrap!important}
+  html.force-desktop header .brand-l2{display:none!important}
+}
