@@ -139,3 +139,11 @@ html[data-theme] body footer .container{padding-block:clamp(28px,4vw,44px)!impor
   html[data-theme] body .eyebrow{letter-spacing:.2em!important}
   html[data-theme] body .eyebrow::after{flex-basis:30px}
 }
+
+/* 13) درج القائمة على الديسكتوب: بيتنهي بعد «تواصل» — بدون شريط الوضع الليلي،
+   ولا شريط واتساب/اتصال، ولا سطر المواعيد. الموبايل زي ما هو (≤860px). */
+@media(min-width:861px){
+  #medadDrawer .md-theme{display:none!important}
+  #medadDrawer .md-foot{display:none!important}
+  #medadDrawer .md-list{margin-bottom:0!important}
+}
