@@ -789,3 +789,120 @@ html.ds body .md-drawer .md-scrim[data-open="true"]{opacity:1}
 /* the theme row is a <button>: reset the UA border that drew a white box on the panel edge */
 html.ds body .md-drawer .md-row{border:0!important;border-bottom:1px solid rgba(177,138,85,.16)!important}
 html.ds body .md-drawer .md-row:last-child{border-bottom:0!important}
+
+/* ============================================================
+   IDENTITY + RHYTHM PASS (26 Dec, after his phone review)
+   One spacing scale, the damask field back at strength, a value
+   change between bands, the name at full presence, cards with an edge.
+   ============================================================ */
+/* 1. one vertical rhythm */
+html.ds{--rh-1:28px;--rh-2:40px;--rh-3:52px;--rh-4:64px;--rh-5:88px}
+@media(min-width:641px){html.ds{--rh-1:40px;--rh-2:56px;--rh-3:80px;--rh-4:104px;--rh-5:136px}}
+html.ds body main .section{padding-block:var(--rh-4)!important}
+html.ds body main .section + .section{padding-top:var(--rh-3)!important}
+html.ds body .hs-band > .section.container{padding-block:var(--rh-3)!important}
+
+/* 2. the ground gets its depth back: damask at close to the old weight */
+html.ds[data-bd]{--bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E6CE96' stroke-opacity='.28' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.12'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.12'/%3E%3C/g%3E%3C/svg%3E")}
+html.ds[data-bd][data-theme="light"]{--bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238A6A2F' stroke-opacity='.26' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.11'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.11'/%3E%3C/g%3E%3C/svg%3E")}
+html.ds[data-bd] body .lx-hero::before{
+  display:block!important;background-image:var(--bd-damask)!important;background-size:184px 184px!important;
+  background-repeat:repeat!important;opacity:1!important;
+  -webkit-mask-image:radial-gradient(ellipse 96% 104% at 50% 46%, #000 74%, rgba(0,0,0,.86) 88%, transparent 100%);
+  mask-image:radial-gradient(ellipse 96% 104% at 50% 46%, #000 74%, rgba(0,0,0,.86) 88%, transparent 100%);
+}
+/* the same material under the content bands, quieter */
+html.ds[data-bd] body .hs,html.ds[data-bd] body .hs-band{position:relative;isolation:isolate}
+html.ds[data-bd] body .hs::before,html.ds[data-bd] body .hs-band::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--bd-damask);background-size:160px 160px;background-repeat:repeat;
+  opacity:.42;
+}
+/* a value change between bands, so the page is not one flat burgundy */
+html.ds body .hs-hero{background:#241019!important}
+html.ds body .hs{background:#2C1119!important}
+html.ds body .hs-band{background:#1F0B12!important}
+html.ds[data-theme="light"] body .hs-hero{background:#FBF6EC!important}
+html.ds[data-theme="light"] body .hs{background:#FFFDF7!important}
+html.ds[data-theme="light"] body .hs-band{background:#F4EBDC!important}
+
+/* 3. the name keeps the weight it had */
+html.ds body .lx-name{font-size:clamp(40px,4.9vw,64px)!important;line-height:1.1!important;letter-spacing:-.005em}
+html.ds body .lx-en{letter-spacing:.30em!important}
+html.ds body .lx-hero .lx-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px rgba(0,0,0,.34)!important}
+html.ds body .section-head .eyebrow,html.ds body .eyebrow{letter-spacing:.22em!important}
+
+/* 4. cards read as objects on the ground */
+html.ds body .card{
+  background:#341521!important;border-color:rgba(201,164,92,.24)!important;
+  box-shadow:0 1px 0 rgba(255,246,220,.05) inset,0 16px 34px rgba(0,0,0,.30)!important;
+}
+html.ds[data-theme="light"] body .card{
+  background:#FFFDF7!important;border-color:rgba(138,106,47,.24)!important;
+  box-shadow:0 1px 0 #FFFFFF inset,0 12px 26px rgba(90,60,20,.10)!important;
+}
+
+/* ============================================================
+   THE OLD PALETTE, EXACTLY — tokens lifted from the pre-redesign
+   site at 5b60969 (medad-lux-hero.css / medad-luxe-chrome.css /
+   medad-luxury.css). The new system's own steps were lighter and
+   flatter; these are the values the site had before the redesign.
+   ============================================================ */
+html.ds{
+  --ds-ground:#2A0B12;        /* old --lx-hero-bg mid stop */
+  --ds-surface:#3C202E;       /* old --surface (dark) */
+  --ds-surface-2:#33202B;
+  --ds-surface-3:#3F2634;
+  --ds-ink:#FBF6EC;           /* old --lx-name / --typo-head */
+  --ds-ink-2:#D8CCBC;         /* old --lx-body */
+  --ds-ink-3:#B6A695;         /* old --lx-muted */
+  --ds-gold:#C9A45C;          /* old --lx-gold-2 */
+  --ds-gold-soft:#D3B98F;     /* old --lx-gold-text */
+  --ds-gold-deep:#8A6A2F;     /* old --lx-gold-3 */
+  --ds-gold-ink:#2A1512;      /* old --lx-cta-ink */
+  --ds-hair:rgba(201,164,92,.34);
+  --ds-hair-2:rgba(201,164,92,.46);   /* old --lx-icon-border */
+  --ds-hair-3:rgba(243,223,174,.62);
+  --ds-shadow:0 18px 44px rgba(0,0,0,.38);       /* old --lx-head-shadow */
+  --ds-shadow-soft:0 10px 30px rgba(0,0,0,.28);
+  --bg:var(--ds-ground);--surface:var(--ds-surface);--ink:var(--ds-ink);
+  --ink-soft:var(--ds-ink-2);--line:var(--ds-hair);--gold:var(--ds-gold);--accent:var(--ds-gold);
+}
+html.ds[data-theme="light"]{
+  --ds-ground:#F4EAD6;        /* old light --lx-hero-bg first stop */
+  --ds-surface:#FFFFFF;       /* old --surface (light) */
+  --ds-surface-2:#F7EFE0;
+  --ds-surface-3:#EFE3CB;
+  --ds-ink:#321923;           /* old --typo-head */
+  --ds-ink-2:#463B40;         /* old --typo-body */
+  --ds-ink-3:#6B5A48;         /* old --lx-muted */
+  --ds-gold:#8A6A2F;
+  --ds-gold-soft:#6B4E24;     /* old --lx-gold-text */
+  --ds-gold-deep:#5A3F1B;
+  --ds-gold-ink:#FBF6EC;
+  --ds-hair:rgba(138,106,47,.26);
+  --ds-hair-2:rgba(138,106,47,.38);
+  --ds-hair-3:rgba(150,116,52,.62);
+  --ds-shadow:0 18px 40px rgba(90,60,20,.14);
+  --ds-shadow-soft:0 8px 22px rgba(90,60,20,.10);
+}
+
+/* the hero ground is the old radial field, verbatim */
+html.ds body .hs-hero{background:radial-gradient(1200px 620px at 50% -10%,#3B1119 0%,#2A0B12 45%,#160609 100%)!important}
+html.ds body .hs{background:#2A0B12!important}
+html.ds body .hs-band{background:#200A10!important}
+html.ds[data-theme="light"] body .hs-hero{background:linear-gradient(180deg,#F4EAD6 0%,#EFE3CB 55%,#E9DCC0 100%)!important}
+html.ds[data-theme="light"] body .hs{background:#F7EFE0!important}
+html.ds[data-theme="light"] body .hs-band{background:#EFE3CB!important}
+
+/* cards: the old dark surface, with an edge that reads on the deeper ground */
+html.ds body .card{background:#3C202E!important;border-color:rgba(201,164,92,.34)!important;
+  box-shadow:0 1px 0 rgba(243,223,174,.06) inset,0 18px 38px rgba(0,0,0,.34)!important}
+html.ds[data-theme="light"] body .card{background:#FFFFFF!important;border-color:rgba(138,106,47,.26)!important;
+  box-shadow:0 1px 0 #FFFFFF inset,0 12px 26px rgba(90,60,20,.10)!important}
+
+/* the gold CTA keeps the old gradient */
+html.ds body .btn-primary,html.ds body .lx-cta{
+  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
+  color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
+}
