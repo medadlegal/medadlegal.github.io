@@ -235,6 +235,30 @@ html.hd-luxe body .wrap > .rs-hero{
 }
 html.hd-luxe body main > .wrap > .mh .in{max-width:900px;margin-inline:auto}
 
+/* ---------- no dead strip between the header and the first band ---------- */
+html.hd-luxe body main:has(> :first-child.mh),
+html.hd-luxe body main:has(> :first-child.page-head),
+html.hd-luxe body main:has(> :first-child.rs-hero),
+html.hd-luxe body main:has(> :first-child.dl-hero),
+html.hd-luxe body main:has(> :first-child.hero),
+html.hd-luxe body main:has(> .wrap:first-child > .mh:first-child),
+html.hd-luxe body main:has(> .wrap:first-child > .page-head:first-child),
+html.hd-luxe body main:has(> .wrap:first-child > .rs-hero:first-child),
+html.hd-luxe body main:has(> .wrap:first-child > .dl-hero:first-child),
+html.hd-luxe body main:has(> .wrap:first-child > section.hero:first-child){
+  padding-top:0!important;margin-top:0!important;
+}
+/* an empty breadcrumb container collapses instead of leaving a dead band */
+html.hd-luxe body main > nav.bc:empty,
+html.hd-luxe body main > nav.breadcrumb:empty,
+html.hd-luxe body main > .bc:empty,
+html.hd-luxe body main > .breadcrumb:empty,
+html.hd-luxe body main > .crumbs:empty,
+html.hd-luxe body main > .crumb:empty,
+html.hd-luxe body main > nav:empty{
+  display:none!important;height:0!important;padding:0!important;margin:0!important;border:0!important;
+}
+
 /* ---------- a mounted picture, same as the home hero ---------- */
 html.hd-luxe body .lx-cover{
   display:block;width:min(100%,var(--lx-cover-w,300px));height:auto;
