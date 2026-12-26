@@ -412,7 +412,35 @@ if (!location.hash || location.hash === "#" || location.hash === "#/") {
 <link rel="apple-touch-icon" href="/admin/icon-192.png">
 <link rel="stylesheet" href="/admin/admin-mobile.css">
 <!-- admin-pwa:head:end -->
-<link rel="stylesheet" href="/assets/medad-core.css?v=29"><link rel="stylesheet" href="/assets/medad-header.css?v=24"></head>
+<link rel="stylesheet" href="/assets/medad-core.css?v=29"><link rel="stylesheet" href="/assets/medad-header.css?v=24">
+<style id="admConsultsCss">
+.cn-item{border:1px solid rgba(177,138,85,.28);border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,.02);overflow:hidden}
+.cn-head{display:flex;align-items:center;gap:10px;width:100%;padding:14px 14px;background:none;border:0;color:inherit;text-align:start;cursor:pointer;font:inherit}
+.cn-main{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
+.cn-sub{font-weight:700;font-size:.98rem;line-height:1.35}
+.cn-date{font-size:.78rem;opacity:.7;font-variant-numeric:tabular-nums}
+.cn-pill{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid rgba(177,138,85,.5);white-space:nowrap}
+.cn-pill.st-new{background:rgba(201,164,106,.18);color:#EBD3A6}
+.cn-pill.st-replied{background:rgba(120,170,120,.16);color:#BFE3BF}
+.cn-pill.st-closed{background:rgba(255,255,255,.06);color:#C9BCA9}
+.cn-chev{transition:transform .18s ease;opacity:.7;font-size:1.2rem}
+.cn-head[aria-expanded="true"] .cn-chev{transform:rotate(90deg)}
+.cn-body{padding:0 14px 14px;border-top:1px solid rgba(177,138,85,.18)}
+.cn-answers{margin:12px 0 8px}
+.cn-row{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(177,138,85,.16);font-size:.9rem;line-height:1.6}
+.cn-row:last-child{border-bottom:0}
+.cn-lab{flex:0 0 42%;opacity:.75}
+.cn-val{flex:1 1 auto;font-weight:600}
+.cn-meta{font-size:.78rem;opacity:.7;margin-bottom:12px}
+.cn-field{display:block;margin:0 0 12px}
+.cn-field>span{display:block;font-size:.8rem;opacity:.8;margin-bottom:6px}
+.cn-field select,.cn-field textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(177,138,85,.4);background:rgba(0,0,0,.18);color:inherit;font:inherit}
+.cn-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cn-del{padding:11px 16px;border-radius:10px;border:1px solid rgba(220,90,90,.55);background:rgba(220,90,90,.12);color:#F0B4B4;font:inherit;cursor:pointer}
+.cn-del:active{background:rgba(220,90,90,.24)}
+.cn-state{display:block;margin-top:8px;opacity:.75}
+</style>
+</head>
 <body><style id="a11y-css">.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:#B18A55;color:#2A1B12;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;font-weight:700}.skip-link:focus{inset-inline-start:0}</style><a class="skip-link" href="#app">تخطّي إلى المحتوى</a>
 <header><div class="container nav"><a aria-label="محمود هشام، مؤسس مِداد للمحاماة" class="brand" href="/"><img class="brand-seal seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><img class="brand-seal seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><span class="brand-txt"><span class="brand-lat">Mahmoud Hesham | Medad</span></span></a><nav class="nav-links" id="navLinks"><a href="/">الرئيسية</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/apps/">التطبيقات</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/contact/">تواصل</a></nav></div></header>
 <main id="app" data-pagefind-body></main>
@@ -1385,16 +1413,106 @@ document.addEventListener("click",function(e){
 });
 function admConsultsHTML(){
   const rows=ADM_STATE.consults;
-  if(rows===null)return '<div class="card" style="margin-bottom:26px"><p style="opacity:.8;margin:0">تعذّر تحميل طلبات «ملف مبدئي» — لو الحساب مسجّل والقراءة مسموحة هتظهر هنا.</p></div>';
+  if(rows===null)return '<div class="card" id="admConsults"><p style="opacity:.8;margin:0">تعذّر تحميل طلبات «ملف مبدئي» — لو الحساب مسجّل والقراءة مسموحة هتظهر هنا.</p></div>';
   const nNew=rows.filter(r=>r.status==="new").length;
-  const body=rows.map(r=>`<tr>
-    <td style="text-align:right"><small>${esc(new Date(r.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"}))}</small></td>
-    <td style="text-align:right"><strong>${esc(r.subject||"ملف مبدئي")}</strong><br><small>${esc(r.area_slug||"")} · ${esc(r.status||"")}</small></td>
-    <td style="text-align:right;white-space:pre-line;max-width:520px">${esc(r.message||"")}</td></tr>`).join("");
-  return `<div class="card" style="margin-bottom:26px">
-    <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">ملف مبدئي — طلبات (${rows.length}) — جديد: ${nNew}</h3></div>
-    ${rows.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">${body}</table></div>`:'<p style="opacity:.7">مفيش طلبات لسه.</p>'}</div>`;
+  const ST={new:"جديد",replied:"تم الرد",closed:"مغلق"};
+  const items=rows.map(function(r){
+    const when=new Date(r.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"});
+    const lines=String(r.message||"").split("\n").filter(function(l){return l.trim() && !/^بدون اسم/.test(l);});
+    const dl=lines.map(function(l){
+      const i=l.indexOf(":");
+      const lab=i>0?l.slice(0,i):"";
+      const val=i>0?l.slice(i+1).trim():l;
+      return '<div class="cn-row">'+(lab?'<span class="cn-lab">'+esc(lab)+'</span>':'')+'<span class="cn-val">'+esc(val)+'</span></div>';
+    }).join("");
+    const st=r.status||"new";
+    return '<div class="cn-item" data-cid="'+esc(r.id)+'">'+
+      '<button type="button" class="cn-head" data-ctoggle="'+esc(r.id)+'" aria-expanded="false">'+
+        '<span class="cn-main"><span class="cn-sub">'+esc(r.subject||"ملف مبدئي")+'</span>'+
+        '<span class="cn-date">'+esc(when)+'</span></span>'+
+        '<span class="cn-pill st-'+esc(st)+'" data-cpill="'+esc(r.id)+'">'+(ST[st]||st)+'</span>'+
+        '<span class="cn-chev" aria-hidden="true">›</span>'+
+      '</button>'+
+      '<div class="cn-body" data-cbody="'+esc(r.id)+'" hidden>'+
+        '<div class="cn-answers">'+(dl||'<div class="cn-row"><span class="cn-val">مفيش إجابات محفوظة</span></div>')+'</div>'+
+        '<div class="cn-meta">الموقف: '+esc(r.area_slug||"—")+' · وقت الوصول: '+esc(when)+' · الحالة: <span data-cpilltxt="'+esc(r.id)+'">'+(ST[st]||st)+'</span></div>'+
+        '<label class="cn-field"><span>الحالة</span><select data-cstatus="'+esc(r.id)+'">'+
+          Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===st?' selected':'')+'>'+ST[k]+'</option>';}).join("")+
+        '</select></label>'+
+        '<label class="cn-field"><span>ملاحظة داخلية</span><textarea data-cnote="'+esc(r.id)+'" rows="3" placeholder="ملاحظة تظهر لك وحدك">'+esc(r.notes||"")+'</textarea></label>'+
+        '<div class="cn-actions"><button type="button" class="btn btn-ghost" data-cnote-save="'+esc(r.id)+'">حفظ الملاحظة</button>'+
+        '<button type="button" class="cn-del" data-cdel="'+esc(r.id)+'">حذف الطلب</button></div>'+
+        '<small class="cn-state" data-cstate="'+esc(r.id)+'"></small>'+
+      '</div></div>';
+  }).join("");
+  return '<div class="card" id="admConsults">'+
+    '<div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">طلبات ملف مبدئي (<span id="admConsultsN">'+rows.length+'</span>) — جديد: <span id="admConsultsNew">'+nNew+'</span></h3></div>'+
+    (rows.length?items:'<p style="opacity:.7">مفيش طلبات لسه.</p>')+'</div>';
 }
+function admConsultsCount(){
+  const rows=ADM_STATE.consults||[];
+  const n=document.getElementById("admConsultsN"), nn=document.getElementById("admConsultsNew");
+  if(n)n.textContent=rows.length;
+  if(nn)nn.textContent=rows.filter(r=>r.status==="new").length;
+  const badge=document.getElementById("admConsultsBadge");
+  if(badge){const k=rows.filter(r=>r.status==="new").length;badge.textContent=k?(" ("+k+")"):"";}
+}
+async function admConsultsPatch(id,patch,stEl){
+  try{
+    await sbFetch("/rest/v1/consultation_requests?id=eq."+encodeURIComponent(id),{method:"PATCH",
+      headers:{Prefer:"return=minimal"},body:JSON.stringify(patch)});
+    const row=(ADM_STATE.consults||[]).find(r=>r.id===id);
+    if(row)Object.assign(row,patch);
+    admConsultsCount();
+    if(stEl)stEl.textContent="اتحفظ "+new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+  }catch(e){ if(stEl)stEl.textContent="تعذّر الحفظ: "+(e&&e.message||e); }
+}
+document.addEventListener("click",function(e){
+  if(!e.target||!e.target.closest)return;
+  const tg=e.target.closest("[data-ctoggle]");
+  if(tg){
+    const id=tg.getAttribute("data-ctoggle");
+    const body=document.querySelector('[data-cbody="'+id+'"]');
+    const open=body&&!body.hasAttribute("hidden");
+    if(body){ if(open){body.setAttribute("hidden","");} else {body.removeAttribute("hidden");} }
+    tg.setAttribute("aria-expanded",open?"false":"true");
+    return;
+  }
+  const sv=e.target.closest("[data-cnote-save]");
+  if(sv){
+    const id=sv.getAttribute("data-cnote-save");
+    const ta=document.querySelector('[data-cnote="'+id+'"]');
+    admConsultsPatch(id,{notes:ta?ta.value:null},document.querySelector('[data-cstate="'+id+'"]'));
+    return;
+  }
+  const del=e.target.closest("[data-cdel]");
+  if(del){
+    const id=del.getAttribute("data-cdel");
+    if(!window.confirm("حذف الطلب نهائيًا؟ مفيش رجوع.")) return;
+    const stEl=document.querySelector('[data-cstate="'+id+'"]');
+    if(stEl)stEl.textContent="بيتم الحذف…";
+    sbFetch("/rest/v1/consultation_requests?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}})
+      .then(function(){
+        ADM_STATE.consults=(ADM_STATE.consults||[]).filter(r=>r.id!==id);
+        const item=document.querySelector('.cn-item[data-cid="'+id+'"]');
+        if(item)item.remove();
+        admConsultsCount();
+      })
+      .catch(function(err){ if(stEl)stEl.textContent="تعذّر الحذف: "+(err&&err.message||err); });
+    return;
+  }
+});
+document.addEventListener("change",function(e){
+  if(!e.target||!e.target.closest)return;
+  const sel=e.target.closest("[data-cstatus]");
+  if(!sel)return;
+  const id=sel.getAttribute("data-cstatus"), v=sel.value;
+  const ST={new:"جديد",replied:"تم الرد",closed:"مغلق"};
+  const pill=document.querySelector('[data-cpill="'+id+'"]'), txt=document.querySelector('[data-cpilltxt="'+id+'"]');
+  if(pill){pill.className="cn-pill st-"+v;pill.textContent=ST[v]||v;}
+  if(txt)txt.textContent=ST[v]||v;
+  admConsultsPatch(id,{status:v},document.querySelector('[data-cstate="'+id+'"]'));
+});
 function admBookingsHTML(){
   const rows=ADM_STATE.bookings;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الحجوزات. تأكد من تنفيذ ملف SQL الخاص بالحجوزات وأنك مسجّل بحساب الأدمن.</p></div>';
@@ -1656,8 +1774,9 @@ function adminPanelHTML(){
       <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelFile('${x.id}','${esc(x.storage_path)}')">حذف</button>
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
+  const nNewC=(s.consults||[]).filter(r=>r.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="settings"}" class="btn ${s.tab==="settings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('settings')">إعدادات متقدمة</button><button role="tab" aria-selected="${s.tab==="seo"}" class="btn ${s.tab==="seo"?"btn-primary":"btn-ghost"}" onclick="admSetTab('seo')">عناوين الصفحات</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="consults"}" class="btn ${s.tab==="consults"?"btn-primary":"btn-ghost"}" onclick="admSetTab('consults')">طلبات ملف مبدئي<span id="admConsultsBadge">${nNewC?" ("+nNewC+")":""}</span></button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="settings"}" class="btn ${s.tab==="settings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('settings')">إعدادات متقدمة</button><button role="tab" aria-selected="${s.tab==="seo"}" class="btn ${s.tab==="seo"?"btn-primary":"btn-ghost"}" onclick="admSetTab('seo')">عناوين الصفحات</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="seo")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>عناوين الصفحات</h2></div>
@@ -1678,8 +1797,10 @@ function adminPanelHTML(){
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admFaqHTML()}`;
   if(s.tab==="home")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الصفحة الرئيسية</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admHomeHTML()}`;
-  if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
-    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admConsultsHTML()}${admBookingsHTML()}`;
+  if(s.tab==="bookings")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>الحجوزات</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admBookingsHTML()}`;
+  if(s.tab==="consults")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>طلبات ملف مبدئي</h2></div>
+    <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admConsultsHTML()}`;
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>
   ${tabs}${admStatsHTML()}
