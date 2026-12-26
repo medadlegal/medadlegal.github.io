@@ -709,3 +709,16 @@ html body .lx-cover{
   html body .lx-cta{margin-top:14px!important}
   html body .lx-terms{margin-top:10px!important;font-size:12.5px!important;line-height:1.7!important}
 }
+
+/* ---------------------------------------------------------------
+   Two icon sizes and nothing else: 16 for inline, 20 for cards and
+   floating controls. These three came from places the earlier sweep
+   could not reach: a 1em icon inside .ico, inline width="14" on the
+   fact icons, and the floating button's own svg.
+   --------------------------------------------------------------- */
+html body .card .ico svg,
+html body .card .icon svg,
+html body a.md-fab svg,
+html body .md-fab svg{width:20px!important;height:20px!important}
+html body svg[width="14"],html body svg[height="14"]{width:16px!important;height:16px!important}
+html body .facts svg{vertical-align:-3px!important}
