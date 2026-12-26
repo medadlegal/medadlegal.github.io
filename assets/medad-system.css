@@ -786,3 +786,6 @@ html.ds[data-theme="light"] body header.lux-scrolled{background:#FBF6EC!importan
 html.ds body .md-drawer .md-list{flex:0 1 auto!important;overflow-y:auto!important}
 html.ds body .md-drawer .md-foot{margin-top:auto!important}
 html.ds body .md-drawer .md-scrim[data-open="true"]{opacity:1}
+/* the theme row is a <button>: reset the UA border that drew a white box on the panel edge */
+html.ds body .md-drawer .md-row{border:0!important;border-bottom:1px solid rgba(177,138,85,.16)!important}
+html.ds body .md-drawer .md-row:last-child{border-bottom:0!important}
