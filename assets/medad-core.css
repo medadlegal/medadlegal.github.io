@@ -611,3 +611,14 @@ html[data-theme="light"] body img.portrait{
 @media(min-width:641px){
   html body img.portrait{max-width:220px!important;margin-bottom:22px}
 }
+
+/* ---------------------------------------------------------------
+   Inner pages: the hero bands are drawn with width:100vw so they
+   can bleed past the wrapper. On a browser with a classic
+   scrollbar, 100vw is the scrollbar width wider than the viewport,
+   so a phone can scroll a few pixels sideways. clip (not hidden)
+   keeps the bleed and kills the sideways scroll without turning
+   the page into a scroll container.
+   --------------------------------------------------------------- */
+html{overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}

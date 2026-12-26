@@ -286,12 +286,17 @@
       icons.forEach(function (a) { foot.appendChild(a); });
     }
     gateLibraryLink();
+    setTimeout(gateLibraryLink, 900);
+    setTimeout(gateLibraryLink, 2400);
   }
 
   /* مكتبة الملفات: لينك الفوتر بيظهر بس لو فيه ملف PDF منشور فعلًا.
      القاعدة عرضية بالكامل: مفيش تعديل بيانات، وأول ما ينشر ملف بيرجع يظهر لوحده. */
   function gateLibraryLink() {
-    var links = $$('footer a[href]').filter(function (a) {
+    /* كل لينكات المكتبة، مش الفوتر بس: صفحة /library/ فاضية فعلاً (مفيش ملف
+       منشور في الداتابيز)، فمينفعش القائمة تعد بواحد. أول ما ينشر ملف
+       اللينكات ترجع لوحدها. */
+    var links = $$('a[href]').filter(function (a) {
       var h = String(a.getAttribute('href') || '').replace(/\/+$/, '');
       return h === '/library' || h === 'library' || /\/library$/.test(h);
     });
