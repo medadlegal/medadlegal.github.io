@@ -158,3 +158,17 @@ html[data-theme] body footer .container{padding-block:clamp(28px,4vw,44px)!impor
   html[data-theme] body header .container.nav .brand.brand .brand-txt{min-width:0!important;overflow:visible!important}
   html[data-theme] body header .container.nav .brand.brand{gap:8px!important;min-width:0!important}
 }
+
+/* 15) مجموعة أيقونات واحدة على الموقع كله: شبكة 20px، نفس سُمك الخط (1.75)،
+   ونفس التوسيط في الزرار. مفيش تغيير في أي فعل أو لينك. */
+html body .lu{width:20px!important;height:20px!important;stroke-width:1.75!important}
+html body .md-burger .lu{width:20px!important;height:20px!important}
+html body header .icon-btn,
+html body header button{display:inline-grid!important;place-items:center!important;line-height:0!important}
+html body header .icon-btn svg,
+html body header button svg{display:block!important;width:20px!important;height:20px!important;margin:0!important;flex:none!important}
+html body header .icon-btn svg[stroke],
+html body header button svg[stroke],
+html body header svg[stroke-width]{stroke-width:1.75!important}
+html body .card .ico svg,html body .card .icon svg,html body .ico svg{width:20px!important;height:20px!important;display:block!important}
+html body .ico{display:inline-grid!important;place-items:center!important;line-height:0!important}
