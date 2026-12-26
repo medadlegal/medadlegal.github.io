@@ -149,7 +149,7 @@ html body header .container.nav .icon-btn svg,
 html body header .container.nav .md-burger svg,
 html body header .container.nav .md-searchhead svg,
 html body header .container.nav .mh-burger svg{
-  width:18px!important;height:18px!important;display:block!important;
+  width:20px!important;height:20px!important;display:block!important;
   stroke-width:1.7!important;fill:none!important;stroke:currentColor!important;
 }
 html body header .container.nav .md-searchhead svg{transform:translate(.4px,.4px)!important}
@@ -160,7 +160,7 @@ html body header .container.nav .md-searchhead:focus-visible{
 }
 html body header .container.nav .icon-btn .lu{
   position:absolute!important;inset:0!important;margin:auto!important;
-  display:block!important;width:18px!important;height:18px!important;
+  display:block!important;width:20px!important;height:20px!important;
   transition:opacity .1s linear,transform .16s ease!important;
 }
 html body header .container.nav .icon-btn .lu-theme-moon{opacity:1!important;transform:none!important;transition-delay:.1s!important}

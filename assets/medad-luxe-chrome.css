@@ -120,7 +120,7 @@ html.hd-luxe body header .container.nav .md-searchhead:hover{
 html.hd-luxe body header .container.nav .md-burger svg,
 html.hd-luxe body header .container.nav .md-themehead svg,
 html.hd-luxe body header .container.nav .md-searchhead svg{
-  width:18px;height:18px;stroke-width:1.75;display:block;
+  width:20px;height:20px;stroke-width:1.75;display:block;
   fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
 }
 html.hd-luxe body header .container.nav .md-searchhead svg{transform:none!important}
@@ -286,7 +286,7 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
   html.hd-luxe body .mh h1,
   html.hd-luxe body .rs-hero h1,
   html.hd-luxe body .page-head h1,
-  html.hd-luxe body .wrap > section.hero h1{font-size:clamp(1.85rem,8.6vw,2.4rem)!important}
+  html.hd-luxe body .wrap > section.hero h1{font-size:clamp(30px,3.5vw,50px)!important}
   html.hd-luxe body .mh .ar,html.hd-luxe body .wrap > section.hero .role{font-size:1rem!important}
   html.hd-luxe body .wrap > section.hero{--lx-cover-w:230px}
 }

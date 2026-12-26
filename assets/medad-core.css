@@ -301,7 +301,7 @@ html[data-theme="dark"] .section-head h2{color:var(--gold)}
 .eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:8px}
 .grid{display:grid;gap:20px}
 .card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;
   padding:28px;box-shadow:var(--shadow);transition:.25s;display:block;color:var(--ink);
 }
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
@@ -632,8 +632,6 @@ html body h1{font-size:clamp(30px,3.5vw,50px)!important;line-height:1.18!importa
 html body h2{font-size:clamp(24px,2.3vw,34px)!important;line-height:1.26!important;letter-spacing:-.005em}
 html body h3{font-size:clamp(19px,1.5vw,22px)!important;line-height:1.35!important}
 html body h4,html body h5,html body h6{font-size:clamp(16px,1.1vw,18px)!important;line-height:1.4!important}
-  width:20px!important;height:20px!important;flex:0 0 20px!important;
-}
 html body :is(.card,.acard,.vcard){
   border-radius:4px!important;padding:22px!important;
 }
@@ -694,3 +692,20 @@ html body .lx-cover{
   text-align:center;white-space:nowrap;pointer-events:none;
 }
 @media(max-width:640px){.member-plate{font-size:clamp(10px,3.1vw,14px);border-radius:4px}}
+
+/* ---------------------------------------------------------------
+   Hero on a phone, from his spec: portrait -> Arabic name -> role ->
+   short description -> CTA, no duplicated English name (the plate
+   in the frame already carries it), and less total height.
+   --------------------------------------------------------------- */
+@media(max-width:640px){
+  html body .lx-en{display:none!important}
+  html body .lx-cover{max-height:330px!important;width:auto!important;max-width:100%!important}
+  html body .lx-hero{padding-top:6px!important;padding-bottom:26px!important}
+  html body .lx-hero-in{gap:14px!important}
+  html body .lx-name{font-size:clamp(28px,8.6vw,38px)!important;margin:0!important}
+  html body .lx-role{margin-top:6px!important}
+  html body .lx-spec{margin-top:8px!important;line-height:1.75!important}
+  html body .lx-cta{margin-top:14px!important}
+  html body .lx-terms{margin-top:10px!important;font-size:12.5px!important;line-height:1.7!important}
+}

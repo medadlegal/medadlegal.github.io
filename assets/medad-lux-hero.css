@@ -173,7 +173,7 @@ html.lx-home body header .container.nav .md-searchhead:hover{
 html.lx-home body header .container.nav .md-burger svg,
 html.lx-home body header .container.nav .md-themehead svg,
 html.lx-home body header .container.nav .md-searchhead svg{
-  width:18px;height:18px;stroke-width:1.75;display:block;
+  width:20px;height:20px;stroke-width:1.75;display:block;
   fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
 }
 html.lx-home body header .container.nav .md-searchhead svg{transform:none!important}
