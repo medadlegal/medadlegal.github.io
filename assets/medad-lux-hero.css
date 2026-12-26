@@ -272,14 +272,14 @@ html.lx-home[data-theme="light"] .lx-cover{
   html.lx-home body header .container.nav .md-searchhead svg{width:17px;height:17px}
   html.lx-home .lx-fig{--lx-fw:min(100%,460px)}
   /* the whole hero has to land in the first screen: name + booking button */
-  html.lx-home .lx-hero{padding-top:14px;padding-bottom:56px}
-  html.lx-home .lx-hero-in{gap:20px}
+  html.lx-home .lx-hero{padding-top:10px;padding-bottom:44px}
+  html.lx-home .lx-hero-in{gap:14px}
   html.lx-home .lx-en{margin-bottom:6px}
   html.lx-home .lx-name{font-size:clamp(2.35rem,9.8vw,3.05rem)}
   html.lx-home .lx-role{margin-top:10px;font-size:1rem}
   html.lx-home .lx-spec{margin-top:10px;font-size:.94rem;line-height:1.85}
   html.lx-home .lx-cta{margin-top:18px;width:100%;max-width:420px;min-height:60px;font-size:1.06rem;padding:0 18px}
-  html.lx-home .lx-terms{margin-top:16px;font-size:.8rem;line-height:1.8}
+  html.lx-home .lx-terms{margin-top:12px;font-size:.78rem;line-height:1.75}
 }
 /* short phones (e.g. 375x667): keep the name and the booking button above the fold */
 @media(max-width:640px) and (max-height:780px){
