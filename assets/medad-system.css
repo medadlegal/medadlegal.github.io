@@ -1,0 +1,428 @@
+/* medad-system.css — the design system for medadlegal.github.io
+   One tonal family: burgundy ground, cream type, gold as the single accent.
+   Scoped to html.ds so pages that have not been moved onto the system yet
+   keep their current look while the rollout goes page by page.
+   Loaded last on every page that carries html.ds. */
+
+/* ============================================================
+   1. tokens
+   ============================================================ */
+html.ds{
+  /* ground and layered surfaces — all burgundy, no fourth hue */
+  --ds-ground:#2A1018;
+  --ds-surface:#33141D;
+  --ds-surface-2:#3B1923;
+  --ds-surface-3:#44202A;
+  /* cream, three values, for type hierarchy */
+  --ds-ink:#F7EFE0;
+  --ds-ink-2:#DCCDB6;
+  --ds-ink-3:#AE9C86;
+  /* gold, used for one thing at a time */
+  --ds-gold:#C9A45C;
+  --ds-gold-soft:#E6CE96;
+  --ds-gold-deep:#8A6A2F;
+  --ds-gold-ink:#2A1512;
+  /* lines and shadow */
+  --ds-hair:rgba(201,164,92,.22);
+  --ds-hair-2:rgba(201,164,92,.38);
+  --ds-hair-3:rgba(201,164,92,.62);
+  --ds-shadow:0 18px 44px rgba(0,0,0,.34);
+  --ds-shadow-soft:0 8px 24px rgba(0,0,0,.22);
+  --ds-glow:radial-gradient(760px 420px at 50% 0%,rgba(201,164,92,.10),rgba(201,164,92,0) 70%);
+
+  /* type */
+  --ds-serif:"El Messiri","Cairo",Georgia,serif;
+  --ds-sans:"IBM Plex Sans Arabic","Cairo",system-ui,sans-serif;
+  --ds-display:clamp(2.5rem,5.2vw,4.1rem);
+  --ds-h1:clamp(1.95rem,3.9vw,2.9rem);
+  --ds-h2:clamp(1.55rem,2.7vw,2.15rem);
+  --ds-h3:clamp(1.08rem,1.5vw,1.24rem);
+  --ds-lead:clamp(1.02rem,1.35vw,1.16rem);
+  --ds-body:1rem;
+  --ds-small:.9rem;
+  --ds-eyebrow:.7rem;
+  --ds-lh-tight:1.24;
+  --ds-lh-body:1.95;
+
+  /* space — a 4px rhythm, used everywhere */
+  --ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;
+  --ds-6:32px;--ds-7:48px;--ds-8:64px;--ds-9:96px;
+  --ds-sec:clamp(56px,7.2vw,100px);
+  --ds-wrap:1120px;
+  --ds-gutter:clamp(18px,4vw,32px);
+
+  /* shape */
+  --ds-r-sm:8px;--ds-r:14px;--ds-r-lg:20px;
+
+  /* colour roles on the generic names the older pages already use,
+     so the system and the legacy components share one palette */
+  --bg:var(--ds-ground);
+  --surface:var(--ds-surface);
+  --ink:var(--ds-ink);
+  --ink-soft:var(--ds-ink-2);
+  --line:var(--ds-hair);
+  --gold:var(--ds-gold);
+  --accent:var(--ds-gold);
+  color-scheme:dark;
+}
+html.ds[data-theme="light"]{
+  --ds-ground:#FBF6EC;
+  --ds-surface:#FFFDF7;
+  --ds-surface-2:#F4EAD6;
+  --ds-surface-3:#EDDFC6;
+  --ds-ink:#2A151D;
+  --ds-ink-2:#4A3A2C;
+  --ds-ink-3:#6E5C48;
+  --ds-gold:#8A6A2F;
+  --ds-gold-soft:#6B4E24;
+  --ds-gold-deep:#5A3F1B;
+  --ds-gold-ink:#FBF6EC;
+  --ds-hair:rgba(138,106,47,.24);
+  --ds-hair-2:rgba(138,106,47,.42);
+  --ds-hair-3:rgba(138,106,47,.62);
+  --ds-shadow:0 18px 40px rgba(90,60,20,.14);
+  --ds-shadow-soft:0 8px 22px rgba(90,60,20,.10);
+  --ds-glow:radial-gradient(760px 420px at 50% 0%,rgba(138,106,47,.08),rgba(138,106,47,0) 70%);
+  color-scheme:light;
+}
+
+/* ============================================================
+   2. base
+   ============================================================ */
+html.ds body{
+  background:var(--ds-ground)!important;
+  color:var(--ds-ink-2);
+  font-family:var(--ds-sans);
+  font-size:var(--ds-body);
+  line-height:var(--ds-lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+html.ds body h1,html.ds body h2,html.ds body h3,html.ds body h4{
+  font-family:var(--ds-serif);
+  color:var(--ds-ink);
+  line-height:var(--ds-lh-tight);
+  letter-spacing:0;
+  text-wrap:balance;
+}
+html.ds body p{margin:0 0 var(--ds-4)}
+html.ds body a{color:inherit}
+html.ds body ::selection{background:rgba(201,164,92,.28);color:var(--ds-ink)}
+html.ds body :focus-visible{outline:2px solid var(--ds-gold);outline-offset:3px;border-radius:4px}
+
+/* ============================================================
+   3. layout primitives
+   ============================================================ */
+html.ds body .section.container{
+  width:100%;
+  max-width:var(--ds-wrap);
+  margin-inline:auto;
+  padding:var(--ds-sec) var(--ds-gutter);
+  position:relative;
+}
+/* the banded sections get a lifted ground and one hairline, nothing else */
+html.ds body .hs-band{
+  background:var(--ds-surface);
+  border-block:1px solid var(--ds-hair);
+}
+html.ds body .hs-band > .section.container{padding-block:calc(var(--ds-sec) * .92)}
+
+/* ============================================================
+   4. section head
+   ============================================================ */
+html.ds body .section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:var(--ds-5);
+  margin:0 0 var(--ds-7);
+  padding:0;
+  border:0;
+}
+html.ds body .section-head > div{min-width:0}
+html.ds body .eyebrow{
+  display:block;
+  font-family:var(--ds-sans);
+  font-size:var(--ds-eyebrow);
+  font-weight:600;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ds-gold);
+  margin:0 0 var(--ds-3);
+  position:relative;
+  padding-block-start:var(--ds-5);
+}
+html.ds body .eyebrow::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:0;
+  top:0;
+  width:44px;
+  height:1px;
+  background:var(--ds-hair-3);
+}
+html.ds body .section-head h2,
+html.ds body .section > h2{
+  font-size:var(--ds-h2);
+  font-weight:700;
+  margin:0;
+}
+html.ds body .section-head h2 + p,
+html.ds body .section-head p{margin:var(--ds-3) 0 0;color:var(--ds-ink-3);font-size:var(--ds-small)}
+html.ds body .more,
+html.ds body a.more{
+  flex:none;
+  font-size:var(--ds-small);
+  color:var(--ds-gold);
+  text-decoration:none;
+  border-bottom:1px solid var(--ds-hair-2);
+  padding-bottom:2px;
+  white-space:nowrap;
+  transition:border-color .18s ease,color .18s ease;
+}
+html.ds body .more:hover{border-color:var(--ds-gold);color:var(--ds-gold-soft)}
+
+/* ============================================================
+   5. buttons
+   ============================================================ */
+html.ds body .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--ds-2);
+  min-height:52px;
+  padding:0 var(--ds-6);
+  border-radius:var(--ds-r-sm);
+  font-family:var(--ds-sans);
+  font-size:.98rem;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease,color .16s ease;
+}
+html.ds body .btn-primary{
+  background:linear-gradient(168deg,var(--ds-gold-soft) 0%,var(--ds-gold) 52%,#A9813F 100%);
+  color:var(--ds-gold-ink)!important;
+  border-color:rgba(255,248,223,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(0,0,0,.26);
+}
+html.ds body .btn-primary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px rgba(0,0,0,.3)}
+html.ds body .btn-ghost{
+  background:transparent;
+  color:var(--ds-ink);
+  border-color:var(--ds-hair-2);
+}
+html.ds body .btn-ghost:hover{border-color:var(--ds-gold);color:var(--ds-gold-soft);background:rgba(201,164,92,.05)}
+html.ds[data-theme="light"] body .btn-ghost:hover{background:rgba(138,106,47,.06);color:var(--ds-gold-deep)}
+
+/* ============================================================
+   6. cards
+   ============================================================ */
+html.ds body .grid{gap:var(--ds-5)}
+html.ds body .card{
+  position:relative;
+  background:var(--ds-surface);
+  border:1px solid var(--ds-hair);
+  border-radius:var(--ds-r);
+  padding:var(--ds-6) var(--ds-5);
+  box-shadow:none;
+  text-decoration:none;
+  color:inherit;
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+html.ds body .hs-band .card{background:var(--ds-surface-2)}
+html.ds body .card:hover{
+  border-color:var(--ds-hair-3);
+  transform:translateY(-2px);
+  box-shadow:var(--ds-shadow-soft);
+}
+html.ds body .card h3{
+  font-size:var(--ds-h3);
+  font-weight:700;
+  margin:0 0 var(--ds-3);
+  color:var(--ds-ink);
+}
+html.ds body .card p{
+  margin:0;
+  font-size:var(--ds-small);
+  line-height:1.85;
+  color:var(--ds-ink-3);
+}
+html.ds body .card .ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;height:44px;
+  margin:0 0 var(--ds-4);
+  border-radius:50%;
+  border:1px solid var(--ds-hair-2);
+  color:var(--ds-gold);
+  background:rgba(201,164,92,.05);
+}
+html.ds body .card .ico svg{width:20px;height:20px}
+html.ds body .card .cat{
+  display:block;
+  font-size:var(--ds-eyebrow);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--ds-gold);
+  margin:0 0 var(--ds-3);
+}
+html.ds body .card .meta{
+  display:block;
+  margin-top:var(--ds-4);
+  padding-top:var(--ds-3);
+  border-top:1px solid var(--ds-hair);
+  font-size:.82rem;
+  color:var(--ds-ink-3);
+}
+html.ds body .article-card h3{font-size:1.06rem;line-height:1.5}
+html.ds body .card .stepn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;margin-bottom:var(--ds-4);
+  border-radius:50%;
+  border:1px solid var(--ds-hair-2);
+  color:var(--ds-gold);
+  font-family:var(--ds-serif);font-size:.95rem;
+}
+
+/* ============================================================
+   7. the hero — the cover is the anchor
+   ============================================================ */
+html.ds body .lx-hero{
+  background:var(--ds-glow),var(--ds-ground)!important;
+  border-bottom:1px solid var(--ds-hair);
+  padding:clamp(40px,6vw,76px) 0 clamp(48px,6.5vw,84px)!important;
+}
+html.ds body .lx-hero::before{opacity:.5}
+html.ds body .lx-hero-in{
+  grid-template-columns:minmax(0,1fr) minmax(0,min(44%,430px))!important;
+  gap:clamp(28px,5vw,72px)!important;
+  align-items:center;
+  max-width:var(--ds-wrap)!important;
+  padding-inline:var(--ds-gutter)!important;
+}
+html.ds body .lx-copy{max-width:48ch}
+html.ds body .lx-en{
+  font-family:var(--ds-sans)!important;
+  font-size:var(--ds-eyebrow)!important;
+  font-weight:600;
+  letter-spacing:.34em!important;
+  color:var(--ds-gold)!important;
+  margin:0 0 var(--ds-4)!important;
+}
+html.ds body .lx-name{
+  font-family:var(--ds-serif)!important;
+  font-size:var(--ds-display)!important;
+  font-weight:700!important;
+  line-height:1.1!important;
+  color:var(--ds-ink)!important;
+  margin:0!important;
+}
+html.ds body .lx-role{
+  font-family:var(--ds-sans)!important;
+  font-size:var(--ds-lead)!important;
+  font-weight:500!important;
+  color:var(--ds-gold-soft)!important;
+  margin:var(--ds-4) 0 0!important;
+}
+html.ds body .lx-spec{
+  font-size:var(--ds-body)!important;
+  line-height:var(--ds-lh-body)!important;
+  color:var(--ds-ink-2)!important;
+  max-width:44ch;
+  margin:var(--ds-4) 0 0!important;
+}
+html.ds body .lx-cta{
+  min-height:56px!important;
+  margin-top:var(--ds-6)!important;
+  padding:0 var(--ds-7)!important;
+  min-width:min(100%,260px)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-size:1rem!important;
+  letter-spacing:.01em;
+}
+html.ds body .lx-terms{
+  font-size:.84rem!important;
+  line-height:1.9!important;
+  color:var(--ds-ink-3)!important;
+  max-width:46ch;
+  margin:var(--ds-5) 0 0!important;
+}
+html.ds body .lx-fig{margin:0!important}
+html.ds body .lx-cover{
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.3));
+}
+html.ds[data-theme="light"] body .lx-cover{
+  filter:drop-shadow(0 22px 30px rgba(60,35,15,.22)) drop-shadow(0 6px 12px rgba(60,35,15,.14));
+}
+
+/* ============================================================
+   8. founder band, call-to-action band, faq, footer
+   ============================================================ */
+html.ds body .two{gap:clamp(28px,5vw,64px);align-items:center}
+html.ds body .two img.portrait.lx-cover{width:min(100%,320px)!important;max-width:320px!important}
+html.ds body .lead{font-size:var(--ds-lead);line-height:1.9;color:var(--ds-ink-2)}
+html.ds body .role{color:var(--ds-gold)!important;font-size:.98rem!important;font-weight:600}
+html.ds body .quals{color:var(--ds-ink-3);font-size:var(--ds-small)}
+
+html.ds body .cta-box{
+  background:var(--ds-surface-2);
+  border:1px solid var(--ds-hair-2);
+  border-radius:var(--ds-r-lg);
+  padding:clamp(28px,4vw,52px);
+  box-shadow:var(--ds-shadow);
+}
+html.ds body .faq-item,
+html.ds body details.faq-item{
+  border:1px solid var(--ds-hair);
+  border-radius:var(--ds-r);
+  background:var(--ds-surface);
+  margin:0 0 var(--ds-3);
+  padding:var(--ds-2) var(--ds-5);
+}
+html.ds body .faq-item summary{padding:var(--ds-4) 0;font-weight:600;color:var(--ds-ink)}
+html.ds body .faq-item p{color:var(--ds-ink-3);font-size:var(--ds-small);line-height:1.9;margin:0 0 var(--ds-4)}
+
+html.ds body footer{
+  background:var(--ds-ground);
+  border-top:1px solid var(--ds-hair);
+  margin-top:0;
+  padding:var(--ds-8) 0 var(--ds-6);
+}
+html.ds body footer .foot{
+  display:grid;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:var(--ds-6) var(--ds-8);
+  align-items:start;
+}
+html.ds body footer .foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--ds-2) var(--ds-5);
+  font-size:var(--ds-small);
+}
+html.ds body footer .foot-links a{color:var(--ds-ink-2);text-decoration:none;transition:color .16s ease}
+html.ds body footer .foot-links a:hover{color:var(--ds-gold)}
+html.ds body footer small{display:block;margin-top:var(--ds-3);color:var(--ds-ink-3);font-size:.82rem;letter-spacing:.04em}
+html.ds body footer .credit{
+  grid-column:1/-1;
+  margin-top:var(--ds-5);
+  padding-top:var(--ds-5);
+  border-top:1px solid var(--ds-hair);
+  font-size:.82rem;
+  color:var(--ds-ink-3);
+}
+html.ds body footer .foot-wa{font-size:var(--ds-small);color:var(--ds-ink-2)}
+
+/* ============================================================
+   9. responsive — mobile keeps the portrait on top, centred
+   ============================================================ */
+@media(max-width:640px){
+  html.ds body .lx-hero{padding-top:clamp(28px,7vw,40px)!important}
+  html.ds body .lx-hero-in{grid-template-columns:minmax(0,1fr)!important;gap:var(--ds-5)!important}
+  html.ds body .lx-fig{--lx-fw:min(100%,300px)}
+  html.ds body .lx-copy{max-width:none}
+  html.ds body .section-head{flex-direction:column;align-items:flex-start;gap:var(--ds-3)}
+  html.ds body footer .foot{grid-template-columns:minmax(0,1fr)}
+}
