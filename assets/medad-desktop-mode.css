@@ -13,8 +13,8 @@ html.force-desktop body header .container.nav #navLinks{
 }
 html.force-desktop body header .container.nav #navLinks a,
 html.force-desktop body header .container.nav .nav-links a{
-  font-size:clamp(.66rem,.92vw,.82rem)!important;font-weight:500!important;letter-spacing:0!important;
-  padding:8px 9px!important;white-space:nowrap!important;display:inline-block!important;
+  font-size:.78rem!important;font-weight:500!important;letter-spacing:0!important;
+  padding:8px 10px!important;white-space:nowrap!important;display:inline-block!important;
   min-height:0!important;color:rgba(246,238,226,.84)!important;background:transparent!important;
   border:0!important;border-radius:6px!important;position:relative;text-decoration:none!important;
 }
@@ -68,11 +68,33 @@ html.force-desktop .foot{flex-wrap:nowrap!important;align-items:center!important
 html.force-desktop .article-body p{max-width:none!important}
 /* شاشة ضيقة جدًا في وضع الديسكتوب: نضيّق الهيدر عشان التسعة بنود تدخل */
 @media(max-width:1050px){
-  html.force-desktop body header .container.nav .nav-links a{font-size:.6rem!important;padding:6px 6px!important}
-  html.force-desktop body header .container.nav{gap:4px!important}
-  html.force-desktop body header .container.nav .brand .brand-en{font-size:.5rem!important;letter-spacing:.14em!important}
+  html.force-desktop body header .container.nav{gap:6px!important}
+  html.force-desktop body header .container.nav .brand .brand-en{font-size:.55rem!important;letter-spacing:.12em!important}
 }
 @media(max-width:1050px){
-  html.force-desktop header .brand-l1{font-size:.6rem!important;letter-spacing:.02em!important;white-space:nowrap!important}
+  html.force-desktop header .brand-l1{font-size:.72rem!important;letter-spacing:.02em!important;white-space:nowrap!important}
   html.force-desktop header .brand-l2{display:none!important}
+}
+html.force-desktop.lx-home .lx-fig{min-width:0!important;max-width:100%!important;overflow:visible!important}
+html.force-desktop.lx-home .lx-fig img,
+html.force-desktop.lx-home .lx-fig picture img{max-width:100%!important;width:100%!important;height:auto!important}
+html.force-desktop.lx-home .lx-fig *{max-width:100%!important}
+/* توزيع بنود الهيدر على العرض المتاح بدل ما تتلزق في النص */
+@media(max-width:1050px){
+  html.force-desktop body header .container.nav .nav-links{
+    justify-content:space-between!important;flex:1 1 auto!important;min-width:0!important;gap:2px!important;
+  }
+  html.force-desktop body header .container.nav .nav-links a{padding:8px 8px!important}
+  html.force-desktop header .brand-l1{font-size:.66rem!important}
+}
+@media(max-width:1050px){
+  html.force-desktop body header .container.nav .nav-links{gap:10px!important}
+  html.force-desktop body header .container.nav .nav-links a{padding:8px 9px!important;font-size:.74rem!important}
+  html.force-desktop body header .brand-l2,
+  html.force-desktop body header .brand-pipe{display:none!important}
+  html.force-desktop body header .brand-l1{font-size:.7rem!important}
+}
+@media(max-width:1050px){
+  html.force-desktop body header .container.nav #navLinks{gap:10px!important}
+  html.force-desktop body header .container.nav #navLinks a{padding:8px 9px!important;font-size:.74rem!important}
 }
