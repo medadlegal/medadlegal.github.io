@@ -1,0 +1,92 @@
+/* ===============================================================
+   النظام التحريري — مقياس خط واحد، إيقاع مسافات واحد، شبكة واحدة.
+   مبني على عُرف مواقع مكاتب المحاماة الدولية (Sullivan & Cromwell,
+   Latham & Watkins, Freshfields): عنوان واحد مهيمن في الصفحة، نص بعرض
+   قراءة محدود، مسافات واسعة بين الأقسام، وأسطح هادية.
+   ألوان مِداد وخطوطها زي ما هي — مفيش أي تغيير في المحتوى أو اللينكات.
+   =============================================================== */
+
+html[data-theme] body{
+  --ed-gutter:clamp(20px,4.4vw,56px);
+  --ed-section:clamp(3rem,5.2vw,5.5rem);
+  --ed-measure:68ch;
+}
+
+/* ١) الشبكة: نفس الهوامش والعرض في كل صفحة */
+html[data-theme] body .container{
+  max-width:1140px!important;
+  margin-inline:auto!important;
+  padding-inline:var(--ed-gutter)!important;
+}
+
+/* ٢) مقياس الخط: عنوان واحد مهيمن، ثم خطوات واضحة */
+html[data-theme] body main h1:not(.lx-name):not(.hero-title),
+html[data-theme] body article h1,
+html[data-theme] body .wrap h1{
+  font-size:clamp(1.85rem,3.2vw,2.6rem)!important;
+  line-height:1.22!important;font-weight:600!important;letter-spacing:0!important;
+  margin-block:0 .5em!important;text-wrap:balance;
+}
+html[data-theme] body main h2,
+html[data-theme] body article h2,
+html[data-theme] body .wrap h2,
+html[data-theme] body .content h2{
+  font-size:clamp(1.45rem,2.3vw,1.95rem)!important;
+  line-height:1.32!important;font-weight:600!important;letter-spacing:0!important;
+  margin-block:2em .6em!important;
+}
+html[data-theme] body main h3,
+html[data-theme] body article h3,
+html[data-theme] body .wrap h3{
+  font-size:clamp(1.05rem,1.5vw,1.22rem)!important;
+  line-height:1.5!important;font-weight:600!important;
+  margin-block:1.6em .45em!important;
+}
+
+/* ٣) النص: عرض قراءة محدود وسطر مريح */
+html[data-theme] body main p,
+html[data-theme] body article p,
+html[data-theme] body .wrap p,
+html[data-theme] body .content p{
+  line-height:1.9!important;max-width:var(--ed-measure);margin-block:0 1em!important;
+}
+html[data-theme] body main li,
+html[data-theme] body article li{
+  line-height:1.85!important;
+}
+
+/* ٤) مقدمة الصفحة: عنوان ثم سطر تعريفي ياخد مساحته */
+html[data-theme] body main > header,
+html[data-theme] body .page-head{
+  margin-bottom:clamp(1.6rem,3vw,2.6rem)!important;
+}
+html[data-theme] body main > header p,
+html[data-theme] body .page-head p{
+  font-size:clamp(1rem,1.4vw,1.12rem)!important;line-height:1.85!important;
+  max-width:60ch;color:var(--ink-soft);
+}
+
+/* ٥) الإيقاع الرأسي بين الأقسام */
+html[data-theme] body section{padding-block:var(--ed-section)!important}
+
+/* ٦) الكروت: عنوان ثم سطرين ثم رابط — نفس الترتيل في كل الكروت */
+html[data-theme] body .card h3{margin-top:0!important}
+html[data-theme] body .card p{
+  font-size:.95rem!important;line-height:1.75!important;max-width:none!important;
+  margin-block:0 .6em!important;
+}
+
+/* ٧) الروابط داخل النص: واضحة من غير ضجيج */
+html[data-theme] body main p a,
+html[data-theme] body article p a{
+  text-decoration:underline!important;text-underline-offset:.22em!important;
+  text-decoration-thickness:1px!important;text-decoration-color:rgba(177,138,85,.6)!important;
+}
+
+@media(max-width:640px){
+  html[data-theme] body{--ed-section:clamp(2.5rem,8vw,3.25rem)}
+  html[data-theme] body main p,html[data-theme] body article p,
+  html[data-theme] body .wrap p,html[data-theme] body .content p{max-width:none!important}
+  html[data-theme] body main h1:not(.lx-name):not(.hero-title),
+  html[data-theme] body article h1,html[data-theme] body .wrap h1{font-size:1.7rem!important}
+}
