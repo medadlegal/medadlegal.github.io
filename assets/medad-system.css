@@ -736,3 +736,27 @@ html.ds body .mh .ameta{
 html.ds body .mh .ameta b{color:var(--ds-gold-2);font-weight:600;letter-spacing:.16em;font-size:11.5px}
 html.ds body .mh .ameta .dot{color:var(--ds-gold-3)}
 html.ds body .mh .areview{color:var(--ds-ink-3)!important;font-size:12.5px!important;opacity:1!important}
+
+/* ============================================================
+   TABLET FIXES (768–1024)
+   ============================================================ */
+html.ds body .md-themehead{display:none!important}
+html.ds body .mh .in{text-align:start!important}
+html.ds body .mh h1,
+html.ds body .mh .ar,
+html.ds body .mh .hsub,
+html.ds body .mh .kick{text-align:start!important}
+html.ds body .mh .rule{margin-inline:0}
+html.ds body .wrap > .hero:has(> img.lx-cover){
+  grid-template-rows:auto auto auto!important;
+  align-content:center!important;row-gap:10px!important;
+}
+@media(max-width:900px){
+  html.ds body main .section{padding:clamp(28px,5vw,44px) 0}
+  html.ds body .page-head{padding:clamp(20px,3.4vw,34px) 0 clamp(16px,2.4vw,24px);margin-bottom:clamp(20px,3.2vw,32px)}
+  html.ds body .page-head h1{font-size:clamp(26px,4.6vw,38px)}
+}
+@media(min-width:641px) and (max-width:980px){
+  html.ds[data-bd] body .lx-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,min(46%,320px))!important;gap:clamp(20px,3.4vw,40px)!important}
+  html.ds[data-bd] body .lx-name{font-size:clamp(30px,4.4vw,42px)!important}
+}
