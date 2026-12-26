@@ -243,11 +243,11 @@ html.lx-home .lx-terms{
 /* ---------- 4. the cover image, mounted like a framed picture ---------- */
 html.lx-home .lx-fig{margin:0;display:flex;justify-content:center;position:relative;--lx-fw:min(100%,460px)}
 html.lx-home .lx-cover{
-  display:block;width:var(--lx-fw);height:auto;max-width:100%;border:0;
-  box-shadow:0 30px 56px -16px rgba(0,0,0,.66),0 10px 22px -8px rgba(0,0,0,.42);
+  display:block;width:var(--lx-fw);height:auto;max-width:100%;border:0;background:none!important;
+  filter:drop-shadow(0 20px 26px rgba(0,0,0,.55)) drop-shadow(0 7px 12px rgba(0,0,0,.32));
 }
 html.lx-home[data-theme="light"] .lx-cover{
-  box-shadow:0 30px 56px -18px rgba(40,24,10,.40),0 10px 22px -10px rgba(40,24,10,.26);
+  filter:drop-shadow(0 20px 26px rgba(40,24,10,.34)) drop-shadow(0 7px 12px rgba(40,24,10,.20));
 }
 
 /* ---------- 5. responsive ---------- */

@@ -22,7 +22,7 @@ html.hd-luxe[data-theme="dark"],html.hd-luxe:not([data-theme]){
   --lx-icon-color:#E8CF93;
   --lx-icon-glow:0 0 14px rgba(201,164,92,.14);
   --lx-seal-ring:rgba(201,164,92,.55);
-  --lx-cover-shadow:0 30px 56px -16px rgba(0,0,0,.66),0 10px 22px -8px rgba(0,0,0,.42);
+  --lx-cover-shadow:drop-shadow(0 20px 26px rgba(0,0,0,.55)) drop-shadow(0 7px 12px rgba(0,0,0,.32));
   --lx-cta-bg:linear-gradient(180deg,#E4CB92 0%,#D3B37A 42%,#B78F51 100%);
   --lx-cta-ink:#2A1512;
 }
@@ -40,7 +40,7 @@ html.hd-luxe[data-theme="light"]{
   --lx-icon-color:#6B4E24;
   --lx-icon-glow:0 0 12px rgba(138,106,47,.10);
   --lx-seal-ring:rgba(138,106,47,.42);
-  --lx-cover-shadow:0 30px 56px -18px rgba(40,24,10,.40),0 10px 22px -10px rgba(40,24,10,.26);
+  --lx-cover-shadow:drop-shadow(0 20px 26px rgba(40,24,10,.34)) drop-shadow(0 7px 12px rgba(40,24,10,.20));
   --lx-cta-bg:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%);
   --lx-cta-ink:#2A1512;
 }
@@ -262,8 +262,8 @@ html.hd-luxe body main > nav:empty{
 /* ---------- a mounted picture, same as the home hero ---------- */
 html.hd-luxe body .lx-cover{
   display:block;width:min(100%,var(--lx-cover-w,300px));height:auto;
-  margin:0 auto;border:0;
-  box-shadow:var(--lx-cover-shadow);
+  margin:0 auto;border:0;background:none!important;
+  filter:var(--lx-cover-shadow);
 }
 
 /* the founder portrait becomes the mounted frame */
