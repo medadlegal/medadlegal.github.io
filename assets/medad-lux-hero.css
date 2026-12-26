@@ -14,6 +14,14 @@
   src:url(/assets/fonts/amiri-400-arabic.woff2) format("woff2");
   unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
 
+/* El Messiri — the display face for the name in the header, the hero and the
+   plate. Free (SIL OFL), self-hosted, Arabic and Latin designed as one family.
+   One variable file per script, weight 400-700. */
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(/assets/fonts/el-messiri-700-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(/assets/fonts/el-messiri-700-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ---------- 1. tokens ---------- */
 html.lx-home{
   /* the frame: fixed values, never touched by the theme switch */
@@ -107,14 +115,14 @@ html.lx-home[data-theme] body header .container.nav .brand .brand-txt{
 }
 html.lx-home[data-theme] body header .container.nav .brand .brand-txt .brand-en{
   display:block!important;
-  font-family:"Inter",system-ui,sans-serif;font-weight:600;
-  font-size:.62rem;letter-spacing:.30em;text-transform:uppercase;
+  font-family:"El Messiri",Georgia,serif;font-weight:600;
+  font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;
   color:var(--lx-gold-text);white-space:nowrap;margin:0!important;line-height:1.2;
 }
 html.lx-home[data-theme] body header .container.nav .brand .brand-txt .brand-ar{
   display:block!important;flex-direction:row!important;white-space:nowrap!important;
-  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:700;
-  font-size:.98rem;letter-spacing:0;color:var(--lx-name);white-space:nowrap;
+  font-family:"El Messiri","Cairo",serif;font-weight:700;
+  font-size:1rem;letter-spacing:0;color:var(--lx-name);white-space:nowrap;
   margin:0;line-height:1.25;
 }
 html.lx-home[data-theme] body header .container.nav .brand .brand-txt .brand-ar .sep{
@@ -181,13 +189,13 @@ html.lx-home .lx-copy{grid-column:1;grid-row:1;min-width:0}
 html.lx-home .lx-fig{grid-column:2;grid-row:1;min-width:0}
 
 html.lx-home .lx-en{
-  margin:0 0 10px;font-family:"Inter",system-ui,sans-serif;font-weight:600;
-  font-size:clamp(.7rem,1.5vw,.84rem);letter-spacing:.42em;text-transform:uppercase;
+  margin:0 0 10px;font-family:"El Messiri",Georgia,serif;font-weight:600;
+  font-size:clamp(.72rem,1.5vw,.88rem);letter-spacing:.34em;text-transform:uppercase;
   color:var(--lx-gold-text);direction:ltr;text-align:start;
 }
 html.lx-home .lx-name{
-  margin:0;font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:700;
-  font-size:clamp(2.5rem,6.4vw,4.4rem);line-height:1.04;letter-spacing:0;
+  margin:0;font-family:"El Messiri","Cairo",serif;font-weight:700;
+  font-size:clamp(2.7rem,6.8vw,4.7rem);line-height:1.12;letter-spacing:0;
   color:var(--lx-name);
 }
 html.lx-home .lx-role{
@@ -277,20 +285,20 @@ html.lx-home .lux-plate-b{
 }
 html.lx-home .lux-plate-in{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  padding:8px 22px 9px;
+  padding:10px 26px 11px;
   background:linear-gradient(180deg,#f0d79f 0%,#cfa863 40%,#a8833f 72%,#e3c88b 100%);
   clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),
     calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
   box-shadow:inset 0 0 0 1px rgba(255,248,223,.40),inset 0 1px 0 rgba(255,255,255,.55);
 }
 html.lx-home .lp-en{
-  font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
-  font-size:.9rem;letter-spacing:.30em;text-transform:uppercase;
+  font-family:"El Messiri",Georgia,serif;font-weight:600;
+  font-size:.86rem;letter-spacing:.22em;text-transform:uppercase;
   color:#3a2409;direction:ltr;line-height:1.2;white-space:nowrap;
 }
 html.lx-home .lp-ar{
-  font-family:"Amiri","Cairo",serif;font-weight:400;
-  font-size:1.2rem;line-height:1.35;color:#2f1d06;white-space:nowrap;
+  font-family:"El Messiri","Cairo",serif;font-weight:700;
+  font-size:1.44rem;line-height:1.5;color:#2f1d06;white-space:nowrap;
 }
 
 /* ---------- 5. responsive ---------- */
@@ -307,7 +315,7 @@ html.lx-home .lp-ar{
   html.lx-home body header .container.nav .brand{gap:9px}
   html.lx-home body header .container.nav .brand .brand-seal{width:34px;height:34px;min-width:34px;border-radius:50%}
   html.lx-home body header .container.nav .brand .brand-en{font-size:.54rem;letter-spacing:.22em}
-  html.lx-home body header .container.nav .brand .brand-ar{font-size:.86rem}
+  html.lx-home body header .container.nav .brand .brand-ar{font-size:.88rem}
   html.lx-home body header .container.nav .md-burger,
   html.lx-home body header .container.nav .md-themehead,
   html.lx-home body header .container.nav .md-searchhead{width:36px;height:36px;min-width:36px;border-radius:9px}
@@ -316,13 +324,13 @@ html.lx-home .lp-ar{
   html.lx-home body header .container.nav .md-searchhead svg{width:17px;height:17px}
   html.lx-home .lux-frame{margin-bottom:56px;max-width:82vw}
   html.lx-home .lux-corner{width:46px;height:46px}
-  html.lx-home .lp-en{font-size:.76rem;letter-spacing:.24em}
-  html.lx-home .lp-ar{font-size:1rem}
+  html.lx-home .lp-en{font-size:.74rem;letter-spacing:.18em}
+  html.lx-home .lp-ar{font-size:1.24rem}
   /* the whole hero has to land in the first screen: name + booking button */
   html.lx-home .lx-hero{padding-top:14px;padding-bottom:56px}
   html.lx-home .lx-hero-in{gap:20px}
   html.lx-home .lx-en{margin-bottom:6px}
-  html.lx-home .lx-name{font-size:clamp(2.2rem,9.4vw,2.9rem)}
+  html.lx-home .lx-name{font-size:clamp(2.35rem,9.8vw,3.05rem)}
   html.lx-home .lx-role{margin-top:10px;font-size:1rem}
   html.lx-home .lx-spec{margin-top:10px;font-size:.94rem;line-height:1.85}
   html.lx-home .lx-cta{margin-top:18px;width:100%;max-width:420px;min-height:60px;font-size:1.06rem;padding:0 18px}
