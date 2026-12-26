@@ -906,3 +906,90 @@ html.ds body .btn-primary,html.ds body .lx-cta{
   background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
   color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
 }
+
+/* ============================================================
+   LAYERING PASS — the thing he called «فخم», values from 5b60969:
+   a ground one step deeper, alternating band tones, an inset panel
+   per section with a visible edge, an ornament divider between
+   bands, and the hero as an inset lit band, not a full-bleed field.
+   ============================================================ */
+
+/* 1. the ground drops a step so everything above it reads as raised */
+html.ds body{background:#170609!important}
+html.ds[data-theme="light"] body{background:#EFE3CB!important}
+
+/* 2. bands alternate in value; the band itself only carries the gap */
+html.ds body .hs{background:transparent!important}
+html.ds body .hs-band{background:#1C080E!important}
+html.ds[data-theme="light"] body .hs{background:transparent!important}
+html.ds[data-theme="light"] body .hs-band{background:#E9DCC0!important}
+html.ds body main > .hs:not(.hs-hero),
+html.ds body main > .hs-band{padding-block:var(--rh-3)!important;position:relative}
+
+/* 3. the inset panel: one per section, with an edge you can see */
+html.ds body .hs > .section.container,
+html.ds body .hs-band > .section.container{
+  max-width:1200px;margin-inline:auto;position:relative;
+  background:linear-gradient(180deg,#33161F 0%,#2A1018 100%)!important;
+  border:1px solid rgba(201,164,92,.26)!important;
+  border-radius:18px!important;
+  box-shadow:0 1px 0 rgba(243,223,174,.07) inset,0 26px 60px rgba(0,0,0,.42)!important;
+  padding:var(--rh-4) clamp(20px,3.4vw,46px)!important;
+}
+html.ds[data-theme="light"] body .hs > .section.container,
+html.ds[data-theme="light"] body .hs-band > .section.container{
+  background:linear-gradient(180deg,#FFFDF7 0%,#FBF3E4 100%)!important;
+  border-color:rgba(138,106,47,.24)!important;
+  box-shadow:0 1px 0 #FFFFFF inset,0 22px 48px rgba(90,60,20,.12)!important;
+}
+html.ds body .hs > .section + .section,
+html.ds body .hs-band > .section + .section{margin-top:var(--rh-2)!important}
+
+/* 4. the hero is a lit inset band, not the whole width */
+html.ds body .hs-hero{
+  max-width:1360px;margin:clamp(10px,1.6vw,18px) auto 0!important;
+  border:1px solid rgba(201,164,92,.30)!important;border-radius:22px!important;
+  overflow:hidden;
+  background:radial-gradient(1200px 620px at 50% -10%,#4A1622 0%,#34101A 45%,#250C14 100%)!important;
+  box-shadow:0 1px 0 rgba(243,223,174,.10) inset,0 34px 84px rgba(0,0,0,.52)!important;
+}
+html.ds[data-theme="light"] body .hs-hero{
+  background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 55%,#EEE1C9 100%)!important;
+  border-color:rgba(138,106,47,.24)!important;
+  box-shadow:0 1px 0 #FFFFFF inset,0 26px 56px rgba(90,60,20,.16)!important;
+}
+
+/* 5. the ornament divider: hairline, two dots, one lozenge */
+html.ds body .hs + .hs::after,
+html.ds body .hs-band + .hs::after,
+html.ds body .hs + .hs-band::after,
+html.ds body .hs-band + .hs-band::after{
+  content:"";position:absolute;top:calc(var(--rh-3) / 2 - 8px);left:50%;
+  transform:translateX(-50%);width:min(520px,86%);height:16px;
+  pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='16' viewBox='0 0 520 16'%3E%3Cg fill='none' stroke='%23C9A45C' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M0 8H226M294 8H520'/%3E%3Cpath d='M260 1.5 266.5 8 260 14.5 253.5 8Z'/%3E%3Ccircle cx='240' cy='8' r='1.8'/%3E%3Ccircle cx='280' cy='8' r='1.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+html.ds[data-theme="light"] body .hs + .hs::after,
+html.ds[data-theme="light"] body .hs-band + .hs::after,
+html.ds[data-theme="light"] body .hs + .hs-band::after,
+html.ds[data-theme="light"] body .hs-band + .hs-band::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='16' viewBox='0 0 520 16'%3E%3Cg fill='none' stroke='%238A6A2F' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M0 8H226M294 8H520'/%3E%3Cpath d='M260 1.5 266.5 8 260 14.5 253.5 8Z'/%3E%3Ccircle cx='240' cy='8' r='1.8'/%3E%3Ccircle cx='280' cy='8' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media(max-width:640px){
+  html.ds body .hs-hero{border-radius:16px!important;margin-inline:10px!important}
+  html.ds body .hs > .section.container,
+  html.ds body .hs-band > .section.container{border-radius:14px!important;padding:var(--rh-3) 18px!important}
+  html.ds body main > .hs:not(.hs-hero),
+  html.ds body main > .hs-band{padding-block:var(--rh-2)!important}
+}
+
+/* ============================================================
+   LAYERING PASS, PART TWO — his answer on the motif: «لا عامله زحمة».
+   The tile comes off the page completely, hero included. The luxury
+   has to come from structure: tones, panels, edges, dividers.
+   (A single large faint watermark returns later, hero + footer only.)
+   ============================================================ */
+html.ds[data-bd] body .hs::before,
+html.ds[data-bd] body .hs-band::before,
+html.ds[data-bd] body .lx-hero::before{display:none!important}
