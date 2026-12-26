@@ -191,13 +191,13 @@ html.lx-home .lx-hero::before{ /* damask, dark only */
 }
 html.lx-home .lx-arch{ /* the gold arch behind the frame: apex .2 of the frame width above it */
   position:absolute;z-index:-1;left:50%;transform:translateX(-50%);
-  bottom:calc(100% - var(--lx-fwv) * .25);
-  width:var(--lx-fw);height:calc(var(--lx-fwv) * .37);
+  bottom:calc(100% - var(--lx-fwv) * .5);
+  width:var(--lx-fw);height:calc(var(--lx-fwv) * .62);
   display:block;overflow:visible;pointer-events:none;
 }
 html.lx-home .lx-arch path{fill:none;vector-effect:non-scaling-stroke}
-html.lx-home .lx-arch .arch-line{stroke:var(--lx-arch);stroke-width:5.2}
-html.lx-home .lx-arch .arch-glow{stroke:var(--lx-arch-glow);stroke-width:16;filter:blur(10px)}
+html.lx-home .lx-arch .arch-line{stroke:var(--lx-arch);stroke-width:5.6}
+html.lx-home .lx-arch .arch-glow{stroke:var(--lx-arch-glow);stroke-width:18;filter:blur(11px)}
 html.lx-home .lx-arch .arch-bloom{stroke:var(--lx-arch-bloom);stroke-width:34;filter:blur(26px)}
 html.lx-home .lx-hero-in{
   position:relative;z-index:1;
@@ -252,10 +252,6 @@ html.lx-home .lx-terms{
 
 /* ---------- 4. the luxury frame ---------- */
 html.lx-home .lx-fig{margin:0;display:flex;justify-content:center;position:relative;--lx-fw:min(100%,460px);--lx-fwv:460px}
-html.lx-home .lx-fig::before{ /* hairline outline just outside the frame */
-  content:"";position:absolute;left:-8px;right:-8px;top:-8px;bottom:22px;
-  border:1px solid rgba(233,205,148,.26);border-radius:5px;pointer-events:none;
-}
 html.lx-home .lux-frame{
   position:relative;width:var(--lx-fw);max-width:none;margin:0 0 30px;
   padding:var(--lux-gold-band);border-radius:4px;
@@ -277,7 +273,7 @@ html.lx-home .lux-frame::after{ /* the cast face: second gold step inside the mo
   box-shadow:0 0 0 1px rgba(74,45,6,.32),inset 0 0 0 1px rgba(255,246,214,.30);
 }
 html.lx-home .lux-mat{
-  position:relative;padding:var(--lux-mat-pad);border-radius:1px;
+  position:relative;padding:var(--lux-mat-pad) var(--lux-mat-pad) calc(var(--lux-mat-pad) + var(--lx-fw) * .095) var(--lux-mat-pad);border-radius:1px;
   background:
     var(--lux-mat-damask),
     radial-gradient(130% 105% at 20% 3%,#5f1d27 0%,#4a141e 45%,#320d16 80%,#230810 100%);
@@ -316,8 +312,8 @@ html.lx-home .lux-corner.br{bottom:calc(var(--lux-gold-band) * .5);top:auto;righ
 html.lx-home .lux-plate{
   position:absolute;left:50%;bottom:calc(var(--lux-gold-band) * .30);z-index:4;
   transform:translateX(-50%);
-  width:46%;max-width:92%;container-type:inline-size;
-  filter:drop-shadow(0 5px 10px rgba(0,0,0,.5));
+  width:62%;max-width:92%;container-type:inline-size;
+  filter:drop-shadow(0 9px 15px rgba(0,0,0,.62));
 }
 html.lx-home .lux-plate-b{ /* bright bevelled rim with stepped notched corners */
   display:block;padding:1.2px;
@@ -330,9 +326,9 @@ html.lx-home .lux-plate-in{ /* brushed gold face */
   padding:2.4cqw 6cqw 2.8cqw;
   background:
     repeating-linear-gradient(90deg,rgba(255,252,235,.055) 0 1px,rgba(76,50,10,.05) 1px 2px),
-    linear-gradient(172deg,#e9d1a1 0%,#d5b06c 16%,#bd9448 42%,#a9823b 64%,#916e2c 82%,#c09b57 100%);
+    linear-gradient(180deg,#8a6520 0%,#c8a35c 13%,#e2c48a 34%,#d3ae67 53%,#b98f45 71%,#8f6a24 89%,#a9832f 100%);
   clip-path:polygon(9.4px 0,calc(100% - 9.4px) 0,calc(100% - 9.4px) 2.4px,calc(100% - 2.4px) 2.4px,calc(100% - 2.4px) 9.4px,100% 9.4px,100% calc(100% - 9.4px),calc(100% - 2.4px) calc(100% - 9.4px),calc(100% - 2.4px) calc(100% - 2.4px),calc(100% - 9.4px) calc(100% - 2.4px),calc(100% - 9.4px) 100%,9.4px 100%,9.4px calc(100% - 2.4px),2.4px calc(100% - 2.4px),2.4px calc(100% - 9.4px),0 calc(100% - 9.4px),0 9.4px,2.4px 9.4px,2.4px 2.4px,9.4px 2.4px);
-  box-shadow:inset 0 1px 0 rgba(255,252,232,.6),inset 0 -2px 3px rgba(88,58,14,.32);
+  box-shadow:inset 0 1px 0 rgba(255,250,222,.72),inset 0 -2px 4px rgba(64,40,6,.5),inset 2px 0 4px rgba(92,62,16,.28),inset -2px 0 4px rgba(92,62,16,.28);
 }
 html.lx-home .lux-plate-in::after{ /* engraved rule following the plate edge */
   content:"";position:absolute;inset:4px;pointer-events:none;
@@ -341,9 +337,9 @@ html.lx-home .lux-plate-in::after{ /* engraved rule following the plate edge */
 }
 html.lx-home .lp-en{ /* engraved inscriptional serif */
   font-family:"Cinzel",Georgia,serif;font-weight:400;
-  font-size:5.3cqw;letter-spacing:.19em;text-transform:uppercase;
-  color:#422b0b;direction:ltr;line-height:1.1;white-space:nowrap;
-  text-shadow:0 1px 0 rgba(255,244,210,.62),0 -1px 0 rgba(58,34,3,.4);
+  font-size:4.9cqw;letter-spacing:.19em;text-transform:uppercase;
+  color:#31200a;direction:ltr;line-height:1.1;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,248,218,.9),0 -1px 0 rgba(42,24,2,.6);
 }
 html.lx-home .lp-orn{
   display:block;width:19cqw;height:2.4cqw;margin:1.4cqw 0 .6cqw;
@@ -353,8 +349,8 @@ html.lx-home .lp-orn{
 html.lx-home .lp-orn-b{width:10cqw;height:1.8cqw;margin:1.2cqw 0 0;opacity:.75}
 html.lx-home .lp-ar{ /* calligraphic Arabic */
   font-family:"Aref Ruqaa",Georgia,serif;font-weight:400;
-  font-size:8.2cqw;line-height:1.1;color:#3a2307;white-space:nowrap;
-  text-shadow:0 1px 0 rgba(255,244,210,.66),0 -1px 0 rgba(58,34,3,.35);
+  font-size:10.2cqw;line-height:1.1;color:#2d1d07;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,248,218,.92),0 -1px 0 rgba(42,24,2,.55);
   margin:0;
 }
 
