@@ -251,3 +251,38 @@ function mdWatchNav(){
 }
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mdWatchNav);}else{mdWatchNav();}
 window.addEventListener("load",mdTopNavCurrent);
+
+/* The drawer mirrors the header's full menu. The CMS injects the nine links into
+   #navLinks after this script runs, so the drawer was built from the four static
+   ones; rebuild the list in bar order once the nav is complete. */
+(function(){
+  var sync=function(){
+    var nav=document.getElementById("navLinks");
+    var list=document.querySelector(".md-drawer .md-list");
+    if(!nav||!list)return;
+    var items=[];
+    Array.prototype.forEach.call(nav.querySelectorAll("a[href]"),function(a){
+      items.push([a.getAttribute("href"),(a.textContent||"").trim()]);
+    });
+    if(items.length<7)return;
+    var themeRow=list.querySelector(".md-theme");
+    var here=location.pathname.replace(/index\.html$/,"");
+    var rows=items.map(function(it){
+      var a=document.createElement("a");
+      a.className="md-row";a.href=it[0];a.textContent=it[1];
+      var u=null;
+      try{u=new URL(it[0],location.href).pathname.replace(/index\.html$/,"");}catch(e){}
+      if(u!==null&&((u==="/")?here==="/":here.indexOf(u)===0))a.setAttribute("aria-current","page");
+      return a;
+    });
+    Array.prototype.forEach.call(list.querySelectorAll("a.md-row"),function(a){
+      if(a.parentNode)a.parentNode.removeChild(a);
+    });
+    rows.forEach(function(a){ if(themeRow)list.insertBefore(a,themeRow); else list.appendChild(a); });
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);
+  setTimeout(sync,300);setTimeout(sync,1400);setTimeout(sync,3000);
+  window.addEventListener("load",sync);
+  var h=document.querySelector("header");
+  if(h&&window.MutationObserver){new MutationObserver(sync).observe(h,{childList:true,subtree:true});}
+})();

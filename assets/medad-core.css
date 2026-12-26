@@ -570,3 +570,21 @@ html:not([data-typo="legacy"]) .abody p,html:not([data-typo="legacy"]) .article-
 html:not([data-typo="legacy"]) .abody h2,html:not([data-typo="legacy"]) .article-body h2{font-size:1.5rem;line-height:1.45;color:var(--typo-head)}
 html:not([data-typo="legacy"]) .abody h3,html:not([data-typo="legacy"]) .article-body h3{font-size:1.25rem;line-height:1.45;color:var(--typo-head)}
 html:not([data-typo="legacy"]) .abody li,html:not([data-typo="legacy"]) .article-body li{font-size:1.0625rem;line-height:1.95;color:var(--typo-body)}
+
+/* ---------------------------------------------------------------
+   Old base, 26 Dec — the phone issues he reported this morning.
+   1. the YouTube button was #321923 on the burgundy band: dark on
+      dark. It becomes the gold CTA.
+   2. the sticky header was transparent, so a card scrolling under
+      it was cut by a see-through strip. It gets a solid ground.
+   --------------------------------------------------------------- */
+html body a.btn.btn-g[href*="youtube"]{
+  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
+  color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,247,215,.75),0 10px 22px rgba(0,0,0,.35)!important;
+}
+html body header{
+  background:linear-gradient(180deg,#2A1018 0%,#220C13 100%)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 100%)!important}
