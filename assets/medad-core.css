@@ -622,3 +622,24 @@ html[data-theme="light"] body img.portrait{
    --------------------------------------------------------------- */
 html{overflow-x:hidden}
 @supports (overflow:clip){html{overflow-x:clip}}
+
+/* ---------------------------------------------------------------
+   One scale, everywhere (his note: «متناسق… ما يكونش في حاجة أكبر
+   من حاجة»). Three heading steps, one button shape, one icon size,
+   one card padding and radius — measured, not eyeballed.
+   --------------------------------------------------------------- */
+html body h1{font-size:clamp(30px,3.5vw,50px)!important;line-height:1.18!important;letter-spacing:-.01em}
+html body h2{font-size:clamp(24px,2.3vw,34px)!important;line-height:1.26!important;letter-spacing:-.005em}
+html body h3{font-size:clamp(19px,1.5vw,22px)!important;line-height:1.35!important}
+html body h4,html body h5,html body h6{font-size:clamp(16px,1.1vw,18px)!important;line-height:1.4!important}
+html body :is(.btn,.btn-g,.btn-ghost,.btn-o,.btn-gold,a.btn,button.btn){
+  padding:14px 26px!important;font-size:16px!important;line-height:1.2!important;
+  border-radius:4px!important;min-height:0!important;
+}
+html body :is(header svg,.btn svg,.icon-btn svg,.lk svg,.md-btn svg){
+  width:20px!important;height:20px!important;flex:0 0 20px!important;
+}
+html body :is(.card,.acard,.vcard){
+  border-radius:4px!important;padding:22px!important;
+}
+html body :is(.grid,.cards,.svc){align-items:stretch!important}
