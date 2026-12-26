@@ -846,3 +846,69 @@ html body .lx-hero{
     background-blend-mode:normal,normal!important;
   }
 }
+
+/* --- الهيرو: قاعة مموّهة تحت ستارة بورجوندي، واللون الغالب = #321923 --- */
+html body .lx-hero{
+  background-image:
+    linear-gradient(90deg,rgba(18,5,8,.52) 0%,rgba(18,5,8,.22) 34%,rgba(18,5,8,0) 58%,rgba(18,5,8,0) 100%),
+    linear-gradient(180deg,rgba(60,31,41,.82) 0%,rgba(58,29,39,.86) 45%,rgba(50,24,33,.90) 100%),
+    url("/assets/hero-courtroom.webp")!important;
+  background-size:cover,cover,cover!important;
+  background-position:center,center,center 42%!important;
+  background-repeat:no-repeat,no-repeat,no-repeat!important;
+  background-blend-mode:normal,normal,normal!important;
+}
+@media (max-width:900px){
+  html body .lx-hero{
+    background-image:
+      linear-gradient(180deg,rgba(60,31,41,.84) 0%,rgba(58,29,39,.88) 45%,rgba(50,24,33,.92) 100%),
+      url("/assets/hero-courtroom.webp")!important;
+    background-size:cover,cover!important;
+    background-position:center,center 58%!important;
+    background-blend-mode:normal,normal!important;
+  }
+}
+
+/* --- البرواز: أصغر 11%، من غير أي هالة أو ظل --- */
+html body .lx-fig{--lx-fw:min(100%,410px)!important;filter:none!important;box-shadow:none!important}
+html body .lx-fig .lx-cover{box-shadow:none!important;filter:none!important}
+@media (max-width:900px){
+  html body .lx-fig{--lx-fw:min(68vw,258px)!important}
+  html body .lx-hero-in{gap:12px!important}
+  html body .lx-copy{gap:2px}
+}
+
+/* --- زرّان في الهيرو: أساسي ذهبي وثانوي بإطار ذهبي --- */
+html body .lx-ctas{display:flex!important;flex-direction:row;gap:12px;flex-wrap:nowrap;justify-content:center;margin-top:18px;width:100%;max-width:640px}
+html body .lx-ctas .lx-cta{margin-top:0!important;width:auto!important;min-width:0!important;flex:1 1 0!important;max-width:260px;min-height:54px;font-size:.98rem;padding:0 12px}
+html body .lx-cta-2{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:56px;padding:0 20px;border-radius:4px;
+  background:transparent!important;color:var(--md-gold-light)!important;
+  border:1px solid rgba(214,183,126,.55)!important;
+  font-weight:600;text-decoration:none;
+  box-shadow:none!important;
+}
+html body .lx-cta-2::after{display:none!important}
+html body .lx-cta-2:hover{border-color:var(--md-gold-light)!important;background:rgba(214,183,126,.08)!important}
+@media (max-width:520px){
+  html body .lx-ctas{flex-direction:column;gap:10px}
+  html body .lx-ctas .lx-cta{flex:0 0 auto;max-width:none;width:100%}
+}
+
+/* --- قسم «ليه مِداد»: خمس بطاقات بنفس لغة الكروت --- */
+html body [data-section="why"] .why-grid{gap:16px}
+html body [data-section="why"] .card{text-align:start}
+html body [data-section="why"] .card .stepn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;margin-bottom:10px;
+  font-family:var(--md-font-en-head);font-size:1.05rem;letter-spacing:.04em;
+}
+
+/* الهالة حوالين البرواز كانت طبقتين ::before/::after بتزيد 84 بكسل —
+   دي اللي كانت بتخلي البرواز تقيل. اتشالت، والصورة نفسها نزلت 12%. */
+html body .lx-fig::before,html body .lx-fig::after{display:none!important}
+html body .lx-cover{max-width:min(300px,84vw)!important}
+@media (max-width:900px){
+  html body .lx-cover{max-width:min(238px,62vw)!important}
+}
