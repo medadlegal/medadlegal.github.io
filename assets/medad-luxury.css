@@ -394,3 +394,130 @@ html body header .brand-txt .brand-en{
   html body header .brand-txt .brand-en,
   html body header .container.nav .brand .brand-txt .brand-en{display:none!important}
 }
+
+/* ============================================================
+   طبقة الفخامة: عمق ثلاث مستويات، فواصل معيّن واحدة، معالجة الزر،
+   وبرواز صورة المؤسس بنفس لغة برواز الهيرو.
+   كل الأرقام مشتقة من نفس السلّم: البورجوندي والأيبوري والذهبي.
+   ============================================================ */
+
+/* 1) سلّم العمق: المستوى 1 هو الصفحة، 2 هو الكارت، 3 هو اللوحة الجوّاة.
+      كل مستوى بياخد خط شعرة فاتح من فوق وظل ناعم من تحت. */
+html body{
+  --lx-e2:0 1px 0 rgba(255,255,255,.55) inset,0 10px 26px -18px rgba(32,28,29,.50),0 2px 5px -3px rgba(32,28,29,.16);
+  --lx-e3:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.22);
+}
+html[data-theme="dark"] body{
+  --lx-e2:0 1px 0 rgba(255,255,255,.05) inset,0 14px 32px -22px rgba(0,0,0,.85),0 2px 6px -4px rgba(0,0,0,.55);
+  --lx-e3:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.45);
+}
+html body .card{box-shadow:var(--lx-e2)!important}
+html body .card:hover{box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 18px 34px -20px rgba(32,28,29,.55),0 3px 8px -4px rgba(32,28,29,.2)!important}
+html body .card .stepn,
+html body .card .ico{
+  background:linear-gradient(180deg,rgba(177,138,85,.18),rgba(177,138,85,.05))!important;
+  border:1px solid rgba(177,138,85,.38)!important;
+  box-shadow:var(--lx-e3)!important;
+  border-radius:2px!important;
+}
+html[data-theme="dark"] body .card .stepn,
+html[data-theme="dark"] body .card .ico{
+  background:linear-gradient(180deg,rgba(177,138,85,.22),rgba(177,138,85,.06))!important;
+  border-color:rgba(211,185,143,.42)!important;
+}
+
+/* 2) فاصل واحد بين كل نطاق واللي بعده: خط شعرة ذهبي، وفي وسطه معيّن مفرّغ.
+      الخط مقطوع في النص، فالمعيّن بيقعد في الفراغ وشقّه بيبان بلون القسمين. */
+@media (min-width:641px){
+  html body .hs + .hs{position:relative}
+  html body .hs + .hs::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:min(520px,72%);height:1px;pointer-events:none;
+    background:linear-gradient(90deg,
+      transparent 0,rgba(177,138,85,.45) 16%,
+      rgba(177,138,85,.45) 48.4%,transparent 48.4%,
+      transparent 51.6%,rgba(177,138,85,.45) 51.6%,
+      rgba(177,138,85,.45) 84%,transparent 100%);
+  }
+  html body .hs + .hs::after{
+    content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;pointer-events:none;
+    transform:translateX(-50%) rotate(45deg);
+    border:1px solid rgba(177,138,85,.62);
+  }
+}
+
+/* 3) زر الهيرو: حواف منحوتة مش مسطّحة، وارتفاع 1 بكسل عند الهوفر. */
+html body .lx-cta{
+  box-shadow:inset 0 1px 0 rgba(255,251,240,.55),inset 0 -2px 0 rgba(90,60,20,.28),0 12px 24px -14px rgba(0,0,0,.55)!important;
+  transition:transform .25s var(--mo-ease,cubic-bezier(.22,.61,.36,1)),box-shadow .25s var(--mo-ease,cubic-bezier(.22,.61,.36,1))!important;
+}
+html body .lx-cta:hover{
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,251,240,.6),inset 0 -2px 0 rgba(90,60,20,.3),0 18px 30px -14px rgba(0,0,0,.6)!important;
+}
+html body .lx-cta:active{transform:translateY(0)}
+
+/* 4) صورة المؤسس بنفس لغة البرواز: حشوة بورجوندي، خطين ذهبيين، وظل تحتها. */
+html body [data-section="founder"] .portrait{
+  padding:9px!important;
+  background:linear-gradient(160deg,#3E2029,#29111A)!important;
+  border:1px solid rgba(177,138,85,.55)!important;
+  border-radius:2px!important;
+  outline:1px solid rgba(177,138,85,.22);
+  outline-offset:5px;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 22px 44px -24px rgba(0,0,0,.65)!important;
+}
+html[data-theme="light"] body [data-section="founder"] .portrait{
+  background:linear-gradient(160deg,#F6EEDF,#EADCC4)!important;
+  border-color:rgba(177,138,85,.6)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 40px -26px rgba(32,28,29,.45)!important;
+}
+
+/* 5) اسم المؤسس بالحروف اللاتينية: تباعد أوسع وخط ذهبي رفيع تحته.
+      الاسم العربي في الهيرو ما بياخدش تباعد — التباعد بيفك الحروف المتصلة. */
+html body [data-section="founder"] h2{
+  letter-spacing:.14em!important;
+  font-weight:600!important;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(177,138,85,.45);
+  display:inline-block;
+}
+
+/* 6) صورة المؤسس كانت واقعة في خانة غلط في الشبكة (صغيرة 220px وتحت النص)
+      لأن قواعد الترتيب كانت بتخصّ img.lx-cover بس. هنا بنحطها في عمودها. */
+@media (min-width:901px){
+  html body [data-section="founder"] .two{
+    grid-template-columns:minmax(0,1fr) minmax(0,360px)!important;
+    align-items:center!important;gap:clamp(28px,5vw,56px)!important;
+  }
+  html body [data-section="founder"] .two > div{grid-column:1;grid-row:1}
+  /* «الأعضاء» بتقعد تحت البرواز كرابط هادي، مش زرار تايه في نص الصفحة */
+  html body [data-section="founder"] .two > p{
+    grid-column:2;grid-row:2;justify-self:center;margin:14px 0 0!important;
+  }
+  html body [data-section="founder"] .two > img.portrait{
+    grid-column:2;grid-row:1;justify-self:center;
+    width:min(100%,340px)!important;max-width:340px!important;margin:0!important;
+  }
+}
+@media (max-width:900px){
+  html body [data-section="founder"] .two > img.portrait{
+    grid-column:1;grid-row:4;
+    width:min(74vw,300px)!important;max-width:min(74vw,300px)!important;
+    margin:18px auto 0!important;
+  }
+}
+@media (max-width:900px){
+  html body [data-section="founder"] h2{display:block!important;letter-spacing:.1em!important}
+}
+/* «الأعضاء» رابط نصّي هادي، مش زرار بإطار */
+html body [data-section="founder"] .two > p > a.btn-ghost{
+  border-color:transparent!important;background:none!important;
+  min-height:0!important;padding:2px 0!important;
+  color:var(--gold)!important;font-size:.95rem!important;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+  box-shadow:none!important;
+}
+html body [data-section="founder"] .two > p > a.btn-ghost:hover{
+  border-color:transparent!important;background:none!important;color:var(--gold-soft,#D3B98F)!important;
+}
