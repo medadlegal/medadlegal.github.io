@@ -25,7 +25,7 @@ html.lx-home{
   --lux-mat-2:#2a0d12;
   --lux-hairline:rgba(243,223,174,.92);
   --lux-dots:rgba(232,207,147,.66);
-  --lux-mat-pad:clamp(18px,5vw,34px);
+  --lux-mat-pad:clamp(26px,6vw,46px);
   --lux-gold-band:14px;
 }
 
@@ -133,9 +133,9 @@ html.lx-home[data-theme] body header .container.nav .md-searchhead{
   margin:0!important;padding:0;flex:none;cursor:pointer;
   transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease;
 }
-html.lx-home[data-theme] body header .container.nav .md-burger{order:1}
+html.lx-home[data-theme] body header .container.nav .md-burger{order:3}
 html.lx-home[data-theme] body header .container.nav .md-themehead{order:2}
-html.lx-home[data-theme] body header .container.nav .md-searchhead{order:3}
+html.lx-home[data-theme] body header .container.nav .md-searchhead{order:1}
 html.lx-home body header .container.nav .md-burger:hover,
 html.lx-home body header .container.nav .md-themehead:hover,
 html.lx-home body header .container.nav .md-searchhead:hover{
@@ -200,11 +200,12 @@ html.lx-home .lx-spec{
 }
 html.lx-home .lx-cta{
   display:inline-flex;align-items:center;justify-content:center;
-  margin-top:clamp(22px,3vw,30px);min-height:56px;padding:0 clamp(26px,4vw,42px);
+  margin-top:clamp(22px,3vw,30px);min-height:62px;padding:0 clamp(34px,6vw,64px);
+  min-width:min(100%,320px);
   border-radius:7px;border:1px solid rgba(255,248,223,.62);
   background:linear-gradient(160deg,#f3dfae 0%,#c9a45c 42%,#a8833f 68%,#e8cf93 100%);
   color:#321923;text-decoration:none;
-  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.06rem;
+  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.12rem;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(90,60,10,.35),
              0 12px 26px rgba(0,0,0,.30),0 0 22px rgba(201,164,92,.22);
   transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
@@ -313,11 +314,32 @@ html.lx-home .lp-ar{
   html.lx-home body header .container.nav .md-burger svg,
   html.lx-home body header .container.nav .md-themehead svg,
   html.lx-home body header .container.nav .md-searchhead svg{width:17px;height:17px}
-  html.lx-home .lux-frame{margin-bottom:56px}
-  html.lx-home .lux-corner{width:50px;height:50px}
-  html.lx-home .lp-en{font-size:.8rem;letter-spacing:.26em}
-  html.lx-home .lp-ar{font-size:1.06rem}
+  html.lx-home .lux-frame{margin-bottom:56px;max-width:82vw}
+  html.lx-home .lux-corner{width:46px;height:46px}
+  html.lx-home .lp-en{font-size:.76rem;letter-spacing:.24em}
+  html.lx-home .lp-ar{font-size:1rem}
+  /* the whole hero has to land in the first screen: name + booking button */
+  html.lx-home .lx-hero{padding-top:14px;padding-bottom:56px}
+  html.lx-home .lx-hero-in{gap:20px}
+  html.lx-home .lx-en{margin-bottom:6px}
+  html.lx-home .lx-name{font-size:clamp(2.2rem,9.4vw,2.9rem)}
+  html.lx-home .lx-role{margin-top:10px;font-size:1rem}
+  html.lx-home .lx-spec{margin-top:10px;font-size:.94rem;line-height:1.85}
+  html.lx-home .lx-cta{margin-top:18px;width:100%;max-width:420px;min-height:60px;font-size:1.06rem;padding:0 18px}
+  html.lx-home .lx-terms{margin-top:16px;font-size:.8rem;line-height:1.8}
 }
+/* short phones (e.g. 375x667): keep the name and the booking button above the fold */
+@media(max-width:640px) and (max-height:780px){
+  html.lx-home .lux-frame{max-width:68vw;margin-bottom:46px}
+  html.lx-home .lx-hero{padding-top:8px;padding-bottom:36px}
+  html.lx-home .lx-hero-in{gap:12px}
+  html.lx-home .lx-name{font-size:1.95rem}
+  html.lx-home .lx-role{margin-top:7px;font-size:.92rem}
+  html.lx-home .lx-spec{margin-top:7px;font-size:.88rem;line-height:1.7}
+  html.lx-home .lx-cta{margin-top:12px;min-height:56px}
+  html.lx-home .lx-terms{margin-top:12px;font-size:.76rem;line-height:1.7}
+}
+
 @media(max-width:380px){
   html.lx-home body header .container.nav{gap:6px;padding:0 10px}
   html.lx-home body header .container.nav .brand{gap:8px}
