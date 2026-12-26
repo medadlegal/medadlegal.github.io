@@ -1648,7 +1648,8 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   const nNewBk=(s.bookings||[]).filter(b=>b.status==="new").length;
   const nReady=(s.jobs||[]).filter(j=>j.status==="ready").length;
-  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="settings"}" class="btn ${s.tab==="settings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('settings')">إعدادات متقدمة</button><button role="tab" aria-selected="${s.tab==="seo"}" class="btn ${s.tab==="seo"?"btn-primary":"btn-ghost"}" onclick="admSetTab('seo')">عناوين الصفحات</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  const tabs=`<div role="tablist" style="display:flex;gap:8px;margin-bottom:18px"><button role="tab" aria-selected="${s.tab!=="bookings"}" class="btn ${s.tab!=="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('main')">الإدارة</button><button role="tab" aria-selected="${s.tab==="content"}" class="btn ${s.tab==="content"?"btn-primary":"btn-ghost"}" onclick="admSetTab('content')">المحتوى</button><button role="tab" aria-selected="${s.tab==="book"}" class="btn ${s.tab==="book"?"btn-primary":"btn-ghost"}" onclick="admSetTab('book')">المواعيد</button><button role="tab" aria-selected="${s.tab==="menu"}" class="btn ${s.tab==="menu"?"btn-primary":"btn-ghost"}" onclick="admSetTab('menu')">القوائم</button><button role="tab" aria-selected="${s.tab==="reviews"}" class="btn ${s.tab==="reviews"?"btn-primary":"btn-ghost"}" onclick="admSetTab('reviews')">الآراء</button><button role="tab" aria-selected="${s.tab==="faq"}" class="btn ${s.tab==="faq"?"btn-primary":"btn-ghost"}" onclick="admSetTab('faq')">الأسئلة</button><button role="tab" aria-selected="${s.tab==="home"}" class="btn ${s.tab==="home"?"btn-primary":"btn-ghost"}" onclick="admSetTab('home')">الرئيسية</button><button role="tab" aria-selected="${s.tab==='hero'}" class="btn ${s.tab==='hero'?'btn-primary':'btn-ghost'}" onclick="admSetTab('hero')">صورة الهيرو</button><button role="tab" aria-selected="${s.tab==="bookings"}" class="btn ${s.tab==="bookings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('bookings')">الحجوزات${nNewBk?" ("+nNewBk+")":""}</button><button role="tab" aria-selected="${s.tab==="videos"}" class="btn ${s.tab==="videos"?"btn-primary":"btn-ghost"}" onclick="admSetTab('videos')">الفيديوهات${(s.videos||[]).length?" ("+(s.videos||[]).length+")":""}</button><button role="tab" aria-selected="${s.tab==="settings"}" class="btn ${s.tab==="settings"?"btn-primary":"btn-ghost"}" onclick="admSetTab('settings')">إعدادات متقدمة</button><button role="tab" aria-selected="${s.tab==="seo"}" class="btn ${s.tab==="seo"?"btn-primary":"btn-ghost"}" onclick="admSetTab('seo')">عناوين الصفحات</button><button role="tab" aria-selected="${s.tab==="auto"}" class="btn ${s.tab==="auto"?"btn-primary":"btn-ghost"}" onclick="admSetTab('auto')">الأتمتة${nReady?" ("+nReady+")":""}</button></div>`;
+  if(s.tab==="hero")return admHeroHTML();
   if(s.tab==="auto")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>${tabs}${admAutoHTML()}`;
   if(s.tab==="seo")return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>عناوين الصفحات</h2></div>
@@ -2737,6 +2738,425 @@ function cmsPreview(){
     }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
   };
 })();
+
+/* ===== محرر صورة الهيرو ===== */
+/* ================= صورة الهيرو: رفع + تكبير + نقطة ارتكاز + معاينة + نشر =================
+   كل حاجة هنا بتشتغل على .lx-hero في الصفحة الرئيسية بس. مفيش أي حاجة تانية في
+   الموقع بتتأثر. الإعداد بيتحفظ في site_settings تحت المفتاح hero_bg، والصفحة
+   الرئيسية بتقراه من assets/medad-hero-image.js عند التحميل. */
+var HERO = { loaded: false, on: false, url: '', mobile_url: '', grade_url: '', grade_mobile_url: '',
+  grade: true, zoom: 1, fx: 0, fy: 0, backup_url: '', backup_mobile_url: '', backup_at: '',
+  natW: 0, natH: 0, savedAt: '', busy: false, drag: null };
+
+var HERO_CUR = { url: '/assets/hero-reference.webp', mobile_url: '/assets/hero-reference-mobile.webp',
+  grade_url: '/assets/hero-reference-medad.webp', grade_mobile_url: '/assets/hero-reference-medad-mobile.webp' };
+
+function heroEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+function heroMsg(t, bad) {
+  var m = document.getElementById('hero-msg');
+  if (m) { m.textContent = t || ''; m.style.color = bad ? '#ff9b8a' : ''; }
+}
+function heroSrc(mobile) {
+  if (HERO.grade) return (mobile && HERO.grade_mobile_url) ? HERO.grade_mobile_url : (HERO.grade_url || HERO.url);
+  return (mobile && HERO.mobile_url) ? HERO.mobile_url : HERO.url;
+}
+function heroLayers(mobile, src) {
+  if (mobile) return 'radial-gradient(58% 30% at 50% 20%,rgba(177,138,85,.13),rgba(177,138,85,0) 70%),'
+    + 'radial-gradient(120% 100% at 50% 42%,rgba(0,0,0,0) 40%,rgba(8,2,5,.84) 100%),'
+    + 'linear-gradient(180deg,rgba(16,5,8,.52) 0%,rgba(16,5,8,.34) 42%,rgba(12,4,7,.88) 100%),'
+    + 'url("' + src + '")';
+  return 'radial-gradient(42% 60% at 27% 52%,rgba(177,138,85,.15),rgba(177,138,85,0) 72%),'
+    + 'linear-gradient(270deg,rgba(16,5,8,.84) 0%,rgba(16,5,8,.58) 32%,rgba(16,5,8,.12) 60%,rgba(16,5,8,0) 100%),'
+    + 'radial-gradient(130% 115% at 50% 45%,rgba(0,0,0,0) 36%,rgba(8,2,5,.86) 100%),'
+    + 'url("' + src + '")';
+}
+function heroPaintBox(el, mobile) {
+  if (!el) return;
+  var src = heroSrc(mobile);
+  if (!src) return;
+  el.style.backgroundImage = heroLayers(mobile, src);
+  if (!HERO.natW) { el.style.backgroundSize = 'auto,auto,auto,cover'; el.style.backgroundPosition = 'center,center,center,' + HERO.fx + '% ' + HERO.fy + '%'; return; }
+  var w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  var scale = Math.max(w / HERO.natW, h / HERO.natH) * HERO.zoom;
+  el.style.backgroundSize = 'auto,auto,auto,' + (HERO.natW * scale).toFixed(1) + 'px ' + (HERO.natH * scale).toFixed(1) + 'px';
+  el.style.backgroundPosition = 'center,center,center,' + HERO.fx + '% ' + HERO.fy + '%';
+}
+function admHeroPaint() {
+  heroPaintBox(document.getElementById('hp-desk'), false);
+  heroPaintBox(document.getElementById('hp-mob'), true);
+  var z = document.getElementById('hero-zoom'); if (z) z.value = String(Math.round(HERO.zoom * 100));
+  var zl = document.getElementById('hero-zoom-lbl'); if (zl) zl.textContent = Math.round(HERO.zoom * 100) + '%';
+  var fl = document.getElementById('hero-focus-lbl'); if (fl) fl.textContent = Math.round(HERO.fx) + '% / ' + Math.round(HERO.fy) + '%';
+  var gb = document.getElementById('hero-grade-btn');
+  if (gb) { gb.textContent = HERO.grade ? 'معالجة مِداد: مفعّلة' : 'معالجة مِداد: متوقفة'; gb.className = 'btn ' + (HERO.grade ? 'btn-primary' : 'btn-ghost'); }
+  var nb = document.getElementById('hero-save-state');
+  if (nb) nb.textContent = HERO.savedAt ? ('آخر حفظ: ' + HERO.savedAt) : 'لسه ما اتحفظش';
+}
+function heroLoadNatural(src, then) {
+  var im = new Image();
+  im.onload = function () { HERO.natW = im.naturalWidth; HERO.natH = im.naturalHeight; then && then(); };
+  im.onerror = function () { HERO.natW = 0; HERO.natH = 0; then && then(); };
+  im.src = src;
+}
+function admHeroLoad() {
+  sbFetch('/rest/v1/site_settings?select=key,value_ar&key=eq.hero_bg').then(function (rows) {
+    var cfg = null;
+    try { cfg = rows && rows[0] ? JSON.parse(rows[0].value_ar) : null; } catch (e) { cfg = null; }
+    if (cfg) {
+      HERO.on = cfg.on !== false; HERO.url = cfg.url || HERO_CUR.url; HERO.mobile_url = cfg.mobile_url || '';
+      HERO.grade_url = cfg.grade_url || ''; HERO.grade_mobile_url = cfg.grade_mobile_url || '';
+      HERO.grade = cfg.grade !== false; HERO.zoom = Number(cfg.zoom) || 1;
+      HERO.fx = Number(cfg.fx) || 0; HERO.fy = Number(cfg.fy) || 0;
+      HERO.backup_url = cfg.backup_url || ''; HERO.backup_mobile_url = cfg.backup_mobile_url || ''; HERO.backup_at = cfg.backup_at || '';
+      HERO.savedAt = cfg.updated ? String(cfg.updated).replace('T', ' ').slice(0, 16) : '';
+    } else {
+      /* مفيش إعداد محفوظ: المعاينة بتفتح على صورة الموقع الحالية زي ما هي */
+      HERO.on = false; HERO.url = HERO_CUR.url; HERO.mobile_url = HERO_CUR.mobile_url;
+      HERO.grade_url = HERO_CUR.grade_url; HERO.grade_mobile_url = HERO_CUR.grade_mobile_url;
+      HERO.grade = true; HERO.zoom = 1; HERO.fx = 0; HERO.fy = 0; HERO.savedAt = '';
+    }
+    HERO.loaded = true;
+    heroLoadNatural(heroSrc(false), function () { admHeroPaint(); });
+    admHeroPaint();
+  }).catch(function (e) { HERO.loaded = true; heroMsg('تعذّر تحميل الإعداد: ' + e.message, true); admHeroPaint(); });
+}
+
+function admHeroHTML() {
+  setTimeout(function () { admHeroLoad(); }, 20);
+  return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>صورة الهيرو</h2>
+    <p style="margin:6px 0 0;opacity:.75;font-size:.9rem">ارفع صورة، كبّرها، واسحبها لحد ما البرواز يبان زي ما تحب. اللي شايفه في المعاينة هو اللي الزائر هيشوفه بالحرف.</p></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="btn btn-primary" style="padding:10px 18px;cursor:pointer;margin:0">اختر صورة من الجهاز
+        <input id="hero-file" type="file" accept="image/*" style="display:none" onchange="admHeroPick(this)">
+      </label>
+      <button type="button" class="btn btn-ghost" onclick="admHeroUseCurrent()">رجّع صورة الموقع الحالية</button>
+      <span id="hero-msg" style="font-size:.85rem;opacity:.85"></span>
+    </div>
+    <p style="font-size:.8rem;opacity:.65;margin:10px 0 0">أي مقاس صورة مقبول — بتتصغّر تلقائيًا لأكبر مقاس مفيد للويب.</p>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <strong style="font-size:.95rem;display:block;margin-bottom:10px">المعاينة</strong>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1 1 320px;min-width:260px">
+        <div style="font-size:.78rem;opacity:.7;margin-bottom:6px">ديسكتوب — ١٤٤٠ × ٧١٥</div>
+        <div id="hp-desk" class="hero-prev" style="aspect-ratio:1440/715" onpointerdown="admHeroDragStart(event,'desk')"></div>
+      </div>
+      <div style="flex:0 0 auto;width:190px;max-width:44%">
+        <div style="font-size:.78rem;opacity:.7;margin-bottom:6px">موبايل — ٣٩٠ × ٧١٠</div>
+        <div id="hp-mob" class="hero-prev" style="aspect-ratio:390/710" onpointerdown="admHeroDragStart(event,'mob')"></div>
+      </div>
+    </div>
+    <p style="font-size:.8rem;opacity:.7;margin:12px 0 0">اسحب جوه المعاينة عشان تحدد نقطة الارتكاز.</p>
+    <div style="display:grid;gap:12px;margin-top:14px">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;opacity:.8"><span>التكبير</span><span id="hero-zoom-lbl">100%</span></div>
+        <input id="hero-zoom" type="range" min="100" max="250" step="1" value="100" style="width:100%" oninput="admHeroZoom(this.value)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:.82rem;opacity:.8">نقطة الارتكاز: <span id="hero-focus-lbl">0% / 0%</span></span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" style="padding:8px 14px;font-size:.82rem" onclick="admHeroCenter()">توسيط</button>
+          <button type="button" id="hero-grade-btn" class="btn btn-primary" style="padding:8px 14px;font-size:.82rem" onclick="admHeroGradeToggle()">معالجة مِداد: مفعّلة</button>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn btn-primary" style="padding:12px 22px" onclick="admHeroSave()">حفظ ونشر على الموقع</button>
+      <button type="button" class="btn btn-ghost" style="padding:12px 18px" onclick="admHeroOff()">رجّع الهيرو الافتراضي</button>
+      <a class="btn btn-ghost" style="padding:12px 18px" href="/" target="_blank" rel="noopener">افتح الموقع</a>
+    </div>
+    <p style="font-size:.82rem;opacity:.7;margin:12px 0 0" id="hero-save-state">لسه ما اتحفظش</p>
+    <p style="font-size:.8rem;opacity:.65;margin:6px 0 0">الحفظ بيغيّر الصفحة الرئيسية بس. باقي الصفحات ما بتتأثرش. فيه نسخة احتياطية من الصورة الحالية بتتحفظ تلقائيًا أول مرة.</p>
+  </div>
+  <style>.hero-prev{width:100%;background:#12070b;background-size:cover;background-position:center;border:1px solid rgba(201,164,92,.35);border-radius:12px;touch-action:none;cursor:grab;overflow:hidden}.hero-prev:active{cursor:grabbing}</style>`;
+}
+
+function admHeroZoom(v) {
+  HERO.zoom = Math.max(1, Math.min(2.5, Number(v) / 100));
+  admHeroPaint();
+}
+function admHeroCenter() { HERO.fx = 50; HERO.fy = 50; admHeroPaint(); }
+function admHeroGradeToggle() { HERO.grade = !HERO.grade; heroLoadNatural(heroSrc(false), admHeroPaint); admHeroPaint(); }
+function admHeroUseCurrent() {
+  HERO.url = HERO_CUR.url; HERO.mobile_url = HERO_CUR.mobile_url;
+  HERO.grade_url = HERO_CUR.grade_url; HERO.grade_mobile_url = HERO_CUR.grade_mobile_url;
+  HERO.zoom = 1; HERO.fx = 0; HERO.fy = 0;
+  heroLoadNatural(heroSrc(false), admHeroPaint); admHeroPaint();
+  heroMsg('رجعت لصورة الموقع الحالية — اضغط حفظ لو عايز تثبّتها.');
+}
+
+/* ---- سحب نقطة الارتكاز ---- */
+function admHeroDragStart(ev, which) {
+  var el = ev.currentTarget;
+  ev.preventDefault();
+  HERO.drag = { el: el, which: which, x: ev.clientX, y: ev.clientY, fx: HERO.fx, fy: HERO.fy };
+  try { el.setPointerCapture(ev.pointerId); } catch (e) { }
+  el.onpointermove = admHeroDragMove;
+  el.onpointerup = admHeroDragEnd;
+  el.onpointercancel = admHeroDragEnd;
+}
+function admHeroDragMove(ev) {
+  var d = HERO.drag; if (!d) return;
+  ev.preventDefault();
+  var w = d.el.clientWidth, h = d.el.clientHeight;
+  var scale = Math.max(w / (HERO.natW || 1), h / (HERO.natH || 1)) * HERO.zoom;
+  var imgW = (HERO.natW || 1) * scale, imgH = (HERO.natH || 1) * scale;
+  var dx = ev.clientX - d.x, dy = ev.clientY - d.y;
+  if (imgW > w) HERO.fx = Math.max(0, Math.min(100, d.fx + dx * 100 / (w - imgW)));
+  if (imgH > h) HERO.fy = Math.max(0, Math.min(100, d.fy + dy * 100 / (h - imgH)));
+  admHeroPaint();
+}
+function admHeroDragEnd(ev) {
+  var d = HERO.drag; if (!d) return;
+  try { d.el.releasePointerCapture(ev.pointerId); } catch (e) { }
+  d.el.onpointermove = null; d.el.onpointerup = null; d.el.onpointercancel = null;
+  HERO.drag = null;
+}
+
+/* ---- معالجة الألوان: نفس معالجة مِداد اللي اتعملت على صورة الهيرو ---- */
+function heroSS(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function heroHDist(h, t) { return Math.abs(((h - t + 180) % 360 + 360) % 360 - 180); }
+function heroBoxBlur(src, W, H, r) {
+  if (r < 1) return src.slice(0);
+  var tmp = new Float32Array(W * H), out = new Float32Array(W * H), i, x, y, sum, n;
+  for (y = 0; y < H; y++) {
+    sum = 0; n = 0;
+    for (x = -r; x <= r; x++) { var xx = Math.min(W - 1, Math.max(0, x)); sum += src[y * W + xx]; n++; }
+    for (x = 0; x < W; x++) {
+      tmp[y * W + x] = sum / n;
+      var add = Math.min(W - 1, x + r + 1), rem = Math.max(0, x - r);
+      sum += src[y * W + add] - src[y * W + rem];
+    }
+  }
+  for (x = 0; x < W; x++) {
+    sum = 0; n = 0;
+    for (y = -r; y <= r; y++) { var yy = Math.min(H - 1, Math.max(0, y)); sum += tmp[yy * W + x]; n++; }
+    for (y = 0; y < H; y++) {
+      out[y * W + x] = sum / n;
+      var addY = Math.min(H - 1, y + r + 1), remY = Math.max(0, y - r);
+      sum += tmp[addY * W + x] - tmp[remY * W + x];
+    }
+  }
+  return out;
+}
+function heroGradeCanvas(cv) {
+  var W = cv.width, H = cv.height, ctx = cv.getContext('2d');
+  var im = ctx.getImageData(0, 0, W, H), d = im.data;
+  var L = new Float32Array(W * H), i, x, y, p, u, yv;
+  for (y = 0; y < H; y++) {
+    yv = H > 1 ? y / (H - 1) : 0;
+    for (x = 0; x < W; x++) {
+      p = (y * W + x) * 4;
+      var r = d[p] / 255, g = d[p + 1] / 255, b = d[p + 2] / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = mx - mn, h = 0, s = mx > 1e-6 ? dd / mx : 0;
+      if (dd > 1e-6) {
+        if (mx === r) h = (((g - b) / dd) % 6 + 6) % 6;
+        else if (mx === g) h = (b - r) / dd + 2;
+        else h = (r - g) / dd + 4;
+        h *= 60;
+      }
+      var wGold = Math.exp(-Math.pow(heroHDist(h, 40) / 26, 2)) * heroSS(0.06, 0.16, s);
+      var wBurg = heroSS(46, 22, heroHDist(h, 344));
+      var d1 = (((40 - h) + 180) % 360 + 360) % 360 - 180;
+      var h1 = ((h + d1 * 0.78 * wGold) % 360 + 360) % 360;
+      var d2 = (((344 - h1) + 180) % 360 + 360) % 360 - 180;
+      var h2 = ((h1 + d2 * 0.88 * wBurg) % 360 + 360) % 360;
+      var sT = 0.52 * wGold + 0.56 * wBurg + s * (1 - Math.min(1, wGold + wBurg));
+      var sN = Math.max(0, Math.min(0.9, s * 0.45 + sT * 0.55));
+      var v = Math.max(0, Math.min(1, (mx - 0.015) / 0.96));
+      v = Math.pow(v, 0.99);
+      v = Math.max(0, Math.min(1, 0.5 + (v - 0.5) * 1.08));
+      v = Math.min(1, v * (1 + 0.09 * wGold));
+      /* hsv -> rgb */
+      var hh = (h2 % 360) / 60, c = v * sN, xx2 = c * (1 - Math.abs(hh % 2 - 1)), m0 = v - c, R = 0, G = 0, B = 0;
+      if (hh < 1) { R = c; G = xx2; B = 0; } else if (hh < 2) { R = xx2; G = c; B = 0; }
+      else if (hh < 3) { R = 0; G = c; B = xx2; } else if (hh < 4) { R = 0; G = xx2; B = c; }
+      else if (hh < 5) { R = xx2; G = 0; B = c; } else { R = c; G = 0; B = xx2; }
+      R += m0; G += m0; B += m0;
+      u = W > 1 ? x / (W - 1) : 0;
+      var side = 0.97 + (1.13 - 0.97) * heroSS(0.28, 0.97, u) + 0.03 * (1 - yv);
+      var warm = 1 + 0.05 * heroSS(0.60, 0.95, u);
+      var m = side * warm;
+      R *= m; G *= m; B *= m;
+      d[p] = Math.max(0, Math.min(255, R * 255));
+      d[p + 1] = Math.max(0, Math.min(255, G * 255));
+      d[p + 2] = Math.max(0, Math.min(255, B * 255));
+      L[y * W + x] = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+    }
+  }
+  /* عروق ذهبية خافتة: الفرق بين السطوع والنسخة المموّهة، جوه مناطق الرخام بس */
+  var blur = heroBoxBlur(L, W, H, 11);
+  var mask = new Float32Array(W * H);
+  for (y = 0; y < H; y++) {
+    yv = H > 1 ? y / (H - 1) : 0;
+    for (x = 0; x < W; x++) {
+      u = W > 1 ? x / (W - 1) : 0;
+      var wall = heroSS(0.28, 0.36, u) * (1 - heroSS(0.72, 0.80, u)) * heroSS(0.02, 0.10, yv) * (1 - heroSS(0.68, 0.78, yv));
+      var floor = heroSS(0.74, 0.82, yv);
+      mask[y * W + x] = Math.min(1, wall + 0.5 * floor);
+    }
+  }
+  var mblur = heroBoxBlur(mask, W, H, 14);
+  var GOLD = [0xC9 / 255, 0xA4 / 255, 0x5C / 255];
+  for (y = 0; y < H; y++) {
+    yv = H > 1 ? y / (H - 1) : 0;
+    for (x = 0; x < W; x++) {
+      var idx = y * W + x;
+      var hp = Math.max(0, L[idx] - blur[idx]) / 0.075;
+      hp = Math.pow(Math.min(1, hp), 1.15) * mblur[idx] * 0.15;
+      p = idx * 4;
+      var uu = W > 1 ? x / (W - 1) : 0;
+      var rr = Math.sqrt(Math.pow(uu - 0.52, 2) + Math.pow((yv - 0.46) * 0.85, 2)) / 0.62;
+      var vig = 1 - 0.17 * heroSS(0.55, 1.05, rr);
+      var grain = (Math.random() - 0.5) * 2 * 0.005 * (0.35 + 0.65 * (1 - L[idx])) * 255;
+      d[p] = Math.max(0, Math.min(255, (d[p] + hp * GOLD[0] * 255) * vig + grain));
+      d[p + 1] = Math.max(0, Math.min(255, (d[p + 1] + hp * GOLD[1] * 255) * vig + grain));
+      d[p + 2] = Math.max(0, Math.min(255, (d[p + 2] + hp * GOLD[2] * 255) * vig + grain));
+    }
+  }
+  ctx.putImageData(im, 0, 0);
+  return cv;
+}
+
+function heroDownscale(img, maxEdge) {
+  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  var k = Math.min(1, maxEdge / Math.max(w, h));
+  var cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  return cv;
+}
+function heroToBlob(cv, type, q) {
+  return new Promise(function (res) {
+    cv.toBlob(function (b) {
+      if (b && b.type === type) return res(b);
+      cv.toBlob(function (b2) { res(b2); }, 'image/jpeg', 0.9);
+    }, type, q);
+  });
+}
+function heroStamp() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '-' + Math.random().toString(36).slice(2, 6);
+}
+async function heroUpload(blob, kind, forceType) {
+  var t = await sbToken();
+  if (!t) throw new Error('انتهت الجلسة، سجّل الدخول من جديد');
+  var type = forceType || blob.type || '';
+  if (!type) type = /webp/i.test(kind) ? 'image/webp' : 'application/octet-stream';
+  var ext = type === 'image/webp' ? 'webp' : (type === 'image/png' ? 'png' : 'jpg');
+  var path = 'hero/' + heroStamp() + '-' + kind + '.' + ext;
+  var r = await fetch(SB.url + '/storage/v1/object/media/' + path, {
+    method: 'POST',
+    headers: { apikey: SB.key, Authorization: 'Bearer ' + t, 'Content-Type': type, 'x-upsert': 'false' },
+    body: blob
+  });
+  if (!r.ok) throw new Error((await r.text()).slice(0, 200));
+  return SB.url + '/storage/v1/object/public/media/' + path;
+}
+function heroLoadFile(file) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { rej(new Error('الصورة مش مقروءة')); };
+      im.src = fr.result;
+    };
+    fr.onerror = function () { rej(new Error('تعذّر قراءة الملف')); };
+    fr.readAsDataURL(file);
+  });
+}
+async function admHeroPick(input) {
+  var f = input && input.files && input.files[0];
+  if (!f) return;
+  if (HERO.busy) return;
+  HERO.busy = true;
+  try {
+    heroMsg('جارٍ تجهيز الصورة…');
+    var im = await heroLoadFile(f);
+    var cv = heroDownscale(im, 2000);
+    heroMsg('جارٍ رفع الصورة…');
+    var orig = await heroToBlob(cv, 'image/webp', 0.92);
+    var url = await heroUpload(orig, 'orig');
+    heroMsg('جارٍ توليد النسخة المعالجة…');
+    var g = document.createElement('canvas');
+    g.width = cv.width; g.height = cv.height;
+    g.getContext('2d').drawImage(cv, 0, 0);
+    heroGradeCanvas(g);
+    var graded = await heroToBlob(g, 'image/webp', 0.92);
+    var gurl = await heroUpload(graded, 'graded');
+    HERO.url = url; HERO.grade_url = gurl;
+    HERO.mobile_url = ''; HERO.grade_mobile_url = '';
+    HERO.zoom = 1; HERO.fx = 50; HERO.fy = 50;
+    HERO.natW = cv.width; HERO.natH = cv.height;
+    admHeroPaint();
+    heroMsg('الصورة جاهزة — ظبط التكبير والارتكاز وبعدين احفظ.');
+  } catch (e) {
+    heroMsg('تعذّر رفع الصورة: ' + e.message, true);
+  }
+  HERO.busy = false;
+  input.value = '';
+}
+async function heroBackup(path, kind) {
+  var r = await fetch(path, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('backup fetch ' + r.status);
+  var b = await r.blob();
+  var t = b.type || (/[.](webp)$/i.test(path) ? 'image/webp' : 'image/jpeg');
+  return await heroUpload(b, 'backup-' + kind + (/webp$/i.test(t) ? '-webp' : ''), t);
+}
+async function admHeroSave() {
+  if (HERO.busy) return;
+  HERO.busy = true;
+  try {
+    heroMsg('جارٍ الحفظ…');
+    var cfg = {
+      on: true, url: HERO.url, mobile_url: HERO.mobile_url || '',
+      grade_url: HERO.grade_url || '', grade_mobile_url: HERO.grade_mobile_url || '',
+      grade: !!HERO.grade, zoom: Number(HERO.zoom.toFixed(3)),
+      fx: Math.round(HERO.fx), fy: Math.round(HERO.fy),
+      backup_url: HERO.backup_url || '', backup_mobile_url: HERO.backup_mobile_url || '', backup_at: HERO.backup_at || ''
+    };
+    if (!cfg.backup_url) {
+      try {
+        heroMsg('جارٍ حفظ نسخة احتياطية من الصورة الحالية…');
+        cfg.backup_url = await heroBackup('/assets/hero-reference-medad.webp', 'desktop');
+        cfg.backup_mobile_url = await heroBackup('/assets/hero-reference-mobile.webp', 'mobile');
+        cfg.backup_at = new Date().toISOString();
+      } catch (e) { /* النسخة الاحتياطية مش شرط للحفظ */ }
+    }
+    cfg.updated = new Date().toISOString();
+    await sbFetch('/rest/v1/site_settings', {
+      method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify([{ key: 'hero_bg', value_ar: JSON.stringify(cfg), value_en: '', is_public: true }])
+    });
+    HERO.backup_url = cfg.backup_url; HERO.backup_mobile_url = cfg.backup_mobile_url; HERO.backup_at = cfg.backup_at;
+    HERO.on = true; HERO.savedAt = cfg.updated.replace('T', ' ').slice(0, 16);
+    admHeroPaint();
+    heroMsg('اتحفظ ✓ — الصفحة الرئيسية بقت بالصورة دي.');
+    if (typeof medadPublishNow === 'function') medadPublishNow();
+  } catch (e) {
+    heroMsg('تعذّر الحفظ: ' + e.message, true);
+  }
+  HERO.busy = false;
+}
+async function admHeroOff() {
+  if (!confirm('ترجّع صورة الهيرو الافتراضية على الموقع؟')) return;
+  try {
+    var cfg = { on: false, url: HERO.url, grade_url: HERO.grade_url, grade: !!HERO.grade, zoom: HERO.zoom, fx: Math.round(HERO.fx), fy: Math.round(HERO.fy), backup_url: HERO.backup_url || '', backup_mobile_url: HERO.backup_mobile_url || '', updated: new Date().toISOString() };
+    await sbFetch('/rest/v1/site_settings', {
+      method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify([{ key: 'hero_bg', value_ar: JSON.stringify(cfg), value_en: '', is_public: true }])
+    });
+    HERO.on = false;
+    heroMsg('رجعت الصورة الافتراضية.');
+    if (typeof medadPublishNow === 'function') medadPublishNow();
+  } catch (e) { heroMsg('تعذّر الرجوع: ' + e.message, true); }
+}
 
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
