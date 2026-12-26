@@ -689,34 +689,39 @@ html.ds body .btn-g:hover{filter:brightness(1.04)}
 /* ============================================================
    FOUNDER HERO — the same rule as the home hero: the frame on the
    left, the name beside it, on every desktop and tablet width.
+   The type lives in one .hero-txt stack, so the frame's height can
+   never stretch the rows apart.
    ============================================================ */
 html.ds body .wrap > .hero:has(> img.lx-cover){
   display:grid;text-align:start;
   grid-template-columns:minmax(0,1fr) minmax(0,min(42%,400px));
-  grid-template-areas:"t p" "r p" "q p";
-  align-items:center;column-gap:clamp(28px,5vw,64px);row-gap:6px;
+  grid-template-rows:auto;grid-template-areas:none;
+  align-items:center;align-content:center;
+  column-gap:clamp(28px,5vw,64px);row-gap:0;
   padding:clamp(28px,4.6vw,56px) 0 clamp(26px,4vw,48px);
   border-bottom:1px solid var(--ds-hair);
 }
 html.ds body .wrap > .hero:has(> img.lx-cover) > img.lx-cover{
-  grid-area:p;width:100%!important;max-width:400px!important;height:auto!important;
+  grid-column:2;grid-row:1;width:100%!important;max-width:400px!important;height:auto!important;
   justify-self:start;margin:0!important;
 }
-html.ds body .wrap > .hero:has(> img.lx-cover) > h1{grid-area:t;font-size:var(--ds-h1);line-height:1.12;margin:0}
-html.ds body .wrap > .hero:has(> img.lx-cover) > .role{grid-area:r;font-size:var(--ds-lead);color:var(--ds-ink-2);margin:8px 0 0}
-html.ds body .wrap > .hero:has(> img.lx-cover) > .quals{grid-area:q;font-size:14.5px;color:var(--ds-ink-3);margin:10px 0 0}
+html.ds body .wrap > .hero:has(> img.lx-cover) > .hero-txt{
+  grid-column:1;grid-row:1;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+}
+html.ds body .wrap > .hero:has(> img.lx-cover) .hero-txt > h1{font-size:var(--ds-h1);line-height:1.14;margin:0}
+html.ds body .wrap > .hero:has(> img.lx-cover) .hero-txt > .role{font-size:var(--ds-lead);color:var(--ds-ink-2);margin:0}
+html.ds body .wrap > .hero:has(> img.lx-cover) .hero-txt > .quals{font-size:14.5px;color:var(--ds-ink-3);margin:0}
 @media(max-width:760px){
   html.ds body .wrap > .hero:has(> img.lx-cover){
-    grid-template-columns:1fr;grid-template-areas:"p" "t" "r" "q";text-align:center;row-gap:8px;
+    grid-template-columns:1fr;grid-template-rows:auto auto;text-align:center;row-gap:14px;
   }
   html.ds body .wrap > .hero:has(> img.lx-cover) > img.lx-cover{
-    width:60vw!important;max-width:60vw!important;justify-self:center;
+    grid-column:1;grid-row:1;width:60vw!important;max-width:60vw!important;justify-self:center;
   }
-  html.ds body .wrap > .hero:has(> img.lx-cover) > h1{font-size:clamp(26px,7.4vw,32px)}
+  html.ds body .wrap > .hero:has(> img.lx-cover) > .hero-txt{grid-column:1;grid-row:2;align-items:center}
+  html.ds body .wrap > .hero:has(> img.lx-cover) .hero-txt > h1{font-size:clamp(26px,7.4vw,32px)}
 }
-
-/* founder hero: rows hug their content instead of spreading */
-html.ds body .wrap > .hero:has(> img.lx-cover){grid-template-rows:min-content min-content min-content;align-content:center}
 
 /* the .mh band reads from the start edge, not centred */
 html.ds body .mh .in{text-align:start}
@@ -747,10 +752,6 @@ html.ds body .mh .ar,
 html.ds body .mh .hsub,
 html.ds body .mh .kick{text-align:start!important}
 html.ds body .mh .rule{margin-inline:0}
-html.ds body .wrap > .hero:has(> img.lx-cover){
-  grid-template-rows:auto auto auto!important;
-  align-content:center!important;row-gap:10px!important;
-}
 @media(max-width:900px){
   html.ds body main .section{padding:clamp(28px,5vw,44px) 0}
   html.ds body .page-head{padding:clamp(20px,3.4vw,34px) 0 clamp(16px,2.4vw,24px);margin-bottom:clamp(20px,3.2vw,32px)}
@@ -759,4 +760,13 @@ html.ds body .wrap > .hero:has(> img.lx-cover){
 @media(min-width:641px) and (max-width:980px){
   html.ds[data-bd] body .lx-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,min(46%,320px))!important;gap:clamp(20px,3.4vw,40px)!important}
   html.ds[data-bd] body .lx-name{font-size:clamp(30px,4.4vw,42px)!important}
+}
+/* one theme control per header: the luxury chrome's own toggle takes over at
+   ≥861px, so the drawer's copy is hidden there (its rule is display:grid!important) */
+@media(max-width:1024px){
+  html[data-theme] body header .container.nav .icon-btn[onclick*="toggleTheme"],
+  html[data-theme] body header .container.nav .icon-btn.icon-btn{display:none!important}
+}
+@media(min-width:1025px){
+  html[data-theme] body header .container.nav .md-themehead.md-themehead{display:none!important}
 }
