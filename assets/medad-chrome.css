@@ -252,6 +252,8 @@ html[data-theme="light"] .lu-theme-moon{display:none}
 
 /* ===== هوية الهيدر: «محمود هشام | مِداد للمحاماة» بجانب الختم ===== */
 html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px!important;min-width:0!important}
+/* استثناء واحد معلن: نص العلامة في الهيدر بس بيستخدم Aref Ruqaa الخط الكاليجرافي،
+   لأنه لوك-أب زخرفي بحت. أي نص تاني في الموقع كله أليكساندريا. */
 html body header .brand-txt .brand-ar{display:block!important;font-family:'Aref Ruqaa','Alexandria','Noto Naskh Arabic',serif!important;font-size:1.02rem!important;line-height:1.3!important;font-weight:400!important;color:var(--ink,#201C1D)!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
 html body header .brand-txt .brand-ar .bn,
 html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}

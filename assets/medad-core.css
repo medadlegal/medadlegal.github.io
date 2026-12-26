@@ -687,7 +687,7 @@ html body .lx-cover{
   background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B18A55 100%);
   border:1px solid rgba(90,60,10,.42);border-radius:5px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(90,60,10,.35),0 2px 5px rgba(0,0,0,.35);
-  font-family:"Aref Ruqaa",Georgia,serif;color:#3A2002;font-weight:400;
+  font-family:"Alexandria",Georgia,serif;color:#201C1D;font-weight:400;
   font-size:clamp(10px,1.15vw,17px);line-height:1;letter-spacing:.01em;
   text-align:center;white-space:nowrap;pointer-events:none;
 }
@@ -912,3 +912,11 @@ html body .lx-cover{max-width:min(300px,84vw)!important}
 @media (max-width:900px){
   html body .lx-cover{max-width:min(238px,62vw)!important}
 }
+
+/* الهوم بيستهلك التوكنز فعليًا: المقاسات والمسافات من النظام مش أرقام محلية. */
+html.lx-home body{font-size:var(--md-fs-body);line-height:var(--md-lh-body)}
+html.lx-home .section-head h2{font-size:var(--md-fs-h2)}
+html.lx-home .lx-name{font-size:var(--md-fs-h1)!important}
+html.lx-home .section{padding-block:var(--md-s10)}
+@media (max-width:900px){html.lx-home .section{padding-block:var(--md-s9)}}
+html body .foot-hours{display:block;margin-top:6px;font-size:.85rem;color:var(--md-text-2);opacity:.9}
