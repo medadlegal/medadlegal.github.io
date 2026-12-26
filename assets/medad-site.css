@@ -45,7 +45,7 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--burgundy);color:#fff}
+.btn-primary{background:var(--burgundy);color:#FBF6EC}
 html[data-theme="dark"] .btn-primary{background:var(--gold);color:var(--burgundy-deep)}
 .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 .btn-ghost:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
@@ -75,7 +75,7 @@ html[data-theme="dark"] .card .icon{background:color-mix(in srgb,var(--gold) 12%
   background:color-mix(in srgb,var(--gold) 22%,transparent);color:#8a6d3b;
 }
 html[data-theme="dark"] .badge{color:var(--gold)}
-.badge-live{background:color-mix(in srgb,#2e7d4f 16%,transparent);color:#2e7d4f}
+.badge-live{background:color-mix(in srgb,#B18A55 16%,transparent);color:#B18A55}
 html[data-theme="dark"] .badge-live{color:#7fc79c}
 /* ---------- Articles ---------- */
 .article-card{display:flex;flex-direction:column;gap:10px}
@@ -106,7 +106,7 @@ html[dir="rtl"] .article-body blockquote{border-radius:8px 0 0 8px}
   font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
   background:var(--surface);color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s;
 }
-.chip.active,.chip:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.chip.active,.chip:hover{background:var(--burgundy);color:#FBF6EC;border-color:var(--burgundy)}
 html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
 .empty{
   text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:16px;color:var(--ink-soft);
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
 /* ---------- Projects ---------- */
 .project-link{font-size:.875rem;font-weight:600;margin-top:12px;display:inline-block}
 .note{font-size:.875rem;color:var(--ink-soft);margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
-.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#FBF6EC;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
 .wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .wa-head{padding:7px 14px;font-size:.875rem}
 .wa-head{margin-inline-start:auto;flex:none}

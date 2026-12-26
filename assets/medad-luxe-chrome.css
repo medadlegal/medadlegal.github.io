@@ -4,32 +4,32 @@
 /* ---------- tokens (same values as the home hero) ---------- */
 html.hd-luxe{
   --lx-gold-1:#f3dfae;
-  --lx-gold-2:#c9a45c;
+  --lx-gold-2:#B18A55;
   --lx-gold-3:#8a6a2f;
   --lx-hairline:rgba(243,223,174,.92);
 }
 html.hd-luxe[data-theme="dark"],html.hd-luxe:not([data-theme]){
-  --lx-hero-bg:radial-gradient(1200px 620px at 50% -10%,#3b1119 0%,#2a0b12 45%,#160609 100%);
+  --lx-hero-bg:radial-gradient(1200px 620px at 50% -10%,#3b1119 0%,#321923 45%,#160609 100%);
   --lx-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%23f3dfae' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M66 4 128 66 66 128 4 66Z'/%3E%3Cpath d='M66 26 106 66 66 106 26 66Z'/%3E%3Ccircle cx='66' cy='66' r='7'/%3E%3Cpath d='M66 44c8 0 14 6 14 14M66 88c-8 0-14-6-14-14'/%3E%3Cpath d='M0 0 14 14M132 0 118 14M0 132 14 118M132 132 118 118'/%3E%3C/g%3E%3C/svg%3E");
   --lx-name:#FBF6EC;
-  --lx-gold-text:#D3B98F;
+  --lx-gold-text:#D6B77E;
   --lx-body:#D8CCBC;
   --lx-muted:#B6A695;
   --lx-head-bg:linear-gradient(180deg,rgba(42,11,18,.96),rgba(34,9,15,.92));
   --lx-head-shadow:0 10px 30px rgba(0,0,0,.38);
   --lx-icon-bg:rgba(243,223,174,.05);
   --lx-icon-border:rgba(201,164,92,.46);
-  --lx-icon-color:#E8CF93;
+  --lx-icon-color:#D6B77E;
   --lx-icon-glow:0 0 14px rgba(201,164,92,.14);
   --lx-seal-ring:rgba(201,164,92,.55);
   --lx-cover-shadow:drop-shadow(0 20px 26px rgba(0,0,0,.55)) drop-shadow(0 7px 12px rgba(0,0,0,.32));
   --lx-cta-bg:linear-gradient(180deg,#E4CB92 0%,#D3B37A 42%,#B78F51 100%);
-  --lx-cta-ink:#2A1512;
+  --lx-cta-ink:#201C1D;
 }
 html.hd-luxe[data-theme="light"]{
-  --lx-hero-bg:linear-gradient(180deg,#f4ead6 0%,#efe3cb 55%,#e9dcc0 100%);
+  --lx-hero-bg:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 55%,#FBF6EC 100%);
   --lx-damask:none;
-  --lx-name:#2A151D;
+  --lx-name:#321923;
   --lx-gold-text:#6B4E24;
   --lx-body:#4A3A2C;
   --lx-muted:#6B5A48;
@@ -41,8 +41,8 @@ html.hd-luxe[data-theme="light"]{
   --lx-icon-glow:0 0 12px rgba(138,106,47,.10);
   --lx-seal-ring:rgba(138,106,47,.42);
   --lx-cover-shadow:drop-shadow(0 20px 26px rgba(40,24,10,.34)) drop-shadow(0 7px 12px rgba(40,24,10,.20));
-  --lx-cta-bg:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%);
-  --lx-cta-ink:#2A1512;
+  --lx-cta-bg:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B18A55 100%);
+  --lx-cta-ink:#201C1D;
 }
 
 /* ---------- header: same bar as the home page ---------- */

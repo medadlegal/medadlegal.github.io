@@ -36,7 +36,7 @@ html body header .brand-txt .brand-ar{
   display:block!important;
   font-family:'Amiri','Noto Naskh Arabic',serif!important;
   font-size:1.06rem!important;line-height:1.25!important;font-weight:700!important;
-  color:var(--ink,#2A1B12)!important;letter-spacing:0!important;white-space:nowrap!important;
+  color:var(--ink,#201C1D)!important;letter-spacing:0!important;white-space:nowrap!important;
 }
 html[data-theme="dark"] header .brand-txt .brand-ar{color:#F3EADB!important}
 html body header .brand-txt .brand-ar .bf-m{display:none!important}
@@ -81,7 +81,7 @@ html body header .mh-nav{display:flex!important;align-items:center!important;gap
 html body header .nav-links a,
 html body header .mh-nav a{
   font-family:'Cairo',system-ui,sans-serif!important;font-size:.9rem!important;font-weight:500!important;
-  color:var(--ink,#2A1B12)!important;text-decoration:none!important;padding:6px 0!important;
+  color:var(--ink,#201C1D)!important;text-decoration:none!important;padding:6px 0!important;
   border-bottom:2px solid transparent!important;transition:color .18s,border-color .18s!important;white-space:nowrap!important;
 }
 html[data-theme="dark"] header .nav-links a,

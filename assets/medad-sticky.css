@@ -3,9 +3,9 @@
 .mh-navbackdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110}
 @media(max-width:860px){
   .container.nav .mh-navtoggle{margin-inline-start:auto}
-  .mh-navtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #462936;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
+  .mh-navtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:12px;background:#321923;border:1px solid #674A45;color:#FBF6EC;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
   .container.nav #navLinks{display:none!important}
-  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#321923;border-inline-end:1px solid #462936;justify-content:flex-start!important;align-content:flex-start;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
+  .container.nav #navLinks.open{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;position:fixed;top:0;inset-inline-start:0;width:min(80vw,320px);height:100dvh;overflow-y:auto;background:#321923;border-inline-end:1px solid #674A45;justify-content:flex-start!important;align-content:flex-start;padding:18px 14px calc(20px + env(safe-area-inset-bottom,0px));z-index:120;margin:0}
   .container.nav #navLinks.open a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;font-size:1rem;color:#FBF6EC;background:transparent;border:1px solid rgba(177,138,85,.35);white-space:normal}
   .container.nav #navLinks.open a:hover{background:rgba(177,138,85,.14)}
   .container.nav #navLinks.open .icon-btn{margin-top:10px;align-self:flex-start}
@@ -28,19 +28,19 @@
 
 /* أيقونة الاتصال في فوتر الصفحات القديمة والمقالات */
 .foot-tel-ic{display:inline-flex;align-items:center;gap:8px;width:auto;min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line,rgba(177,138,85,.35));background:rgba(177,138,85,.10);color:#B18A55;text-decoration:none;vertical-align:middle;white-space:nowrap}
-.foot-tel-ic span{font-size:.875rem;font-weight:500;line-height:1;color:var(--ink-soft,#C9BCA9)}
+.foot-tel-ic span{font-size:.875rem;font-weight:500;line-height:1;color:var(--ink-soft,#C9BDB8)}
 .foot-tel-ic svg{width:20px;height:20px;fill:currentColor}
 .foot-tel-ic:hover{border-color:#B18A55;text-decoration:none}
 
 /* مسار التنقل الظاهر على صفحات المجالات والمقالات.
    بيتولد من _cms/jsonld.py بنفس أسماء BreadcrumbList، فالاتنين ما يختلفوش. */
-.bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.7;color:#C9BCA9;padding-top:12px;padding-bottom:14px}
+.bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.82rem;line-height:1.7;color:#C9BDB8;padding-top:12px;padding-bottom:14px}
 html[data-theme="light"] .bc{color:#5F564E}
 .bc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
 .bc a:hover,.bc a:focus-visible{color:#B18A55;border-bottom-color:#B18A55}
 .bc span[aria-hidden]{opacity:.55}
 .bc [aria-current]{color:#FBF6EC}
-html[data-theme="light"] .bc [aria-current]{color:#2A2521}
+html[data-theme="light"] .bc [aria-current]{color:#201C1D}
 @media(max-width:560px){.bc{font-size:.78rem;padding-top:10px;padding-bottom:14px;max-width:100%}}
 
 /* مساحة أمان تحت عناوين الهيرو.

@@ -3,7 +3,7 @@
    عشان باقي الصفحات تاخد نفس أحجام العناوين والنصوص. */
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#321923}
-html[data-theme="dark"]{--typo-body:#DCCFBE;--typo-head:#FBF6EC}
+html[data-theme="dark"]{--typo-body:#C9BDB8;--typo-head:#FBF6EC}
 html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
 html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
 html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}

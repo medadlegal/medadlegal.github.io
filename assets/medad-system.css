@@ -9,19 +9,19 @@
    ============================================================ */
 html.ds{
   /* ground and layered surfaces — all burgundy, no fourth hue */
-  --ds-ground:#2A1018;
+  --ds-ground:#321923;
   --ds-surface:#33141D;
   --ds-surface-2:#3B1923;
   --ds-surface-3:#44202A;
   /* cream, three values, for type hierarchy */
-  --ds-ink:#F7EFE0;
+  --ds-ink:#FBF6EC;
   --ds-ink-2:#DCCDB6;
   --ds-ink-3:#AE9C86;
   /* gold, used for one thing at a time */
-  --ds-gold:#C9A45C;
+  --ds-gold:#B18A55;
   --ds-gold-soft:#E6CE96;
   --ds-gold-deep:#8A6A2F;
-  --ds-gold-ink:#2A1512;
+  --ds-gold-ink:#201C1D;
   /* lines and shadow */
   --ds-hair:rgba(201,164,92,.22);
   --ds-hair-2:rgba(201,164,92,.38);
@@ -67,10 +67,10 @@ html.ds{
 }
 html.ds[data-theme="light"]{
   --ds-ground:#FBF6EC;
-  --ds-surface:#FFFDF7;
-  --ds-surface-2:#F4EAD6;
+  --ds-surface:#FBF6EC;
+  --ds-surface-2:#FBF6EC;
   --ds-surface-3:#EDDFC6;
-  --ds-ink:#2A151D;
+  --ds-ink:#321923;
   --ds-ink-2:#4A3A2C;
   --ds-ink-3:#6E5C48;
   --ds-gold:#8A6A2F;
@@ -502,7 +502,7 @@ html.ds[data-bd]{
   --bd-top:rgba(201,164,92,.46);
   --bd-arch:rgba(201,164,92,.5);
   --bd-arch-in:rgba(230,206,150,.2);
-  --bd-ground-1:#2A1018;
+  --bd-ground-1:#321923;
   --bd-ground-2:#33141D;
 }
 html.ds[data-bd][data-theme="light"]{
@@ -512,7 +512,7 @@ html.ds[data-bd][data-theme="light"]{
   --bd-top:rgba(138,106,47,.4);
   --bd-arch:rgba(138,106,47,.46);
   --bd-arch-in:rgba(138,106,47,.18);
-  --bd-ground-1:#F7EFE0;
+  --bd-ground-1:#FBF6EC;
   --bd-ground-2:#F1E5D2;
 }
 
@@ -681,7 +681,7 @@ html.ds body .tool-ico{
 
 /* gold button used on interior pages */
 html.ds body .btn-g{
-  background:linear-gradient(180deg,var(--ds-gold-2),var(--ds-gold-1));color:#2A1018!important;
+  background:linear-gradient(180deg,var(--ds-gold-2),var(--ds-gold-1));color:#321923!important;
   border:1px solid var(--ds-gold-3);border-radius:2px;font-weight:700;
 }
 html.ds body .btn-g:hover{filter:brightness(1.04)}
@@ -780,7 +780,7 @@ html.ds body .mh .rule{margin-inline:0}
   html.ds body .hs + .hs .section{padding-top:44px!important}
 }
 /* the sticky header paints over the content it passes: no content bleeding at the edge */
-html.ds body header.lux-scrolled{background:#2A1018!important}
+html.ds body header.lux-scrolled{background:#321923!important}
 html.ds[data-theme="light"] body header.lux-scrolled{background:#FBF6EC!important}
 /* drawer: the links come first, the contact block sits at the bottom, nothing stretches */
 html.ds body .md-drawer .md-list{flex:0 1 auto!important;overflow-y:auto!important}
@@ -823,7 +823,7 @@ html.ds body .hs-hero{background:#241019!important}
 html.ds body .hs{background:#2C1119!important}
 html.ds body .hs-band{background:#1F0B12!important}
 html.ds[data-theme="light"] body .hs-hero{background:#FBF6EC!important}
-html.ds[data-theme="light"] body .hs{background:#FFFDF7!important}
+html.ds[data-theme="light"] body .hs{background:#FBF6EC!important}
 html.ds[data-theme="light"] body .hs-band{background:#F4EBDC!important}
 
 /* 3. the name keeps the weight it had */
@@ -838,8 +838,8 @@ html.ds body .card{
   box-shadow:0 1px 0 rgba(255,246,220,.05) inset,0 16px 34px rgba(0,0,0,.30)!important;
 }
 html.ds[data-theme="light"] body .card{
-  background:#FFFDF7!important;border-color:rgba(138,106,47,.24)!important;
-  box-shadow:0 1px 0 #FFFFFF inset,0 12px 26px rgba(90,60,20,.10)!important;
+  background:#FBF6EC!important;border-color:rgba(138,106,47,.24)!important;
+  box-shadow:0 1px 0 #FBF6EC inset,0 12px 26px rgba(90,60,20,.10)!important;
 }
 
 /* ============================================================
@@ -849,17 +849,17 @@ html.ds[data-theme="light"] body .card{
    flatter; these are the values the site had before the redesign.
    ============================================================ */
 html.ds{
-  --ds-ground:#2A0B12;        /* old --lx-hero-bg mid stop */
-  --ds-surface:#3C202E;       /* old --surface (dark) */
+  --ds-ground:#321923;        /* old --lx-hero-bg mid stop */
+  --ds-surface:#3B252E;       /* old --surface (dark) */
   --ds-surface-2:#33202B;
   --ds-surface-3:#3F2634;
   --ds-ink:#FBF6EC;           /* old --lx-name / --typo-head */
   --ds-ink-2:#D8CCBC;         /* old --lx-body */
   --ds-ink-3:#B6A695;         /* old --lx-muted */
-  --ds-gold:#C9A45C;          /* old --lx-gold-2 */
-  --ds-gold-soft:#D3B98F;     /* old --lx-gold-text */
+  --ds-gold:#B18A55;          /* old --lx-gold-2 */
+  --ds-gold-soft:#D6B77E;     /* old --lx-gold-text */
   --ds-gold-deep:#8A6A2F;     /* old --lx-gold-3 */
-  --ds-gold-ink:#2A1512;      /* old --lx-cta-ink */
+  --ds-gold-ink:#201C1D;      /* old --lx-cta-ink */
   --ds-hair:rgba(201,164,92,.34);
   --ds-hair-2:rgba(201,164,92,.46);   /* old --lx-icon-border */
   --ds-hair-3:rgba(243,223,174,.62);
@@ -869,10 +869,10 @@ html.ds{
   --ink-soft:var(--ds-ink-2);--line:var(--ds-hair);--gold:var(--ds-gold);--accent:var(--ds-gold);
 }
 html.ds[data-theme="light"]{
-  --ds-ground:#F4EAD6;        /* old light --lx-hero-bg first stop */
-  --ds-surface:#FFFFFF;       /* old --surface (light) */
-  --ds-surface-2:#F7EFE0;
-  --ds-surface-3:#EFE3CB;
+  --ds-ground:#FBF6EC;        /* old light --lx-hero-bg first stop */
+  --ds-surface:#FBF6EC;       /* old --surface (light) */
+  --ds-surface-2:#FBF6EC;
+  --ds-surface-3:#FBF6EC;
   --ds-ink:#321923;           /* old --typo-head */
   --ds-ink-2:#463B40;         /* old --typo-body */
   --ds-ink-3:#6B5A48;         /* old --lx-muted */
@@ -888,23 +888,23 @@ html.ds[data-theme="light"]{
 }
 
 /* the hero ground is the old radial field, verbatim */
-html.ds body .hs-hero{background:radial-gradient(1200px 620px at 50% -10%,#3B1119 0%,#2A0B12 45%,#160609 100%)!important}
-html.ds body .hs{background:#2A0B12!important}
+html.ds body .hs-hero{background:radial-gradient(1200px 620px at 50% -10%,#3B1119 0%,#321923 45%,#160609 100%)!important}
+html.ds body .hs{background:#321923!important}
 html.ds body .hs-band{background:#200A10!important}
-html.ds[data-theme="light"] body .hs-hero{background:linear-gradient(180deg,#F4EAD6 0%,#EFE3CB 55%,#E9DCC0 100%)!important}
-html.ds[data-theme="light"] body .hs{background:#F7EFE0!important}
-html.ds[data-theme="light"] body .hs-band{background:#EFE3CB!important}
+html.ds[data-theme="light"] body .hs-hero{background:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 55%,#FBF6EC 100%)!important}
+html.ds[data-theme="light"] body .hs{background:#FBF6EC!important}
+html.ds[data-theme="light"] body .hs-band{background:#FBF6EC!important}
 
 /* cards: the old dark surface, with an edge that reads on the deeper ground */
-html.ds body .card{background:#3C202E!important;border-color:rgba(201,164,92,.34)!important;
+html.ds body .card{background:#3B252E!important;border-color:rgba(201,164,92,.34)!important;
   box-shadow:0 1px 0 rgba(243,223,174,.06) inset,0 18px 38px rgba(0,0,0,.34)!important}
-html.ds[data-theme="light"] body .card{background:#FFFFFF!important;border-color:rgba(138,106,47,.26)!important;
-  box-shadow:0 1px 0 #FFFFFF inset,0 12px 26px rgba(90,60,20,.10)!important}
+html.ds[data-theme="light"] body .card{background:#FBF6EC!important;border-color:rgba(138,106,47,.26)!important;
+  box-shadow:0 1px 0 #FBF6EC inset,0 12px 26px rgba(90,60,20,.10)!important}
 
 /* the gold CTA keeps the old gradient */
 html.ds body .btn-primary,html.ds body .lx-cta{
-  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
-  color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
+  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B18A55 100%)!important;
+  color:#201C1D!important;border-color:rgba(255,246,222,.42)!important;
 }
 
 /* ============================================================
@@ -916,13 +916,13 @@ html.ds body .btn-primary,html.ds body .lx-cta{
 
 /* 1. the ground drops a step so everything above it reads as raised */
 html.ds body{background:#170609!important}
-html.ds[data-theme="light"] body{background:#EFE3CB!important}
+html.ds[data-theme="light"] body{background:#FBF6EC!important}
 
 /* 2. bands alternate in value; the band itself only carries the gap */
 html.ds body .hs{background:transparent!important}
 html.ds body .hs-band{background:#1C080E!important}
 html.ds[data-theme="light"] body .hs{background:transparent!important}
-html.ds[data-theme="light"] body .hs-band{background:#E9DCC0!important}
+html.ds[data-theme="light"] body .hs-band{background:#FBF6EC!important}
 html.ds body main > .hs:not(.hs-hero),
 html.ds body main > .hs-band{padding-block:var(--rh-3)!important;position:relative}
 
@@ -930,7 +930,7 @@ html.ds body main > .hs-band{padding-block:var(--rh-3)!important;position:relati
 html.ds body .hs > .section.container,
 html.ds body .hs-band > .section.container{
   max-width:1200px;margin-inline:auto;position:relative;
-  background:linear-gradient(180deg,#33161F 0%,#2A1018 100%)!important;
+  background:linear-gradient(180deg,#33161F 0%,#321923 100%)!important;
   border:1px solid rgba(201,164,92,.26)!important;
   border-radius:18px!important;
   box-shadow:0 1px 0 rgba(243,223,174,.07) inset,0 26px 60px rgba(0,0,0,.42)!important;
@@ -938,9 +938,9 @@ html.ds body .hs-band > .section.container{
 }
 html.ds[data-theme="light"] body .hs > .section.container,
 html.ds[data-theme="light"] body .hs-band > .section.container{
-  background:linear-gradient(180deg,#FFFDF7 0%,#FBF3E4 100%)!important;
+  background:linear-gradient(180deg,#FBF6EC 0%,#FBF3E4 100%)!important;
   border-color:rgba(138,106,47,.24)!important;
-  box-shadow:0 1px 0 #FFFFFF inset,0 22px 48px rgba(90,60,20,.12)!important;
+  box-shadow:0 1px 0 #FBF6EC inset,0 22px 48px rgba(90,60,20,.12)!important;
 }
 html.ds body .hs > .section + .section,
 html.ds body .hs-band > .section + .section{margin-top:var(--rh-2)!important}
@@ -954,9 +954,9 @@ html.ds body .hs-hero{
   box-shadow:0 1px 0 rgba(243,223,174,.10) inset,0 34px 84px rgba(0,0,0,.52)!important;
 }
 html.ds[data-theme="light"] body .hs-hero{
-  background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 55%,#EEE1C9 100%)!important;
+  background:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 55%,#EEE1C9 100%)!important;
   border-color:rgba(138,106,47,.24)!important;
-  box-shadow:0 1px 0 #FFFFFF inset,0 26px 56px rgba(90,60,20,.16)!important;
+  box-shadow:0 1px 0 #FBF6EC inset,0 26px 56px rgba(90,60,20,.16)!important;
 }
 
 /* 5. the ornament divider: hairline, two dots, one lozenge */

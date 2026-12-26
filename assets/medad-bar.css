@@ -20,7 +20,7 @@ a[href="/"],nav a,.crumb a{min-width:44px;justify-content:center}
 html[data-theme="light"] :is(article b,article strong,.card b,.card strong,main b){color:#6B4E24}
 .bk-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .card.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;position:relative}
-.feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#2A1B12}
+.feat-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;line-height:1.6;padding:0 8px;margin-inline-start:6px;border-radius:999px;background:var(--gold);color:#201C1D}
 .dr-sub{padding-inline-start:28px;font-size:.92rem}
 
 /* العناوين جوه الخلفيات الغامقة (هيرو الصفحة والتوب بار) تاخد لون الخلفية نفسها،
@@ -32,7 +32,7 @@ html[data-theme="light"] :is(.mh,.topbar) .cta-box :is(h1,h2,h3,h4,h5,h6){color:
 .form-err{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(192,57,43,.45);background:rgba(192,57,43,.10);color:#A3251A;font-size:.95rem;line-height:1.9;font-weight:600}
 html[data-theme="dark"] .form-err{color:#F2B8B0;border-color:rgba(242,184,176,.45);background:rgba(192,57,43,.18)}
 .form-err[data-show="true"]{display:block}
-input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C0392B!important;box-shadow:0 0 0 1px #C0392B inset}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#321923!important;box-shadow:0 0 0 1px #321923 inset}
 
 /* الدرج مفتوح: نخفي زر القائمة وزر الوضع من الهيدر عشان مايبقاش فيه زرارين إغلاق */
 body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visibility:hidden}
@@ -41,22 +41,22 @@ body.md-open .md-burger,body.md-open .mh-burger,body.md-open .md-themehead{visib
 .md-fab{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;min-width:52px;min-height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#B18A55;color:#321923;box-shadow:0 6px 18px rgba(50,25,35,.32);z-index:80;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 .md-fab.is-on{opacity:1;visibility:visible;transform:none}
 .md-fab svg{width:20px;height:20px;fill:currentColor;display:block}
-.md-fab:hover{background:#C29A62;text-decoration:none}
-.md-fab:active{background:#9C7746}
+.md-fab:hover{background:#B18A55;text-decoration:none}
+.md-fab:active{background:#B18A55}
 .md-fab:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.md-fab{transition:none}}
 @media print{.md-fab{display:none}}
 
 /* ===== بانر «احجز استشارة» فوق الفوتر — كل الصفحات ===== */
-.md-ctaband{background:#2A151D;border-top:1px solid rgba(177,138,85,.42);padding:30px 16px}
+.md-ctaband{background:#321923;border-top:1px solid rgba(177,138,85,.42);padding:30px 16px}
 .md-ctaband-in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .md-ctaband p{margin:0;color:#FBF6EC;font-size:1.05rem;font-weight:700;line-height:1.7}
 .md-ctaband a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:#B18A55;color:#321923;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
-.md-ctaband a:hover{background:#C29A62;text-decoration:none}
-.md-ctaband a:active{background:#9C7746}
+.md-ctaband a:hover{background:#B18A55;text-decoration:none}
+.md-ctaband a:active{background:#B18A55}
 .md-ctaband a:focus-visible{outline:2px solid #FBF6EC;outline-offset:3px}
 html[data-theme="light"] .md-ctaband{background:#F4EAD8;border-top-color:rgba(177,138,85,.55)}
-html[data-theme="light"] .md-ctaband p{color:#2A1B12}
+html[data-theme="light"] .md-ctaband p{color:#201C1D}
 @media(max-width:430px){.md-ctaband{padding:24px 14px}.md-ctaband p{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.md-ctaband a{transition:none}}
 @media print{.md-ctaband{display:none}}

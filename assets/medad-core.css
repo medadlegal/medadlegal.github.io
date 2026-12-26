@@ -10,16 +10,16 @@
    عشان ترتيب الطبقات يفضل زي ما هو في الوضعين. */
 
 :root{
-  --burgundy:#321923; --burgundy-deep:#2A151D; --charcoal:#201C1D;
-  --gold:#B18A55; --gold-soft:#D3B98F; --ivory:#FBF6EC; --white:#FFFFFF;
-  --bg:#FBF6EC; --surface:#FFFFFF; --ink:#2A2521;
+  --burgundy:#321923; --burgundy-deep:#321923; --charcoal:#201C1D;
+  --gold:#B18A55; --gold-soft:#D6B77E; --ivory:#FBF6EC; --white:#FBF6EC;
+  --bg:#FBF6EC; --surface:#FBF6EC; --ink:#201C1D;
   --ink-soft:#5F564E; --line:#E3D8C6; --accent:var(--burgundy); --accent-ink:var(--white);
   --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
 }
 
 html[data-theme="dark"]{
-  --bg:#321923; --surface:#3C202E; --ink:#FBF6EC;
-  --ink-soft:#C9BCA9; --line:#462936; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --bg:#321923; --surface:#3B252E; --ink:#FBF6EC;
+  --ink-soft:#C9BDB8; --line:#674A45; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -44,9 +44,9 @@ html[data-theme] :is(.md-ctaband a,.md-fab,.mpay-btn,.rs-btn:not(.rs-btn-ghost),
 footer .credit{opacity:1 !important;color:#4A3F37 !important}
 footer #footWaNum>span{color:#3F352C !important}
 footer small[data-i18n="footTag"]{color:#5A3F1C !important}
-html[data-theme="dark"] footer .credit{color:#D8CDBE !important}
+html[data-theme="dark"] footer .credit{color:#C9BDB8 !important}
 html[data-theme="dark"] footer #footWaNum>span{color:#E4D9C7 !important}
-html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#D8CDBE !important}
+html[data-theme="dark"] footer small[data-i18n="footTag"]{color:#C9BDB8 !important}
 
 /* --- Lucide icons: one family, one stroke weight, aligned to the label --- */
 .lu{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.25em;display:inline-block}
@@ -152,7 +152,7 @@ body{margin:0}
    فكانوا بيطلعوا على صفحات المقالات مستطيلات فاضية بلا خلفية ولا لون.
    القواعد دي عامة، و.precedence بتاعة .mh .btn-g على الرئيسية أعلى فمفيش تغيير هناك. --- */
 .btn-g{background:#B18A55;color:#321923;border:1px solid #B18A55}
-.btn-g:hover{background:#C29A62;border-color:#C29A62;color:#321923}
+.btn-g:hover{background:#B18A55;border-color:#B18A55;color:#321923}
 .btn-o{background:transparent;color:var(--ink);border:1px solid rgba(177,138,85,.55)}
 .btn-o:hover{background:rgba(177,138,85,.12);color:var(--ink)}
 
@@ -288,7 +288,7 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--burgundy);color:#fff}
+.btn-primary{background:var(--burgundy);color:#FBF6EC}
 html[data-theme="dark"] .btn-primary{background:var(--gold);color:var(--burgundy-deep)}
 .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 .btn-ghost:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
@@ -318,7 +318,7 @@ html[data-theme="dark"] .card .icon{background:color-mix(in srgb,var(--gold) 12%
   background:color-mix(in srgb,var(--gold) 22%,transparent);color:#8a6d3b;
 }
 html[data-theme="dark"] .badge{color:var(--gold)}
-.badge-live{background:color-mix(in srgb,#2e7d4f 16%,transparent);color:#2e7d4f}
+.badge-live{background:color-mix(in srgb,#B18A55 16%,transparent);color:#B18A55}
 html[data-theme="dark"] .badge-live{color:#7fc79c}
 /* ---------- Articles ---------- */
 .article-card{display:flex;flex-direction:column;gap:10px}
@@ -349,7 +349,7 @@ html[dir="rtl"] .article-body blockquote{border-radius:8px 0 0 8px}
   font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
   background:var(--surface);color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s;
 }
-.chip.active,.chip:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.chip.active,.chip:hover{background:var(--burgundy);color:#FBF6EC;border-color:var(--burgundy)}
 html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
 .empty{
   text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:16px;color:var(--ink-soft);
@@ -380,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
 /* ---------- Projects ---------- */
 .project-link{font-size:.875rem;font-weight:600;margin-top:12px;display:inline-block}
 .note{font-size:.875rem;color:var(--ink-soft);margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
-.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#FBF6EC;border-radius:999px;padding:10px 20px;font-weight:600;font-size:.875rem;border:0;cursor:pointer;font-family:inherit}
 .wa-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .wa-head{padding:7px 14px;font-size:.875rem}
 .wa-head{margin-inline-start:auto;flex:none}
@@ -558,7 +558,7 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
    عشان باقي الصفحات تاخد نفس أحجام العناوين والنصوص. */
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#321923}
-html[data-theme="dark"]{--typo-body:#DCCFBE;--typo-head:#FBF6EC}
+html[data-theme="dark"]{--typo-body:#C9BDB8;--typo-head:#FBF6EC}
 html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
 html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
 html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
@@ -579,15 +579,15 @@ html:not([data-typo="legacy"]) .abody li,html:not([data-typo="legacy"]) .article
       it was cut by a see-through strip. It gets a solid ground.
    --------------------------------------------------------------- */
 html body a.btn.btn-g[href*="youtube"]{
-  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B98F52 100%)!important;
-  color:#2A1512!important;border-color:rgba(255,246,222,.42)!important;
+  background:linear-gradient(180deg,#E9D3A0 0%,#D9BB84 45%,#B18A55 100%)!important;
+  color:#201C1D!important;border-color:rgba(255,246,222,.42)!important;
   box-shadow:inset 0 1px 0 rgba(255,247,215,.75),0 10px 22px rgba(0,0,0,.35)!important;
 }
 html body header{
-  background:linear-gradient(180deg,#2A1018 0%,#220C13 100%)!important;
+  background:linear-gradient(180deg,#321923 0%,#220C13 100%)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#F4EAD6 100%)!important}
+html[data-theme="light"] body header{background:linear-gradient(180deg,#FBF6EC 0%,#FBF6EC 100%)!important}
 
 /* ---------------------------------------------------------------
    The founder portrait on inner pages: one frame language.
@@ -606,7 +606,7 @@ html body img.portrait{
 html[data-theme="light"] body img.portrait{
   background:linear-gradient(180deg,#FBF6EC 0%,#F1E4CC 100%);
   border-color:rgba(138,106,47,.55)!important;
-  box-shadow:0 14px 26px rgba(90,60,20,.22),inset 0 1px 0 #FFFFFF;
+  box-shadow:0 14px 26px rgba(90,60,20,.22),inset 0 1px 0 #FBF6EC;
 }
 @media(min-width:641px){
   html body img.portrait{max-width:220px!important;margin-bottom:22px}
@@ -684,7 +684,7 @@ html body .lx-cover{
 .member-plate{
   position:absolute;left:22.7%;width:55.1%;top:88.6%;height:10.4%;
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B98F52 100%);
+  background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B18A55 100%);
   border:1px solid rgba(90,60,10,.42);border-radius:5px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(90,60,10,.35),0 2px 5px rgba(0,0,0,.35);
   font-family:"Aref Ruqaa",Georgia,serif;color:#3A2002;font-weight:400;
@@ -764,4 +764,54 @@ html body .lx-hero{
     background-position:center,center 55%!important;
     background-blend-mode:normal,normal!important;
   }
+}
+
+/* ============================================================
+   DESIGN TOKENS — المصدر الوحيد للحقيقة
+   الثمانية المعتمدة في البريف، وتحتها أي مشتق لازم يبقى مذكور
+   كاشتقاق من واحدة منهم مش لون جديد.
+   ============================================================ */
+:root{
+  /* approved */
+  --md-burgundy:#321923;
+  --md-charcoal:#201C1D;
+  --md-gold:#B18A55;
+  --md-gold-light:#D6B77E;
+  --md-ivory:#FBF6EC;
+  --md-surface:#3B252E;
+  --md-text-2:#C9BDB8;
+  --md-border:#674A45;
+
+  /* derived (documented, never invented) */
+  --md-gold-text:#6B4E24;   /* الذهبي مطموس على الأيبوري للتباين */
+  --md-ink-soft:#5F564E;    /* نص ثانوي على الأيبوري */
+  --md-scrim:rgba(32,28,29,.55);
+
+  /* type */
+  --md-font-ar-head:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --md-font-ar-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --md-font-en-head:"Cormorant Garamond",Georgia,serif;
+  --md-fs-h1:clamp(2rem,1.35rem + 2.2vw,3.05rem);
+  --md-fs-h2:clamp(1.5rem,1.2rem + 1.1vw,2.1rem);
+  --md-fs-body:clamp(.97rem,.94rem + .12vw,1.06rem);
+  --md-lh-body:1.9;
+
+  /* spacing scale */
+  --md-s1:4px; --md-s2:8px; --md-s3:12px; --md-s4:16px; --md-s5:20px;
+  --md-s6:24px; --md-s7:32px; --md-s8:40px; --md-s9:48px; --md-s10:64px; --md-s11:80px;
+
+  /* radii */
+  --md-r-sm:2px; --md-r-md:4px; --md-r-lg:8px;
+
+  /* shadows */
+  --md-sh-1:0 1px 2px rgba(32,28,29,.18);
+  --md-sh-2:0 10px 26px -18px rgba(32,28,29,.50),0 2px 5px -3px rgba(32,28,29,.16);
+  --md-sh-3:0 22px 44px -24px rgba(32,28,29,.65);
+
+  /* containers + z */
+  --md-w-page:1180px; --md-w-prose:68ch;
+  --md-z-header:100; --md-z-drawer:200; --md-z-overlay:300;
+
+  /* motion */
+  --md-ease:cubic-bezier(.22,.61,.36,1); --md-dur:240ms;
 }

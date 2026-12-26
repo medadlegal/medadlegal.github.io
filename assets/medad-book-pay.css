@@ -15,7 +15,7 @@
 .bk-rows dd{margin:0;font-weight:700;text-align:left}
 .bk-note{font-size:.84rem;color:var(--ink-soft);line-height:1.85;margin:10px 0 0;text-align:right}
 .bk-wa{display:flex!important;align-items:center;justify-content:center;margin-top:12px;min-height:48px;padding:0 24px;
-  border-radius:999px;background:var(--gold);color:#2A1B12;font-weight:700;font-size:.95rem;text-decoration:none}
+  border-radius:999px;background:var(--gold);color:#201C1D;font-weight:700;font-size:.95rem;text-decoration:none}
 .bk-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0;padding:12px;border-radius:12px;
   background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 42%,transparent)}
 .bk-total .l{font-size:.78rem;color:var(--ink-soft)}
@@ -27,7 +27,7 @@
 .bk-terms p{margin:0}
 .bk-terms .bk-fee{color:var(--gold-text);font-weight:600;margin-top:6px}
 .mpay{margin:10px 0 0}
-.mpay-btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--gold);color:#2A1B12;font-family:inherit;
+.mpay-btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--gold);color:#201C1D;font-family:inherit;
   font-weight:800;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
 .mpay-btn .chev{transition:transform .2s}
 .mpay.is-open .mpay-btn .chev{transform:rotate(180deg)}
@@ -37,7 +37,7 @@
 .mpay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mpay-m{padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:center}
 .mpay-m.sel{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
-.mpay-logo{height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.mpay-logo{height:34px;background:#FBF6EC;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .mpay-logo img,.mpay-logo svg{max-height:20px;max-width:100%;width:auto}
 .mpay-nm{display:block;margin-top:8px;font-size:.85rem;font-weight:800;direction:ltr;color:var(--ink)}
 .mpay-details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
