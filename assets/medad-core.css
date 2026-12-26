@@ -722,3 +722,46 @@ html body a.md-fab svg,
 html body .md-fab svg{width:20px!important;height:20px!important}
 html body svg[width="14"],html body svg[height="14"]{width:16px!important;height:16px!important}
 html body .facts svg{vertical-align:-3px!important}
+
+/* ---------------------------------------------------------------
+   Hero backdrop: an empty courtroom, duotoned into the brand's
+   burgundy ramp and laid under the existing gradient at low
+   strength. It reads as depth behind the frame, never as a photo.
+   Source: Wikimedia Commons, public domain (see THIRD-PARTY.md).
+   --------------------------------------------------------------- */
+html body .lx-hero{
+  background-image:
+    linear-gradient(180deg,rgba(42,11,18,.80) 0%,rgba(30,8,13,.86) 45%,rgba(22,6,9,.92) 100%),
+    url("/assets/hero-courtroom.webp")!important;
+  background-size:cover,cover!important;
+  background-position:center,center 42%!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-blend-mode:multiply,normal!important;
+}
+html[data-theme="light"] body .lx-hero{
+  background-image:linear-gradient(180deg,rgba(244,234,214,.94) 0%,rgba(239,227,203,.96) 55%,rgba(233,220,192,.97) 100%),url("/assets/hero-courtroom.webp")!important;
+  background-blend-mode:screen,normal!important;
+}
+
+/* keep the courtroom from competing with the portrait: the left third,
+   where the frame sits, is pulled back toward the burgundy */
+html body .lx-hero{
+  background-image:
+    linear-gradient(90deg,rgba(18,5,8,.90) 0%,rgba(18,5,8,.62) 34%,rgba(18,5,8,.06) 60%,rgba(18,5,8,0) 100%),
+    linear-gradient(180deg,rgba(42,11,18,.80) 0%,rgba(30,8,13,.86) 45%,rgba(22,6,9,.92) 100%),
+    url("/assets/hero-courtroom.webp")!important;
+  background-size:cover,cover,cover!important;
+  background-position:center,center,center 42%!important;
+  background-repeat:no-repeat,no-repeat,no-repeat!important;
+  background-blend-mode:normal,multiply,normal!important;
+}
+@media (max-width:900px){
+  html body .lx-hero{
+    background-image:
+      linear-gradient(180deg,rgba(22,7,10,.72) 0%,rgba(26,8,12,.62) 38%,rgba(20,6,9,.90) 100%),
+      url("/assets/hero-courtroom.webp")!important;
+    background-size:cover,cover!important;
+    background-position:center,center 55%!important;
+    background-blend-mode:normal,normal!important;
+  }
+}

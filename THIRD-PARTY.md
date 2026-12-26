@@ -20,3 +20,11 @@
 ## كود مِداد
 
 - `tools/inheritance/index.html` — محرك حاسبة الميراث مكتوب بالكامل لمِداد للمحاماة، وإشعار الحقوق في أول ملف الـ JS جوه الصفحة.
+
+## Courtroom photograph (hero backdrop)
+
+- **File:** `assets/hero-courtroom.webp` (1400x780, duotoned to the brand burgundy ramp, blurred, ~31 KB)
+- **Original:** "Nuckolls County Courthouse courtroom 4" — Wikimedia Commons
+  https://commons.wikimedia.org/wiki/File:Nuckolls_County_Courthouse_courtroom_4.JPG
+- **Licence:** public domain (no attribution required; credited here anyway)
+- **Changes:** cropped, desaturated, recoloured to a burgundy/gold ramp, blurred, recompressed.
