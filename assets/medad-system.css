@@ -31,7 +31,7 @@ html.ds{
   --ds-glow:radial-gradient(760px 420px at 50% 0%,rgba(201,164,92,.10),rgba(201,164,92,0) 70%);
 
   /* type */
-  --ds-serif:"El Messiri","Alexandria",Georgia,serif;
+  --ds-serif:"Alexandria",Georgia,serif;
   --ds-sans:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;
   --ds-display:clamp(2.5rem,5.2vw,4.1rem);
   --ds-h1:clamp(1.95rem,3.9vw,2.9rem);
