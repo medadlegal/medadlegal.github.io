@@ -496,8 +496,8 @@ html.ds body .chips .chip:hover{border-color:var(--ds-gold);color:var(--ds-gold-
    B: the same field with a thin gold arch behind the portrait.
    ============================================================ */
 html.ds[data-bd]{
-  --bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E6CE96' stroke-opacity='.2' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.1'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");
-  --bd-lit:radial-gradient(ellipse 44% 68% at 27% 48%, rgba(248,226,178,.40), rgba(242,214,162,.16) 42%, rgba(240,212,158,.05) 64%, transparent 80%);
+  --bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E6CE96' stroke-opacity='.26' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.1'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");
+  --bd-lit:radial-gradient(ellipse 44% 68% at 27% 48%, rgba(250,230,186,.52), rgba(244,218,168,.2) 42%, rgba(240,212,158,.05) 64%, transparent 80%);
   --bd-vig:radial-gradient(ellipse 78% 96% at 50% 42%, transparent 38%, rgba(14,4,8,.42) 78%, rgba(10,3,6,.62) 100%);
   --bd-top:rgba(201,164,92,.46);
   --bd-arch:rgba(201,164,92,.5);
@@ -507,7 +507,7 @@ html.ds[data-bd]{
 }
 html.ds[data-bd][data-theme="light"]{
   --bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238A6A2F' stroke-opacity='.18' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.13'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.13'/%3E%3C/g%3E%3C/svg%3E");
-  --bd-lit:radial-gradient(ellipse 44% 66% at 27% 48%, rgba(255,253,248,.98), rgba(255,251,241,.6) 44%, transparent 78%);
+  --bd-lit:radial-gradient(ellipse 44% 66% at 27% 48%, rgba(255,254,250,.98), rgba(255,252,244,.72) 44%, transparent 78%);
   --bd-vig:radial-gradient(ellipse 80% 98% at 50% 42%, transparent 36%, rgba(138,106,47,.13) 82%, rgba(138,106,47,.2) 100%);
   --bd-top:rgba(138,106,47,.4);
   --bd-arch:rgba(138,106,47,.46);
@@ -525,7 +525,7 @@ html.ds[data-bd] body .lx-hero{
 }
 html.ds[data-bd] body .lx-hero::before{
   content:"";display:block!important;position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:var(--bd-damask);background-size:208px 208px;background-repeat:repeat;
+  background-image:var(--bd-damask);background-size:184px 184px;background-repeat:repeat;
   -webkit-mask-image:radial-gradient(ellipse 92% 100% at 50% 46%, #000 62%, rgba(0,0,0,.82) 82%, transparent 99%);
   mask-image:radial-gradient(ellipse 92% 100% at 50% 46%, #000 62%, rgba(0,0,0,.82) 82%, transparent 99%);
   opacity:1;
