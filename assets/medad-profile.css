@@ -19,7 +19,7 @@
   --tap:44px;
   --maxw:900px;
   --shadow:0 10px 28px rgba(50,25,35,.10);
-  --font:var(--font-ar,"Cairo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif);
+  --font:var(--font-ar,"Alexandria","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif);
   color-scheme:light;
 }
 html[data-theme="dark"]{

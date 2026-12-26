@@ -47,12 +47,12 @@ html[data-theme="dark"]{
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.8;
   transition:background .3s,color .3s;
 }
-html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Cairo","IBM Plex Sans Arabic","Inter",sans-serif;font-weight:600;line-height:1.35}
+html[dir="ltr"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.35}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 .container{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -80,14 +80,14 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   display:inline-grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.lang-btn{width:auto;padding:0 12px;font-size:.8rem;font-weight:600;font-family:"Inter",sans-serif}
+.lang-btn{width:auto;padding:0 12px;font-size:.8rem;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
 
 /* ---------- Hero ---------- */
 .hero{padding:96px 0 72px;text-align:center;position:relative}
 .hero .kicker{font-size:.75rem;letter-spacing:.35em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:18px}
 .hero h1{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:700;color:var(--burgundy)}
 html[data-theme="dark"] .hero h1{color:var(--gold)}
-.hero .latin{font-family:"Inter",sans-serif;font-size:clamp(1rem,2.4vw,1.25rem);letter-spacing:.5em;color:var(--ink-soft);margin-top:6px;font-weight:500}
+.hero .latin{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(1rem,2.4vw,1.25rem);letter-spacing:.5em;color:var(--ink-soft);margin-top:6px;font-weight:500}
 .hero .tagline{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--ink);margin-top:22px;font-weight:500}
 .hero .sub{max-width:640px;margin:16px auto 0;color:var(--ink-soft);font-size:1.02rem}
 .hero-rule{width:72px;height:2px;background:var(--gold);margin:30px auto}
@@ -179,7 +179,7 @@ html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{backgro
 .avatar{
   width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto;
   background:linear-gradient(135deg,var(--burgundy),var(--burgundy-deep));color:var(--gold);
-  font-family:"Cairo";font-size:2rem;font-weight:700;
+  font-family:"Alexandria";font-size:2rem;font-weight:700;
 }
 .founder h3{font-size:1.25rem;margin-bottom:4px}
 .founder .role{color:var(--gold);font-size:.85rem;font-weight:600;margin-bottom:10px;display:block}
@@ -219,15 +219,15 @@ html[data-theme="dark"] .cta-box h3{color:var(--gold)}
 .foot-wa{margin-top:10px;font-size:.9rem}
 
 /* ---------- PREVIEW: redesign ---------- */
-h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"Inter",system-ui,sans-serif}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .section{padding-block:84px}
 .mh{background:linear-gradient(160deg,#241019 0%,#1E0F16 100%);color:#FBF6EC;position:relative;overflow:hidden}
 .mh:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 0%,rgba(177,138,85,.22),transparent 70%);pointer-events:none}
 .mh .in{position:relative;padding:112px 0 104px;max-width:880px}
-.mh .kick{font-family:"Inter",sans-serif;letter-spacing:.42em;font-size:.78rem;color:#B18A55;font-weight:600}
-.mh h1{font-family:"Inter",sans-serif;font-size:clamp(3rem,10vw,6rem);letter-spacing:.14em;font-weight:600;color:#FBF6EC;line-height:1.05;margin-top:18px}
-.mh .en{font-family:"Inter",sans-serif;font-size:clamp(1.1rem,3vw,1.6rem);color:#B18A55;letter-spacing:.06em;margin-top:14px;font-weight:500}
+.mh .kick{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:.42em;font-size:.78rem;color:#B18A55;font-weight:600}
+.mh h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(3rem,10vw,6rem);letter-spacing:.14em;font-weight:600;color:#FBF6EC;line-height:1.05;margin-top:18px}
+.mh .en{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(1.1rem,3vw,1.6rem);color:#B18A55;letter-spacing:.06em;margin-top:14px;font-weight:500}
 .mh .ar{font-size:clamp(1.25rem,3.4vw,1.8rem);margin-top:30px;font-weight:500;line-height:1.7;max-width:640px}
 .mh .sub{margin-top:14px;color:#cbbfae;max-width:560px}
 .mh .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
@@ -243,7 +243,7 @@ html[dir="rtl"] .mh .kick,html[dir="rtl"] .mh h1,html[dir="rtl"] .mh .en{directi
 .lead{font-size:1.12rem;line-height:2;color:var(--ink)}
 .facts{display:grid;gap:10px;margin:18px 0 22px}
 .facts div{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.facts b{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--gold);font-family:"Inter",sans-serif}
+.facts b{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--gold);font-family:"IBM Plex Sans Arabic",sans-serif}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .scope{font-size:.88rem;color:var(--ink-soft);border-inline-start:3px solid var(--gold);padding:8px 16px;margin-top:22px}
 .cta-box{background:var(--surface)}
@@ -2509,7 +2509,7 @@ function contentBlockCard(b){
     </div>
     <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
       <div style="font-size:.75rem;opacity:.65;margin-bottom:6px">معاينة قبل الحفظ</div>
-      <div id="${id}-prev" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;line-height:1.9;font-size:.95rem;white-space:pre-wrap;word-break:break-word"></div>
+      <div id="${id}-prev" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;line-height:1.9;font-size:.95rem;white-space:pre-wrap;word-break:break-word"></div>
       <div style="font-size:.75rem;opacity:.55;margin-top:8px">اللي على الموقع دلوقتي: <span id="${id}-now"></span></div>
     </div>
   </div>`;

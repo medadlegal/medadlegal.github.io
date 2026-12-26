@@ -34,7 +34,7 @@ html body header .brand-seal{width:var(--hd-seal)!important;height:var(--hd-seal
 html body header .brand-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-width:0!important}
 html body header .brand-txt .brand-ar{
   display:block!important;
-  font-family:'Amiri','Noto Naskh Arabic',serif!important;
+  font-family:'Alexandria','Noto Naskh Arabic',serif!important;
   font-size:1.06rem!important;line-height:1.25!important;font-weight:700!important;
   color:var(--ink,#201C1D)!important;letter-spacing:0!important;white-space:nowrap!important;
 }
@@ -44,7 +44,7 @@ html body header .brand-txt .brand-ar .bn,
 html body header .brand-txt .brand-ar .bf{display:inline!important;white-space:nowrap!important}
 html body header .brand-txt .brand-ar .brand-sep{
   display:inline-block!important;color:var(--gold-text,#6B4E24)!important;opacity:.75!important;
-  margin:0 6px!important;font-family:'Cairo',system-ui,sans-serif!important;font-size:.85em!important;
+  margin:0 6px!important;font-family:'Alexandria',system-ui,sans-serif!important;font-size:.85em!important;
 }
 html body header .brand-txt .brand-en{
   font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;
@@ -80,7 +80,7 @@ html body header .nav-links,
 html body header .mh-nav{display:flex!important;align-items:center!important;gap:20px!important}
 html body header .nav-links a,
 html body header .mh-nav a{
-  font-family:'Cairo',system-ui,sans-serif!important;font-size:.9rem!important;font-weight:500!important;
+  font-family:'Alexandria',system-ui,sans-serif!important;font-size:.9rem!important;font-weight:500!important;
   color:var(--ink,#201C1D)!important;text-decoration:none!important;padding:6px 0!important;
   border-bottom:2px solid transparent!important;transition:color .18s,border-color .18s!important;white-space:nowrap!important;
 }

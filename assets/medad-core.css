@@ -249,12 +249,12 @@ html[data-theme="dark"] .sit-check input{color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.8;
   transition:background .3s,color .3s;
 }
-html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Cairo","IBM Plex Sans Arabic","Inter",sans-serif;font-weight:600;line-height:1.35}
+html[dir="ltr"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.35}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 .container{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -281,7 +281,7 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   display:inline-grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"Inter",sans-serif}
+.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
 /* ---------- Hero ---------- */
 .btn{
   display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;font-size:1rem;
@@ -391,8 +391,8 @@ html[data-theme="dark"] .cta-box h3{color:var(--gold)}
 .cta-form{display:grid;gap:10px;max-width:520px;margin:0 auto}
 .foot-wa{margin-top:10px;font-size:.875rem}
 /* ---------- PREVIEW: redesign ---------- */
-h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"Inter",system-ui,sans-serif}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .section{padding-block:84px}
 @media(max-width:800px){
 .section{padding-block:56px}
@@ -559,9 +559,9 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
 /* ---------- site typography standard (from mahmoud-hesham.html, commit 8b9a865) ---------- */
 :root{--typo-body:#463B40;--typo-head:#321923}
 html[data-theme="dark"]{--typo-body:#C9BDB8;--typo-head:#FBF6EC}
-html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
+html:not([data-typo="legacy"]) body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.95;color:var(--typo-body);text-align:start;-webkit-text-size-adjust:100%}
 html:not([data-typo="legacy"]) main,html:not([data-typo="legacy"]) ul{text-align:start}
-html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Cairo","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
+html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0;text-align:start;color:var(--typo-head)}
 html:not([data-typo="legacy"]) h1{font-size:clamp(1.9rem,4.6vw,2.45rem);line-height:1.35}
 html:not([data-typo="legacy"]) h2{font-size:1.5rem;line-height:1.45}
 html:not([data-typo="legacy"]) p,html:not([data-typo="legacy"]) li{font-size:1.0625rem;line-height:1.95;text-align:start}
@@ -815,3 +815,11 @@ html body .lx-hero{
   /* motion */
   --md-ease:cubic-bezier(.22,.61,.36,1); --md-dur:240ms;
 }
+
+/* Alexandria — عناوين عربية. ملف واحد متغيّر لكل نطاق (عربي/لاتيني). */
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(/assets/fonts/alexandria-ar.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(/assets/fonts/alexandria-lat.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}

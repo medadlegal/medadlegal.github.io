@@ -6,12 +6,12 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.8;
   transition:background .3s,color .3s;
 }
-html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Cairo","IBM Plex Sans Arabic","Inter",sans-serif;font-weight:600;line-height:1.35}
+html[dir="ltr"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.35}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 .container{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -38,7 +38,7 @@ html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy
   display:inline-grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"Inter",sans-serif}
+.lang-btn{width:auto;padding:0 12px;font-size:.875rem;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
 /* ---------- Hero ---------- */
 .btn{
   display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;font-size:1rem;
@@ -148,8 +148,8 @@ html[data-theme="dark"] .cta-box h3{color:var(--gold)}
 .cta-form{display:grid;gap:10px;max-width:520px;margin:0 auto}
 .foot-wa{margin-top:10px;font-size:.875rem}
 /* ---------- PREVIEW: redesign ---------- */
-h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"Inter",system-ui,sans-serif}
+h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 .section{padding-block:84px}
 @media(max-width:800px){
 .section{padding-block:56px}
