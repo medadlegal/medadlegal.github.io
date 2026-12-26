@@ -770,3 +770,19 @@ html.ds body .mh .rule{margin-inline:0}
 @media(min-width:1025px){
   html[data-theme] body header .container.nav .md-themehead.md-themehead{display:none!important}
 }
+
+/* ============================================================
+   PHONE PASS — reported from a real phone, 26 Dec
+   ============================================================ */
+/* section rhythm: 88px + 88px between two bands left a hole on a phone */
+@media(max-width:640px){
+  html.ds body main .section{padding-block:52px!important}
+  html.ds body .hs + .hs .section{padding-top:44px!important}
+}
+/* the sticky header paints over the content it passes: no content bleeding at the edge */
+html.ds body header.lux-scrolled{background:#2A1018!important}
+html.ds[data-theme="light"] body header.lux-scrolled{background:#FBF6EC!important}
+/* drawer: the links come first, the contact block sits at the bottom, nothing stretches */
+html.ds body .md-drawer .md-list{flex:0 1 auto!important;overflow-y:auto!important}
+html.ds body .md-drawer .md-foot{margin-top:auto!important}
+html.ds body .md-drawer .md-scrim[data-open="true"]{opacity:1}
