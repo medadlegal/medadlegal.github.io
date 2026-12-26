@@ -147,3 +147,14 @@ html[data-theme] body footer .container{padding-block:clamp(28px,4vw,44px)!impor
   #medadDrawer .md-foot{display:none!important}
   #medadDrawer .md-list{margin-bottom:0!important}
 }
+
+/* 14) الهيدر على الموبايل: القفل الكامل مش بيدخل. بنشيل نصف «| MEDAD» ونسيب
+   الاسم والختم بمساحة تنفس — بأعلى تخصيص عشان يتغلب على قواعد الموبايل. */
+@media(max-width:640px){
+  html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe,
+  html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l2{display:none!important}
+  html[data-theme] body header .container.nav .brand.brand .brand-txt .brand-ar{
+    letter-spacing:.1em!important;font-size:.8rem!important;white-space:nowrap!important}
+  html[data-theme] body header .container.nav .brand.brand .brand-txt{min-width:0!important;overflow:visible!important}
+  html[data-theme] body header .container.nav .brand.brand{gap:8px!important;min-width:0!important}
+}
