@@ -1,0 +1,37 @@
+/* نافبار الديسكتوب: التسعة عناصر في الهيدر. تحت 1180px بيرجع للهامبرجر.
+   بنغلب قواعد الإخفاء القديمة (medad-luxe-chrome / medad-lux-hero) بنفس التخصيص. */
+@media(min-width:1180px){
+  html.hd-luxe body header .container.nav .nav-links,
+  html.lx-home body header .container.nav .nav-links,
+  html body header .container.nav .nav-links{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:clamp(2px,.7vw,12px)!important;flex:1 1 auto!important;min-width:0!important;
+    margin:0!important;padding:0!important;position:static!important;width:auto!important;
+    overflow:visible!important;
+  }
+  html.hd-luxe body header .container.nav .nav-links a,
+  html.lx-home body header .container.nav .nav-links a,
+  html body header .container.nav .nav-links a{
+    font-size:.82rem!important;font-weight:500!important;letter-spacing:0!important;
+    padding:9px 10px!important;white-space:nowrap!important;border-radius:6px!important;
+    color:rgba(246,238,226,.84)!important;text-decoration:none!important;background:transparent!important;
+    position:relative;display:inline-block!important;min-height:0!important;border:0!important;
+    transition:color .18s ease!important;
+  }
+  html body header .container.nav .nav-links a:hover,
+  html body header .container.nav .nav-links a:focus-visible{color:#D6B87E!important;background:transparent!important;outline:none!important}
+  html body header .container.nav .nav-links a:focus-visible{box-shadow:0 0 0 2px rgba(201,164,106,.55)!important}
+  html body header .container.nav .nav-links a[aria-current="page"]{color:#E3C68F!important}
+  html body header .container.nav .nav-links a[aria-current="page"]::after{
+    content:"";position:absolute;inset-inline:10px;bottom:2px;height:1.5px;border-radius:2px;background:#B18A55;
+  }
+  html.hd-luxe body header .container.nav .md-burger.md-burger,
+  html body header .container.nav button.md-burger.md-burger,
+  html body header .container.nav .md-burger.md-burger{display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important}
+}
+@media(max-width:1179px){
+  html.hd-luxe body header .container.nav .md-burger{display:grid!important}
+  html.hd-luxe body header .container.nav .nav-links,
+  html.lx-home body header .container.nav .nav-links,
+  html body header .container.nav .nav-links{display:none!important}
+}
