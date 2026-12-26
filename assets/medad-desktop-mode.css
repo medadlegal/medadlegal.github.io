@@ -1,0 +1,33 @@
+/* وضع الديسكتوب (Desktop site) على الموبايل: بدل الهامبرجر، التسعة بنود في الهيدر.
+   بيتفعّل بس لما السكربت في الهيد يضيف كلاس force-desktop على <html>.
+   الموبايل العادي (UA فيه Mobile/iPhone) ما بياخدش الكلاس، فمفيش أي تغيير عنده. */
+html.force-desktop body header .container.nav .nav-links,
+html.force-desktop body header .container.nav #navLinks{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:clamp(2px,.6vw,10px)!important;flex:1 1 auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;position:static!important;inset:auto!important;
+  width:auto!important;height:auto!important;overflow:visible!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  transform:none!important;visibility:visible!important;opacity:1!important;
+}
+html.force-desktop body header .container.nav #navLinks a,
+html.force-desktop body header .container.nav .nav-links a{
+  font-size:clamp(.66rem,.92vw,.82rem)!important;font-weight:500!important;letter-spacing:0!important;
+  padding:8px 9px!important;white-space:nowrap!important;display:inline-block!important;
+  min-height:0!important;color:rgba(246,238,226,.84)!important;background:transparent!important;
+  border:0!important;border-radius:6px!important;position:relative;text-decoration:none!important;
+}
+html.force-desktop body header .container.nav .nav-links a[aria-current="page"]{color:#E3C68F!important}
+html.force-desktop body header .container.nav .nav-links a[aria-current="page"]::after{
+  content:"";position:absolute;inset-inline:9px;bottom:2px;height:1.5px;border-radius:2px;background:#B18A55;
+}
+html.force-desktop body header .container.nav .md-burger,
+html.force-desktop body header .container.nav .mh-navtoggle,
+html.force-desktop .md-burger,
+html.force-desktop .mh-navtoggle{
+  display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;
+  padding:0!important;margin:0!important;border:0!important;
+}
+html.force-desktop .md-searchhead,
+html.force-desktop .md-themehead{display:none!important}
