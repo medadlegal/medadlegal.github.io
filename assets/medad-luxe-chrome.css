@@ -290,3 +290,35 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
   html.hd-luxe body .mh .ar,html.hd-luxe body .wrap > section.hero .role{font-size:1rem!important}
   html.hd-luxe body .wrap > section.hero{--lx-cover-w:230px}
 }
+
+/* ---------- the founder portrait, everywhere it appears ----------
+   Same mounted frame as the home hero: the asset carries its own plate and
+   transparency, so nothing is painted behind it and the shadow follows the
+   silhouette. Pages that still declare .portrait{aspect-ratio:4/5;object-fit:cover}
+   in their own <style> are overridden here rather than edited one by one. */
+html.hd-luxe body img.portrait.lx-cover{
+  width:min(100%,300px)!important;
+  max-width:300px!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:none!important;
+  margin-inline:auto;
+}
+@media(max-width:640px){
+  html.hd-luxe body img.portrait.lx-cover{width:min(100%,230px)!important;max-width:230px!important}
+}
+/* byline avatar: the same frame shrunk, whole frame visible, no circle crop */
+html.hd-luxe body .author img.lx-avatar{
+  width:auto!important;height:56px!important;
+  border-radius:0!important;object-fit:contain!important;
+  border:0!important;background:none!important;flex:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.42));
+}
+html.hd-luxe[data-theme="light"] body .author img.lx-avatar{
+  filter:drop-shadow(0 3px 6px rgba(40,24,10,.28));
+}
