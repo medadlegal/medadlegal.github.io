@@ -208,7 +208,8 @@ def stamp_cards(rows, check):
         slug = row.get("slug") or ""
         if not slug:
             continue
-        if ('<a class="acard" href="%s/articles/%s/"' % (SITE, slug)) in html:
+        card_re = r'<a class="acard"[^>]*href="%s/articles/%s/"' % (re.escape(SITE), re.escape(slug))
+        if re.search(card_re, html):
             continue
         card = card_html(row)
         if not card:
