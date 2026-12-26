@@ -240,10 +240,10 @@ html body header .brand-tail{white-space:nowrap!important;display:inline!importa
 @media (max-width:430px){
   html body header .brand-tail{display:none!important}
 }
-/* ===== 2026-12-26: the header carries the Arabic name, and only that =====
-   «محمود هشام» beside the seal: one line, Cairo, no Latin name, no wordmark,
-   no separator. The English name stays in the page title, the structured data
-   and the anchor's aria-label, so search and screen readers still get it.
+/* ===== 2026-12-26: the header lockup is «MAHMOUD HESHAM | MEDAD» =====
+   One Latin line beside the seal, Cormorant, the pipe between the two names,
+   MEDAD a step heavier so it carries the brand. The Arabic name stays in the
+   page title, the structured data and the anchor's aria-label.
    Selector weight: seven class-level tokens and four type tokens, above the
    older .hd-luxe / .lx-home chains, so these win whatever order the stylesheets
    load in. */
@@ -254,17 +254,34 @@ html body header .container.nav .brand.brand .brand-txt{
 html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar,
 html body header .container.nav .brand.brand .brand-txt span.brand-ar{
   display:block!important;white-space:nowrap!important;
-  direction:rtl!important;unicode-bidi:isolate!important;
-  font-family:"Cairo","IBM Plex Sans Arabic",system-ui,sans-serif!important;
-  font-size:1.15rem!important;font-weight:600!important;letter-spacing:0!important;
-  line-height:1.15!important;text-transform:none!important;
+  direction:ltr!important;unicode-bidi:isolate!important;
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important;
+  font-size:1.02rem!important;font-weight:500!important;letter-spacing:.1em!important;
+  line-height:1.2!important;text-transform:uppercase!important;
   color:#F3EADB!important;transform:none!important;margin:0!important}
+
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l1,
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe,
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l2,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l1,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l2{
+  display:inline!important;white-space:nowrap!important;
+  font-family:inherit!important;font-size:inherit!important;letter-spacing:inherit!important;
+  color:inherit!important;margin:0!important;vertical-align:baseline!important}
+
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l1,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l1{font-weight:500!important}
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe{
+  font-weight:400!important;color:rgba(201,160,99,.85)!important;letter-spacing:0!important}
+html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l2,
+html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-l2{font-weight:600!important}
 
 html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-main,
 html body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-main{
-  display:inline!important;white-space:nowrap!important;
-  font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;
-  letter-spacing:inherit!important;color:inherit!important}
+  display:inline!important;font-family:inherit!important;font-size:inherit!important;
+  font-weight:inherit!important;letter-spacing:inherit!important;color:inherit!important}
 
 html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-en,
 html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-arline,
@@ -274,14 +291,15 @@ html body header .container.nav .brand.brand .brand-txt span.brand-arline,
 html body header .container.nav .brand.brand .brand-txt span.brand-tail{display:none!important}
 
 html[data-theme="light"] body header .container.nav .brand.brand .brand-txt span.brand-ar{color:inherit!important}
+html[data-theme="light"] body header .container.nav .brand.brand .brand-txt span.brand-ar span.brand-pipe{color:rgba(107,78,36,.85)!important}
 
 @media (max-width:430px){
   html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar,
-  html body header .container.nav .brand.brand .brand-txt span.brand-ar{font-size:1rem!important}
+  html body header .container.nav .brand.brand .brand-txt span.brand-ar{font-size:.78rem!important;letter-spacing:.08em!important}
 }
 @media (max-width:360px){
   html[data-theme] body header .container.nav .brand.brand .brand-txt span.brand-ar,
-  html body header .container.nav .brand.brand .brand-txt span.brand-ar{font-size:.96rem!important}
+  html body header .container.nav .brand.brand .brand-txt span.brand-ar{font-size:.64rem!important;letter-spacing:.05em!important}
 }
 
 /* the honorific beside the hero name */
