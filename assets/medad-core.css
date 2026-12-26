@@ -675,3 +675,22 @@ html body .lx-cover{
   .members-pair{grid-template-columns:minmax(0,1fr);gap:36px;max-width:100%;margin-inline:0}
   .member-portrait{max-height:320px}
 }
+
+/* ---------------------------------------------------------------
+   Members: the nameplate is drawn in CSS, not baked into the photo,
+   so both portraits carry the same plate at the same place and each
+   one says its own name. Geometry measured on the frame asset:
+   plate x 252..864 of 1110, y 1210..1352 of 1365.
+   --------------------------------------------------------------- */
+.member-shot{position:relative;display:inline-block;line-height:0;max-width:100%}
+.member-plate{
+  position:absolute;left:22.7%;width:55.1%;top:88.6%;height:10.4%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#F2E0B0 0%,#DCBF8A 42%,#B98F52 100%);
+  border:1px solid rgba(90,60,10,.42);border-radius:5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(90,60,10,.35),0 2px 5px rgba(0,0,0,.35);
+  font-family:"Aref Ruqaa",Georgia,serif;color:#3A2002;font-weight:400;
+  font-size:clamp(10px,1.15vw,17px);line-height:1;letter-spacing:.01em;
+  text-align:center;white-space:nowrap;pointer-events:none;
+}
+@media(max-width:640px){.member-plate{font-size:clamp(10px,3.1vw,14px);border-radius:4px}}
