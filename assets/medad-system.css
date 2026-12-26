@@ -488,3 +488,241 @@ html.ds body .chips .chip{
   background:transparent;text-decoration:none;
 }
 html.ds body .chips .chip:hover{border-color:var(--ds-gold);color:var(--ds-gold-soft)}
+
+/* ============================================================
+   HERO BACKDROP — the field the portrait stands in
+   Two variants, switched by html[data-bd="a"|"b"].
+   A: damask material + lit area + vignette + gold hairline at the band top.
+   B: the same field with a thin gold arch behind the portrait.
+   ============================================================ */
+html.ds[data-bd]{
+  --bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E6CE96' stroke-opacity='.21' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.1'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");
+  --bd-lit:radial-gradient(ellipse 46% 62% at 62% 46%, rgba(230,206,150,.21), rgba(230,206,150,.07) 46%, transparent 72%);
+  --bd-vig:radial-gradient(ellipse 78% 96% at 50% 42%, transparent 38%, rgba(14,4,8,.42) 78%, rgba(10,3,6,.62) 100%);
+  --bd-top:rgba(201,164,92,.46);
+  --bd-arch:rgba(201,164,92,.5);
+  --bd-arch-in:rgba(230,206,150,.2);
+  --bd-ground-1:#2A1018;
+  --bd-ground-2:#33141D;
+}
+html.ds[data-bd][data-theme="light"]{
+  --bd-damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238A6A2F' stroke-opacity='.24' stroke-width='.9'%3E%3Cpath d='M60 0C60 0 93 28 93 60 93 92 60 120 60 120 60 120 27 92 27 60 27 28 60 0 60 0Z'/%3E%3Cpath d='M60 15C60 15 85 35 85 60 85 85 60 105 60 105 60 105 35 85 35 60 35 35 60 15 60 15Z' stroke-opacity='.13'/%3E%3Ccircle cx='0' cy='60' r='3.2'/%3E%3Ccircle cx='120' cy='60' r='3.2'/%3E%3Cpath d='M0 0 13 13M120 0 107 13M0 120 13 107M120 120 107 107' stroke-opacity='.13'/%3E%3C/g%3E%3C/svg%3E");
+  --bd-lit:radial-gradient(ellipse 46% 62% at 62% 46%, rgba(255,252,244,.85), rgba(255,252,244,.35) 48%, transparent 74%);
+  --bd-vig:radial-gradient(ellipse 80% 98% at 50% 42%, transparent 36%, rgba(138,106,47,.13) 82%, rgba(138,106,47,.2) 100%);
+  --bd-top:rgba(138,106,47,.4);
+  --bd-arch:rgba(138,106,47,.46);
+  --bd-arch-in:rgba(138,106,47,.18);
+  --bd-ground-1:#F7EFE0;
+  --bd-ground-2:#F1E5D2;
+}
+
+/* the field itself: two grounds, a lit area, the damask, the vignette */
+html.ds[data-bd] body .lx-hero{
+  background:var(--bd-lit),var(--bd-vig),var(--bd-damask),linear-gradient(180deg,var(--bd-ground-2),var(--bd-ground-1))!important;
+  background-size:auto,auto,120px 120px,auto!important;
+  background-blend-mode:normal,multiply,normal,normal!important;
+  border-top:1px solid var(--bd-top)!important;
+  position:relative;
+}
+html.ds[data-bd][data-theme="light"] body .lx-hero{
+  background-blend-mode:normal,normal,normal,normal!important;
+}
+/* the old pseudo-damask steps aside */
+html.ds[data-bd] body .lx-hero::before{display:none!important}
+
+/* A: nothing more than the field */
+/* B: a thin gold arch behind the portrait, low weight, drawn as architecture */
+html.ds[data-bd="b"] body .lx-fig{position:relative}
+html.ds[data-bd="b"] body .lx-fig::before{
+  content:"";position:absolute;z-index:0;left:50%;transform:translateX(-50%);
+  width:calc(100% + 84px);top:-64px;bottom:-96px;
+  border:1px solid var(--bd-arch);border-bottom:0;
+  border-radius:999px 999px 0 0 / 82% 82% 0 0;
+  pointer-events:none;
+}
+html.ds[data-bd="b"] body .lx-fig::after{
+  content:"";position:absolute;z-index:0;left:50%;transform:translateX(-50%);
+  width:calc(100% + 112px);top:-86px;bottom:-120px;
+  border:1px solid var(--bd-arch-in);border-bottom:0;
+  border-radius:999px 999px 0 0 / 78% 78% 0 0;
+  pointer-events:none;
+}
+html.ds[data-bd="b"] body .lx-cover{position:relative;z-index:1}
+@media(max-width:640px){
+  html.ds[data-bd="b"] body .lx-fig::before{width:calc(100% + 60px);top:-40px;bottom:-54px}
+  html.ds[data-bd="b"] body .lx-fig::after{width:calc(100% + 84px);top:-56px;bottom:-70px}
+}
+
+/* ============================================================
+   MOBILE HERO SCALE — the portrait reads as a portrait, not a wall.
+   ~60vw wide and about a third of the screen tall, centred, with the
+   name, the title line and the CTA all inside the first screen.
+   ============================================================ */
+@media(max-width:640px){
+  html.ds[data-bd] body .lx-hero{padding-top:clamp(16px,4vw,24px)!important;padding-bottom:clamp(24px,6vw,34px)!important}
+  html.ds[data-bd] body .lx-fig{--lx-fw:60vw;width:60vw!important;max-width:60vw!important;margin:0 auto!important;justify-self:center!important}
+  html.ds[data-bd] body .lx-fig .lx-cover,
+  html.ds[data-bd] body .lx-cover{width:100%!important;max-width:100%!important;height:auto!important}
+  html.ds[data-bd] body .lx-hero-in{gap:clamp(14px,4vw,20px)!important}
+  html.ds[data-bd] body .lx-en{font-size:10.5px!important;letter-spacing:.26em!important}
+  html.ds[data-bd] body .lx-name{font-size:clamp(28px,8.2vw,36px)!important;line-height:1.12!important;margin:2px 0 0!important}
+  html.ds[data-bd] body .lx-role{font-size:clamp(14px,3.9vw,16px)!important;margin:6px 0 0!important}
+  html.ds[data-bd] body .lx-spec{font-size:clamp(13px,3.6vw,15px)!important;line-height:1.75!important;margin:8px 0 0!important;max-width:34ch;margin-inline:auto!important}
+  html.ds[data-bd] body .lx-cta{margin-top:clamp(12px,3.4vw,16px)!important;padding-block:13px!important;width:100%;max-width:340px;margin-inline:auto!important;display:block!important;text-align:center!important}
+  html.ds[data-bd] body .lx-terms{font-size:12px!important;line-height:1.7!important;margin-top:10px!important;opacity:.82}
+  /* the same portrait scale on the two-column pages */
+  html.ds[data-bd] body .two > img.portrait.lx-cover{width:60vw!important;max-width:60vw!important;margin-inline:auto!important}
+}
+
+/* ============================================================
+   INTERIOR PAGES — the same system on the page families that are
+   not the homepage: .wrap/.breadcrumb/.page-head/.section/.prose,
+   the .mh band, tool cards, and the article frame.
+   ============================================================ */
+html.ds body main{background:var(--ds-ground)}
+html.ds body .wrap{max-width:var(--ds-wrap);margin-inline:auto;padding-inline:var(--ds-gutter)}
+
+/* breadcrumb: quiet, one line, gold separators */
+html.ds body .breadcrumb,
+html.ds body nav.bc{
+  display:flex;flex-wrap:wrap;gap:.45em;align-items:center;
+  font-size:12.5px;letter-spacing:.02em;color:var(--ds-ink-3);
+  padding:clamp(14px,2vw,20px) 0 0;margin:0;
+}
+html.ds body .breadcrumb a,
+html.ds body nav.bc a{color:var(--ds-ink-3);text-decoration:none;border:0}
+html.ds body .breadcrumb a:hover,
+html.ds body nav.bc a:hover{color:var(--ds-gold-2)}
+html.ds body .breadcrumb span,
+html.ds body nav.bc span{color:var(--ds-gold-3)}
+
+/* the page head: one confident line, a lead, a gold hairline under it */
+html.ds body .page-head{
+  text-align:start;padding:clamp(26px,4.4vw,52px) 0 clamp(20px,3vw,34px);
+  border-bottom:1px solid var(--ds-hair);margin-bottom:clamp(28px,4.6vw,56px);
+}
+html.ds body .page-head h1{
+  font-size:var(--ds-h1);line-height:1.14;margin:0 0 clamp(10px,1.6vw,16px);
+  color:var(--ds-ink-1);letter-spacing:-.01em;max-width:26ch;
+}
+html.ds body .page-head p{
+  margin:0;max-width:62ch;font-size:var(--ds-lead);line-height:1.75;color:var(--ds-ink-2);
+}
+html.ds body .page-head .kick,
+html.ds body .page-head .eyebrow{
+  display:inline-block;font-size:11.5px;letter-spacing:.24em;color:var(--ds-gold-2);
+  margin:0 0 10px;text-transform:uppercase;
+}
+
+/* sections on interior pages keep the same beat as home */
+html.ds body main .section{padding:var(--ds-sec) 0;border:0}
+html.ds body main .section + .section{border-top:1px solid var(--ds-hair)}
+html.ds body main .section > h2{font-size:var(--ds-h2);line-height:1.2;margin:0 0 clamp(14px,2vw,20px)}
+html.ds body main .section > h2 + p{margin-top:0}
+
+/* reading column */
+html.ds body .prose{max-width:70ch;color:var(--ds-ink-2)}
+html.ds body .prose > :first-child{margin-top:0}
+html.ds body .prose h2{font-size:var(--ds-h2);line-height:1.24;color:var(--ds-ink-1);margin:clamp(30px,4vw,46px) 0 12px}
+html.ds body .prose h3{font-size:var(--ds-h3);line-height:1.3;color:var(--ds-ink-1);margin:clamp(24px,3.4vw,34px) 0 8px}
+html.ds body .prose p{margin:0 0 1.05em;line-height:1.9;font-size:16.5px}
+html.ds body .prose ul,html.ds body .prose ol{margin:0 0 1.1em;padding-inline-start:1.3em}
+html.ds body .prose li{margin-bottom:.5em;line-height:1.85}
+html.ds body .prose a{color:var(--ds-gold-2);text-decoration:none;border-bottom:1px solid var(--ds-hair-2)}
+html.ds body .prose a:hover{border-bottom-color:var(--ds-gold-1)}
+html.ds body .prose strong{color:var(--ds-ink-1);font-weight:700}
+html.ds body .prose blockquote{
+  margin:clamp(22px,3vw,32px) 0;padding:2px clamp(14px,2vw,22px) 2px 0;
+  border:0;border-inline-start:1px solid var(--ds-gold-3);color:var(--ds-ink-2);font-style:normal;
+}
+html.ds body .prose img{border-radius:2px;max-width:100%;height:auto}
+html.ds body .prose hr{border:0;border-top:1px solid var(--ds-hair);margin:clamp(26px,3.6vw,40px) 0}
+html.ds body .prose table{width:100%;border-collapse:collapse;font-size:15px}
+html.ds body .prose th,html.ds body .prose td{padding:10px 12px;border-bottom:1px solid var(--ds-hair);text-align:start}
+
+/* the .mh band (tools, situations, articles index, 404) */
+html.ds body .mh{
+  background:var(--ds-glow),var(--ds-ground);border-bottom:1px solid var(--ds-hair);
+  padding:clamp(34px,5.4vw,64px) 0 clamp(30px,4.6vw,54px);
+}
+html.ds body .mh .in{max-width:var(--ds-wrap);margin-inline:auto;padding-inline:var(--ds-gutter)}
+html.ds body .mh .kick{
+  display:inline-block;font-size:11.5px;letter-spacing:.24em;color:var(--ds-gold-2);margin:0 0 12px;
+}
+html.ds body .mh h1{font-size:var(--ds-h1);line-height:1.12;margin:0 0 14px;color:var(--ds-ink-1);letter-spacing:-.01em}
+html.ds body .mh .ar{font-size:var(--ds-lead);line-height:1.7;color:var(--ds-ink-2);margin:0 0 10px;max-width:62ch}
+html.ds body .mh .hsub{font-size:15px;line-height:1.8;color:var(--ds-ink-3);margin:0;max-width:64ch}
+html.ds body .mh .rule{width:44px;height:1px;background:var(--ds-gold-3);border:0;margin:clamp(16px,2.4vw,24px) 0}
+html.ds body .mh .btns{margin-top:clamp(16px,2.4vw,22px)}
+
+/* tool cards */
+html.ds body .tool-card{
+  background:var(--ds-surface-1);border:1px solid var(--ds-hair);border-radius:2px;
+  padding:clamp(20px,2.6vw,28px);text-decoration:none;color:var(--ds-ink-2);display:block;
+  transition:border-color .18s ease,transform .18s ease,background .18s ease;
+}
+html.ds body .tool-card:hover{border-color:var(--ds-hair-2);transform:translateY(-2px);background:var(--ds-surface-2)}
+html.ds body .tool-card h3{color:var(--ds-ink-1);font-size:var(--ds-h3);margin:0 0 8px}
+html.ds body .tool-card p{margin:0;color:var(--ds-ink-3);line-height:1.75}
+html.ds body .tool-ico{
+  display:inline-grid;place-items:center;width:34px;height:34px;margin-bottom:12px;
+  border:1px solid var(--ds-hair-2);border-radius:50%;color:var(--ds-gold-2);font-size:15px;
+}
+
+/* gold button used on interior pages */
+html.ds body .btn-g{
+  background:linear-gradient(180deg,var(--ds-gold-2),var(--ds-gold-1));color:#2A1018!important;
+  border:1px solid var(--ds-gold-3);border-radius:2px;font-weight:700;
+}
+html.ds body .btn-g:hover{filter:brightness(1.04)}
+
+/* ============================================================
+   FOUNDER HERO — the same rule as the home hero: the frame on the
+   left, the name beside it, on every desktop and tablet width.
+   ============================================================ */
+html.ds body .wrap > .hero:has(> img.lx-cover){
+  display:grid;text-align:start;
+  grid-template-columns:minmax(0,1fr) minmax(0,min(42%,400px));
+  grid-template-areas:"t p" "r p" "q p";
+  align-items:center;column-gap:clamp(28px,5vw,64px);row-gap:6px;
+  padding:clamp(28px,4.6vw,56px) 0 clamp(26px,4vw,48px);
+  border-bottom:1px solid var(--ds-hair);
+}
+html.ds body .wrap > .hero:has(> img.lx-cover) > img.lx-cover{
+  grid-area:p;width:100%!important;max-width:400px!important;height:auto!important;
+  justify-self:start;margin:0!important;
+}
+html.ds body .wrap > .hero:has(> img.lx-cover) > h1{grid-area:t;font-size:var(--ds-h1);line-height:1.12;margin:0}
+html.ds body .wrap > .hero:has(> img.lx-cover) > .role{grid-area:r;font-size:var(--ds-lead);color:var(--ds-ink-2);margin:8px 0 0}
+html.ds body .wrap > .hero:has(> img.lx-cover) > .quals{grid-area:q;font-size:14.5px;color:var(--ds-ink-3);margin:10px 0 0}
+@media(max-width:760px){
+  html.ds body .wrap > .hero:has(> img.lx-cover){
+    grid-template-columns:1fr;grid-template-areas:"p" "t" "r" "q";text-align:center;row-gap:8px;
+  }
+  html.ds body .wrap > .hero:has(> img.lx-cover) > img.lx-cover{
+    width:60vw!important;max-width:60vw!important;justify-self:center;
+  }
+  html.ds body .wrap > .hero:has(> img.lx-cover) > h1{font-size:clamp(26px,7.4vw,32px)}
+}
+
+/* founder hero: rows hug their content instead of spreading */
+html.ds body .wrap > .hero:has(> img.lx-cover){grid-template-rows:min-content min-content min-content;align-content:center}
+
+/* the .mh band reads from the start edge, not centred */
+html.ds body .mh .in{text-align:start}
+html.ds body .mh .kick{display:block}
+html.ds body .mh .ar,html.ds body .mh .hsub{margin-inline:0}
+
+/* article hero: the picture is the band's top line, then kicker, title, meta */
+html.ds body .mh picture{display:block;margin:0 0 clamp(18px,2.6vw,28px)}
+html.ds body .mh picture img{
+  width:100%!important;height:auto!important;max-height:min(52vh,460px);object-fit:cover;
+  border-radius:2px!important;border:1px solid var(--ds-hair);margin:0!important;display:block;
+}
+html.ds body .mh .ameta{
+  display:flex;flex-wrap:wrap;gap:.6em;align-items:baseline;margin-top:clamp(12px,1.8vw,18px);
+  font-size:12.5px;color:var(--ds-ink-3);
+}
+html.ds body .mh .ameta b{color:var(--ds-gold-2);font-weight:600;letter-spacing:.16em;font-size:11.5px}
+html.ds body .mh .ameta .dot{color:var(--ds-gold-3)}
+html.ds body .mh .areview{color:var(--ds-ink-3)!important;font-size:12.5px!important;opacity:1!important}
