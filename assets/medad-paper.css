@@ -172,3 +172,27 @@ html body header button svg[stroke],
 html body header svg[stroke-width]{stroke-width:1.75!important}
 html body .card .ico svg,html body .card .icon svg,html body .ico svg{width:20px!important;height:20px!important;display:block!important}
 html body .ico{display:inline-grid!important;place-items:center!important;line-height:0!important}
+
+/* 16) شريط المنفعة فوق الهيدر — ديسكتوب بس: مواعيد العمل يمين، واتساب واتصال
+   شمال، نص هادي بلا حدود ولا ظل، وعلى نفس شبكة الهيدر. الموبايل زي ما هو. */
+.md-util{display:none}
+@media(min-width:861px){
+  .md-util{display:block;background:transparent;border:0;box-shadow:none;
+    color:rgba(214,199,177,.62);font-size:.78rem;letter-spacing:.015em}
+  .md-util .util-in{display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding-block:0;height:36px;min-height:0}
+  .md-util p{margin:0!important;max-width:none!important;line-height:1.5!important}
+  .md-util .util-hours{display:flex;align-items:center;gap:9px}
+  .md-util .util-dot{opacity:.45}
+  .md-util .util-contact{display:flex;align-items:center;gap:22px}
+  .md-util a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;
+    gap:7px;transition:color .18s ease}
+  .md-util a:hover,.md-util a:focus-visible{color:#C9A46A}
+  .md-util .lu{width:15px!important;height:15px!important;stroke-width:1.5!important;opacity:.7}
+  .md-util a,.md-util .util-contact a{min-height:0!important;height:auto!important;padding:0!important;
+    border:0!important;background:none!important;font:inherit!important;line-height:1.4!important;
+    box-shadow:none!important;border-radius:0!important}
+  .md-util .util-contact{min-height:0!important;align-items:center!important}
+  html[data-theme="light"] .md-util{color:rgba(92,74,54,.68)}
+}
+

@@ -115,7 +115,7 @@ html.hd-luxe body header .container.nav .md-burger svg,
 html.hd-luxe body header .container.nav .md-searchhead svg,
 html.hd-luxe body header .container.nav .mh-burger svg{
   width:20px!important;height:20px!important;display:block!important;
-  stroke-width:1.7!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.75!important;fill:none!important;stroke:currentColor!important;
 }
 html.hd-luxe body header .container.nav .md-searchhead svg{transform:translate(.4px,.4px)!important}
 html.hd-luxe body header .container.nav .icon-btn:focus-visible,
