@@ -654,3 +654,24 @@ html body .lx-cover{
   max-width:min(460px,92vw)!important;
 }
 @media(max-width:640px){html body .lx-cover{max-width:min(340px,86vw)!important}}
+
+/* ---------------------------------------------------------------
+   Members page: the two portraits side by side in the hero frame
+   language. The second column opens by itself when Ahmed Khalaf's
+   photo is dropped in; until then the page is one clean column
+   rather than a half-empty grid.
+   --------------------------------------------------------------- */
+.members-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(22px,3.2vw,44px);align-items:start;margin:0 0 clamp(26px,3vw,40px);
+}
+.members-pair:not(:has(.member-partner .member-portrait)){grid-template-columns:minmax(0,1fr);max-width:430px;margin-inline:auto}
+.member{text-align:center;margin:0}
+.member-fig{margin:0 auto 18px;display:flex;justify-content:center;min-height:0}
+.member-portrait{display:block;width:auto;max-width:100%;height:auto;max-height:360px}
+.member h2{margin:0 0 8px!important}
+.member p{margin:0 0 14px!important}
+@media(max-width:640px){
+  .members-pair{grid-template-columns:minmax(0,1fr);gap:36px;max-width:100%;margin-inline:0}
+  .member-portrait{max-height:320px}
+}
