@@ -1,0 +1,13 @@
+/* مدخل «ملف مبدئي» في الخدمات — بيقعد تحت روابط الخدمات المباشرة، مش بدلها. */
+#services .mxs-entry{margin:28px 0 6px;border-top:1px solid var(--line);padding-top:22px}
+#services .mxs-entry-title{font-family:"Cairo",sans-serif;font-size:1.02rem;font-weight:600;
+  color:var(--ink);margin:0 0 8px;letter-spacing:0}
+#services .mxs-lead{color:var(--ink-soft);font-size:.98rem;margin:0 0 12px;max-width:62ch}
+#services .mxs-hint{font-size:.78rem;color:var(--ink-soft);margin:10px 0 0;line-height:1.7}
+#services .mxs-hint b{color:var(--ink)}
+#services .mxs-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+#services .mxs-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:0 22px;font-weight:700;font-size:.95rem;text-decoration:none}
+#services .mxs-actions a.mxs-btn{background:var(--accent);color:var(--accent-ink)}
+#services .mxs-actions a.mxs-btn-ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
+@media(max-width:560px){#services .mxs-actions a{flex:1 1 100%}}
