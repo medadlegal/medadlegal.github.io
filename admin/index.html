@@ -2823,6 +2823,9 @@ function admHeroLoad() {
     if (cfg) {
       HERO.on = cfg.on !== false; HERO.url = cfg.url || HERO_CUR.url; HERO.mobile_url = cfg.mobile_url || '';
       HERO.grade_url = cfg.grade_url || ''; HERO.grade_mobile_url = cfg.grade_mobile_url || '';
+      /* الصورة المدمجة في الموقع ليها نسخة معالجة جاهزة — نستخدمها لو الإعداد مفيهوش نسخة */
+      if (!HERO.grade_url && /hero-reference[.]webp/.test(HERO.url)) HERO.grade_url = HERO_CUR.grade_url;
+      if (!HERO.grade_mobile_url && /hero-reference-mobile[.]webp/.test(HERO.mobile_url || '')) HERO.grade_mobile_url = HERO_CUR.grade_mobile_url;
       HERO.grade = cfg.grade !== false; HERO.zoom = Number(cfg.zoom) || 1;
       HERO.fx = Number(cfg.fx) || 0; HERO.fy = Number(cfg.fy) || 0;
       HERO.backup_url = cfg.backup_url || ''; HERO.backup_mobile_url = cfg.backup_mobile_url || ''; HERO.backup_at = cfg.backup_at || '';
