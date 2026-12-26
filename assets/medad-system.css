@@ -384,28 +384,28 @@ html.ds body details.faq-item{
 html.ds body .faq-item summary{padding:var(--ds-4) 0;font-weight:600;color:var(--ds-ink)}
 html.ds body .faq-item p{color:var(--ds-ink-3);font-size:var(--ds-small);line-height:1.9;margin:0 0 var(--ds-4)}
 
-html.ds body footer{
+html.ds body > footer{
   background:var(--ds-ground);
   border-top:1px solid var(--ds-hair);
   margin-top:0;
   padding:var(--ds-8) 0 var(--ds-6);
 }
-html.ds body footer .foot{
+html.ds body > footer .foot{
   display:grid;
   grid-template-columns:minmax(0,auto) minmax(0,1fr);
   gap:var(--ds-6) var(--ds-8);
   align-items:start;
 }
-html.ds body footer .foot-links{
+html.ds body > footer .foot-links{
   display:flex;
   flex-wrap:wrap;
   gap:var(--ds-2) var(--ds-5);
   font-size:var(--ds-small);
 }
-html.ds body footer .foot-links a{color:var(--ds-ink-2);text-decoration:none;transition:color .16s ease}
-html.ds body footer .foot-links a:hover{color:var(--ds-gold)}
-html.ds body footer small{display:block;margin-top:var(--ds-3);color:var(--ds-ink-3);font-size:.82rem;letter-spacing:.04em}
-html.ds body footer .credit{
+html.ds body > footer .foot-links a{color:var(--ds-ink-2);text-decoration:none;transition:color .16s ease}
+html.ds body > footer .foot-links a:hover{color:var(--ds-gold)}
+html.ds body > footer small{display:block;margin-top:var(--ds-3);color:var(--ds-ink-3);font-size:.82rem;letter-spacing:.04em}
+html.ds body > footer .credit{
   grid-column:1/-1;
   margin-top:var(--ds-5);
   padding-top:var(--ds-5);
@@ -413,7 +413,7 @@ html.ds body footer .credit{
   font-size:.82rem;
   color:var(--ds-ink-3);
 }
-html.ds body footer .foot-wa{font-size:var(--ds-small);color:var(--ds-ink-2)}
+html.ds body > footer .foot-wa{font-size:var(--ds-small);color:var(--ds-ink-2)}
 
 /* ============================================================
    9. responsive — mobile keeps the portrait on top, centred
@@ -424,5 +424,67 @@ html.ds body footer .foot-wa{font-size:var(--ds-small);color:var(--ds-ink-2)}
   html.ds body .lx-fig{--lx-fw:min(100%,300px)}
   html.ds body .lx-copy{max-width:none}
   html.ds body .section-head{flex-direction:column;align-items:flex-start;gap:var(--ds-3)}
-  html.ds body footer .foot{grid-template-columns:minmax(0,1fr)}
+  html.ds body > footer .foot{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ============================================================
+   10. section-level fixes for the home layout
+   ============================================================ */
+/* founder band: text on the right, the frame on the left, one row */
+html.ds body .two{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,min(34%,330px));
+  gap:clamp(28px,4.5vw,60px);
+  align-items:center;
+}
+html.ds body .two > img.portrait.lx-cover{grid-column:2;grid-row:1 / span 2;justify-self:center;margin:0!important}
+html.ds body .two > p:has(> .btn){grid-column:1;grid-row:2;margin:0}
+html.ds body .two > div{grid-column:1;grid-row:1}
+html.ds body .two h2{font-size:var(--ds-h2)!important;margin:0 0 var(--ds-2)!important}
+@media(max-width:760px){
+  html.ds body .two{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  html.ds body .two > img.portrait.lx-cover{grid-column:1;grid-row:1}
+  html.ds body .two > div{grid-column:1;grid-row:2}
+  html.ds body .two > p:has(> .btn){grid-column:1;grid-row:3}
+}
+
+/* one review: keep it a reading column, not a third of the page */
+html.ds body [data-cms-list="testimonials"]{
+  display:flex;justify-content:center;
+  grid-template-columns:none;
+}
+html.ds body [data-cms-list="testimonials"] > .card{max-width:720px;width:100%}
+html.ds body .card blockquote{
+  margin:0 0 var(--ds-3)!important;
+  font-size:1.02rem;line-height:1.95;color:var(--ds-ink-2);
+  border:0;padding:0;
+}
+html.ds body .card footer{
+  display:flex;align-items:center;gap:var(--ds-2);
+  padding:var(--ds-3) 0 0;margin:0;border-top:1px solid var(--ds-hair);
+  font-size:var(--ds-small);color:var(--ds-ink-3);background:none;
+}
+html.ds body .card footer b{color:var(--ds-ink);font-weight:600}
+
+/* the consultation band: form on one side, the contact facts on the other */
+html.ds body [data-section="consult"] .grid-2{align-items:start;gap:clamp(24px,4vw,56px)}
+html.ds body [data-section="consult"] .cta-box{max-width:none}
+html.ds body [data-section="consult"] .contact-block{
+  border:1px solid var(--ds-hair);border-radius:var(--ds-r);
+  background:var(--ds-surface);padding:var(--ds-6) var(--ds-5);margin:0;
+}
+html.ds body [data-section="consult"] .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--ds-4)}
+html.ds body [data-section="consult"] .facts > *{border:0;padding:0;background:none}
+
+/* the service-area block closes the services section with a hairline, not a box */
+html.ds body .areas-block{
+  margin-top:var(--ds-7);padding-top:var(--ds-6);
+  border-top:1px solid var(--ds-hair);background:none;border-radius:0;
+}
+html.ds body .chips{gap:var(--ds-2);margin-top:var(--ds-4)}
+html.ds body .chips .chip{
+  border:1px solid var(--ds-hair);border-radius:999px;
+  padding:8px 14px;font-size:.84rem;color:var(--ds-ink-2);
+  background:transparent;text-decoration:none;
+}
+html.ds body .chips .chip:hover{border-color:var(--ds-gold);color:var(--ds-gold-soft)}
