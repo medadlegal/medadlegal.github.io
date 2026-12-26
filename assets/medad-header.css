@@ -231,3 +231,12 @@ html body header .brand .brand-txt .brand-lat{display:block!important;white-spac
   html body header .brand-ar{font-size:.86rem!important}
   html body header .brand-en{display:none!important}
 }
+
+/* القفل في الهيدر سطر واحد دايمًا: العربي مايتلفّش، والذيل مايبدأش سطر بنفسه.
+   تحت 431 الذيل بينزل بالكامل، فمفيش «|» لوحدها في أي حالة. */
+html body header .brand-ar{white-space:nowrap!important;display:block!important}
+html body header .brand-main{white-space:nowrap!important;display:inline!important}
+html body header .brand-tail{white-space:nowrap!important;display:inline!important;white-space:nowrap!important}
+@media (max-width:430px){
+  html body header .brand-tail{display:none!important}
+}
