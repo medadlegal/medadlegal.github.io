@@ -18,6 +18,7 @@ html[data-theme] #apps .section-head .count{font-size:13px!important;color:var(-
 html[data-theme] #apps .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html[data-theme] #apps .app-grid:has(>.app-card:only-child){grid-template-columns:minmax(0,460px)!important;justify-content:center!important}
 @media(max-width:700px){html[data-theme] #apps .app-grid{grid-template-columns:1fr!important}}
+@media(min-width:900px){html[data-theme] .hero{padding-top:40px!important;padding-bottom:16px!important}html[data-theme] #apps{padding-top:14px!important}html[data-theme] #apps .section-head{margin-bottom:18px!important}}
 </style>
 <link href="https://medadlegal.github.io/apps/" rel="canonical"/><meta content="https://medadlegal.github.io/apps/" property="og:url"/><meta content="متجر تطبيقات مِداد" name="twitter:title"/><meta content="كل تطبيقاتنا في مكان واحد — تنزيل مباشر، رقم الإصدار، الحجم، وبصمة SHA-256." name="twitter:description"/>
 <meta content="website" property="og:type"/>
@@ -50,20 +51,7 @@ html[data-theme="dark"] .app-card{background:#3A1E29;border-color:rgba(251,246,2
 </head>
 <body>
 <a class="skip-link" href="#apps">تجاوز إلى التطبيقات</a>
-<header class="site-header">
-<div class="wrap header-inner">
-<a class="brand" href="./">
-<img class="brand-seal seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><img class="brand-seal seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async">
-<span class="brand-name">مِداد</span>
-<span class="brand-sub">تطبيقات</span>
-</a>
-<nav aria-label="التنقل الرئيسي" class="site-nav">
-<a href="medad-office/">التطبيقات</a>
-<a href="#how">كيف يعمل</a>
-<a href="/">موقع مِداد</a>
-</nav>
-</div>
-</header>
+<header><div class="container nav"><a aria-label="محمود هشام، مؤسس مِداد للمحاماة" class="brand" href="/"><img class="brand-seal seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><img class="brand-seal seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><span class="brand-txt"><span class="brand-ar"><span class="brand-l1">MAHMOUD HESHAM</span><span class="brand-pipe"> | </span><span class="brand-l2">MEDAD</span></span></span></a><nav class="nav-links" id="navLinks"><a href="/">الرئيسية</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/situations/" aria-current="page">اعرف موقفك</a><a href="/apps/">التطبيقات</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/contact/">تواصل</a><button aria-label="تبديل الوضع الليلي والصباحي" aria-pressed="false" class="icon-btn" onclick="toggleTheme()"><svg aria-hidden="true" class="lu lu-theme-moon"><use href="/assets/lucide-sprite.svg#moon"></use></svg><svg aria-hidden="true" class="lu lu-theme-sun"><use href="/assets/lucide-sprite.svg#sun"></use></svg><span class="only-drawer">الوضع الليلي / النهاري</span></button></nav></div></header>
 <main>
 <section class="hero">
 <div class="wrap">
@@ -136,5 +124,7 @@ html[data-theme="dark"] .app-card{background:#3A1E29;border-color:rgba(251,246,2
 </div>
 </footer>
 <script defer="" src="../assets/medad-cms.js?v=10"></script><script defer src="/assets/medad-lux-hero.js?v=3"></script><script id="apps-live-guard">(function(){function fix(){var grid=document.querySelector('.app-grid');if(!grid)return;var soon=grid.querySelectorAll('.app-card.is-soon');for(var i=0;i<soon.length;i++){soon[i].remove();}var n=grid.querySelectorAll('.app-card').length;var c=document.querySelector('#apps .count');if(c){c.textContent=n===1?'تطبيق واحد':(n===0?'مفيش تطبيقات دلوقتي':n+' تطبيقات');}}document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,800);setTimeout(fix,2200);})();</script>
+<script src="/assets/medad-drawer.js?v=13" defer></script>
+<script src="/assets/medad-bar.js?v=7" defer></script>
 </body>
 </html>
