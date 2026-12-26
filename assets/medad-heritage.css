@@ -1,0 +1,40 @@
+/* ===============================================================
+   تراث التصميم القديم — الحاجات اللي كانت بتدي إحساس الفخامة،
+   بترجع فوق الهيكل الجديد من غير ما تلمس النافبار ولا الصفحات ولا الأدوات.
+   المصدر: 5b60969 (medad-core.css / medad-site.css) قبل إعادة التصميم.
+   =============================================================== */
+html body .card{
+  border-radius:4px!important;
+  border:1px solid rgba(177,138,85,.30)!important;
+  border-top:2px solid #B18A55!important;
+  box-shadow:0 1px 2px rgba(50,25,35,.18)!important;
+  padding:36px 32px!important;
+  background:rgba(60,32,46,.55)!important;
+}
+html body .card:hover{border-color:rgba(201,164,106,.55)!important;border-top-color:#C9A46A!important}
+html body .card .ico,
+html body .card .icon{
+  width:40px!important;height:40px!important;
+  border-radius:12px!important;
+  border:0!important;
+  background:rgba(177,138,85,.16)!important;
+  display:inline-grid!important;place-items:center!important;
+  margin-bottom:14px!important;
+}
+html body .card .ico svg,html body .card .icon svg{width:20px!important;height:20px!important;stroke:#C9A46A!important}
+html body main h2,html body .wrap h2,html body .content h2{
+  font-size:clamp(1.9rem,2.9vw,2.6rem)!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+}
+html body .cta-box{
+  border-radius:4px!important;
+  border:1px solid rgba(177,138,85,.30)!important;
+  border-top:2px solid #B18A55!important;
+  box-shadow:0 30px 70px rgba(50,25,35,.18)!important;
+}
+
+@media(max-width:640px){
+  html body .card{padding:24px!important}
+  html body main h2,html body .wrap h2,html body .content h2{font-size:1.75rem!important}
+}
