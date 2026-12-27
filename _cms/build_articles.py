@@ -449,18 +449,39 @@ def lite_youtube(html):
 
 HERO_IMG_RE = re.compile(r'<img id="heroimg" src="([^"]+\.jpg)"([^>]*)>')
 
+def _asset_exists(rel):
+    """هل الملف ده موجود فعلًا في الريبو؟ المسار جاي نسبي من صفحة المقال."""
+    p = rel.split('?')[0]
+    while p.startswith('../'):
+        p = p[3:]
+    p = p.lstrip('/')
+    return os.path.exists(os.path.join(ROOT, p))
+
 def hero_picture(html):
-    """غلاف المقال: AVIF ثم WebP ثم JPG، مع preload لأخف صيغة (الـLCP)."""
+    """غلاف المقال: AVIF ثم WebP ثم JPG، مع preload لأخف صيغة موجودة فعلًا.
+    بنحط بس الصيغ اللي ملفها على القرص، عشان الصفحة ما تطلبش صورة 404."""
     m = HERO_IMG_RE.search(html)
     if not m:
         return html
     src, rest = m.group(1), m.group(2)
     avif, webp = src[:-4] + ".avif", src[:-4] + ".webp"
-    pic = ('<picture><source type="image/avif" srcset="%s"><source type="image/webp" srcset="%s">'
-           '<img id="heroimg" src="%s"%s></picture>' % (avif, webp, src, rest))
-    html = html[:m.start()] + pic + html[m.end():]
-    if 'rel="preload" as="image"' not in html:
-        html = html.replace('</head>', '<link rel="preload" as="image" href="%s" type="image/avif" fetchpriority="high"></head>' % avif, 1)
+    have_avif, have_webp = _asset_exists(avif), _asset_exists(webp)
+    sources = ""
+    if have_avif:
+        sources += '<source type="image/avif" srcset="%s">' % avif
+    if have_webp:
+        sources += '<source type="image/webp" srcset="%s">' % webp
+    if sources:
+        pic = '<picture>' + sources + '<img id="heroimg" src="%s"%s></picture>' % (src, rest)
+        html = html[:m.start()] + pic + html[m.end():]
+    if have_avif:
+        preload, ptype = avif, "image/avif"
+    elif have_webp:
+        preload, ptype = webp, "image/webp"
+    else:
+        preload, ptype = None, None
+    if preload and 'rel="preload" as="image"' not in html:
+        html = html.replace('</head>', '<link rel="preload" as="image" href="%s" type="%s" fetchpriority="high"></head>' % (preload, ptype), 1)
     return html
 
 def render(r, tpl):
