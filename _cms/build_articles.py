@@ -191,6 +191,15 @@ def card_html(row):
             % (cat_attr, SITE, slug, img, title, excerpt))
 
 
+def _card_exists(html, slug):
+    """هل بطاقة المقال دي موجودة خلاص في /articles/؟
+
+    لازم ندوّر على الـhref لوحده، مش على class="acard" ملزوق فيه: الكارت فيه
+    data-cat بينهم، فالفحص القديم ما كانش بيلاقي حاجة وكل تشغيل كان بيضيف نسخة
+    جديدة من كل كارت (وصل 704 كارت لـ16 مقال)."""
+    pat = r'class="acard"[^>]*href="%s/articles/%s/"' % (re.escape(SITE), re.escape(slug))
+    return re.search(pat, html) is not None
+
 def stamp_cards(rows, check):
     """Add a card to /articles/ for any published row that has a page but no card.
 
@@ -208,7 +217,7 @@ def stamp_cards(rows, check):
         slug = row.get("slug") or ""
         if not slug:
             continue
-        if ('<a class="acard" href="%s/articles/%s/"' % (SITE, slug)) in html:
+        if _card_exists(html, slug):
             continue
         card = card_html(row)
         if not card:
