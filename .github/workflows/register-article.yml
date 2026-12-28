@@ -1,0 +1,38 @@
+name: register-article
+
+# يسجّل مقال منشور من ملف في جدول articles، عشان يظهر في تاب «المقالات» في اللوحة
+# ويبقى قابل للتعديل منها. بيقرا الصفحة المنشورة نفسها، وبيدخل بس لو الـslug
+# مش موجود — مابيعدّلش ومابيمسحش أي صف. تشغيله تاني آمن.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "slug المقال المنشور تحت /articles/ (مثال: mirath-egypt)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Register the article (insert only when the slug is absent)
+        env:
+          SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_SERVICE_KEY:-}" ]; then
+            echo "SUPABASE_SERVICE_KEY is not available to this workflow"; exit 1
+          fi
+          python3 _cms/register_article.py "${{ inputs.slug }}"
