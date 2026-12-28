@@ -276,26 +276,48 @@ def _ar_date(iso):
     except Exception:
         return ""
 
-def home_cards_html(rows):
-    """كروت «أحدث المقالات» في الرئيسية، من القاعدة مش مكتوبة بالإيد."""
-    newest = sorted([r for r in rows if r.get("slug")], key=lambda r: (r.get("published_at") or ""), reverse=True)
+def _card_meta(slug):
+    """تاريخ النشر ووقت القراءة من صفحة المقال نفسها."""
+    p = os.path.join(ROOT, "articles", slug, "index.html")
+    if not os.path.exists(p):
+        return "", ""
+    h = open(p, encoding="utf-8").read()
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', h)
+    date = _ar_date(m.group(1)) if m else ""
+    r = re.search(r"قراءة\s*([0-9]+)\s*دقائق", h)
+    minutes = r.group(1) if r else ""
+    return date, minutes
+
+def home_cards_html(rows=None):
+    """كروت «أحدث المقالات» في الرئيسية من أول تلات كروت في /articles/.
+
+    مصدرها فهرس المقالات نفسه مش جدول القاعدة: المقالات اللي بتتنشر من ملف
+    (زي مقال اليوم) مش بتبقى في الجدول، وكانت الرئيسية هتفضل تعرض القديم.
+    ترتيب الفهرس هو الأحدث أولًا، فالتلاتة الأوائل هما الأحدث فعلًا."""
+    idx_path = os.path.join(ROOT, "articles", "index.html")
+    if not os.path.exists(idx_path):
+        return ""
+    idx = open(idx_path, encoding="utf-8").read()
     out = []
-    for row in newest:
-        slug = row["slug"]
-        if not os.path.exists(os.path.join(ROOT, "articles", slug, "index.html")):
+    for m in re.finditer(r'<a class="acard"[^>]*href="[^"]*/articles/([a-z0-9-]+)/"[^>]*>(.*?)</a>', idx, re.S):
+        slug, inner = m.group(1), m.group(2)
+        t = re.search(r"<h2>(.*?)</h2>", inner, re.S)
+        p = re.search(r"<p>(.*?)</p>", inner, re.S)
+        if not t:
             continue
-        title = row.get("title_ar") or ""
-        if not title:
-            continue
-        excerpt = (row.get("excerpt_ar") or plain(row.get("seo_desc_ar") or "")).strip()
+        title = re.sub(r"<[^>]+>", "", t.group(1)).strip()
+        excerpt = re.sub(r"<[^>]+>", "", p.group(1)).strip() if p else ""
         if len(excerpt) > 165:
             excerpt = excerpt[:165].rsplit(" ", 1)[0] + "…"
-        minutes = read_minutes(row.get("read_minutes_ar"))
+        date, minutes = _card_meta(slug)
+        meta = " · ".join(x for x in (date, (minutes + " دقائق قراءة") if minutes else "") if x)
         out.append('<a class="card article-card" href="./articles/%s/"> <span class="cat">القانون</span>'
-                   '<h3>%s</h3> <p>%s</p> <span class="meta">%s · %s دقائق قراءة</span></a>'
-                   % (slug, title, excerpt, _ar_date(row.get("published_at") or row.get("created_at")), minutes))
+                   '<h3>%s</h3> <p>%s</p> <span class="meta">%s</span></a>'
+                   % (slug, title, excerpt, meta))
         if len(out) == 3:
             break
+    if len(out) < 3:
+        return ""
     return '<div class="grid grid-3">' + "".join(out) + "</div>"
 
 def stamp_home_articles(rows, check):
@@ -657,6 +679,7 @@ def main():
             open(path, "w", encoding="utf-8").write(out)
     index_change = stamp_index(rows, check)
     cards_added = stamp_cards(rows, check)
+    home_change = stamp_home_articles(rows, check)
     sitemap_change = stamp_sitemap(rows, check)
     print("pages identical: %d" % len(same))
     if created:
@@ -670,6 +693,8 @@ def main():
         print("   ~ %s" % index_change)
     if cards_added:
         print("   + %s (new card)" % ", ".join(cards_added))
+    if home_change:
+        print("   ~ index.html (newest three articles)")
     if sitemap_change:
         print("   ~ sitemap.xml (%d entries)" % len(sitemap_change))
     print("skipped: %d" % len(skipped))
