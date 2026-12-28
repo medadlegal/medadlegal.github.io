@@ -139,6 +139,7 @@ def latest_update(rows):
 
 
 CATEGORY_BY_SLUG = {
+    "mirath-egypt": "family",
     "alimony-amount-egypt-guide": "family",
     "custody-egypt": "family",
     "khul-egypt": "family",
