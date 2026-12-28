@@ -765,3 +765,7 @@ html body .lx-hero{
     background-blend-mode:normal,normal!important;
   }
 }
+
+/* روابط طويلة جوه نص المقال (زي عنوان موقع مكتوب كامل) كانت بتوسّع الصفحة
+   على الموبايل لـ439px بدل 390. الكسر ده بيمنع أي رابط طويل يعمل نفس الحاجة. */
+.abody a,.abody code,.abody .src a{overflow-wrap:anywhere;word-break:break-word}
