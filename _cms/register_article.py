@@ -6,6 +6,13 @@
 
 الاستخدام:
   SUPABASE_SERVICE_KEY=... python3 _cms/register_article.py mirath-egypt [--dry-run]
+  SUPABASE_SERVICE_KEY=... python3 _cms/register_article.py --all-missing [--dry-run]
+  SUPABASE_SERVICE_KEY=... python3 _cms/register_article.py --all-missing --allow-no-key
+
+--all-missing بيدور على كل صفحة منشورة تحت articles/<slug>/ مالها صف في الجدول
+وبيسجلها. نفس القواعد: بيدخل بس، ومابيعدّلش ومابيمسحش أي صف موجود.
+--allow-no-key بيخلي السكربت يخرج بنجاح وهو بيقول إن المفتاح لسه ما وصلش،
+عشان الوظيفة المجدولة ما تبقاش حمرا كل شوية قبل ما المفتاح يتضاف.
 """
 import io, json, os, re, sys, urllib.parse, urllib.request
 
@@ -93,31 +100,80 @@ def api(path, key, method="GET", payload=None):
         return r.status, r.read().decode("utf-8", "ignore")
 
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dry = "--dry-run" in sys.argv
-    if not args:
-        raise SystemExit("usage: register_article.py <slug> [--dry-run]")
-    slug = args[0]
+def published_slugs():
+    d = os.path.join(ROOT, "articles")
+    if not os.path.isdir(d):
+        return []
+    return sorted(n for n in os.listdir(d)
+                  if os.path.exists(os.path.join(d, n, "index.html")))
+
+
+def registered_slugs(key):
+    st, body = api("articles?select=slug&limit=1000", key)
+    if st != 200:
+        raise SystemExit("could not read the table: %s %s" % (st, body[:200]))
+    return {r.get("slug") for r in json.loads(body or "[]")}
+
+
+def register_one(slug, key, dry):
     row = build_row(slug)
-    print("row fields:", sorted(row))
-    print("title:", row.get("title_ar"))
-    print("category:", row.get("category"), "| minutes:", row.get("mins"), "| toc:", len(row.get("toc_ar") or []),
-          "| faq:", len(row.get("faq_ar") or []), "| body chars:", len(row.get("body_ar") or ""))
+    print("--- %s" % slug)
+    print("    title:", row.get("title_ar"))
+    print("    category:", row.get("category"), "| minutes:", row.get("mins"),
+          "| toc:", len(row.get("toc_ar") or []), "| faq:", len(row.get("faq_ar") or []),
+          "| body chars:", len(row.get("body_ar") or ""))
+    if not row.get("category"):
+        print("    SKIPPED: the page does not say which of the seven categories it belongs to.")
+        print("             Nothing was written; this needs a human decision, not a guess.")
+        return "skipped"
     if dry:
-        print("dry run, nothing written")
-        return
+        print("    dry run, nothing written")
+        return "dry"
+    st, body = api("articles", key, "POST", row)
+    print("    insert status:", st, body[:200])
+    return "inserted" if st in (200, 201) else "failed"
+
+
+def main():
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry = "--dry-run" in flags
+    every = "--all-missing" in flags
+    allow_no_key = "--allow-no-key" in flags
+    if not args and not every:
+        raise SystemExit("usage: register_article.py <slug> | --all-missing [--dry-run] [--allow-no-key]")
 
     key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
     if not key:
+        if allow_no_key:
+            print("SUPABASE_SERVICE_KEY is not set yet: nothing registered, nothing changed.")
+            return
         raise SystemExit("SUPABASE_SERVICE_KEY is not set")
 
-    st, body = api("articles?select=slug&slug=eq." + urllib.parse.quote(slug), key)
-    if st == 200 and slug in body:
-        print("already registered, nothing done")
+    have = registered_slugs(key)
+    print("rows in the table:", len(have))
+
+    if args:
+        slug = args[0]
+        if slug in have:
+            print("already registered, nothing done: %s" % slug)
+            return
+        targets = [slug]
+    else:
+        targets = [s for s in published_slugs() if s not in have]
+
+    if not targets:
+        print("every published page already has a row, nothing to do")
         return
-    st, body = api("articles", key, "POST", row)
-    print("insert status:", st, body[:200])
+
+    print("pages to register:", targets)
+    counts = {}
+    for slug in targets:
+        r = register_one(slug, key, dry)
+        counts[r] = counts.get(r, 0) + 1
+    print("result:", counts)
+    if counts.get("failed") or counts.get("skipped"):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
