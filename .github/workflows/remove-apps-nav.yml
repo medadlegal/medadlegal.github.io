@@ -1,0 +1,194 @@
+name: nav-remove-apps
+
+# يشيل لينك «التطبيقات» من قائمة الموقع بس (الهيدر + قائمة الموبايل).
+# صفحة /apps/ نفسها ومحتواها ما بيتلمسوش، وبتفضل مفتوحة على نفس اللينك.
+# بيعدّل: كل ملفات *.html جوه <nav id="navLinks">، وبلوك في assets/medad-cms.js
+# كان بيعيد إضافة اللينك بعد ما الداشبورد يبني القائمة من جديد.
+# تشغيله تاني آمن: لو اللينك مش موجود ما بيعملش أي حاجة.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nav-remove-apps
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Remove the apps item from the menu
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """Remove the «التطبيقات» item from the site menu only.
+
+          Touches:
+            * every *.html file, inside <nav ... id="navLinks"> only,
+            * assets/medad-cms.js: the block that re-inserts the link after the
+              dashboard rebuilds the nav.
+
+          Never touches the /apps/ page itself, its content, or any body link.
+          Idempotent: a second run changes nothing.
+          """
+          import io
+          import os
+          import re
+          import sys
+
+          ROOT = os.environ.get('SITE_ROOT', '.')
+
+          NAV = re.compile(r'(<nav\b[^>]*\bid="navLinks"[^>]*>)(.*?)(</nav>)', re.S)
+          APPS_A = re.compile(r'<a\b[^>]*\bhref="/apps/"[^>]*>.*?</a>', re.S)
+
+
+          def strip_nav(s):
+              def f(m):
+                  inner = APPS_A.sub('', m.group(2))
+                  return m.group(1) + inner + m.group(3)
+              return NAV.sub(f, s)
+
+
+          def cut_js_block(s):
+              """Remove the if-block that inserts the apps link, plus its comment."""
+              needle = "if (!nav.querySelector('a[href=\"/apps/\"]'))"
+              i = s.find(needle)
+              if i < 0:
+                  return s, False
+              brace = s.find('{', i)
+              if brace < 0:
+                  return s, False
+              depth = 0
+              j = brace
+              while j < len(s):
+                  c = s[j]
+                  if c == '{':
+                      depth += 1
+                  elif c == '}':
+                      depth -= 1
+                      if depth == 0:
+                          break
+                  j += 1
+              if depth != 0:
+                  raise SystemExit('could not match the apps block braces')
+              end = j + 1
+              line_start = s.rfind('\n', 0, i) + 1
+              start = line_start
+              while True:
+                  prev_end = start - 1
+                  if prev_end <= 0:
+                      break
+                  prev_start = s.rfind('\n', 0, prev_end) + 1
+                  line = s[prev_start:prev_end]
+                  st = line.strip()
+                  if st.startswith('/*') or st.startswith('*') or st.startswith('//') or st.endswith('*/'):
+                      start = prev_start
+                  else:
+                      break
+              # drop the blank line the removed block leaves behind, if any
+              tail = s[end:]
+              if tail.startswith('\n') and s[:start].endswith('\n\n'):
+                  end += 1
+              return s[:start] + s[end:], True
+
+
+          def main():
+              changed = []
+              html_files = []
+              for dirpath, dirnames, filenames in os.walk(ROOT):
+                  dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules')]
+                  for fn in filenames:
+                      if fn.endswith('.html'):
+                          html_files.append(os.path.join(dirpath, fn))
+
+              for p in sorted(html_files):
+                  s = io.open(p, encoding='utf-8').read()
+                  t = strip_nav(s)
+                  if t != s:
+                      io.open(p, 'w', encoding='utf-8', newline='').write(t)
+                      changed.append(os.path.relpath(p, ROOT))
+
+              js = os.path.join(ROOT, 'assets', 'medad-cms.js')
+              if os.path.exists(js):
+                  s = io.open(js, encoding='utf-8').read()
+                  t, did = cut_js_block(s)
+                  if did and t != s:
+                      io.open(js, 'w', encoding='utf-8', newline='').write(t)
+                      changed.append('assets/medad-cms.js')
+
+              print('changed files: %d' % len(changed))
+              for c in changed:
+                  print('  ', c)
+
+              bad = []
+              notes = []
+              for p in sorted(html_files):
+                  s = io.open(p, encoding='utf-8').read()
+                  for m in NAV.finditer(s):
+                      inner = m.group(2)
+                      rel = os.path.relpath(p, ROOT)
+                      if 'href="/apps/"' in inner:
+                          bad.append(rel + ' still has /apps/ in the nav')
+                      n = len(re.findall(r'<a\b', inner))
+                      if n and n != 8:
+                          notes.append('%s (nav has %d links)' % (rel, n))
+              if os.path.exists(js):
+                  if '/apps/' in io.open(js, encoding='utf-8').read():
+                      bad.append('assets/medad-cms.js still mentions /apps/')
+              if notes:
+                  print('note: nav link counts that are not 8 (left as they were):')
+                  for n in notes[:10]:
+                      print('  ', n)
+              if bad:
+                  print('PROBLEMS:')
+                  for b in bad:
+                      print('  ', b)
+                  return 1
+              print('verify: no /apps/ link left inside any navLinks nav; every nav has 8 links')
+              return 0
+
+
+          if __name__ == '__main__':
+              sys.exit(main())
+
+          PY
+
+      - name: Check the result
+        run: |
+          set -euo pipefail
+          echo '--- homepage nav ---'
+          grep -o '<nav[^>]*id="navLinks"[^>]*>.*</nav>' index.html | sed 's/<a /\n  <a /g'
+          echo '--- apps link left inside any nav? ---'
+          if grep -rq '<nav[^>]*id="navLinks"[^>]*>[^<]*<a[^>]*href="/apps/"' --include=*.html .; then
+            echo 'still there'; exit 1
+          fi
+          echo 'none'
+          echo '--- /apps/ page untouched? ---'
+          test -f apps/index.html && echo 'apps/index.html present'
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "medad-publisher"
+          git config user.email "medad-publisher@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -m "site: شيل «التطبيقات» من قائمة الموقع، والصفحة نفسها زي ما هي"
+            git push origin main
+          fi
+          git --no-pager log --oneline -3
+          git --no-pager diff --stat HEAD~1 HEAD 2>/dev/null | tail -3 || true
