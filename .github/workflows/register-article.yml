@@ -1,18 +1,33 @@
 name: register-article
 
-# يسجّل مقال منشور من ملف في جدول articles، عشان يظهر في تاب «المقالات» في اللوحة
-# ويبقى قابل للتعديل منها. بيقرا الصفحة المنشورة نفسها، وبيدخل بس لو الـslug
-# مش موجود — مابيعدّلش ومابيمسحش أي صف. تشغيله تاني آمن.
+# يسجّل المقالات المنشورة من ملف في جدول articles، عشان تظهر في تاب «المقالات»
+# في اللوحة وتبقى قابلة للتعديل منها. بيقرا الصفحة المنشورة نفسها، وبيدخل بس
+# الصفحات اللي مالهاش صف — مابيعدّلش ومابيمسحش أي صف موجود. تشغيله تاني آمن.
+#
+# بيشتغل تلقائي في تلات حالات:
+#   * كل ربع ساعة: لو فيه صفحة منشورة جديدة مالها صف، يسجلها من غير أي خطوة يدوية.
+#     ولو المفتاح لسه ما اتضافش، بيخرج بنجاح وهو بيقول كده (warning، مش فشل).
+#   * أول ما مقال جديد يتدفع تحت articles/<slug>/index.html.
+#   * يدوي من تاب Actions، مع slug اختياري.
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: "slug المقال المنشور تحت /articles/ (مثال: mirath-egypt)"
-        required: true
+        description: "slug المقال (سيبه فاضي عشان يسجّل كل صفحة منشورة مالها صف)"
+        required: false
         type: string
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    paths:
+      - "articles/**/index.html"
 
 permissions:
   contents: read
+
+concurrency:
+  group: register-article
+  cancel-in-progress: false
 
 jobs:
   register:
@@ -26,13 +41,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Register the article (insert only when the slug is absent)
+      - name: Register the published pages that have no row yet
         env:
           SUPABASE_URL: https://xwkyiuuxccdrnipveoto.supabase.co
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           if [ -z "${SUPABASE_SERVICE_KEY:-}" ]; then
-            echo "SUPABASE_SERVICE_KEY is not available to this workflow"; exit 1
+            echo "SUPABASE_SERVICE_KEY is not in this repository's Actions secrets yet."
+            echo "Nothing was registered and nothing was changed."
+            echo "::warning::SUPABASE_SERVICE_KEY is missing, so registration is skipped. This job will do it by itself on the first run after the secret is added."
+            exit 0
           fi
-          python3 _cms/register_article.py "${{ inputs.slug }}"
+          set -euo pipefail
+          if [ -n "${{ inputs.slug }}" ]; then
+            python3 _cms/register_article.py "${{ inputs.slug }}"
+          else
+            python3 _cms/register_article.py --all-missing
+          fi
