@@ -167,7 +167,7 @@ def card_html(row):
         return ""
     if not os.path.exists(os.path.join(ROOT, "articles", slug, "index.html")):
         return ""
-    img_path = (row.get("image_path") or "").strip()
+    img_path = row_image(row)
     img = ""
     if img_path:
         name = os.path.basename(img_path)
@@ -264,6 +264,64 @@ def iso_date(value):
         return ""
 
 
+
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+def _ar_date(iso):
+    """2026-12-28 -> 28 ديسمبر 2026 (أرقام لاتينية زي باقي الموقع)."""
+    try:
+        y, m, d = (iso or "")[:10].split("-")
+        return "%d %s %s" % (int(d), AR_MONTHS[int(m) - 1], y)
+    except Exception:
+        return ""
+
+def home_cards_html(rows):
+    """كروت «أحدث المقالات» في الرئيسية، من القاعدة مش مكتوبة بالإيد."""
+    newest = sorted([r for r in rows if r.get("slug")], key=lambda r: (r.get("published_at") or ""), reverse=True)
+    out = []
+    for row in newest:
+        slug = row["slug"]
+        if not os.path.exists(os.path.join(ROOT, "articles", slug, "index.html")):
+            continue
+        title = row.get("title_ar") or ""
+        if not title:
+            continue
+        excerpt = (row.get("excerpt_ar") or plain(row.get("seo_desc_ar") or "")).strip()
+        if len(excerpt) > 165:
+            excerpt = excerpt[:165].rsplit(" ", 1)[0] + "…"
+        minutes = read_minutes(row.get("read_minutes_ar"))
+        out.append('<a class="card article-card" href="./articles/%s/"> <span class="cat">القانون</span>'
+                   '<h3>%s</h3> <p>%s</p> <span class="meta">%s · %s دقائق قراءة</span></a>'
+                   % (slug, title, excerpt, _ar_date(row.get("published_at") or row.get("created_at")), minutes))
+        if len(out) == 3:
+            break
+    return '<div class="grid grid-3">' + "".join(out) + "</div>"
+
+def stamp_home_articles(rows, check):
+    """يستبدل كروت الرئيسية بالثلاثة الجدد الحقيقيين. بيرجع True لو اتغيّرت."""
+    path = os.path.join(ROOT, "index.html")
+    if not os.path.exists(path):
+        return False
+    html = open(path, encoding="utf-8").read()
+    at = html.find('data-section="articles"')
+    if at < 0:
+        return False
+    end = html.find("</section>", at)
+    seg = html[at:end]
+    m = re.search(r'<div class="grid grid-3">.*?</div>', seg, re.S)
+    if not m:
+        return False
+    block = home_cards_html(rows)
+    if m.group(0) == block:
+        return False
+    seg2 = seg[:m.start()] + block + seg[m.end():]
+    out = html[:at] + seg2 + html[end:]
+    if not check:
+        open(path, "w", encoding="utf-8").write(out)
+    return True
+
+
 def stamp_sitemap(rows, check):
     """Keep sitemap.xml article entries and their lastmod in step with the DB."""
     path = os.path.join(ROOT, "sitemap.xml")
@@ -330,6 +388,18 @@ def brand_title(title):
     t = re.sub(r"\s*\|\s*مِداد للمحاماة\s*$", "", t)
     return t + BRAND_SUFFIX
 
+def row_image(row):
+    """صورة المقال: اللي متسجلة في الصف، ولو الصف مفيهوش صورة والمصغّر بتاع
+    نفس الـslug موجود في assets/img/thumbs، بنستخدمه بدل ما الصفحة تطلع من غير هيرو.
+    الصفوف اللي فيها صورة ما بتتأثرش خالص."""
+    img = (row.get("image_path") or "").strip()
+    if img:
+        return img
+    slug = row.get("slug") or ""
+    if slug and os.path.exists(os.path.join(ROOT, "assets/img/thumbs", slug + ".jpg")):
+        return "../../assets/img/thumbs/%s.jpg" % slug
+    return ""
+
 def record(row):
     slug = row["slug"]
     src = row.get("sources_ar")
@@ -363,7 +433,7 @@ def record(row):
                      or plain(body)[:155]),
         "canonical": SITE + "/articles/" + slug + "/",
         "og_image": og_image(row, slug),
-        "hero_src": row.get("image_path") or "",
+        "hero_src": row_image(row),
         "hero_alt": plain(h1),
         "kicker": row.get("kicker_ar") or "",
         "read_minutes": read_minutes(row.get("read_minutes_ar")),
