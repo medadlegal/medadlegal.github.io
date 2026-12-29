@@ -227,6 +227,7 @@ p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .footer-links a { color: var(--ink-2); font-weight: 600; }
 .footer-links a:hover { color: var(--gold-2); }
+.site-footer .foot-hours { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 
 
 /* ---------- شاشات ضيقة (360px): الهيدر يلف بدل ما يتداخل ---------- */
