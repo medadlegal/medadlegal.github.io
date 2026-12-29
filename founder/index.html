@@ -55,10 +55,10 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 .fx-page p{font-size:1.0625rem;line-height:2.05;margin:0 0 18px}
 .fx-page .lead{font-size:1.2rem;line-height:2;color:var(--md-ivory);opacity:.95;margin-bottom:22px}
 .doc-head{padding-block:clamp(26px,5vw,44px);text-align:center;position:relative}
-.doc-head .doc-name{font-size:clamp(1.35rem,4.4vw,1.9rem);font-weight:700;margin:0 0 10px;letter-spacing:.01em}
-.doc-head .doc-role{font-size:1rem;color:var(--md-gold);margin:0 0 8px}
-.doc-head .doc-en{font-size:.9rem;opacity:.7;margin:0;direction:ltr}
-.doc-head::after{content:"";display:block;width:88px;height:1px;margin:26px auto 0;background:var(--md-gold);opacity:.55}
+.doc-head .doc-name{font-size:1.12rem;font-weight:600;margin:0 0 8px;letter-spacing:.01em;opacity:.95}
+.doc-head .doc-role{font-size:.98rem;color:var(--md-gold);margin:0 0 10px}
+.doc-head .doc-en{font-size:clamp(9px,2.9vw,13px);opacity:.7;margin:0;direction:ltr;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-head::after{content:"";display:block;width:88px;height:1px;margin:22px auto 0;background:var(--md-gold);opacity:.55}
 .area-cards{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 @media(min-width:700px){.area-cards{grid-template-columns:1fr 1fr}}
 .area-cards li{border:1px solid rgba(177,138,85,.32);border-radius:10px;padding:14px 16px;font-size:1rem;line-height:1.7;background:rgba(251,246,236,.02)}
@@ -111,40 +111,41 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 <p class="quals">ليسانس الحقوق، جامعة سوهاج · محامٍ مقيّد بنقابة المحامين</p>
 </section>
 <section class="doc-head">
+<span class="sec-eyebrow">السيرة</span>
 <p class="doc-name">الأستاذ محمود هشام محمود أبو الفضل</p>
 <p class="doc-role">محامٍ – مستشار قانوني – مؤسس مِداد للمحاماة والاستشارات القانونية</p>
-<p class="doc-en">Mahmoud Hesham Mahmoud Abou El-Fadl · Lawyer | Legal Consultant | Founder</p>
+<p class="doc-en" dir="ltr">Mahmoud Hesham Mahmoud Abou El-Fadl · Lawyer | Legal Consultant | Founder</p>
 </section>
 
 <section aria-labelledby="about" class="section">
 <span class="sec-eyebrow">السيرة</span>
 <h2 id="about">نبذة عن الشخصية والمسيرة</h2>
-<p class="lead">الأستاذ محمود هشام محمود أبو الفضل، شخصية قانونية ذات رؤية مهنية طموحة، يجمع في فلسفته بين عمق الفكر القانوني، ودقة التحليل، والوعي بطبيعة المتغيرات التي تشهدها مهنة المحاماة في العصر الحديث.</p>
-<p>حاصل على ليسانس الحقوق من جامعة سوهاج، ويؤمن بأن التميز في العمل القانوني لا يتحقق بمجرد الإلمام بالنصوص التشريعية، وإنما يتطلب عقلية تحليلية قادرة على استيعاب الوقائع، واستنباط الحلول، وبناء الحجج القانونية على أسس علمية راسخة.</p>
-<p>وقد اتخذ من الاحترافية والانضباط والتطوير المستمر مرتكزات أساسية في تشكيل شخصيته المهنية، واضعًا نصب عينيه هدفًا يتجاوز حدود الممارسة التقليدية للمحاماة، نحو بناء اسم قانوني مستقل ومؤسسة ذات هوية راسخة ومكانة ممتدة.</p>
+<p class="lead" data-cms="founder.about1">الأستاذ محمود هشام محمود أبو الفضل، شخصية قانونية ذات رؤية مهنية طموحة، يجمع في فلسفته بين عمق الفكر القانوني، ودقة التحليل، والوعي بطبيعة المتغيرات التي تشهدها مهنة المحاماة في العصر الحديث.</p>
+<p data-cms="founder.about2">حاصل على ليسانس الحقوق من جامعة سوهاج، ويؤمن بأن التميز في العمل القانوني لا يتحقق بمجرد الإلمام بالنصوص التشريعية، وإنما يتطلب عقلية تحليلية قادرة على استيعاب الوقائع، واستنباط الحلول، وبناء الحجج القانونية على أسس علمية راسخة.</p>
+<p data-cms="founder.about3">وقد اتخذ من الاحترافية والانضباط والتطوير المستمر مرتكزات أساسية في تشكيل شخصيته المهنية، واضعًا نصب عينيه هدفًا يتجاوز حدود الممارسة التقليدية للمحاماة، نحو بناء اسم قانوني مستقل ومؤسسة ذات هوية راسخة ومكانة ممتدة.</p>
 </section>
 
 <section aria-labelledby="vision" class="section">
 <div class="seal-bg" aria-hidden="true"></div>
 <span class="sec-eyebrow">الفكر</span>
 <h2 id="vision">الرؤية القانونية والفكر المهني</h2>
-<p>ينطلق فكره المهني من قناعة بأن المحاماة ليست مجرد مهنة للترافع، بل منظومة متكاملة من المعرفة والمسؤولية والقدرة على إدارة المصالح وحماية الحقوق.</p>
-<p>ويولي اهتمامًا خاصًا بتطوير أدوات العمل القانوني في مجالات التقاضي، والقانون المدني والتجاري، والمعاملات والاستثمارات، وصياغة العقود، وتسوية المنازعات والتحكيم.</p>
-<p>كما يتبنى رؤية عصرية لتطوير الممارسة القانونية، من خلال توظيف التكنولوجيا والذكاء الاصطناعي وأدوات البحث والتحليل الحديثة، مع الحفاظ على الضوابط المهنية والأصول القانونية التي تقوم عليها رسالة المحاماة.</p>
+<p data-cms="founder.vision1">ينطلق فكره المهني من قناعة بأن المحاماة ليست مجرد مهنة للترافع، بل منظومة متكاملة من المعرفة والمسؤولية والقدرة على إدارة المصالح وحماية الحقوق.</p>
+<p data-cms="founder.vision2">ويولي اهتمامًا خاصًا بتطوير أدوات العمل القانوني في مجالات التقاضي، والقانون المدني والتجاري، والمعاملات والاستثمارات، وصياغة العقود، وتسوية المنازعات والتحكيم.</p>
+<p data-cms="founder.vision3">كما يتبنى رؤية عصرية لتطوير الممارسة القانونية، من خلال توظيف التكنولوجيا والذكاء الاصطناعي وأدوات البحث والتحليل الحديثة، مع الحفاظ على الضوابط المهنية والأصول القانونية التي تقوم عليها رسالة المحاماة.</p>
 </section>
 
 <section aria-labelledby="medad" class="section">
 <span class="sec-eyebrow">MEDAD LEGAL</span>
 <h2 id="medad">مِداد للمحاماة والاستشارات القانونية</h2>
-<p>يمثل مشروع مِداد للمحاماة والاستشارات القانونية امتدادًا لرؤيته في بناء مؤسسة قانونية ذات طابع احترافي وهوية مؤسسية متميزة.</p>
-<p>وتقوم فلسفة مِداد على تقديم العمل القانوني باعتباره مسؤولية تتطلب الدقة والبحث والتخطيط، وعلى بناء منظومة مهنية قادرة على خدمة الأفراد والشركات ومواكبة احتياجات بيئة الأعمال والاستثمار.</p>
-<p>ولا تقتصر الرؤية على تأسيس مكتب للمحاماة، بل تمتد إلى بناء علامة قانونية مؤسسية ذات حضور معتبر، ونموذج عمل قابل للتوسع، ومنهج مهني يقوم على الثقة والكفاءة والاستدامة.</p>
+<p data-cms="founder.medad1">يمثل مشروع مِداد للمحاماة والاستشارات القانونية امتدادًا لرؤيته في بناء مؤسسة قانونية ذات طابع احترافي وهوية مؤسسية متميزة.</p>
+<p data-cms="founder.medad2">وتقوم فلسفة مِداد على تقديم العمل القانوني باعتباره مسؤولية تتطلب الدقة والبحث والتخطيط، وعلى بناء منظومة مهنية قادرة على خدمة الأفراد والشركات ومواكبة احتياجات بيئة الأعمال والاستثمار.</p>
+<p data-cms="founder.medad3">ولا تقتصر الرؤية على تأسيس مكتب للمحاماة، بل تمتد إلى بناء علامة قانونية مؤسسية ذات حضور معتبر، ونموذج عمل قابل للتوسع، ومنهج مهني يقوم على الثقة والكفاءة والاستدامة.</p>
 </section>
 
 <section aria-labelledby="areas" class="section">
 <span class="sec-eyebrow">الممارسة</span>
 <h2 id="areas">مجالات الاهتمام والممارسة القانونية</h2>
-<ul class="area-cards">
+<ul class="area-cards" data-cms="founder.areas">
 <li>المنازعات المدنية والتجارية.</li>
 <li>التقاضي والإجراءات القضائية.</li>
 <li>الشركات والاستثمار والمعاملات التجارية.</li>
@@ -172,15 +173,15 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 <div class="seal-bg" aria-hidden="true"></div>
 <span class="sec-eyebrow">الأفق</span>
 <h2 id="future">الرؤية المستقبلية</h2>
-<p>يتطلع الأستاذ محمود هشام إلى ترسيخ مكانة مهنية مرموقة في المجال القانوني، وتطوير مؤسسة قانونية قادرة على المنافسة المؤسسية، وتوسيع نطاق حضورها وخدماتها داخل مصر وخارجها.</p>
-<p>كما يطمح إلى أن يكون له إسهام ملموس في تطوير الممارسة القانونية، وإعداد كوادر مهنية تمتلك المعرفة والقدرة على تحمل المسؤولية، والمشاركة في بناء بيئة قانونية أكثر احترافية وكفاءة.</p>
+<p data-cms="founder.future1">يتطلع الأستاذ محمود هشام إلى ترسيخ مكانة مهنية مرموقة في المجال القانوني، وتطوير مؤسسة قانونية قادرة على المنافسة المؤسسية، وتوسيع نطاق حضورها وخدماتها داخل مصر وخارجها.</p>
+<p data-cms="founder.future2">كما يطمح إلى أن يكون له إسهام ملموس في تطوير الممارسة القانونية، وإعداد كوادر مهنية تمتلك المعرفة والقدرة على تحمل المسؤولية، والمشاركة في بناء بيئة قانونية أكثر احترافية وكفاءة.</p>
 </section>
 
 <section aria-labelledby="philosophy" class="section">
 <span class="sec-eyebrow">المبدأ</span>
 <h2 id="philosophy">فلسفته</h2>
 <div class="philo-wrap">
-<blockquote>«المكانة الحقيقية لا تصنعها الألقاب، وإنما تصنعها المعرفة والقرارات والمواقف. والاسم الذي يستحق البقاء هو الاسم الذي يقترن بالثقة والاحترام وجودة العمل».</blockquote>
+<blockquote data-cms="founder.philosophy">«المكانة الحقيقية لا تصنعها الألقاب، وإنما تصنعها المعرفة والقرارات والمواقف. والاسم الذي يستحق البقاء هو الاسم الذي يقترن بالثقة والاحترام وجودة العمل».</blockquote>
 </div>
 </section>
 
