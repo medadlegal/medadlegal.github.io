@@ -696,7 +696,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,consults:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,consults:null,storageUsage:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -712,6 +712,7 @@ async function adminLoad(){
       return out;})().catch(()=>null);
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.consults=await sbFetch("/rest/v1/consultation_requests?order=created_at.desc&limit=500&select=*").catch(()=>null);
+    ADM_STATE.storageUsage=await sbFetch("/rest/v1/rpc/consult_storage_usage",{method:"POST",body:"{}"}).catch(()=>null);
     ADM_STATE.signins=await sbFetch("/rest/v1/admin_signins?order=at.desc&limit=20&select=id,at,device,method").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
@@ -1659,6 +1660,20 @@ async function admConFile(path){
     window.open(u,"_blank","noopener");
   }catch(e){alert("تعذّر فتح المرفق: "+((e&&e.message)||e));}
 }
+async function admConDelFile(path,rid){
+  if(!confirm("مسح المرفق نهائيًا؟ الحذف هيتسجل في سجل التنضيف."))return;
+  try{
+    const p=String(path||"").split("/").map(encodeURIComponent).join("/");
+    const t=await sbToken();
+    const r=await fetch(SB.url+"/storage/v1/object/consult-uploads/"+p,{method:"DELETE",headers:{apikey:SB.key,Authorization:"Bearer "+t}});
+    if(!r.ok)throw new Error("delete "+r.status);
+    await sbFetch("/rest/v1/storage_cleanup_log",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({bucket:"consult-uploads",path:path,request_id:rid||null,reason:"مسح يدوي من لوحة التحكم",deleted_by:"admin"})});
+    const c=(ADM_STATE.consults||[]).find(x=>x.id===rid);
+    if(c&&Array.isArray(c.files))c.files=c.files.filter(f=>f.path!==path);
+    alert("اتمسح واتسجل في سجل التنضيف");
+    admConLoad();
+  }catch(e){alert("تعذّر المسح: "+((e&&e.message)||e));}
+}
 function conWaUrl(c){
   const t="السلام عليكم أستاذ/ة "+c.name+"، معاك مِداد للمحاماة بخصوص طلب الاستشارة ("+(c.subject||"طلب من الموقع")+").";
   let p=String(c.phone||"").replace(/\D/g,"").replace(/^0/,"20");
@@ -1671,13 +1686,26 @@ function conTelUrl(c){
   if(p.startsWith("0"))return "tel:+20"+p.slice(1);
   return "tel:"+p;
 }
+function admStorageHTML(){
+  const u=ADM_STATE.storageUsage;
+  if(!u)return "";
+  const LIMIT=800*1024*1024, WARN=0.7;
+  const used=Number(u.bytes||0), pct=used/LIMIT;
+  const mb=function(b){return (Math.round(b/1048576*10)/10);};
+  const col=pct>=0.8?"#c0392b":(pct>=WARN?"#c9a227":"#3f7f5f");
+  return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px">'
+    +'<span>مساحة المرفقات: <strong>'+mb(used)+' م.ب</strong> من ٨٠٠ م.ب</span><span>'+(Math.round(pct*1000)/10)+'٪</span></div>'
+    +'<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden"><div style="height:100%;width:'+Math.min(100,pct*100).toFixed(1)+'%;background:'+col+'"></div></div>'
+    +'<p style="margin:6px 0 0;font-size:.78rem;opacity:.75">عدد الملفات: '+(u.files||0)+' — عند ٧٠٪ بيوصلكم تنبيه، وعند ٨٠٪ المرفقات الجديدة بتترفض والطلب النصي بيتحفظ.</p></div>';
+}
 function admConsultsHTML(){
   const rows=ADM_STATE.consults;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الطلبات. تأكد أنك مسجّل بحساب المكتب.</p></div>';
   if(!rows.length)return '<div class="card"><p style="opacity:.8;margin:0">مفيش طلبات استشارة لحد الآن. أي طلب جديد من صفحة /contact/ هيظهر هنا، والمرفقات بتفتح برابط مؤقت مدته ١٠ دقايق.</p></div>';
   const cards=rows.map(c=>{
     const files=Array.isArray(c.files)?c.files:[];
-    const fileBtns=files.map(f=>'<button class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:.8rem" onclick="admConFile('+JSON.stringify(String(f.path||"")).replace(/"/g,"&quot;")+')">'+esc(f.name||"مرفق")+'</button>').join(" ");
+    const fileBtns=files.map(f=>'<button class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:.8rem" onclick="admConFile('+JSON.stringify(String(f.path||"")).replace(/"/g,"&quot;")+')">'+esc(f.name||"مرفق")+'</button>'
+      +'<button class="btn btn-ghost" type="button" title="مسح المرفق" style="padding:6px 10px;font-size:.8rem" onclick="admConDelFile('+JSON.stringify(String(f.path||"")).replace(/"/g,"&quot;")+','+JSON.stringify(String(c.id)).replace(/"/g,"&quot;")+')">×</button>').join(" ");
     const when=new Date(c.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo"});
     return '<div class="card" style="margin-bottom:18px">'
       +'<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">'
@@ -1700,7 +1728,8 @@ function admConsultsHTML(){
   return '<div class="card" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">'
     +'<p style="margin:0;font-size:.92rem">إجمالي الطلبات: <strong>'+rows.length+'</strong> · جديدة: <strong>'+nNew+'</strong></p>'
     +'<button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:.82rem" onclick="admConLoad()">تحديث</button></div>'
-    +'<p style="margin:8px 0 0;font-size:.8rem;opacity:.7">المرفقات محفوظة في مساحة خاصة بالمكتب، والرابط اللي بيتفتح منها صالح ١٠ دقايق وبعدها بيقف.</p></div>'
+    +'<p style="margin:8px 0 0;font-size:.8rem;opacity:.7">المرفقات محفوظة في مساحة خاصة بالمكتب، والرابط اللي بيتفتح منها صالح ١٠ دقايق وبعدها بيقف.</p>'
+    +admStorageHTML()+'</div>'
     +cards;
 }
 

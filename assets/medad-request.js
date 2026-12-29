@@ -136,6 +136,7 @@
       var url = summary({ name: name, location: loc, topic: topic, pref: pref, details: details, files: uploaded, id: res.id });
       if (win && !win.closed) { win.location.href = url; } else { window.open(url, '_blank', 'noopener'); }
       var link = $('crq-wa'); if (link) link.href = url;
+      if (res.storage_full) { var full = $('crq-full'); if (full) full.hidden = false; }
       f.hidden = true;
       if (done) { done.hidden = false; try { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
       busy = false;
