@@ -3,14 +3,14 @@
    - مبيتعاملش مع أي طلب خارج /admin/ (صفحات الموقع العامة زي ما هي)
    - network-first: أي تعديل بيظهر فورًا، والكاش للطوارئ بس
    ========================================================================== */
-const CACHE = "medad-admin-v5";
+const CACHE = "medad-admin-v6";
 const SHELL = [
   "/admin/",
   "/admin/admin-mobile.css",
   "/admin/admin-mobile.js",
-  "/admin/rich-editor.css",
-  "/admin/rich-editor.js",
-  "/admin/vendor/medad-docx.js",
+  "/admin/rich-editor.css?v=2",
+  "/admin/rich-editor.js?v=2",
+  "/admin/vendor/medad-docx.js?v=2",
   "/admin/manifest.webmanifest",
   "/admin/icon-192.png",
   "/admin/icon-512.png"
