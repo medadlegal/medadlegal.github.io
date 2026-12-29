@@ -111,7 +111,10 @@ def cairo_date(value):
     try:
         from datetime import datetime
         from zoneinfo import ZoneInfo
-        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        v = str(value).replace("Z", "+00:00")
+        if re.search(r"[+-]\d\d$", v):
+            v += ":00"
+        dt = datetime.fromisoformat(v)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=ZoneInfo("UTC"))
         dt = dt.astimezone(ZoneInfo("Africa/Cairo"))
@@ -257,12 +260,16 @@ def iso_date(value):
     try:
         from datetime import datetime
         from zoneinfo import ZoneInfo
-        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        v = str(value).replace("Z", "+00:00")
+        if re.search(r"[+-]\d\d$", v):
+            v += ":00"
+        dt = datetime.fromisoformat(v)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=ZoneInfo("UTC"))
         return dt.astimezone(ZoneInfo("Africa/Cairo")).date().isoformat()
     except Exception:
-        return ""
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})", str(value))
+        return m.group(1) if m else ""
 
 
 
