@@ -696,7 +696,7 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,consults:null,storageUsage:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,consults:null,storageUsage:null,retention:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
@@ -713,6 +713,7 @@ async function adminLoad(){
     ADM_STATE.bookings=await sbFetch("/rest/v1/bookings?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.consults=await sbFetch("/rest/v1/consultation_requests?order=created_at.desc&limit=500&select=*").catch(()=>null);
     ADM_STATE.storageUsage=await sbFetch("/rest/v1/rpc/consult_storage_usage",{method:"POST",body:"{}"}).catch(()=>null);
+    ADM_STATE.retention=await sbFetch("/rest/v1/rpc/consult_retention_preview",{method:"POST",body:"{}"}).catch(()=>null);
     ADM_STATE.signins=await sbFetch("/rest/v1/admin_signins?order=at.desc&limit=20&select=id,at,device,method").catch(()=>null);
     ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
     ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
@@ -1698,6 +1699,20 @@ function admStorageHTML(){
     +'<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden"><div style="height:100%;width:'+Math.min(100,pct*100).toFixed(1)+'%;background:'+col+'"></div></div>'
     +'<p style="margin:6px 0 0;font-size:.78rem;opacity:.75">عدد الملفات: '+(u.files||0)+' — عند ٧٠٪ بيوصلكم تنبيه، وعند ٨٠٪ المرفقات الجديدة بتترفض والطلب النصي بيتحفظ.</p></div>';
 }
+function admRetentionHTML(){
+  const r=ADM_STATE.retention;
+  if(!r)return "";
+  const mb=function(b){return (Math.round(Number(b||0)/1048576*10)/10);};
+  const due=Number(r.due_files||0), closed=Number(r.closed_with_files||0);
+  const lock=r.enabled==="1";
+  const up=(r.upcoming||[]).map(function(x){return "<li>"+(x.name||"طلب")+" — "+x.files+" ملف، بيستحق "+String(x.due_at).slice(0,10)+"</li>";}).join("");
+  return '<div style="margin-top:14px;border-top:1px solid color-mix(in srgb,var(--accent) 25%,transparent);padding-top:12px">'
+    +'<p style="margin:0 0 6px;font-size:.9rem"><strong>الاحتفاظ بمرفقات الطلبات المقفولة</strong></p>'
+    +'<p style="margin:0 0 6px;font-size:.85rem">السياسة: مرفقات الطلب تتمسح بعد '+(r.days||30)+' يوم من قفل الطلب، والنص يفضل. '
+    +'طلبات مقفولة فيها مرفقات: <strong>'+closed+'</strong> — مستحق للمسح الآن: <strong>'+due+' ملف</strong> ('+mb(r.due_bytes)+' م.ب).</p>'
+    +(up?'<ul style="margin:0 0 8px;padding-inline-start:18px;font-size:.8rem;opacity:.85">'+up+'</ul>':"")
+    +'<p style="margin:0;font-size:.78rem;opacity:.7">'+(lock?"التنفيذ مفتوح: الزرار بيمسح المستحق ويسجل كل ملف في سجل التنضيف.":"التنفيذ مقفول لحد ما يتم التأكيد (retention_enabled = 1).")+'</p></div>';
+}
 function admConsultsHTML(){
   const rows=ADM_STATE.consults;
   if(rows===null)return '<div class="card"><p style="opacity:.8;margin:0">تعذّر تحميل الطلبات. تأكد أنك مسجّل بحساب المكتب.</p></div>';
@@ -1729,7 +1744,7 @@ function admConsultsHTML(){
     +'<p style="margin:0;font-size:.92rem">إجمالي الطلبات: <strong>'+rows.length+'</strong> · جديدة: <strong>'+nNew+'</strong></p>'
     +'<button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:.82rem" onclick="admConLoad()">تحديث</button></div>'
     +'<p style="margin:8px 0 0;font-size:.8rem;opacity:.7">المرفقات محفوظة في مساحة خاصة بالمكتب، والرابط اللي بيتفتح منها صالح ١٠ دقايق وبعدها بيقف.</p>'
-    +admStorageHTML()+'</div>'
+    +admStorageHTML()+admRetentionHTML()+'</div>'
     +cards;
 }
 
