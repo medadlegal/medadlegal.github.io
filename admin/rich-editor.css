@@ -204,3 +204,12 @@
   .re-pagebreak{display:none!important;break-after:page;page-break-after:always}
   .re-ruler,.re-bar,.re-float{display:none!important}
 }
+
+/* -------------------------------------------------- منع أي عنصر عريض يكسر الصفحة */
+.adm-field,.adm-body-wrap,.adm-editor{min-width:0}
+.re-wrap,.re-desk,.re-paper,.re-surface{min-width:0}
+.re-surface{overflow-x:auto;overflow-y:visible}
+.re-surface > table,.re-surface table{max-width:100%}
+@media (max-width:700px){
+  .re-surface table{display:block;overflow-x:auto;max-width:100%}
+}
