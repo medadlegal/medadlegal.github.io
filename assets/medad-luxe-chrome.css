@@ -293,16 +293,16 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
 /* الشعار: علامة واحدة ثابتة في الخلفية، المحتوى بيتحرك فوقها */
 html[data-theme] body::before{
   content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:url(/assets/seal-132.png) no-repeat center 16%/min(62vw,300px) auto;
-  opacity:.08;
-  -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 24%,transparent 68%);
-  mask-image:radial-gradient(circle at 50% 30%,#000 24%,transparent 68%);
+  background:url(/assets/seal-132.png) no-repeat center 50%/min(62vw,300px) auto;
+  opacity:.06;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 70%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 70%);
 }
 main{position:relative;z-index:1}
-html.article[data-theme] body::before{opacity:.04}
+html.article[data-theme] body::before{opacity:.03}
 @supports (animation-timeline: scroll()){
   html[data-theme] body::before{animation:medadSeal linear both;animation-timeline:scroll(root block)}
-  @keyframes medadSeal{from{opacity:.08;transform:scale(1)}to{opacity:.04;transform:scale(1.05)}}
+  @keyframes medadSeal{from{opacity:.06;transform:scale(1)}to{opacity:.03;transform:scale(1.05)}}
   html.article[data-theme] body::before{animation:none}
 }
 @media (prefers-reduced-motion: reduce){html[data-theme] body::before{animation:none!important}}
