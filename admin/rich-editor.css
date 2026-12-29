@@ -213,3 +213,24 @@
 @media (max-width:700px){
   .re-surface table{display:block;overflow-x:auto;max-width:100%}
 }
+
+/* ---------------------------------------- الورقة بيضاء دايمًا مهما كان ثيم اللوحة */
+.re-paper{background:#FFFFFF}
+.re-paper .re-doc-title{color:#321923}
+.re-paper .re-surface,
+.re-paper .re-surface p,
+.re-paper .re-surface li,
+.re-paper .re-surface td,
+.re-paper .re-surface th,
+.re-paper .re-surface blockquote,
+.re-paper .re-surface div,
+.re-paper .re-surface span,
+.re-paper .re-surface strong,
+.re-paper .re-surface em,
+.re-paper .re-surface small{color:#221F1C}
+.re-paper .re-surface h1,
+.re-paper .re-surface h2,
+.re-paper .re-surface h3,
+.re-paper .re-surface h4{color:#321923}
+.re-paper .re-surface a{color:#8A6A34}
+.re-paper .re-surface th{background:#F6EEE0}
