@@ -1671,7 +1671,7 @@ async function admConFile(path){
   try{
     const p=String(path||"").split("/").map(encodeURIComponent).join("/");
     const r=await sbFetch("/storage/v1/object/sign/consult-uploads/"+p,{method:"POST",body:JSON.stringify({expiresIn:600})});
-    const u=r&&r.signedURL?(SB.url+r.signedURL):null;
+    const u=r&&r.signedURL?(SB.url+"/storage/v1"+r.signedURL):null;
     if(!u)throw new Error("الرابط مش راجع");
     window.open(u,"_blank","noopener");
   }catch(e){alert("تعذّر فتح المرفق: "+((e&&e.message)||e));}
