@@ -290,3 +290,14 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
   html.hd-luxe body .mh .ar,html.hd-luxe body .wrap > section.hero .role{font-size:1rem!important}
   html.hd-luxe body .wrap > section.hero{--lx-cover-w:230px}
 }
+
+/* الشعار: علامة واحدة خفيفة أعلى الصفحة، مفيش تكرار في الأقسام */
+html[data-theme] body{position:relative}
+html[data-theme] body::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:min(66vh,600px);
+  background:url(/assets/seal-132.png) no-repeat center top/min(62vw,300px) auto;
+  opacity:.05;pointer-events:none;z-index:-1;
+  -webkit-mask-image:linear-gradient(#000 40%,transparent 100%);
+  mask-image:linear-gradient(#000 40%,transparent 100%);
+}
+html.article[data-theme] body::before{opacity:.03}
