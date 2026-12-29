@@ -51,14 +51,10 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 .fx-page .section{padding-block:var(--gap);position:relative}
 .fx-page .section+.section::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--md-gold),transparent);opacity:.35}
 .fx-page h2{font-size:clamp(1.5rem,4.6vw,2.15rem);line-height:1.35;margin:0 0 6px}
-.fx-page .sec-eyebrow{display:block;font-size:.8rem;letter-spacing:.18em;color:var(--md-gold);margin-bottom:10px;opacity:.9}
 .fx-page p{font-size:1.0625rem;line-height:2.05;margin:0 0 18px}
 .fx-page .lead{font-size:1.2rem;line-height:2;color:var(--md-ivory);opacity:.95;margin-bottom:22px}
-.doc-head{padding-block:clamp(26px,5vw,44px);text-align:center;position:relative}
-.doc-head .doc-name{font-size:1.12rem;font-weight:600;margin:0 0 8px;letter-spacing:.01em;opacity:.95}
-.doc-head .doc-role{font-size:.98rem;color:var(--md-gold);margin:0 0 10px}
-.doc-head .doc-en{font-size:12px;line-height:1.55;opacity:.75;margin:0 auto;direction:ltr;text-align:center;white-space:normal;text-wrap:balance;max-width:34ch;letter-spacing:.01em}
-.doc-head::after{content:"";display:block;width:88px;height:1px;margin:22px auto 0;background:var(--md-gold);opacity:.55}
+.doc-role{font-size:1.05rem;color:var(--md-gold);line-height:1.95;margin:0 0 10px;font-weight:600}
+.doc-en{font-size:12px;line-height:1.7;opacity:.7;margin:0 0 30px;direction:ltr;text-align:right;white-space:normal;letter-spacing:.01em}
 .area-cards{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
 @media(min-width:700px){.area-cards{grid-template-columns:1fr 1fr}}
 .area-cards li{border:1px solid rgba(177,138,85,.32);border-radius:10px;padding:14px 16px;font-size:1rem;line-height:1.7;background:rgba(251,246,236,.02)}
@@ -75,6 +71,10 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 .sign-block .sign-name{font-size:1.15rem;font-weight:700;margin:0 0 6px}
 .sign-block .sign-role{font-size:.95rem;color:var(--md-gold);margin:0 0 14px}
 .sign-block .sign-line{font-size:1rem;opacity:.8;margin:0;line-height:1.9}
+.fx-page,.fx-page *{font-family:'Cairo','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+html{scroll-padding-top:88px}
+.fx-page .section,.fx-page .hero{scroll-margin-top:88px}
+.fx-page .hero{padding-top:clamp(50px,7vw,62px)}
 @media(max-width:600px){.fx-page p{font-size:1rem;line-height:1.95}}
 </style>
 </head>
@@ -110,16 +110,11 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 <p class="role" data-cms="founder.role">محامٍ مصري ومؤسس مِداد للمحاماة</p>
 <p class="quals">ليسانس الحقوق، جامعة سوهاج · محامٍ مقيّد بنقابة المحامين</p>
 </section>
-<section class="doc-head">
-<span class="sec-eyebrow">السيرة</span>
-<p class="doc-name">الأستاذ محمود هشام محمود أبو الفضل</p>
-<p class="doc-role">محامٍ – مستشار قانوني – مؤسس مِداد للمحاماة والاستشارات القانونية</p>
-<p class="doc-en" dir="ltr">Mahmoud Hesham Mahmoud Abou El-Fadl · Lawyer | Legal Consultant | Founder</p>
-</section>
 
 <section aria-labelledby="about" class="section">
-<span class="sec-eyebrow">السيرة</span>
 <h2 id="about">نبذة عن الشخصية والمسيرة</h2>
+<p class="doc-role">محامٍ · مستشار قانوني · مؤسس مِداد للمحاماة والاستشارات القانونية · التقاضي · صياغة العقود</p>
+<p class="doc-en" dir="ltr">Mahmoud Hesham Mahmoud Abou El-Fadl ·<br>Lawyer | Legal Consultant | Founder</p>
 <p class="lead" data-cms="founder.about1">الأستاذ محمود هشام محمود أبو الفضل، شخصية قانونية ذات رؤية مهنية طموحة، يجمع في فلسفته بين عمق الفكر القانوني، ودقة التحليل، والوعي بطبيعة المتغيرات التي تشهدها مهنة المحاماة في العصر الحديث.</p>
 <p data-cms="founder.about2">حاصل على ليسانس الحقوق من جامعة سوهاج، ويؤمن بأن التميز في العمل القانوني لا يتحقق بمجرد الإلمام بالنصوص التشريعية، وإنما يتطلب عقلية تحليلية قادرة على استيعاب الوقائع، واستنباط الحلول، وبناء الحجج القانونية على أسس علمية راسخة.</p>
 <p data-cms="founder.about3">وقد اتخذ من الاحترافية والانضباط والتطوير المستمر مرتكزات أساسية في تشكيل شخصيته المهنية، واضعًا نصب عينيه هدفًا يتجاوز حدود الممارسة التقليدية للمحاماة، نحو بناء اسم قانوني مستقل ومؤسسة ذات هوية راسخة ومكانة ممتدة.</p>
@@ -127,7 +122,6 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 
 <section aria-labelledby="vision" class="section">
 <div class="seal-bg" aria-hidden="true"></div>
-<span class="sec-eyebrow">الفكر</span>
 <h2 id="vision">الرؤية القانونية والفكر المهني</h2>
 <p data-cms="founder.vision1">ينطلق فكره المهني من قناعة بأن المحاماة ليست مجرد مهنة للترافع، بل منظومة متكاملة من المعرفة والمسؤولية والقدرة على إدارة المصالح وحماية الحقوق.</p>
 <p data-cms="founder.vision2">ويولي اهتمامًا خاصًا بتطوير أدوات العمل القانوني في مجالات التقاضي، والقانون المدني والتجاري، والمعاملات والاستثمارات، وصياغة العقود، وتسوية المنازعات والتحكيم.</p>
@@ -135,7 +129,6 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 </section>
 
 <section aria-labelledby="medad" class="section">
-<span class="sec-eyebrow">MEDAD LEGAL</span>
 <h2 id="medad">مِداد للمحاماة والاستشارات القانونية</h2>
 <p data-cms="founder.medad1">يمثل مشروع مِداد للمحاماة والاستشارات القانونية امتدادًا لرؤيته في بناء مؤسسة قانونية ذات طابع احترافي وهوية مؤسسية متميزة.</p>
 <p data-cms="founder.medad2">وتقوم فلسفة مِداد على تقديم العمل القانوني باعتباره مسؤولية تتطلب الدقة والبحث والتخطيط، وعلى بناء منظومة مهنية قادرة على خدمة الأفراد والشركات ومواكبة احتياجات بيئة الأعمال والاستثمار.</p>
@@ -143,7 +136,6 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 </section>
 
 <section aria-labelledby="areas" class="section">
-<span class="sec-eyebrow">الممارسة</span>
 <h2 id="areas">مجالات الاهتمام والممارسة القانونية</h2>
 <ul class="area-cards" data-cms="founder.areas">
 <li>المنازعات المدنية والتجارية.</li>
@@ -158,7 +150,6 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 </section>
 
 <section aria-labelledby="available" class="section">
-<span class="sec-eyebrow">على الموقع</span>
 <h2 id="available">ما هو متاح الآن</h2>
 <ul class="avail">
 <li><a href="/library/"><b>المكتبة القانونية</b><span>نصوص القوانين مرتبة، ومنها قانون الشيك.</span></a></li>
@@ -171,14 +162,12 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 
 <section aria-labelledby="future" class="section">
 <div class="seal-bg" aria-hidden="true"></div>
-<span class="sec-eyebrow">الأفق</span>
 <h2 id="future">الرؤية المستقبلية</h2>
 <p data-cms="founder.future1">يتطلع الأستاذ محمود هشام إلى ترسيخ مكانة مهنية مرموقة في المجال القانوني، وتطوير مؤسسة قانونية قادرة على المنافسة المؤسسية، وتوسيع نطاق حضورها وخدماتها داخل مصر وخارجها.</p>
 <p data-cms="founder.future2">كما يطمح إلى أن يكون له إسهام ملموس في تطوير الممارسة القانونية، وإعداد كوادر مهنية تمتلك المعرفة والقدرة على تحمل المسؤولية، والمشاركة في بناء بيئة قانونية أكثر احترافية وكفاءة.</p>
 </section>
 
 <section aria-labelledby="philosophy" class="section">
-<span class="sec-eyebrow">المبدأ</span>
 <h2 id="philosophy">فلسفته</h2>
 <div class="philo-wrap">
 <blockquote data-cms="founder.philosophy">«المكانة الحقيقية لا تصنعها الألقاب، وإنما تصنعها المعرفة والقرارات والمواقف. والاسم الذي يستحق البقاء هو الاسم الذي يقترن بالثقة والاحترام وجودة العمل».</blockquote>
