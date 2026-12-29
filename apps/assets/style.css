@@ -227,7 +227,12 @@ p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .footer-links a { color: var(--ink-2); font-weight: 600; }
 .footer-links a:hover { color: var(--gold-2); }
-.site-footer .foot-hours { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.site-footer .foot-hours { margin: 0; font-size: 13px; font-weight: 600; color: #321923; }
+/* الفوتر ده بخلفية فاتحة ثابتة، فلازم ألوان نص ثابتة غامقة (متغيرات الثيم بتطلع فاتحة) */
+.site-footer .footer-inner, .site-footer p { color: #4d3038; }
+.site-footer .footer-brand, .site-footer .footer-brand span { color: #321923; }
+.site-footer .footer-links a { color: #4d3038; }
+.site-footer .footer-links a:hover { color: #6B4E24; }
 
 
 /* ---------- شاشات ضيقة (360px): الهيدر يلف بدل ما يتداخل ---------- */
