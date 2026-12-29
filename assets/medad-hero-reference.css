@@ -25,3 +25,15 @@ html body .lx-hero{
     background-blend-mode:normal,normal,normal,normal!important;
   }
 }
+@media (max-width:520px){
+  html body .lx-hero{
+    background-image:
+      radial-gradient(58% 30% at 50% 20%,rgba(177,138,85,.13),rgba(177,138,85,0) 70%),
+      radial-gradient(120% 100% at 50% 42%,rgba(0,0,0,0) 40%,rgba(8,2,5,.84) 100%),
+      linear-gradient(180deg,rgba(16,5,8,.52) 0%,rgba(16,5,8,.34) 42%,rgba(12,4,7,.88) 100%),
+      url("/assets/hero-reference-medad-mobile-480.webp?v=1")!important;
+    background-size:auto,auto,auto,cover!important;
+    background-position:center,center,center,center 40%!important;
+    background-repeat:no-repeat!important;
+  }
+}
