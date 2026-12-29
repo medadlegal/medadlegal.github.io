@@ -1,0 +1,34 @@
+name: fix-hours
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-hours.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace footer hours
+        run: |
+          old1='السبت - الخميس، ٩ص - ٥م'
+          old2='السبت - الخميس، 9ص - 5م'
+          new='السبت – الخميس: ١٠ص – ٦م، والجمعة: ٥م – ١٠م'
+          n=0
+          while IFS= read -r -d '' f; do
+            if grep -qF -e "$old1" -e "$old2" "$f"; then
+              sed -i "s|$old1|$new|g; s|$old2|$new|g" "$f"
+              n=$((n+1))
+            fi
+          done < <(find . -name '*.html' -not -path './.git/*' -print0)
+          echo "files changed: $n"
+          git diff --stat | tail -3
+      - name: Commit
+        run: |
+          git config user.name "medad-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "site: تصحيح ساعات العمل في فوتر الصفحات"
+          git push
