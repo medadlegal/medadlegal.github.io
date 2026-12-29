@@ -436,7 +436,7 @@
         '<button type="button" onclick="cmsPreview()">معاينة</button>' +
         "</div>" +
         '<div class="adm-body-wrap"><textarea name="body_ar" rows="14" placeholder="اكتب المقال هنا. تقدر تستخدم الأزرار فوق.">' + v("body_ar") + "</textarea></div>",
-        "HTML بسيط مسموح: &lt;p&gt; &lt;h2&gt; &lt;strong&gt; &lt;blockquote&gt; &lt;ul&gt;" + '<div class="adm-len" id="admLenNote"></div>') +
+        "استخدم شريط التنسيق فوق — اللي بتشوفه هو اللي هيظهر في المقال." + '<div class="adm-len" id="admLenNote"></div>') +
       field("الصورة الرئيسية",
         '<div class="adm-img-preview">' +
         '<img id="admImgThumb" alt="" onerror="this.style.display=\'none\'"' + (a.image_path ? "" : ' style="display:none"') + ">" +

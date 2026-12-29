@@ -1,0 +1,206 @@
+/* ==========================================================================
+   مِداد — محرر المقالات: نسخة مصغّرة من الورد
+   ورقة A4 بحدود وهوامش + شريط تنسيق كامل (خط وحجم ولون وتظليل، عناوين،
+   قوايم، محاذاة واتجاه، مسافة أسطر، جداول، صور، روابط، بحث واستبدال،
+   تراجع وإعادة) + تصدير Word (.docx) وPDF.
+   بيتحمّل في /admin/ و app.html بس — مفيش صفحة عامة بتستخدمه.
+   ========================================================================== */
+
+.re-wrap{min-width:0;max-width:100%;
+  --re-desk:#EDE5D8;
+  --re-paper:#FFFFFF;
+  --re-ink:#221F1C;
+  --re-head:#321923;
+  --re-soft:#6B6259;
+  --re-gold:#B18A55;
+  --re-line:#E3D8C6;
+  --re-top:0px;
+  margin-top:10px;
+  border:1px solid var(--re-line);
+  border-radius:14px;
+  background:var(--re-desk);
+  color:var(--re-ink);
+  overflow:hidden;
+}
+
+/* ------------------------------------------------ شريط التنسيق */
+.re-bar{max-width:100%;
+  position:sticky;top:var(--re-top);z-index:30;
+  background:linear-gradient(180deg,#F8F2E7,#FBF6EC);
+  border-bottom:1px solid var(--re-line);
+  padding:6px 8px 8px;
+}
+.re-row{max-width:100%;display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.re-row::-webkit-scrollbar{display:none}
+.re-sep{flex:none;width:1px;height:26px;background:var(--re-line);margin:0 3px}
+.re-btn{
+  flex:none;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--re-line);border-radius:9px;background:#fff;color:var(--re-head);
+  font:inherit;font-size:1rem;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.re-btn:hover{background:#FDF9F1}
+.re-btn:active{background:#F0E5D3}
+.re-btn[aria-pressed="true"]{background:var(--re-head);border-color:var(--re-head);color:#FBF6EC}
+.re-btn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.re-btn .re-b{font-weight:800;font-size:1rem}
+.re-btn .re-i{font-style:italic;font-family:Georgia,serif;font-weight:700}
+.re-btn .re-u{text-decoration:underline;font-weight:700}
+.re-btn .re-s{text-decoration:line-through;font-weight:700}
+.re-btn .re-q{font-size:1.15rem;line-height:1;font-family:Georgia,serif}
+.re-btn .re-color{display:block;width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.18)}
+.re-btn-txt{width:auto;min-width:52px;padding:0 9px;font-size:.76rem;font-weight:700}
+.re-btn-more{width:auto;min-width:64px;padding:0 8px;font-size:.74rem;font-weight:700;gap:4px}
+.re-btn-more[aria-expanded="true"]{background:var(--re-head);border-color:var(--re-head);color:#FBF6EC}
+.re-sel{
+  flex:none;height:38px;min-height:38px;border:1px solid var(--re-line);border-radius:9px;
+  background:#fff;color:var(--re-head);font:inherit;font-size:.78rem;font-weight:600;
+  padding:0 4px;cursor:pointer;
+}
+.re-sel.re-style{max-width:104px}
+.re-sel.re-font{max-width:112px}
+.re-sel.re-size{max-width:66px}
+.re-more{display:none}
+.re-more.show{display:block}
+.re-hint{
+  display:flex;gap:8px;align-items:center;justify-content:space-between;
+  padding:4px 2px 0;font-size:.72rem;color:var(--re-soft);flex-wrap:wrap;
+}
+.re-hint b{color:var(--re-head)}
+
+/* لوحة منسدلة (لون/تظليل/جدول/صورة/بحث) */
+.re-panel{
+  position:absolute;z-index:45;top:100%;inset-inline-start:8px;
+  background:#fff;border:1px solid var(--re-line);border-radius:12px;
+  box-shadow:0 12px 30px rgba(36,16,25,.18);padding:10px;min-width:220px;max-width:calc(100vw - 32px);
+}
+.re-panel h4{margin:0 0 8px;font-size:.78rem;color:var(--re-head)}
+.re-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.re-swatch{width:28px;height:28px;border-radius:7px;border:1px solid rgba(0,0,0,.15);cursor:pointer;padding:0}
+.re-swatch.none{background:#fff;position:relative;overflow:hidden}
+.re-swatch.none::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 47%,#B3261E 47%,#B3261E 53%,transparent 53%)}
+.re-panel .re-field{display:grid;gap:4px;margin-bottom:8px}
+.re-panel label{font-size:.74rem;color:var(--re-soft)}
+.re-panel input[type=text],.re-panel input[type=number],.re-panel select{
+  border:1px solid var(--re-line);border-radius:8px;padding:8px 9px;font:inherit;font-size:.86rem;background:#FDFBF7;color:var(--re-ink);width:100%;
+}
+.re-panel .re-actions{display:flex;gap:6px;flex-wrap:wrap}
+.re-panel .re-go{
+  border:1px solid var(--re-head);background:var(--re-head);color:#FBF6EC;border-radius:8px;
+  padding:8px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+}
+.re-panel .re-go.ghost{background:#fff;color:var(--re-head)}
+.re-panel .re-count{font-size:.74rem;color:var(--re-soft);margin-top:6px}
+
+/* ------------------------------------------------ الورقة */
+.re-desk{min-width:0;padding:14px 10px 22px;background:var(--re-desk);max-height:none;overflow:auto}
+.re-paper{
+  width:100%;max-width:21cm;min-height:26cm;margin:0 auto;box-sizing:border-box;
+  background:var(--re-paper);
+  padding:1.5cm 1.4cm;
+  border-radius:2px;
+  box-shadow:0 2px 6px rgba(36,16,25,.12),0 18px 40px rgba(36,16,25,.14);
+  direction:rtl;
+}
+.re-doc-title{
+  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:600;
+  font-size:1.5rem;line-height:1.4;color:var(--re-head);
+  padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--re-gold);
+  outline:none;
+}
+.re-doc-title:empty::before{content:"عنوان المقال…";color:#B9AC98}
+.re-surface{
+  min-height:16cm;max-width:100%;outline:none;
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:1rem;line-height:1.9;color:var(--re-ink);
+  overflow-wrap:break-word;word-break:break-word;
+  caret-color:var(--re-head);
+}
+.re-surface:focus{box-shadow:none}
+.re-surface[data-re-empty="1"]::before{content:attr(data-re-ph);color:#B9AC98;pointer-events:none;display:block}
+
+/* نفس شكل صفحة المقال على الموقع */
+.re-surface p{margin:0 0 .85em}
+.re-surface h1,.re-surface h2{
+  font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:600;
+  font-size:1.32rem;line-height:1.45;color:var(--re-head);margin:1.1em 0 .5em;
+}
+.re-surface h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:1.12rem;line-height:1.5;color:var(--re-head);margin:1em 0 .4em}
+.re-surface h4{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:1.02rem;line-height:1.5;color:var(--re-head);margin:.9em 0 .35em}
+.re-surface ul,.re-surface ol{padding-inline-start:1.5em;margin:0 0 .85em}
+.re-surface li{margin-bottom:.35em}
+.re-surface li::marker{color:var(--re-gold);font-weight:600}
+.re-surface blockquote{margin:.9em 0;padding-inline-start:12px;border-inline-start:3px solid var(--re-gold);color:#4D3038}
+.re-surface a{color:#8A6A34;text-decoration:underline;text-underline-offset:3px}
+.re-surface hr{border:0;border-top:1px solid var(--re-line);margin:1.1em 0}
+.re-surface table{width:100%;border-collapse:collapse;margin:.9em 0;font-size:.95rem}
+.re-surface td,.re-surface th{border:1px solid #D9CDB8;padding:7px 9px;vertical-align:top;text-align:start}
+.re-surface th{background:#F6EEE0;font-weight:700}
+.re-surface img{max-width:100%;height:auto;border-radius:8px;margin:.4em 0}
+.re-surface small{font-size:.85em;color:var(--re-soft)}
+.re-surface .qa{margin-bottom:.6em}
+.re-surface .qa strong{color:#8A6A34}
+
+@media (max-width:560px){
+  .re-desk{padding:10px 6px 18px}
+  .re-paper{padding:18px 16px;min-height:auto;border-radius:3px}
+  .re-doc-title{font-size:1.25rem}
+  .re-surface{min-height:60vh;font-size:1rem}
+  .re-btn{width:40px;height:42px;min-width:40px;min-height:42px}
+  .re-sel{height:42px;min-height:42px}
+}
+
+/* ------------------------------------------------ طباعة / تصدير PDF */
+@media print{
+  @page{size:A4;margin:2cm 1.7cm}
+  html,body{background:#fff!important}
+  body *{visibility:hidden!important}
+  .re-paper,.re-paper *{visibility:visible!important}
+  .re-paper{
+    position:absolute!important;inset:0 auto auto 0!important;
+    width:100%!important;max-width:none!important;min-height:0!important;
+    margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;
+  }
+  .re-surface[data-re-empty="1"]::before{content:""!important}
+  .re-surface a{color:#221F1C!important}
+}
+
+/* ------------------------------------------------ زووم / مسطرة / فواصل */
+.re-zoom{display:inline-flex;align-items:center;gap:2px;flex:none;border:1px solid var(--re-line);border-radius:9px;background:#fff;padding:0 2px}
+.re-zoom .re-btn{width:30px;height:30px;min-width:30px;min-height:30px;border:0;background:transparent;font-size:1rem}
+.re-zoom-lbl{font-size:.72rem;font-weight:700;color:var(--re-head);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.re-sel.re-margin{max-width:110px}
+.re-pb-ico{font-size:.9rem;letter-spacing:-2px}
+.re-ruler{
+  position:relative;height:20px;max-width:21cm;margin:0 auto 6px;
+  background:linear-gradient(180deg,#FFFDF8,#F3EADA);
+  border:1px solid var(--re-line);border-radius:4px;overflow:hidden;
+}
+.re-ruler::before,.re-ruler::after{
+  content:"";position:absolute;top:0;bottom:0;width:var(--re-margin-start,7%);
+  background:rgba(177,138,85,.18);
+}
+.re-ruler::before{right:0}
+.re-ruler::after{left:0}
+.re-ruler i{position:absolute;bottom:0;width:1px;height:6px;background:#B9A98F}
+.re-ruler i.big{height:11px;background:#8A6A34}
+.re-ruler span{position:absolute;top:1px;font-size:8px;color:#8A6A34;transform:translateX(50%)}
+.re-pagebreak{display:block;height:0;margin:22px 0;border-top:2px dashed #C9BBA4;position:relative}
+.re-pagebreak::after{
+  content:"فاصل صفحة";position:absolute;left:50%;top:-9px;transform:translateX(-50%);
+  background:var(--re-paper);padding:0 8px;font-size:.66rem;color:#9C8B72;
+}
+.re-float{
+  position:fixed;z-index:80;display:flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--re-line);border-radius:12px;
+  box-shadow:0 10px 26px rgba(36,16,25,.22);padding:7px 9px;max-width:calc(100vw - 20px);flex-wrap:wrap;
+}
+.re-float b{font-size:.72rem;color:var(--re-head)}
+.re-float input[type=range]{width:120px;accent-color:#B18A55}
+.re-float-val{font-size:.72rem;color:var(--re-soft);min-width:32px}
+.re-float button{border:1px solid var(--re-line);background:#FDFBF7;color:var(--re-head);border-radius:8px;padding:5px 8px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+@media print{
+  .re-pagebreak{display:none!important;break-after:page;page-break-after:always}
+  .re-ruler,.re-bar,.re-float{display:none!important}
+}
