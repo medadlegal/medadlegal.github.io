@@ -830,6 +830,7 @@
     if (!ta || ta.__reReady) return;
     if ((ta.getAttribute("name") || "") !== "body_ar") return;
     ta.__reReady = true;
+    ta.setAttribute("data-re-done", "1");
 
     var wrap = el("div", "re-wrap");
     var desk = el("div", "re-desk");
@@ -1004,10 +1005,20 @@
 
   function boot() {
     scan(document);
-    var root = document.getElementById("admRoot");
-    if (!root) return;
-    var mo = new MutationObserver(function () { scan(root); });
-    mo.observe(root, { childList: true, subtree: true });
+    var pending = null;
+    var mo = new MutationObserver(function () {
+      if (pending) return;
+      pending = setTimeout(function () { pending = null; scan(document); }, 80);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    var tries = 0;
+    var t = setInterval(function () {
+      if (document.querySelector('textarea[name="body_ar"]:not([data-re-done])')) {
+        scan(document);
+      } else if (++tries > 60) {
+        clearInterval(t);
+      }
+    }, 500);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
