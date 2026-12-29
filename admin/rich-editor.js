@@ -891,7 +891,7 @@
     // شريط التنسيق يثبت تحت هيدر الصفحة/شريط التطبيق
     function setTop() {
       var top = 0;
-      var candidates = [".adm-appbar", "body:not(.adm-app) header"];
+      var candidates = [".adm-appbar", ".adm-srch", "body:not(.adm-app) header"];
       for (var i = 0; i < candidates.length; i++) {
         var node = document.querySelector(candidates[i]);
         if (!node) continue;
