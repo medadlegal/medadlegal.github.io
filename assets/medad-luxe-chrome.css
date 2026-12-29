@@ -293,7 +293,7 @@ html.hd-luxe body .wrap > section.hero img.lx-cover{margin-bottom:22px}
 /* الشعار: علامة واحدة ثابتة في الخلفية، المحتوى بيتحرك فوقها */
 html[data-theme] body::before{
   content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:url(/assets/seal-132.png) no-repeat center 50%/min(62vw,300px) auto;
+  background:url(/assets/seal-132.webp) no-repeat center 50%/min(62vw,300px) auto;
   opacity:.06;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 70%);
   mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 70%);
