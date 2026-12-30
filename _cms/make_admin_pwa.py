@@ -91,6 +91,18 @@ def build(src_html):
                   '<link rel="canonical" href="https://medadlegal.github.io/admin/">',
                   html, count=1)
 
+    # the article editor: app.html carries these tags in its <head>, but the
+    # dashboard must keep the editor even if a rewrite of app.html drops them
+    # (that happened once). Add them here only when they are missing, so the
+    # generated page never loads the editor twice.
+    if "rich-editor.js" not in html:
+        editor_tags = (
+            '<link rel="stylesheet" href="/admin/rich-editor.css?v=4">'
+            '<script src="/admin/vendor/medad-docx.js?v=2" defer></script>'
+            '<script src="/admin/rich-editor.js?v=2" defer></script>')
+        at = html.find("</head>")
+        html = html[:at] + editor_tags + "\n" + html[at:]
+
     at = html.find("</head>")
     if at < 0:
         raise SystemExit("no </head> in app.html")
