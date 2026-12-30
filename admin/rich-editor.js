@@ -890,19 +890,28 @@
 
     // شريط التنسيق يثبت تحت هيدر الصفحة/شريط التطبيق
     function setTop() {
+      // every sticky/fixed bar parked at the top adds up (app bar, then the
+      // search bar under it): the toolbar goes below the lowest of them, not
+      // under the first one it meets.
       var top = 0;
       var candidates = [".adm-appbar", ".adm-srch", "body:not(.adm-app) header"];
       for (var i = 0; i < candidates.length; i++) {
-        var node = document.querySelector(candidates[i]);
-        if (!node) continue;
-        var cs = window.getComputedStyle(node);
-        if (cs.position === "sticky" || cs.position === "fixed") {
-          top = node.getBoundingClientRect().height || 0;
-          break;
+        var nodes = document.querySelectorAll(candidates[i]);
+        for (var j = 0; j < nodes.length; j++) {
+          var node = nodes[j];
+          var cs = window.getComputedStyle(node);
+          if (cs.position !== "sticky" && cs.position !== "fixed") continue;
+          var r = node.getBoundingClientRect();
+          if (r.height > 0 && r.top < 4 && r.bottom > top) top = r.bottom;
         }
       }
       wrap.style.setProperty("--re-top", Math.round(top) + "px");
     }
+    var topTimer = null;
+    window.addEventListener("scroll", function () {
+      if (topTimer) return;
+      topTimer = setTimeout(function () { topTimer = null; setTop(); }, 150);
+    }, { passive: true });
     setTop();
     window.addEventListener("resize", setTop);
     window.addEventListener("orientationchange", setTop);
