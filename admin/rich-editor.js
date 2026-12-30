@@ -902,7 +902,7 @@
           var cs = window.getComputedStyle(node);
           if (cs.position !== "sticky" && cs.position !== "fixed") continue;
           var r = node.getBoundingClientRect();
-          if (r.height > 0 && r.top < 4 && r.bottom > top) top = r.bottom;
+          if (r.height > 0 && r.top < 200 && r.bottom > top) top = r.bottom;
         }
       }
       wrap.style.setProperty("--re-top", Math.round(top) + "px");
