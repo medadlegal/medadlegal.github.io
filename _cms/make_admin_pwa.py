@@ -99,7 +99,7 @@ def build(src_html):
         editor_tags = (
             '<link rel="stylesheet" href="/admin/rich-editor.css?v=4">'
             '<script src="/admin/vendor/medad-docx.js?v=2" defer></script>'
-            '<script src="/admin/rich-editor.js?v=3" defer></script>')
+            '<script src="/admin/rich-editor.js?v=4" defer></script>')
         at = html.find("</head>")
         html = html[:at] + editor_tags + "\n" + html[at:]
 

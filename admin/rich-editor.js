@@ -913,6 +913,13 @@
       topTimer = setTimeout(function () { topTimer = null; setTop(); }, 150);
     }, { passive: true });
     setTop();
+    // the dashboard mounts its bars after the editor: keep measuring for a few
+    // seconds so the toolbar never ends up under a bar that appeared late
+    var topTries = 0;
+    var topTick = setInterval(function () {
+      setTop();
+      if (++topTries > 12) clearInterval(topTick);
+    }, 700);
     window.addEventListener("resize", setTop);
     window.addEventListener("orientationchange", setTop);
 
