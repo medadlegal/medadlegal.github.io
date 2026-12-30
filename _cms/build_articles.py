@@ -159,7 +159,8 @@ CATEGORY_BY_SLUG = {
     "whatsapp-evidence-egypt": "cyber",
     "bounced-cheque-egypt": "commercial",
     "deadlines": "procedure",
-    "blank-signature-egypt": "procedure"
+    "blank-signature-egypt": "procedure",
+    "wakala-aam-khas": "procedure"
 }
 
 
