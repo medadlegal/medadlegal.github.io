@@ -386,6 +386,72 @@ def stage_video(cfg, art, facts):
     return llm.generate_json(p, cfg["models"]["text"], temperature=0.7)
 
 
+def _numbers_text(facts):
+    """نفس نص الأرقام اللي بوابة الريل بتقارن بيه."""
+    return (gates._fact_texts(facts) + " "
+            + " ".join(gates.lat("%s %s %s" % (f.get("article", ""), f.get("law_no", ""), f.get("law_year", "")))
+                       for f in facts))
+
+
+def _scene_bad_numbers(script, facts):
+    """[(رقم المشهد, [أرقام مش موثقة])] — نفس قاعدة بوابة الريل بالحرف."""
+    ft = _numbers_text(facts)
+    out = []
+    for i, b in enumerate(script.get("beats") or [], 1):
+        card = b.get("card") or {}
+        card_text = " ".join([str(card.get("title", ""))] + [str(x) for x in (card.get("lines") or [])])
+        nums = [n for n in re.findall(r"[0-9]+", gates.lat(b.get("sentence") or "") + " " + gates.lat(card_text))
+                if n not in ft]
+        if nums:
+            out.append((i, nums))
+    return out
+
+
+def stage_script_repair(cfg, art, script, facts, bad, attempt=1):
+    """إعادة كتابة المشاهد اللي فيها أرقام مش موثقة — من غير ما نلمس باقي السكريبت."""
+    scenes = "\n".join("- المشهد %d: الأرقام %s" % (i, ", ".join(nums)) for i, nums in bad)
+    p = fill(prompt("11-script-repair.md"), FACTS=facts_block(facts), SCENES=scenes,
+             SCRIPT=json.dumps({k: script.get(k) for k in ("beats", "thumb")},
+                               ensure_ascii=False, indent=1)[:14000])
+    out = llm.generate_json(p, cfg["models"]["text"], temperature=0.2 if attempt > 1 else 0.4)
+    beats = out.get("beats") or []
+    if isinstance(beats, list) and len(beats) == len(script.get("beats") or []):
+        fixed = dict(script)
+        fixed["beats"] = beats
+        return fixed, out.get("what_changed") or ""
+    alt = out.get("script") or {}
+    if alt.get("beats"):
+        alt.setdefault("thumb", script.get("thumb"))
+        return alt, out.get("what_changed") or ""
+    return script, "التصليح رجّع شكل مش صالح — سيبناه زي ما هو"
+
+
+def _drop_or_strip_bad_scenes(script, facts):
+    """آخر حل: نشيل المشاهد اللي فيها أرقام مش موثقة، ولو مش ممكن ننضّف الأرقام نفسها."""
+    bad = {i for i, _ in _scene_bad_numbers(script, facts)}
+    beats = list(script.get("beats") or [])
+    keep = [b for i, b in enumerate(beats, 1) if i not in bad]
+    if bad and len(keep) >= 4 and keep[0].get("type") in ("hook", "title"):
+        fixed = dict(script)
+        fixed["beats"] = keep
+        return fixed, sorted(bad)
+    ft = _numbers_text(facts)
+
+    def clean(text):
+        return re.sub(r"[0-9\u0660-\u0669]+",
+                      lambda m: m.group(0) if gates.lat(m.group(0)) in ft else "", str(text))
+
+    for b in beats:
+        if b.get("sentence"):
+            b["sentence"] = clean(b["sentence"])
+        card = b.get("card") or {}
+        if card.get("title"):
+            card["title"] = clean(card["title"])
+        if card.get("lines"):
+            card["lines"] = [clean(x) for x in card["lines"]]
+    return script, []
+
+
 def stage_metadata(cfg, art, script):
     p = fill(prompt("05-metadata.md"),
              VIDEO=json.dumps({k: script.get(k) for k in ("beats", "thumb")}, ensure_ascii=False)[:8000],
@@ -552,7 +618,35 @@ def main():
     for e in gv["errors"]:
         print("  ✗ %s" % e)
     if not gv["ok"]:
-        raise SystemExit("الريل اتوقف عند بوابة التحقق — المقال كمان مش هينشر.")
+        def _nums(gs):
+            return [e for e in gs["errors"] if "مش في الوقائع" in e], \
+                   [e for e in gs["errors"] if "مش في الوقائع" not in e]
+        num_err, other_err = _nums(gv)
+        # أرقام مش موثقة وبس: تصليح المشاهد نفسها، مش وقف الخط
+        if num_err and not other_err:
+            for attempt in (1, 2):
+                bad = _scene_bad_numbers(script, facts)
+                print("  محاولة تصليح للسكريبت (%d): %d مشهد بأرقام مش موثقة…" % (attempt, len(bad)))
+                script, note = stage_script_repair(cfg, art, script, facts, bad, attempt=attempt)
+                print("  التصليح: %s" % (note or "—"))
+                gv = gates.check_video(script, facts, cfg, art)
+                for e in gv["errors"]:
+                    print("  ✗ %s" % e)
+                num_err, other_err = _nums(gv)
+                if gv["ok"] or other_err:
+                    break
+            if not gv["ok"] and num_err and not other_err:
+                script, dropped = _drop_or_strip_bad_scenes(script, facts)
+                if dropped:
+                    print("  شيلنا %d مشهد فيه أرقام مش موثقة: %s" % (len(dropped), dropped))
+                else:
+                    print("  شيلنا الأرقام المش موثقة من نص المشاهد.")
+                gv = gates.check_video(script, facts, cfg, art)
+                for e in gv["errors"]:
+                    print("  ✗ %s" % e)
+        if not gv["ok"]:
+            raise SystemExit("الريل اتوقف عند بوابة التحقق — المقال كمان مش هينشر. (%d مشكلة)"
+                             % len(gv["errors"]))
     print("[6/8] بوابة الريل نجحت (%.1f ثانية)" % gv["seconds"])
 
     # بوابة كل النصوص
