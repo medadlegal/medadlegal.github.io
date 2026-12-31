@@ -62,6 +62,106 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 <div class="wrap">
 <nav aria-label="مسار التنقل" class="breadcrumb"><a href="/">الرئيسية</a><span>/</span><span>احجز استشارة</span></nav>
 <section class="page-head"><h1 data-cms="book.title">احجز استشارة مع الأستاذ محمود هشام المحامي</h1><p>اختر الخدمة واليوم والساعة المناسبين لك، ويؤكد المكتب الموعد معك عبر واتساب.</p></section>
+
+<style id="intake-css">
+#intake{background:rgba(177,138,85,.06);border:1px solid rgba(177,138,85,.35);border-radius:18px;padding:18px 16px;margin:0 0 22px}
+#intake h2{font-size:1.15rem;margin:0 0 4px}
+#intake .sub{font-size:.86rem;opacity:.8;margin:0 0 14px;line-height:1.7}
+#intake .fields{display:grid;gap:10px}
+#intake label{display:block;font-size:.85rem;font-weight:600;margin:0 0 4px}
+#intake select{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(177,138,85,.45);
+  background:transparent;color:inherit;font:inherit;padding:10px 12px}
+#intake .go{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;margin-top:14px;
+  border:0;border-radius:12px;background:linear-gradient(180deg,#c9a267,#B18A55);color:#2A1B12;
+  font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+#intake .out{display:none;margin-top:16px;border-top:1px dashed rgba(177,138,85,.45);padding-top:14px}
+#intake .out.on{display:block}
+#intake h3{font-size:1rem;margin:0 0 6px}
+#intake ul{margin:0 0 14px;padding-inline-start:20px;line-height:1.9;font-size:.92rem}
+#intake .next{font-size:.92rem;line-height:1.8;background:rgba(177,138,85,.10);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+#intake .acts{display:grid;gap:10px}
+#intake .acts a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;
+  text-decoration:none;font-weight:700;font-size:.98rem}
+#intake .wa{background:#1f9d55;color:#fff}
+#intake .next-btn{border:1.5px solid rgba(177,138,85,.75);color:inherit}
+@media(min-width:620px){#intake .fields{grid-template-columns:1fr 1fr}#intake .acts{grid-template-columns:1fr 1fr}}
+</style>
+
+<section id="intake" aria-labelledby="intake-h">
+  <h2 id="intake-h">قبل ما تحجز: فرز أولي في ٤ خطوات</h2>
+  <p class="sub">جاوب على أربع أسئلة، وهنجهّز لك قائمة المستندات اللي هتحتاجها والخطوة اللي بعدها.
+     البيانات دي مش بتتسجل عندنا — الفرز بيحصل في صفحتك، والملخص بيتبعت بضغطة واتساب لو حبيت.</p>
+
+  <div class="fields">
+    <div><label for="in-area">نوع الموضوع</label>
+      <select id="in-area"><option value="">اختر نوع الموضوع</option><option value="civil">مدني وتجاري</option><option value="criminal">جنائي</option><option value="family">أسرة وأحوال شخصية</option><option value="property">عقاري وإيجار</option><option value="labour">عمالي</option><option value="company">شركات</option><option value="exec">تنفيذ أحكام</option><option value="cyber">جرائم إلكترونية</option></select></div>
+    <div><label for="in-gov">المحافظة</label>
+      <select id="in-gov"><option value="">اختر المحافظة</option><option value="سوهاج">سوهاج</option><option value="أسيوط">أسيوط</option><option value="قنا">قنا</option><option value="المنيا">المنيا</option><option value="الأقصر">الأقصر</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="أخرى داخل مصر">أخرى داخل مصر</option><option value="خارج مصر">خارج مصر</option></select></div>
+    <div><label for="in-urgent">عاجل ولا عادي؟</label>
+      <select id="in-urgent">
+        <option value="عادي">عادي — مش مستعجل</option>
+        <option value="عاجل">عاجل — ميعاد طعن أو جلسة قريبة</option>
+      </select></div>
+    <div><label for="in-paper">فيه حكم أو إنذار؟</label>
+      <select id="in-paper">
+        <option value="مفيش">لأ، مفيش حكم ولا إنذار</option>
+        <option value="إنذار">فيه إنذار أو إعلان</option>
+        <option value="حكم">فيه حكم قضائي</option>
+      </select></div>
+  </div>
+
+  <button class="go" type="button" id="in-go">جهّز قائمة المستندات</button>
+
+  <div class="out" id="in-out">
+    <h3>المستندات اللي هتحتاجها</h3>
+    <ul id="in-docs"></ul>
+    <h3>الخطوة اللي بعدها</h3>
+    <p class="next" id="in-next"></p>
+    <div class="acts">
+      <a class="wa" id="in-wa" href="https://wa.me/201035718878" rel="noopener">ابعت الملخص على واتساب</a>
+      <a class="next-btn" href="#bk">كمّل الحجز في نفس الصفحة</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var DOCS={"civil": ["العقد أو الاتفاق المكتوب (وصور أي ملاحق)", "إيصالات السداد أو التحويلات", "المراسلات والإنذارات المتبادلة", "بيانات الأطراف: الأسماء والعناوين وأرقام التواصل"], "criminal": ["محضر الشرطة أو رقم القضية", "إخطار النيابة أو أمر الإحالة", "أسماء الشهود وأرقامهم", "أي أوراق ضبط أو مراسلات مرتبطة بالواقعة"], "family": ["قسيمة الزواج أو الطلاق", "شهادات ميلاد الأطفال", "إثبات الدخل أو المرتب", "الإنذارات أو الإعلانات السابقة"], "property": ["عقد الملكية أو عقد الإيجار", "إيصالات دفع الإيجار أو الثمن", "الإنذار أو الإعلان", "محضر معاينة أو صور حالة العين"], "labour": ["عقد العمل", "مفردات المرتب أو كشف الحساب البنكي", "إخطار الفصل أو الإنذار", "شهادة الخبرة ومخاطبات التأمينات"], "company": ["السجل التجاري", "عقد التأسيس أو النظام الأساسي", "البطاقة الضريبية", "محاضر الجمعية أو قرارات الإدارة"], "exec": ["الحكم أو الصيغة التنفيذية", "إعلان الحكم للمحكوم عليه", "محضر عدم التنفيذ أو إعسار", "بيانات أصول المحكوم عليه إن كانت معروفة"], "cyber": ["لقطات الشاشة والمراسلات (بالتواريخ)", "روابط الحسابات أو الصفحات", "محضر الشرطة أو البلاغ", "إثباتات الدفع أو التحويل إن وجدت"]}, WA="201035718878";
+  var area=document.getElementById("in-area"), gov=document.getElementById("in-gov"),
+      urgent=document.getElementById("in-urgent"), paper=document.getElementById("in-paper"),
+      out=document.getElementById("in-out"), docsEl=document.getElementById("in-docs"),
+      nextEl=document.getElementById("in-next"), wa=document.getElementById("in-wa"),
+      go=document.getElementById("in-go");
+  if(!go) return;
+  var LABELS={};
+  Array.prototype.forEach.call(area.options,function(o){ if(o.value) LABELS[o.value]=o.textContent; });
+
+  function build(){
+    var a=area.value;
+    if(!a){ area.focus(); area.style.borderColor="#c0392b"; return; }
+    area.style.borderColor="";
+    var list=DOCS[a]||[], g=gov.value||"مش محددة", u=urgent.value, p=paper.value;
+    docsEl.innerHTML=list.map(function(d){return "<li>"+d+"</li>";}).join("");
+    var lines=[];
+    if(p==="حكم") lines.push("هات صورة الحكم معاك قبل أي خطوة — الحكم هو اللي بيحدد الطريق (تنفيذ أو طعن)، وميعاد الطعن بيبدأ من إعلانه.");
+    else if(p==="إنذار") lines.push("هات صورة الإنذار وتاريخ إعلانه، ده اللي بيحدد المدد.");
+    if(u==="عاجل") lines.push("بما إن الموضوع عاجل: ابعت الملخص على واتساب فورًا، واكتب فيه تاريخ الجلسة أو آخر يوم للطعن لو معروف.");
+    else lines.push("المكتب بيراجع الملخص ويرد على واتساب خلال يوم عمل واحد، ويقولك الخطوة الأولى بالظبط.");
+    if(g==="خارج مصر"||g==="أخرى داخل مصر") lines.push("لو مش قريب من طهطا، نقدر نبدأ أونلاين بالكامل: استشارة بالتليفون أو واتساب، وبعدها بنحدد لو الملف محتاج حضور.");
+    nextEl.innerHTML=lines.join(" ");
+    var msg="فرز أولي — مِداد%0A"+
+      "نوع الموضوع: "+encodeURIComponent(LABELS[a])+"%0A"+
+      "المحافظة: "+encodeURIComponent(g)+"%0A"+
+      "الاستعجال: "+encodeURIComponent(u)+"%0A"+
+      "حكم/إنذار: "+encodeURIComponent(p)+"%0A"+
+      "المستندات المطلوبة: "+encodeURIComponent(list.join(" · "));
+    wa.href="https://wa.me/"+WA+"?text="+msg;
+    out.classList.add("on");
+    out.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  go.addEventListener("click",build);
+})();
+</script>
 <section class="section">
 <form class="form" id="bk" novalidate="">
 <div><label for="bk-n">الاسم</label><input autocomplete="name" id="bk-n" maxlength="80" name="n" required=""/></div>
@@ -136,7 +236,7 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
 <div class="fact"><span aria-hidden="true" class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7h2z"></path></svg></span><div><b>مواعيد العمل</b><span>السبت – الخميس: 10 صباحًا – 6 مساءً</span><br/><span>الجمعة: 5 – 10 مساءً</span></div></div>
 </div>
 </section>
-<footer><div class="container"><div class="foot"><div><a class="brand" href="/"><img class="lk seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><img class="lk seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><span class="sr-only" data-i18n="brand">محمود هشام — مِداد للمحاماة</span></a><small data-i18n="footTag">مِداد للمحاماة</small><small class="foot-hours">السبت – الخميس: ١٠ص – ٦م، والجمعة: ٥م – ١٠م</small></div><div class="foot-links" id="footLinks"><a href="/sitemap/">خريطة الموقع</a><a href="/">الرئيسية</a><a href="/search/">بحث</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/situations/">اعرف موقفك</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/members/">الأعضاء</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/reviews/">آراء العملاء</a><a href="/book/">حجز استشارة</a><a href="/contact/">تواصل</a><a href="https://wa.me/201035718878" rel="noopener" target="_blank" style="display:inline-flex;align-items:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.4.5-.2.2-.3.4-.1.6.2.3.8 1.3 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .8-.2 1.4z"></path></svg>واتساب</a><a href="https://www.youtube.com/@medadlegal" rel="noopener" target="_blank" style="display:inline-flex;align-items:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2C18.7 3.9 12 3.9 12 3.9s-6.7 0-8.4.5c-1 .3-1.8 1-2.1 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2 1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.6.5-5.6zM9.8 15.6V8.4l6.1 3.6-6.1 3.6z"></path></svg>يوتيوب</a><a href="/privacy.html">سياسة الخصوصية</a></div><div class="foot-wa">للاستشارات القانونية: <a aria-label="للاتصال على 01035718878" class="foot-tel-ic" href="tel:+201035718878" id="footWaNum" title="اتصال على 01035718878"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.7-.4 1-.2 1.1.4 2.2.6 3.4.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.3.6 3.4.1.4 0 .8-.3 1l-1.9 1.4z"></path></svg><span>للاتصال</span></a></div><div class="credit" data-i18n="credit">محمود هشام محمود أبو الفضل — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.</div></div></div><div class="container"><div class="trust-note">المحتوى مبني على القانون المصري · الرد على الاستفسارات خلال يوم عمل واحد · المسؤول عن المحتوى: محمود هشام.</div></div></footer>
+<footer><div class="container"><div class="foot"><div><a class="brand" href="/"><img class="lk seal-gold" src="/assets/seal-44.png" srcset="/assets/seal-44.png 1x, /assets/seal-88.png 2x, /assets/seal-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><img class="lk seal-ink" src="/assets/seal-ink-44.png" srcset="/assets/seal-ink-44.png 1x, /assets/seal-ink-88.png 2x, /assets/seal-ink-132.png 3x" sizes="(max-width:520px) 36px, 44px" alt="" width="44" height="44" aria-hidden="true" decoding="async"><span class="sr-only" data-i18n="brand">محمود هشام — مِداد للمحاماة</span></a><small data-i18n="footTag">مِداد للمحاماة</small><small class="foot-hours">السبت – الخميس: ١٠ص – ٦م، والجمعة: ٥م – ١٠م</small></div><div class="foot-links" id="footLinks"><a href="/sitemap/">خريطة الموقع</a><a href="/">الرئيسية</a><a href="/search/">بحث</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/situations/">اعرف موقفك</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/members/">الأعضاء</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/reviews/">آراء العملاء</a><a href="/book/">حجز استشارة</a><a href="/contact/">تواصل</a><a href="https://wa.me/201035718878" rel="noopener" target="_blank" style="display:inline-flex;align-items:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.4.5-.2.2-.3.4-.1.6.2.3.8 1.3 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .8-.2 1.4z"></path></svg>واتساب</a><a href="https://www.youtube.com/@medadlegal" rel="noopener" target="_blank" style="display:inline-flex;align-items:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2C18.7 3.9 12 3.9 12 3.9s-6.7 0-8.4.5c-1 .3-1.8 1-2.1 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2 1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.6.5-5.6zM9.8 15.6V8.4l6.1 3.6-6.1 3.6z"></path></svg>يوتيوب</a><a href="/privacy.html">سياسة الخصوصية</a></div><div class="foot-wa">للاستشارات القانونية: <a aria-label="للاتصال على 01035718878" class="foot-tel-ic" href="tel:+201035718878" id="footWaNum" title="اتصال على 01035718878"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.7-.4 1-.2 1.1.4 2.2.6 3.4.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.3.6 3.4.1.4 0 .8-.3 1l-1.9 1.4z"></path></svg><span>للاتصال</span></a></div><div class="credit" data-i18n="credit">محمود هشام محمود أبو الفضل — مِداد للمحاماة © 2026. جميع الحقوق محفوظة.</div></div></div><div class="container"><div class="trust-note">المحتوى مبني على القانون المصري · الرد على الاستفسارات خلال يوم عمل واحد · المسؤول عن المحتوى: محمود هشام.</div></div><div class="container" id="card-qr-block" style="display:flex;justify-content:center;padding:6px 0 14px"><a href="/card/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;opacity:.9"><img src="/assets/card-qr.svg" alt="QR بطاقة المكتب" width="64" height="64" loading="lazy" style="border-radius:8px;background:#fff;padding:4px"/><span style="font-size:.85rem;line-height:1.5">بطاقة المكتب الرقمية<br/><span style="opacity:.7;font-size:.78rem">امسح الكود أو اضغط لإضافتها لجهات الاتصال</span></span></a></div></footer>
 </div>
 </main>
 <script defer="" src="/assets/medad-track.js?v=3"></script>

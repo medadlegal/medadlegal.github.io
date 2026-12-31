@@ -240,7 +240,7 @@ posthog.init('phc_qfNfKWPEjJYbYWCuqTFYbrUcL2ZBYuMzizcs9dcZVzYK', {
         ? '<span class="rev-stars" aria-hidden="true">' + stars(r.rating) + '</span>' : '';
       return '<article class="rev-card">' + rate +
              '<blockquote>' + esc(r.quote_ar || '') + '</blockquote>' +
-             '<footer><b>' + who + '</b>' + (meta ? ' — ' + meta : '') + '</footer></article>';
+             '<footer><b>' + who + '</b>' + (meta ? ' — ' + meta : '') + '<div class="container" id="card-qr-block" style="display:flex;justify-content:center;padding:6px 0 14px"><a href="/card/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;opacity:.9"><img src="/assets/card-qr.svg" alt="QR بطاقة المكتب" width="64" height="64" loading="lazy" style="border-radius:8px;background:#fff;padding:4px"/><span style="font-size:.85rem;line-height:1.5">بطاقة المكتب الرقمية<br/><span style="opacity:.7;font-size:.78rem">امسح الكود أو اضغط لإضافتها لجهات الاتصال</span></span></a></div></footer></article>';
     }).join('');
   }
 
