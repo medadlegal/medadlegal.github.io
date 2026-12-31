@@ -143,6 +143,8 @@
 .re-surface .qa strong{color:#8A6A34}
 
 @media (max-width:560px){
+  /* شريط التنسيق مش ثابت على الموبايل — مساحة القراءة أهم */
+  .re-bar{position:static;top:auto}
   .re-desk{padding:10px 6px 18px}
   .re-paper{padding:18px 16px;min-height:auto;border-radius:3px}
   .re-doc-title{font-size:1.25rem}

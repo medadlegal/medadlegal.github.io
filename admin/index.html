@@ -403,7 +403,7 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html
 if (!location.hash || location.hash === "#" || location.hash === "#/") {
   try { history.replaceState(null, "", "/admin/#/admin"); } catch (e) {}
 }</script>
-<meta name="theme-color" content="#321923">
+<meta name="theme-color" content="#241019">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -625,36 +625,17 @@ function medadPublishNow(){
     }).catch(function(){});
   }catch(e){}
 }
-/* حماية الدخول من التخمين: عدّاد محاولات فاشلة + قفل مؤقت بينتهي لوحده.
-   ملاحظة صريحة: ده ضابط في المتصفح (بيوقّف المحاولات من نفس الجهاز)، والحد الحقيقي
-   على السيرفر هو حد Supabase نفسه للمصادقة. مفيش أي بيانات بتتبعت أو بتتخزن بره المتصفح. */
-const LOGIN_GUARD={max:5,windowMs:15*60*1000,lockMs:15*60*1000,key:"medad-login-guard"};
-function lgRead(){try{const v=JSON.parse(localStorage.getItem(LOGIN_GUARD.key)||"{}");return {fails:Array.isArray(v.fails)?v.fails:[],until:Number(v.until)||0};}catch(e){return {fails:[],until:0};}}
-function lgWrite(v){try{localStorage.setItem(LOGIN_GUARD.key,JSON.stringify(v));}catch(e){}}
-function lgLockedFor(){const v=lgRead();const left=v.until-Date.now();return left>0?left:0;}
-function lgRegisterFail(){const now=Date.now();const v=lgRead();v.fails=(v.fails||[]).filter(t=>now-t<LOGIN_GUARD.windowMs);v.fails.push(now);if(v.fails.length>=LOGIN_GUARD.max){v.until=now+LOGIN_GUARD.lockMs;v.fails=[];}lgWrite(v);return v;}
-function lgClear(){lgWrite({fails:[],until:0});}
-function lgFmt(ms){const s=Math.ceil(ms/1000);const m=Math.floor(s/60);const r=s%60;return (m?m+" د ":"")+r+" ث";}
-function lgTick(){const el=document.getElementById("lgNote"),btn=document.querySelector("#lgForm button[type=submit]");if(!el)return;
-  const left=lgLockedFor();
-  if(left>0){el.textContent="محاولات كثيرة فاشلة. الدخول مقفول مؤقتًا — باقي "+lgFmt(left)+".";el.style.color="#b3261e";if(btn)btn.disabled=true;}
-  else{const v=lgRead();el.textContent=v.fails.length?("محاولات فاشلة: "+v.fails.length+" من "+LOGIN_GUARD.max):"";el.style.color="";if(btn)btn.disabled=false;}
-}
-setInterval(lgTick,1000);
 async function adminLogin(ev){
   ev.preventDefault();
-  const f=ev.target,btn=f.querySelector("button[type=submit]");
-  if(lgLockedFor()>0){lgTick();return;}                 /* مقفول: مفيش أي محاولة بتتبعت للسيرفر */
-  btn.disabled=true;
+  const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
   try{
     const r=await fetch(SB.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},
       body:JSON.stringify({email:f.email.value.trim(),password:f.password.value})});
     const d=await r.json();
     if(!r.ok)throw new Error(d.error_description||d.msg||("HTTP "+r.status));
     sbSaveAuth({access:d.access_token,refresh_token:d.refresh_token,exp:Date.now()+d.expires_in*1000});
-    lgClear();
     admRecordSignin(f.email.value);
-  }catch(err){lgRegisterFail();alert("فشل تسجيل الدخول: "+err.message);btn.disabled=false;lgTick();return;}
+  }catch(err){alert("فشل تسجيل الدخول: "+err.message);btn.disabled=false;return;}
   render();
 }
 let ADM_RECOVERY=null;
@@ -2544,10 +2525,9 @@ const V={
     return `<section class="section container" style="max-width:420px">
      <div style="text-align:center;margin-bottom:18px"><img src="${adminLogo()}" alt="MEDAD" width="64" height="64" style="border-radius:14px"></div>
      <div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>تسجيل الدخول</h2></div></div>
-     <form id="lgForm" onsubmit="adminLogin(event)" style="display:grid;gap:12px">
+     <form onsubmit="adminLogin(event)" style="display:grid;gap:12px">
       <input class="search-box" name="email" type="email" placeholder="البريد الإلكتروني" required dir="ltr">
       <input class="search-box" name="password" type="password" placeholder="كلمة المرور" required>
-      <p id="lgNote" style="font-size:.8rem;margin:0;min-height:1.2em"></p>
       <button class="btn btn-primary" type="submit">دخول</button>
      </form>
      <p style="text-align:center;margin-top:14px"><a href="#/admin" onclick="admShowForgot(event)" style="font-size:.85rem;opacity:.75">نسيت كلمة المرور؟</a></p>
