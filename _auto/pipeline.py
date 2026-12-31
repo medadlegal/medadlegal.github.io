@@ -394,6 +394,22 @@ def stage_metadata(cfg, art, script):
     return llm.generate_json(p, cfg["models"]["text"], temperature=0.6)
 
 
+def _draft_section(art):
+    """المقال كامل جوه تقرير الـdry-run: مسودة للمراجعة، مش نشر."""
+    lines = ["", "## المسودة الكاملة", "- العنوان: %s" % (art.get("title") or ""),
+             "- السلاج: %s" % (art.get("slug") or ""), ""]
+    lines.append(art.get("body_html") or "")
+    faq = art.get("faq") or []
+    if faq:
+        lines.append("")
+        lines.append("## الأسئلة الشائعة")
+        for q in faq:
+            if isinstance(q, dict):
+                lines.append("### %s" % (q.get("q") or q.get("question") or ""))
+                lines.append(str(q.get("a") or q.get("answer") or ""))
+    return "\n".join(lines) + "\n"
+
+
 def report(today, cfg, art, facts_used, gate_article, gate_video, video_out, yt, extra=""):
     lines = []
     lines.append("# تشغيل %s" % today)
@@ -573,7 +589,13 @@ def main():
         return 0
 
     if args.dry_run:
-        print("[dry-run] مش هنكتب على الموقع ولا نرفع حاجة.")
+        # --dry-run: مفيش كتابة على الموقع ولا رفع. بنحفظ تقرير التشغيلة + المسودة
+        # كاملة في _auto/runs/<date>.md عشان تتراجع قبل أي نشر.
+        body = report(today, cfg, art, used, ga, gv, None, None, extra=discovery_section)
+        body += _draft_section(art)
+        log = publish.write_run_log(today, body)
+        print("\n" + body)
+        print("[dry-run] مش هنكتب على الموقع ولا نرفع حاجة. المسودة: %s" % os.path.relpath(log, ROOT))
         print("[quota] %s" % quota.summary())
         return 0
 

@@ -72,7 +72,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           set -euo pipefail
-          python3 _auto/pipeline.py --topic-file "_auto/state/decision-$(date +%F).json"
+          python3 _auto/pipeline.py --dry-run --no-upload --topic-file "_auto/state/decision-$(date +%F).json"
 
       - name: Commit everything the run produced
         if: always()
