@@ -48,7 +48,7 @@
 
     var URL_BASE = "https://xwkyiuuxccdrnipveoto.supabase.co";
     var KEY = "sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR";
-    var body = JSON.stringify({ country: country, city: city, device: device, browser: browser, page: key, referrer: ref });
+    var body = JSON.stringify({ country: country, city: city, tz: tz, device: device, browser: browser, page: key, referrer: ref });
     var opts = { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: body, keepalive: true };
     fetch(URL_BASE + "/functions/v1/record-visit", opts).catch(function () {});
   } catch (e) {}

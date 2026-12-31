@@ -1652,7 +1652,7 @@ function admStatsHTML(){
     ${ev.length?`
     <strong style="font-size:.9rem">آخر 14 يومًا (${ev.length} زيارة مسجلة)</strong>${chart}
     <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:18px">
-      ${tbl("الدول",by("country"))}
+      ${tbl("حسب توقيت الجهاز",by("country"))}
       ${tbl("المدن",by("city"))}
       ${tbl("الصفحات",by("page").map(pr=>[pageName(pr[0]),pr[1]]))}
       ${tbl("الأجهزة",by("device"))}
@@ -1660,7 +1660,7 @@ function admStatsHTML(){
       ${tbl("المصادر",by("referrer"))}
     </div>
     <strong style="font-size:.9rem;display:block;margin-top:20px">آخر الزيارات</strong>
-    <div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="text-align:right;opacity:.65"><th style="padding:4px">الوقت</th><th>الدولة/المدينة</th><th>الجهاز</th><th>المتصفح</th><th>الصفحة</th><th>المصدر</th><th>IP</th><th>توقيع المتصفح</th></tr>${recent}</table></div>`
+    <div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="text-align:right;opacity:.65"><th style="padding:4px">الوقت</th><th>توقيت الجهاز / المدينة (تقديري)</th><th>الجهاز</th><th>المتصفح</th><th>الصفحة</th><th>المصدر</th><th>IP</th><th>توقيع المتصفح</th></tr>${recent}</table></div>`
     :'<p style="opacity:.7">لا توجد زيارات مسجلة بعد.</p>'}
   </div>`;
 }
