@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>مِداد — بحث في مكتبة القوانين</title>
+<title>مِداد — بحث موحّد: قوانين وصفحات ومصادر</title>
 <meta name="description" content="بحث في نصوص القوانين داخل المتصفح: جذور ومرادفات وتحمّل أخطاء الكتابة، ورقم المادة يفتح على نصها.">
 <style>
 @font-face{font-family:"El Messiri";font-style:normal;font-weight:400 700;font-display:swap;
@@ -95,7 +95,9 @@ button{font-family:inherit}
 
 /* ===== الفلاتر ===== */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13.5px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips .chip{flex:0 0 auto}
 .chip{
   border:1px solid var(--line);background:transparent;color:var(--ink-soft);
   border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px
@@ -167,6 +169,7 @@ mark.w-fuzzy{background:var(--mark-root);border-bottom:1px dotted var(--gold)}
   padding:8px 12px;font-size:13px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px
 }
 .act:hover{border-color:var(--gold);color:var(--gold-text)}
+.act.on{color:var(--gold-text);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .act svg{width:14px;height:14px}
 .act.primary{color:var(--gold-text);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
 .full{
@@ -210,6 +213,39 @@ footer b{color:var(--ink);font-weight:600}
   .card-head{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v3: تبويبات النوع والاقتراحات ===== */
+.kinds{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;margin-top:10px;-webkit-overflow-scrolling:touch}
+.kinds::-webkit-scrollbar{display:none}
+.kind{
+  border:1px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;cursor:pointer;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:6px
+}
+.kind b{font-weight:600;color:inherit;opacity:.75;font-size:12px}
+.kind[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-text);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.sugbox{
+  position:absolute;top:calc(100% + 6px);inset-inline:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:40;display:none
+}
+.sugbox.open{display:block}
+.sugbox button{
+  display:block;width:100%;text-align:right;background:transparent;border:0;color:var(--ink);
+  padding:11px 14px;font-size:15px;font-family:inherit;cursor:pointer
+}
+.sugbox button:hover,.sugbox button.sel{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.badge{
+  font-size:11.5px;border-radius:6px;padding:2px 7px;border:1px solid var(--line);
+  color:var(--ink-soft);white-space:nowrap
+}
+.badge.k0{color:var(--gold-text);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.badge.k1{color:var(--ink-soft)}
+.badge.k2{color:var(--ink-soft);border-style:dashed}
+.card-head .t{font-size:15.5px;font-weight:600;line-height:1.55;color:var(--ink);text-decoration:none;flex:1 1 100%;order:1}
+.card-head .law{order:2;flex:1 1 100%;font-size:12px;color:var(--ink-soft);margin-top:-2px}
+.card-head .badge{order:0}
+.card-head .t:hover{color:var(--gold-text)}
+.meta-kinds{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
+
 </style>
 </head>
 <body>
@@ -219,7 +255,7 @@ footer b{color:var(--ink);font-weight:600}
     <div class="seal" aria-hidden="true">م</div>
     <div class="brand">
       <div class="name">MAHMOUD HESHAM | MEDAD</div>
-      <div class="sub">بحث في مكتبة القوانين</div>
+      <div class="sub">بحث واحد في الموقع كله</div>
     </div>
     <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي والصباحي">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
@@ -231,36 +267,38 @@ footer b{color:var(--ink);font-weight:600}
 <div class="searchbar" id="searchbar">
   <div class="searchbar-in">
     <form class="searchrow" id="form" role="search" autocomplete="off">
-      <label class="field">
+      <label class="field" style="position:relative">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg>
-        <input id="q" type="search" name="q" placeholder="كلمة أو رقم مادة — مثال: شيك، صك، ٤٧٣" aria-label="ابحث في نصوص القوانين" enterkeyhint="search">
+        <input id="q" type="search" name="q" placeholder="كلمة، جملة بين علامتي تنصيص، أو رقم مادة" aria-label="ابحث في الموقع" enterkeyhint="search" autocomplete="off">
+        <div class="sugbox" id="sugbox" role="listbox" aria-label="اقتراحات"></div>
       </label>
       <button class="go" type="submit">ابحث</button>
     </form>
+    <div class="kinds" id="kinds" role="tablist" aria-label="نوع النتيجة">
+      <button class="kind" type="button" data-kind="-1" aria-pressed="true">الكل</button>
+      <button class="kind" type="button" data-kind="0" aria-pressed="false">القوانين <b id="c0"></b></button>
+      <button class="kind" type="button" data-kind="1" aria-pressed="false">الصفحات <b id="c1"></b></button>
+      <button class="kind" type="button" data-kind="2" aria-pressed="false">المصادر <b id="c2"></b></button>
+      <button class="kind" type="button" id="favtab" aria-pressed="false">محفوظاتي <b id="cfav"></b></button>
+    </div>
     <div class="filters">
-      <div class="chips" id="lawchips"></div>
-      <div class="range">
-        <span>المواد من</span>
-        <input id="from" type="text" inputmode="numeric" aria-label="من رقم المادة" placeholder="—">
-        <span>إلى</span>
-        <input id="to" type="text" inputmode="numeric" aria-label="إلى رقم المادة" placeholder="—">
-      </div>
-      <button class="clear" type="button" id="clearfilters" hidden>شيل الفلاتر</button>
+      <div class="chips" id="groupchips"></div>
+      <button class="clear" type="button" id="clearfilters" hidden>شيل الفلتر</button>
     </div>
   </div>
 </div>
 
 <main>
   <div class="lede" id="lede">
-    <h1>ابحث في نص القانون، مش في العناوين</h1>
-    <p>المحرك بيوحّد الجذور والمرادفات ويتحمّل الأخطاء المطبعية، وبيدور جوّه نص المادة نفسها. كل حاجة بتحصل في متصفحك — مفيش سيرفر ومفيش إرسال لكلمتك لأي مكان.</p>
+    <h1>خانة واحدة: القوانين، صفحات الموقع، ومصادر البحث</h1>
+    <p>المحرك بيدوّر جوّه نص المادة نفسها، وفي نص المقالات والصفحات، وفي بيانات المصادر القانونية (النوع والحالة وتاريخ آخر تحقق). بيوحّد الجذور والمرادفات ويتحمّل الأخطاء المطبعية، وكل حاجة بتحصل في متصفحك.</p>
     <div class="examples" id="examples">
       <span>جرّب:</span>
       <button type="button" data-ex="شيك">شيك</button>
-      <button type="button" data-ex="صك">صك</button>
-      <button type="button" data-ex="تظهير">تظهير</button>
-      <button type="button" data-ex="٤٧٣">٤٧٣</button>
-      <button type="button" data-ex="ميعاد التقديم">ميعاد التقديم</button>
+      <button type="button" data-ex="فصل تعسفي">فصل تعسفي</button>
+      <button type="button" data-ex="&quot;ميعاد التقديم&quot;">&quot;ميعاد التقديم&quot;</button>
+      <button type="button" data-ex="حضانة">حضانة</button>
+      <button type="button" data-ex="محامي سوهاج">محامي سوهاج</button>
     </div>
   </div>
   <div class="meta" id="meta" aria-live="polite"></div>
@@ -268,21 +306,21 @@ footer b{color:var(--ink);font-weight:600}
 </main>
 
 <footer id="foot">
-  <div>المحرك مكتوب بلغة <b>Blood</b> وبيتحوّل إلى <b>WebAssembly</b>، والفهرس بيتبني مرة واحدة قبل التحميل.</div>
-  <div id="srcnote">النصوص المنشورة: قانون التجارة رقم 17 لسنة 1999 — الشيك، من صفحة المكتبة على موقع مِداد.</div>
+  <div id="srcnote">جارٍ تحميل الفهرس…</div>
+  <div style="margin-top:6px">المحرك بلغة <b>Blood</b> ويتحوّل إلى <b>WebAssembly</b>، والفهرس بيتبني مرة واحدة. مفيش سيرفر ومفيش إرسال لكلمتك لأي مكان.</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const enc = new TextEncoder(), dec = new TextDecoder('utf-8');
-const S = { wasm:null, idxPtr:0, idxLen:0, outPtr:0, outCap:4*1024*1024, stats:null, laws:[], law:-1, from:-1, to:-1, last:null };
+const S = { wasm:null, idxPtr:0, idxLen:0, outPtr:0, outCap:6*1024*1024, stats:null, groups:[], kind:-1, group:-1, last:null, sugIdx:-1 };
 
 const el = (id) => document.getElementById(id);
 const arDigits = (n) => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const KIND_NAMES = ['نص قانون','صفحة','مصدر بحث'];
 
-/* ===== الوضع الليلي/الصباحي ===== */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
   el('themeLabel').textContent = t === 'dark' ? 'الوضع الصباحي' : 'الوضع الليلي';
@@ -299,7 +337,6 @@ el('theme').addEventListener('click', () => {
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 });
 
-/* ===== الإقلاع ===== */
 async function boot(){
   try {
     const [w, idx] = await Promise.all([
@@ -315,10 +352,9 @@ async function boot(){
     S.outPtr = S.wasm.blood_alloc(S.outCap, 16) >>> 0;
     const sn = S.wasm.ms_stats(S.idxPtr, S.idxLen, S.outPtr, S.outCap);
     S.stats = JSON.parse(dec.decode(new Uint8Array(S.wasm.memory.buffer, S.outPtr, sn)));
-    const boot0 = callQuery('');
-    if (boot0 && boot0.laws){ S.laws = boot0.laws; renderLawChips(); fillSources(boot0.laws); }
-    el('foot').insertAdjacentHTML('afterbegin',
-      `<div>الفهرس: <b>${arDigits(S.stats.articles)}</b> مادة · <b>${arDigits(S.stats.tokens.toLocaleString('en-US'))}</b> كلمة مفهرسة · <b>${arDigits(Math.round(S.stats.bytes/1024))}</b> كيلوبايت — المحرك Blood 0.0.30 (wasm).</div>`);
+    const boot0 = callQuery('', -1, -1, -1, -1);
+    if (boot0 && boot0.groups){ S.groups = boot0.groups; renderKindCounts(); }
+    el('srcnote').innerHTML = `الفهرس: <b>${arDigits(S.stats.articles)}</b> مستند · <b>${arDigits(S.stats.tokens.toLocaleString('en-US'))}</b> كلمة مفهرسة · <b>${arDigits(Math.round(S.stats.bytes/1024))}</b> كيلوبايت.`;
     readUrl();
   } catch (err) {
     el('meta').innerHTML = 'تعذّر تحميل المحرك.';
@@ -326,43 +362,44 @@ async function boot(){
   }
 }
 
-/* ===== الحالة من الرابط ===== */
+function renderKindCounts(){
+  const c = [0,0,0];
+  for (const g of S.groups) if (g.kind >= 0 && g.kind < 3) c[g.kind] += g.count;
+  el('c0').textContent = c[0] ? arDigits(c[0]) : '';
+  el('c1').textContent = c[1] ? arDigits(c[1]) : '';
+  el('c2').textContent = c[2] ? arDigits(c[2]) : '';
+}
+
 function readUrl(){
   const p = new URLSearchParams(location.search);
   const q = p.get('q') || '';
-  const art = p.get('art');
-  S.law = p.get('law') !== null ? parseInt(p.get('law'), 10) : -1;
-  S.from = p.get('from') ? parseInt(p.get('from'), 10) : -1;
-  S.to = p.get('to') ? parseInt(p.get('to'), 10) : -1;
-  if (isNaN(S.law)) S.law = -1;
-  if (isNaN(S.from)) S.from = -1;
-  if (isNaN(S.to)) S.to = -1;
+  S.kind = p.get('kind') !== null ? parseInt(p.get('kind'), 10) : -1;
+  S.group = p.get('group') !== null ? parseInt(p.get('group'), 10) : -1;
+  if (isNaN(S.kind)) S.kind = -1;
+  if (isNaN(S.group)) S.group = -1;
   el('q').value = q;
-  el('from').value = S.from > 0 ? arDigits(S.from) : '';
-  el('to').value = S.to > 0 ? arDigits(S.to) : '';
-  if (q) run(q, art ? parseInt(art, 10) : null);
+  renderKinds(); renderGroupChips();
+  renderFavCount();
+  if (q) run(q);
 }
 
-function writeUrl(q, art){
+function writeUrl(q){
   const p = new URLSearchParams();
   if (q) p.set('q', q);
-  if (art) p.set('art', art);
-  if (S.law >= 0) p.set('law', S.law);
-  if (S.from > 0) p.set('from', S.from);
-  if (S.to > 0) p.set('to', S.to);
+  if (S.kind >= 0) p.set('kind', S.kind);
+  if (S.group >= 0) p.set('group', S.group);
   const s = p.toString();
   history.replaceState(null, '', s ? '?' + s : location.pathname);
 }
 
-/* ===== البحث ===== */
-function callQuery(q, law, from, to){
+function callQuery(q, kind, group, from, to){
   const qb = enc.encode(q);
   const qp = S.wasm.blood_alloc(qb.length, 16) >>> 0;
   new Uint8Array(S.wasm.memory.buffer, qp, qb.length).set(qb);
-  const RUNS = 10;
+  const RUNS = 8;
   let n = -1;
   const t0 = performance.now();
-  for (let i = 0; i < RUNS; i++) n = S.wasm.ms_query(S.idxPtr, S.idxLen, qp, qb.length, law, from, to, S.outPtr, S.outCap);
+  for (let i = 0; i < RUNS; i++) n = S.wasm.ms_query(S.idxPtr, S.idxLen, qp, qb.length, kind, group, from, to, S.outPtr, S.outCap);
   const t1 = performance.now();
   S.wasm.blood_free(qp, qb.length);
   if (n < 0) return null;
@@ -371,87 +408,87 @@ function callQuery(q, law, from, to){
   return json;
 }
 
-function run(q, targetArt){
+function run(q){
   q = (q || '').trim();
   if (!S.wasm) return;
-  if (!q){ el('results').innerHTML = ''; el('meta').innerHTML = ''; writeUrl(''); return; }
-  const json = callQuery(q, S.law, S.from, S.to);
+  closeSug();
+  if (!q){ el('results').innerHTML = ''; el('meta').innerHTML = ''; writeUrl(''); el('lede').style.display=''; return; }
+  const json = callQuery(q, S.kind, S.group, -1, -1);
   if (!json){ el('meta').textContent = 'تعذّر تنفيذ البحث.'; return; }
-  // لينك المادة: لو المادة المطلوبة مش في أول النتايج، نجيبها ونحطها فوق
-  if (targetArt && !json.hits.some(h => h.num === targetArt)){
-    const pin = callQuery(q, -1, targetArt, targetArt);
-    if (pin && pin.hits.length){ json.hits = [pin.hits[0], ...json.hits]; }
-  }
   S.last = json;
-  render(q, json, targetArt);
-  writeUrl(q, targetArt);
+  if (json.groups && !S.groups.length) { S.groups = json.groups; renderKindCounts(); }
+  render(q, json);
+  writeUrl(q);
 }
 
-/* ===== الرسم ===== */
-function render(q, json, targetArt){
+function render(q, json){
+  el('lede').style.display = 'none';
   const meta = el('meta');
   const parts = [];
   if (json.total > 0){
-    const corrected = (json.corrected || []);
-    if (corrected.length){
-      parts.push(`<span>مفيش مادة فيها «${esc(q)}» نفسها — أقرب كلمة: <b>${corrected.map(esc).join('، ')}</b></span>`);
-      parts.push(`<span><b>${arDigits(json.total)}</b> مادة في النتيجة</span>`);
-    } else {
-      parts.push(`<span><b>${arDigits(json.total)}</b> مادة فيها «${esc(q)}»</span>`);
-    }
-  }
-  if (json.ms > 0){
-    parts.push(`<span>زمن الاستعلام <b>${json.ms < 0.1 ? '٠٫٠٥' : json.ms.toFixed(2)}</b> مللي ثانية</span>`);
+    const byKind = [0,0,0];
+    json.hits.forEach(h => { if (h.kind < 3) byKind[h.kind]++; });
+    const bits = [];
+    if (byKind[0]) bits.push(`${arDigits(byKind[0])} نص قانون`);
+    if (byKind[1]) bits.push(`${arDigits(byKind[1])} صفحة`);
+    if (byKind[2]) bits.push(`${arDigits(byKind[2])} مصدر`);
+    parts.push(`<span><b>${arDigits(json.total)}</b> نتيجة ${bits.length ? '(' + bits.join(' · ') + ')' : ''}</span>`);
+    if (json.corrected && json.corrected.length) parts.push(`<span>أقرب كلمة: <b>${json.corrected.map(esc).join('، ')}</b></span>`);
+    if (json.ms > 0) parts.push(`<span>الاستعلام <b>${json.ms < 0.1 ? '٠٫٠٥' : json.ms.toFixed(2)}</b> مللي</span>`);
   }
   meta.innerHTML = parts.join('<span class="dot"></span>');
 
   const box = el('results');
-  if (json.total === 0){ box.innerHTML = emptyState(q, json); bindSuggestions(); el('meta').innerHTML = `<span>مفيش نتيجة</span>`; return; }
-
-  box.innerHTML = json.hits.map((h, i) => card(h, q, i)).join('');
+  if (json.total === 0){ box.innerHTML = emptyState(q, json); bindSuggestions(); el('meta').innerHTML = '<span>مفيش نتيجة</span>'; return; }
+  box.innerHTML = json.hits.map(h => card(h, q)).join('');
   box.querySelectorAll('.card').forEach(c => {
     c.querySelector('.btn-full').addEventListener('click', () => toggleFull(c));
-    c.querySelector('.btn-copy').addEventListener('click', () => copyText(c.dataset.text, 'اتنسخ نص المادة'));
-    c.querySelector('.btn-link').addEventListener('click', () => copyText(c.dataset.url, 'اتنسخ رابط المادة'));
-    c.querySelector('.artno').addEventListener('click', (ev) => {
-      ev.preventDefault();
-      toggleFull(c, true);
-      writeUrl(q, c.dataset.num);
-      history.replaceState(null, '', `?q=${encodeURIComponent(q)}&art=${c.dataset.num}`);
-      c.scrollIntoView({ block:'center' });
+    const cp = c.querySelector('.btn-copy');
+    if (cp) cp.addEventListener('click', () => copyText(c.dataset.text, 'اتنسخ النص'));
+    const ct = c.querySelector('.btn-cite');
+    if (ct) ct.addEventListener('click', () => copyText(c.dataset.cite, 'اتنسخ الاستشهاد'));
+    const sv = c.querySelector('.btn-save');
+    if (sv) sv.addEventListener('click', () => toggleSave(c));
+    ['btn-prev','btn-next'].forEach(cls => {
+      const b = c.querySelector('.' + cls);
+      if (b) b.addEventListener('click', () => gotoArticle(b.dataset.target, b.dataset.g));
     });
   });
-
-  if (targetArt){
-    const card = box.querySelector(`.card[data-num="${targetArt}"]`);
-    if (card){ toggleFull(card, true); card.classList.add('target'); card.scrollIntoView({ block:'center' }); }
-  }
 }
 
-function card(h, q, i){
-  const url = location.origin + location.pathname + `?q=${encodeURIComponent(q)}&art=${h.num}`;
-  return `<article class="card" id="m${h.num}" data-num="${h.num}" data-text="${esc(h.text)}" data-url="${esc(url)}">
+function card(h, q){
+  const badge = `<span class="badge k${h.kind}">${KIND_NAMES[h.kind] || ''}</span>`;
+  const titleHtml = h.url
+    ? `<a class="t" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a>`
+    : `<span class="t">${esc(h.title)}</span>`;
+  const actions = [`<button class="act primary btn-full" type="button">نص ${h.kind === 0 ? 'المادة' : 'النتيجة'} كامل</button>`,
+                   `<button class="act btn-copy" type="button">انسخ النص</button>`];
+  if (h.kind === 0) actions.push(`<button class="act btn-cite" type="button">انسخ الاستشهاد</button>`);
+  if (h.kind === 0 && h.num > 1) actions.push(`<button class="act btn-prev" type="button" data-target="${h.num - 1}" data-g="${h.group_id}">المادة السابقة</button>`);
+  if (h.kind === 0) actions.push(`<button class="act btn-next" type="button" data-target="${h.num + 1}" data-g="${h.group_id}">المادة التالية</button>`);
+  if (h.url) actions.push(`<a class="act" href="${esc(h.url)}" target="_blank" rel="noopener">افتح في الموقع</a>`);
+  const saved = isSaved(h);
+  actions.push(`<button class="act btn-save${saved ? ' on' : ''}" type="button">${saved ? '★ محفوظة' : '☆ حفظ'}</button>`);
+  const cite = h.kind === 0 ? `${h.group}، المادة ${h.num}` : `${h.title} — ${h.group}${h.url ? ' — ' + location.origin + h.url : ''}`;
+  return `<article class="card" data-text="${esc(h.text)}" data-cite="${esc(cite)}" data-kind="${h.kind}" data-num="${h.num}" data-title="${esc(h.title)}" data-group="${esc(h.group)}" data-url="${esc(h.url)}" data-gid="${h.group_id}">
     <div class="card-head">
-      <a class="artno" href="?q=${encodeURIComponent(q)}&art=${h.num}#m${h.num}">المادة ${arDigits(h.num)}</a>
-      <span class="law">${esc(h.law)}</span>
+      ${badge}
+      <span class="law">${esc(h.group)}${h.num ? ' · المادة ' + arDigits(h.num) : ''}</span>
+      ${titleHtml}
     </div>
     <p class="snippet">${snippet(h)}</p>
-    <div class="actions">
-      <button class="act primary btn-full" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 9.5h14M5 14.5h14M9 4.5h6M9 19.5h6"/></svg>
-        نص المادة كامل
-      </button>
-      <button class="act btn-copy" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M15 5.5H6.5A2 2 0 0 0 4.5 7.5V16"/></svg>
-        انسخ نص المادة
-      </button>
-      <button class="act btn-link" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L11.5 7.5"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0L6 13a3.5 3.5 0 0 0 5 5l1.5-1.5"/></svg>
-        رابط المادة
-      </button>
-    </div>
+    <div class="actions">${actions.join('')}</div>
     <div class="full" hidden></div>
   </article>`;
+}
+
+function gotoArticle(num, gid){
+  S.kind = 0;
+  S.group = parseInt(gid, 10);
+  renderKinds(); renderGroupChips();
+  el('q').value = String(num);
+  run(String(num));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function snippet(h){
@@ -479,50 +516,37 @@ function markClass(w){
 function toggleFull(card, forceOpen){
   const full = card.querySelector('.full');
   const btn = card.querySelector('.btn-full');
-  if (!full.innerHTML) full.innerHTML = highlightFull(card.dataset.text);
+  if (!full.innerHTML) full.innerHTML = esc(card.dataset.text).replace(/\n/g,'<br>');
   const open = forceOpen === true ? true : full.hasAttribute('hidden');
   if (open){ full.removeAttribute('hidden'); btn.textContent = 'اقفل النص'; }
-  else { full.setAttribute('hidden',''); btn.textContent = 'نص المادة كامل'; }
+  else { full.setAttribute('hidden',''); btn.textContent = card.querySelector('.badge').textContent.includes('قانون') ? 'نص المادة كامل' : 'نص النتيجة كامل'; }
 }
 
-function highlightFull(text){
-  const bytes = enc.encode(text);
-  const hl = S.last && S.last.hits ? null : null;
-  return esc(text);
-}
-
-/* ===== حالة مفيش نتيجة ===== */
 function emptyState(q, json){
-  const lawsList = (json.laws || []).map(l => `${esc(l.name)} (${arDigits(l.count)} مادة)`);
   const unknown = json.unknown || [];
-  let title = 'مفيش مادة بالكلمة دي', body = '';
-
-  if (json.reason === 'unknown_terms'){
-    const terms = unknown.map(u => `«${esc(u.term)}»`).join(' و ');
-    title = 'الكلمة دي مش موجودة في النصوص اللي على الموقع';
-    body = `<p>${terms} مش موجودة في المكتبة الحالية، عشان كده مش هتلاقي نتيجة. المكتبة اليوم فيها: <b>${lawsList.join(' · ')}</b>.</p>`;
+  let title = 'مفيش نتيجة', body = '';
+  if (json.reason === 'did_you_mean'){
+    title = 'يمكن تقصد كلمة تانية';
+    const sug = [...new Set(unknown.flatMap(u => (u.suggest || []).slice(0,3)))];
+    body = `<p>مفيش مطابقة مباشرة لـ${unknown.map(u => `«${esc(u.term)}»`).join(' و ')}. المحرك مابيستبدلش الكلمة من نفسه في النصوص القانونية — دوس على أقرب كلمة لو هي المقصودة:</p>
+      <div class="sug">${sug.map(s => `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  } else if (json.reason === 'unknown_terms'){
+    title = 'الكلمة دي مش موجودة في الموقع';
+    body = `<p>${unknown.map(u => `«${esc(u.term)}»`).join(' و ')} مش موجودة في القوانين ولا في صفحات الموقع ولا في بيانات المصادر.</p>`;
     const sug = unknown.flatMap(u => (u.suggest || []).slice(0,3));
-    if (sug.length){
-      body += `<p>يمكن تقصد: </p><div class="sug">${[...new Set(sug)].map(s => `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-    }
-    body += `<p style="margin-top:12px">لو الكلمة من قانون تاني (العمل، الأسرة، العقوبات…) فده معناه إن نص القانون ده لسه مش منشور في المكتبة.</p>`;
+    if (sug.length) body += `<p>يمكن تقصد:</p><div class="sug">${[...new Set(sug)].map(s => `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
   } else if (json.reason === 'filtered_out'){
-    title = 'النتائج موجودة، بس الفلتر شالها';
-    body = `<p>فيه <b>${arDigits(json.unfiltered)}</b> مادة فيها «${esc(q)}»، لكن فلتر القانون أو نطاق أرقام المواد استبعدها كلها.</p>
-      <p><button class="chip" type="button" id="dropfilters" style="margin-top:6px">شيل الفلاتر واعرضها</button></p>`;
+    title = 'النتايج موجودة، بس الفلتر شالها';
+    body = `<p>فيه <b>${arDigits(json.unfiltered)}</b> نتيجة فيها «${esc(q)}» في قسم تاني. <button class="chip" type="button" id="dropfilters" style="margin-inline-start:6px">شيل الفلتر</button></p>`;
   } else if (json.reason === 'no_match'){
-    const words = q.split(/\s+/).filter(Boolean);
-    title = 'كل كلمة موجودة، بس مش مع بعض في مادة واحدة';
-    body = `<p>البحث بيطلب إن كل الكلمات تكون في نفس المادة. مفيش مادة فيها ${words.map(w => `«${esc(w)}»`).join(' + ')} مع بعض.</p>
-      <div class="sug">${words.map(w => `<button type="button" data-q="${esc(w)}">دوّر على «${esc(w)}» لوحده</button>`).join('')}</div>`;
+    const words = q.replace(/"/g,'').split(/\s+/).filter(Boolean);
+    title = 'كل كلمة موجودة، بس مش مع بعض';
+    body = `<p>مفيش مستند فيه ${words.map(w => `«${esc(w)}»`).join(' + ')} مع بعض. جرّب كل كلمة لوحدها، أو استخدم علامتي التنصيص لجملة متصلة.</p>
+      <div class="sug">${words.map(w => `<button type="button" data-q="${esc(w)}">«${esc(w)}»</button>`).join('')}</div>`;
   } else {
-    body = `<p>جرّب كلمة أقصر، أو رقم مادة.</p>`;
+    body = '<p>جرّب كلمة أقصر أو رقم مادة.</p>';
   }
-
-  const chips = (json.reason === 'unknown_terms' || (json.laws || []).length > 1) ? '' :
-    `<p style="margin-top:12px;font-size:13.5px">المكتبة الحالية: <b>${lawsList.join(' · ')}</b> — وأي قانون تاني مش منشور هنا لسه.</p>`;
-
-  return `<div class="empty"><h2>${title}</h2>${body}${chips}</div>`;
+  return `<div class="empty"><h2>${title}</h2>${body}</div>`;
 }
 
 function bindSuggestions(){
@@ -530,16 +554,45 @@ function bindSuggestions(){
     b.addEventListener('click', () => { el('q').value = b.dataset.q; run(b.dataset.q); });
   });
   const drop = el('dropfilters');
-  if (drop) drop.addEventListener('click', () => { resetFilters(); run(el('q').value); });
+  if (drop) drop.addEventListener('click', () => { S.kind = -1; S.group = -1; renderKinds(); renderGroupChips(); run(el('q').value); });
 }
 
-/* ===== النسخ ===== */
+const FAV_KEY = 'medad-search-saved';
+function loadFav(){ try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch(e){ return []; } }
+function saveFav(list){ try { localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0,200))); } catch(e){} renderFavCount(); }
+function favKey(o){ return `${o.kind}|${o.group}|${o.num}|${o.title}`; }
+function isSaved(h){ return loadFav().some(x => favKey(x) === favKey(h)); }
+function toggleSave(card){
+  const h = { kind:+card.dataset.kind, group:card.dataset.group, num:+card.dataset.num, title:card.dataset.title, url:card.dataset.url, text:card.dataset.text };
+  const list = loadFav();
+  const i = list.findIndex(x => favKey(x) === favKey(h));
+  const btn = card.querySelector('.btn-save');
+  if (i >= 0){ list.splice(i,1); btn.textContent = '☆ حفظ'; btn.classList.remove('on'); toast('اتشالت من المحفوظات'); }
+  else { list.unshift(h); btn.textContent = '★ محفوظة'; btn.classList.add('on'); toast('اتحفظت في محفوظاتي'); }
+  saveFav(list);
+}
+function renderFavCount(){
+  const n = loadFav().length;
+  el('cfav').textContent = n ? arDigits(n) : '';
+}
+function showFavorites(){
+  const list = loadFav();
+  el('lede').style.display = 'none';
+  el('meta').innerHTML = `<span><b>${arDigits(list.length)}</b> محفوظة في المتصفح</span>`;
+  if (!list.length){ el('results').innerHTML = '<div class="empty"><h2>مفيش محفوظات لسه</h2><p>اضغط «☆ حفظ» على أي مادة أو نتيجة، وهتلاقيها هنا. المحفوظات بتتخزن في متصفحك بس.</p></div>'; return; }
+  el('results').innerHTML = list.map(h => card({ ...h, snippet:h.text.slice(0,300), hl:[] }, '')).join('');
+  el('results').querySelectorAll('.card').forEach(c => {
+    c.querySelector('.btn-full').addEventListener('click', () => toggleFull(c));
+    c.querySelector('.btn-copy').addEventListener('click', () => copyText(c.dataset.text, 'اتنسخ النص'));
+    const ct = c.querySelector('.btn-cite'); if (ct) ct.addEventListener('click', () => copyText(c.dataset.cite, 'اتنسخ الاستشهاد'));
+    c.querySelector('.btn-save').addEventListener('click', () => toggleSave(c));
+  });
+}
+
 function toast(msg){
   const t = el('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove('show'), 1800);
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
 async function copyText(text, msg){
@@ -551,68 +604,85 @@ async function copyText(text, msg){
       document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
     }
     toast(msg);
-  } catch(e){ toast('مقدرتش أنسخ — جرّب تحدّد النص بإيدك'); }
+  } catch(e){ toast('مقدرتش أنسخ'); }
 }
 
-/* ===== الفلاتر ===== */
-function fillSources(laws){
-  const box = el('srcnote');
-  if (!box || !laws || !laws.length) return;
-  box.innerHTML = 'النصوص المفهرسة: ' + laws.map(l => `<b>${esc(l.name)}</b> (${arDigits(l.count)} مادة)`).join(' · ') + '.';
+function renderKinds(){
+  el('kinds').querySelectorAll('[data-kind]').forEach(b => {
+    b.setAttribute('aria-pressed', String(parseInt(b.dataset.kind, 10) === S.kind));
+  });
 }
 
-function renderLawChips(){
-  const j = S.laws && S.laws.length ? S.laws : (S.last && S.last.laws ? S.last.laws : null);
-  const list = j || [];
-  const box = el('lawchips');
-  if (list.length <= 1){
-    box.innerHTML = list.length === 1 ? `<span class="lawtag">${esc(list[0].name)}</span>` : '';
-    return;
-  }
-  box.innerHTML = `<button class="chip" type="button" data-law="-1" aria-pressed="${S.law < 0}">كل القوانين</button>` +
-    list.map(l => `<button class="chip" type="button" data-law="${l.id}" aria-pressed="${S.law === l.id}">${esc(l.name)}</button>`).join('');
-  box.querySelectorAll('[data-law]').forEach(b => b.addEventListener('click', () => {
-    S.law = parseInt(b.dataset.law, 10);
-    renderLawChips();
-    run(el('q').value);
+function renderGroupChips(){
+  const box = el('groupchips');
+  const list = S.groups.filter(g => S.kind < 0 || g.kind === S.kind);
+  if (list.length <= 1){ box.innerHTML = ''; el('clearfilters').hidden = true; return; }
+  const show = list.slice(0, 8);
+  box.innerHTML = show.map(g => `<button class="chip" type="button" data-group="${g.id}" aria-pressed="${S.group === g.id}">${esc(g.name)} <b style="opacity:.6;font-weight:600">${arDigits(g.count)}</b></button>`).join('');
+  box.querySelectorAll('[data-group]').forEach(b => b.addEventListener('click', () => {
+    const g = parseInt(b.dataset.group, 10);
+    S.group = (S.group === g) ? -1 : g;
+    renderGroupChips();
+    if (el('q').value.trim()) run(el('q').value);
+  }));
+  el('clearfilters').hidden = S.group < 0;
+}
+
+/* ===== الاقتراحات أثناء الكتابة ===== */
+let sugTimer = null;
+function closeSug(){ el('sugbox').classList.remove('open'); S.sugIdx = -1; }
+function openSug(words){
+  const box = el('sugbox');
+  if (!words || !words.length){ closeSug(); return; }
+  box.innerHTML = words.map((w,i) => `<button type="button" data-w="${esc(w)}" role="option">${esc(w)}</button>`).join('');
+  box.classList.add('open');
+  box.querySelectorAll('[data-w]').forEach(b => b.addEventListener('mousedown', (ev) => {
+    ev.preventDefault();
+    el('q').value = b.dataset.w;
+    run(b.dataset.w);
   }));
 }
-
-function resetFilters(){
-  S.law = -1; S.from = -1; S.to = -1;
-  el('from').value = ''; el('to').value = '';
-  el('clearfilters').hidden = true;
-  renderLawChips();
+function suggest(prefix){
+  if (!S.wasm || prefix.trim().length < 2){ closeSug(); return; }
+  const pb = enc.encode(prefix.trim());
+  const pp = S.wasm.blood_alloc(pb.length, 16) >>> 0;
+  new Uint8Array(S.wasm.memory.buffer, pp, pb.length).set(pb);
+  const n = S.wasm.ms_suggest(S.idxPtr, S.idxLen, pp, pb.length, S.outPtr, S.outCap);
+  S.wasm.blood_free(pp, pb.length);
+  if (n < 0) return;
+  const j = JSON.parse(dec.decode(new Uint8Array(S.wasm.memory.buffer, S.outPtr, n)));
+  openSug((j.words || []).slice(0, 6));
 }
 
-/* ===== الأحداث ===== */
 el('form').addEventListener('submit', (ev) => { ev.preventDefault(); run(el('q').value); });
 document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { el('q').value = b.dataset.ex; run(b.dataset.ex); }));
-let t = null;
-el('q').addEventListener('input', () => {
+el('favtab').addEventListener('click', () => { showFavorites(); el('favtab').setAttribute('aria-pressed','true'); el('kinds').querySelectorAll('[data-kind]').forEach(x => x.setAttribute('aria-pressed','false')); });
+el('kinds').querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => { el('favtab').setAttribute('aria-pressed','false');
+  S.kind = parseInt(b.dataset.kind, 10);
+  S.group = -1;
+  renderKinds(); renderGroupChips();
+  if (el('q').value.trim()) run(el('q').value); else writeUrl('');
+}));
+el('q').addEventListener('input', (ev) => {
+  const v = el('q').value;
   clearTimeout(t);
-  t = setTimeout(() => run(el('q').value), 220);
+  t = setTimeout(() => { if (v.trim()) run(v); }, 240);
+  clearTimeout(sugTimer);
+  sugTimer = setTimeout(() => suggest(v), 120);
 });
-function readRange(){
-  const f = el('from').value.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).trim();
-  const to = el('to').value.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).trim();
-  S.from = f ? parseInt(f, 10) : -1;
-  S.to = to ? parseInt(to, 10) : -1;
-  if (isNaN(S.from)) S.from = -1;
-  if (isNaN(S.to)) S.to = -1;
-  el('clearfilters').hidden = !(S.law >= 0 || S.from > 0 || S.to > 0);
-  run(el('q').value);
-}
-el('from').addEventListener('change', readRange);
-el('to').addEventListener('change', readRange);
-el('clearfilters').addEventListener('click', () => { resetFilters(); run(el('q').value); });
-
-window.addEventListener('scroll', () => {
-  el('searchbar').classList.toggle('stuck', window.scrollY > 4);
-}, { passive:true });
-
-const _origRender = render;
-render = function(q, json, targetArt){ _origRender(q, json, targetArt); renderLawChips(); el('lede').style.display = q ? 'none' : ''; };
+el('q').addEventListener('keydown', (ev) => {
+  const box = el('sugbox');
+  if (!box.classList.contains('open')) return;
+  const items = [...box.querySelectorAll('[data-w]')];
+  if (ev.key === 'ArrowDown'){ ev.preventDefault(); S.sugIdx = Math.min(S.sugIdx + 1, items.length - 1); }
+  else if (ev.key === 'ArrowUp'){ ev.preventDefault(); S.sugIdx = Math.max(S.sugIdx - 1, -1); }
+  else if (ev.key === 'Escape'){ closeSug(); return; }
+  else return;
+  items.forEach((b,i) => b.classList.toggle('sel', i === S.sugIdx));
+});
+el('q').addEventListener('blur', () => setTimeout(closeSug, 150));
+el('clearfilters').addEventListener('click', () => { S.group = -1; renderGroupChips(); run(el('q').value); });
+window.addEventListener('scroll', () => { el('searchbar').classList.toggle('stuck', window.scrollY > 4); }, { passive:true });
 
 boot();
 </script>
