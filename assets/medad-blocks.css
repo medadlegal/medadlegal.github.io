@@ -46,6 +46,9 @@ html[data-theme="dark"] .ak-ic{background:rgba(255,255,255,.10)}
   .ak-card:hover{transform:none!important;box-shadow:none!important}
 }
 
+.ak-about-p{font-size:1.02rem;line-height:2;max-width:900px;margin:0 0 14px;color:var(--ink-soft,#6b5b4d)}
+#about-medad h2{font-size:1.42rem;line-height:1.7;margin:0 0 14px}
+
 /* ---------- بلوك CTA ---------- */
 .ak-cta{
   margin:40px auto;max-width:1080px;padding:30px 24px;border-radius:18px;
