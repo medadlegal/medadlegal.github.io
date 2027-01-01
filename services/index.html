@@ -5,13 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="desktop-mode">/* وضع الديسكتوب: لو المتصفح مش موبايل، الهيدر يبقى تخطيط الكمبيوتر */try{(function(){var d=document.documentElement;var ua=navigator.userAgent||"";var uad=navigator.userAgentData;var mobile=(/iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua)||/Mobile/i.test(ua))||(uad&&uad.mobile===true);if(mobile)return;d.className+=" force-desktop";var v=document.querySelector('meta[name="viewport"]');if(v){var c=v.getAttribute("content")||"";var n=c.replace(/width\s*=\s*device-width/i,"width=1280");if(n===c){n="width=1280, "+c;}v.setAttribute("content",n);}})();}catch(e){}</script>
-<title>ملف مبدئي — الشيك وإيصال الأمانة | مِداد للمحاماة</title>
-<meta name="description" content="ملف مبدئي من مِداد للمحاماة: خمس أسئلة قصيرة عن الشيك أو إيصال الأمانة، تعرف بعدها اللي معاك واللي ناقصك، وملفك يوصل للمكتب قبل ما تتواصل مع المحامي.">
+<title>الخدمات القانونية — مِداد للمحاماة | محمود هشام محامي</title>
+<meta name="description" content="خدمات مِداد للمحاماة: استشارة قانونية أونلاين، وقضايا جنائية ومدنية وأسرية وعمالية، ومجلس الدولة والمحاكم العسكرية، وتأسيس الشركات والعقود والتحكيم — تعرف الخدمة وخطوتها قبل ما تبدأ.">
 <link rel="canonical" href="https://medadlegal.github.io/services/">
 
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#321923">
-<meta property="og:title" content="ملف مبدئي — الشيك وإيصال الأمانة | مِداد للمحاماة"><meta property="og:description" content="ملف مبدئي من مِداد للمحاماة: خمس أسئلة قصيرة عن الشيك أو إيصال الأمانة، تعرف بعدها اللي معاك واللي ناقصك، وملفك يوصل للمكتب قبل ما تتواصل مع المحامي."><meta property="og:type" content="website"><meta property="og:url" content="https://medadlegal.github.io/services/"><meta property="og:site_name" content="مِداد للمحاماة"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="https://medadlegal.github.io/og-image.jpg?v=2">
+<meta property="og:title" content="الخدمات القانونية — مِداد للمحاماة | محمود هشام محامي"><meta property="og:description" content="خدمات مِداد للمحاماة: استشارة قانونية أونلاين، وقضايا جنائية ومدنية وأسرية وعمالية، ومجلس الدولة والمحاكم العسكرية، وتأسيس الشركات والعقود والتحكيم — تعرف الخدمة وخطوتها قبل ما تبدأ."><meta property="og:type" content="website"><meta property="og:url" content="https://medadlegal.github.io/services/"><meta property="og:site_name" content="مِداد للمحاماة"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="https://medadlegal.github.io/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="مِداد للمحاماة — استشارات قانونية وتقاضٍ وعقود في مصر"><meta name="twitter:card" content="summary_large_image">
@@ -414,6 +414,30 @@ html.svx-embed body{background:transparent}
 .ak-quote--quiet::before{font-size:2.2rem;top:0;opacity:.32}
 .ak-quote--quiet blockquote{font-size:.95rem;font-weight:500;line-height:1.85}
 .ak-quote--quiet cite{margin-top:8px;font-size:.74rem}
+
+/* كروت الخدمات: أيقونة فوق في النص، عنوان ونص متوسّطين، ارتفاع واحد في الصف */
+.ak-grid{align-items:stretch}
+.ak-card{height:100%;align-items:center;text-align:center;gap:10px;padding:26px 22px 20px}
+.ak-card h3{font-size:1.06rem}
+.ak-card p{line-height:1.95}
+.ak-more{margin-top:auto}
+.ak-all{text-align:center;margin:18px 0 0;font-weight:600}
+.ak-all a{color:var(--gold,#b98e3f);text-decoration:none;font-size:.92rem}
+.ak-all a:hover{text-decoration:underline}
+
+/* حركة الكارت عند التفاعل بس */
+.ak-card{transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}
+.ak-card .ak-ic{transition:transform .2s ease-out}
+@media (hover:hover) and (pointer:fine){
+  .ak-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.16);border-color:var(--gold,#b98e3f)}
+  .ak-card:hover .ak-ic{transform:scale(1.08)}
+}
+.ak-card:active{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){
+  .ak-card,.ak-card .ak-ic{transition:none!important}
+  .ak-card:hover,.ak-card:active{transform:none!important;box-shadow:none!important}
+  .ak-card:hover .ak-ic{transform:none!important}
+}
 </style>
 <script>(function(){try{if(new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.classList.add('svx-embed');}}catch(e){}})();</script>
 </head>
@@ -444,73 +468,62 @@ html.svx-embed body{background:transparent}
 <section class="ak-sec" id="specialties" style="padding-top:34px;padding-bottom:6px">
   <h2>التخصصات</h2>
   <p class="ak-lede">اختار أقرب مجال لموقفك، وهتلاقي اللي بتجهزه والخطوة اللي بعدها.</p>
-  <div class="ak-grid">
-<article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#scale"/></svg></span>
-  <h3>التقاضي والتنفيذ</h3>
-  <p>القضية مراحل: دعوى وجلسات ومذكرات، وبعد الحكم طعون وتنفيذ. لكل مرحلة ميعادها وورقها.</p>
-  <a class="ak-more" href="/legal/litigation/">التفاصيل ←</a>
-</article>
-<article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
-  <h3>صياغة ومراجعة العقود</h3>
-  <p>نكتب العقد بما يناسب اتفاقك فعلًا، ونراجع اللي بيتعرض عليك قبل التوقيع.</p>
-  <a class="ak-more" href="/legal/contracts/">التفاصيل ←</a>
-</article>
-<article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
-  <h3>قانون العمل</h3>
-  <p>من عقد العمل لقرار الفصل: أجور ومستحقات وإصابات ومواعيد.</p>
-  <a class="ak-more" href="/legal/labour/">التفاصيل ←</a>
-</article>
-<article class="ak-card">
+  <div class="ak-grid"><article class="ak-card">
   <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#message-circle"/></svg></span>
-  <h3>قانون الأسرة</h3>
-  <p>نشرح الخيارات ونتائجها القانونية بهدوء، ونتحرك بخطوات تحمي حقوقك وحقوق من تعولهم.</p>
-  <a class="ak-more" href="/legal/family/">التفاصيل ←</a>
+  <h3>استشارة قانونية أونلاين</h3>
+  <p>تحكي موقفك في رسالة، ونقرأه ونرد عليك بالخطوة العملية اللي تبدأ بيها قبل ما تتحرك في أي اتجاه.</p>
+  <a class="ak-more" href="/book/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
   <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#scale"/></svg></span>
-  <h3>القانون الجنائي</h3>
-  <p>من أول استجواب نحدد نقاط الدفاع، ونقرأ المحاضر سطرًا سطرًا في كل مرحلة.</p>
+  <h3>القضايا الجنائية</h3>
+  <p>جنايات وجنح ومرافعة أمام محاكم الجنايات والنقض، من أول الاستجواب والتحقيق لحد المرافعة والطعن.</p>
   <a class="ak-more" href="/legal/criminal/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#map-pin"/></svg></span>
-  <h3>القانون العقاري</h3>
-  <p>عقد ناقص أو تسجيل متأخر أو إيجار قديم بشروط غير واضحة — نراجع ونحدد مركزك.</p>
-  <a class="ak-more" href="/legal/realestate/">التفاصيل ←</a>
+  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
+  <h3>القضايا المدنية والتعويضات</h3>
+  <p>دعاوى التعويض عن الأضرار وحوادث الطرق، المنازعات العقارية والإيجارات، صحة التوقيع والفسخ، وحقوق الملكية.</p>
+  <a class="ak-more" href="/legal/civil/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#calculator"/></svg></span>
-  <h3>التعويضات وحوادث الطرق</h3>
-  <p>نرتّب المحضر والتقرير الطبي والمستندات، ونحدد مسار المطالبة: تأمين أو مسؤول عن الضرر أو محكمة.</p>
-  <a class="ak-more" href="/legal/compensation/">التفاصيل ←</a>
+  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#check"/></svg></span>
+  <h3>قضايا الأسرة والأحوال الشخصية</h3>
+  <p>طلاق وخلع ونفقة وحضانة ورؤية وميراث، بسرية تحفظ ملف العائلة وتحفظ حقوق الطفل.</p>
+  <a class="ak-more" href="/legal/family/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
   <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
-  <h3>تأسيس الشركات</h3>
-  <p>من اختيار الشكل القانوني لعقد ونظام أساسي يناسب الشركاء والنشاط، لحد ما الشركة تبقى قائمة.</p>
-  <a class="ak-more" href="/legal/company-formation/">التفاصيل ←</a>
+  <h3>القضايا العمالية</h3>
+  <p>الفصل التعسفي ومكافأة نهاية الخدمة والأجور والإصابات، للعامل ولصاحب العمل، وصياغة لوائح العمل الداخلية.</p>
+  <a class="ak-more" href="/legal/labour/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
   <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#scale"/></svg></span>
   <h3>مجلس الدولة والقضاء الإداري</h3>
-  <p>الطعن على القرارات الإدارية ودعاوى الإلغاء والتعويض أمام محاكم القضاء الإداري، وقرارات العاملين والترقيات والعقود الإدارية.</p>
+  <p>الطعن على القرارات الإدارية ودعاوى الإلغاء والتعويض، وقرارات العاملين والترقيات والعقود الإدارية، أمام محاكم القضاء الإداري والإدارية العليا.</p>
   <a class="ak-more" href="/legal/state-council/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
+  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#scale"/></svg></span>
   <h3>المحاكم العسكرية</h3>
-  <p>الدفاع أمام المحاكم العسكرية والجهات القضائية العسكرية، من التحقيق الأولي لحد المرافعة والطعن.</p>
+  <p>الدفاع أمام المحاكم والجهات القضائية العسكرية، من التحقيق الأولي لحد المرافعة والطعن.</p>
   <a class="ak-more" href="/legal/military-courts/">التفاصيل ←</a>
 </article>
 <article class="ak-card">
-  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#arrow-left"/></svg></span>
-  <h3>كل المجالات</h3>
-  <p>القانون المدني والتجاري والتأمين والضريبي والملكية الفكرية والمواريث وشؤون الأجانب وغيرها.</p>
-  <a class="ak-more" href="/legal/">شوف كل المجالات ←</a>
+  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
+  <h3>تأسيس الشركات والشركات التجارية</h3>
+  <p>اختيار الشكل القانوني وعقد الشركة والنظام الأساسي، عقود الشراكة، والدمج والاستحواذ، والتمثيل القانوني للشركات.</p>
+  <a class="ak-more" href="/legal/company-formation/">التفاصيل ←</a>
 </article>
+<article class="ak-card">
+  <span class="ak-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/lucide-sprite.svg#file-text"/></svg></span>
+  <h3>العقود والتحكيم</h3>
+  <p>صياغة ومراجعة العقود والاتفاقيات قبل التوقيع، شرط التحكيم وإجراءاته، والوساطة، وتنفيذ حكم التحكيم.</p>
+  <a class="ak-more" href="/legal/contracts/">التفاصيل ←</a>
+</article>
+<p class="ak-all"><a href="/legal/">شوف كل المجالات ←</a></p>
+
   
 
 </div>
