@@ -23,13 +23,14 @@
 .ak-card h3{font-size:1.08rem;margin:0;line-height:1.5}
 .ak-card p{font-size:.93rem;line-height:1.9;color:var(--ink-soft,#6b5b4d);margin:0}
 .ak-ic{
-  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.10);
-  color:var(--gold,#d8b26a);flex:none;
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:#F6EFE2;
+  border:1px solid rgba(177,138,85,.45);
+  color:#8A6A2F;flex:none;
 }
-html[data-theme="light"] .ak-ic{background:#F4EBDD;color:#8A6A2F}
-html[data-theme="dark"] .ak-ic{background:rgba(255,255,255,.10)}
-.ak-ic svg{width:21px;height:21px}
+html[data-theme="light"] .ak-ic{background:#F6EFE2;color:#8A6A2F}
+html[data-theme="dark"] .ak-ic{background:rgba(216,178,106,.14);border-color:rgba(216,178,106,.45);color:var(--gold,#d8b26a)}
+.ak-ic svg{width:24px;height:24px}
 .ak-more{margin-top:auto;padding-top:6px;color:var(--gold,#b98e3f);font-weight:600;font-size:.84rem;opacity:.9;text-decoration:none}
 .ak-more:hover{opacity:1;text-decoration:underline}
 
