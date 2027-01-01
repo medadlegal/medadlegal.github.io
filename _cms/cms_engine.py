@@ -66,7 +66,8 @@ PAGES = {
 LEGAL_SLUGS = ['criminal', 'family', 'civil', 'corporate', 'realestate', 'labour', 'contracts',
                'arbitration', 'banking', 'business', 'company-formation', 'compensation',
                'administrative', 'cybercrime', 'foreigners', 'inheritance', 'insurance',
-               'ip', 'it', 'litigation', 'socialins', 'tax']
+               'ip', 'it', 'litigation', 'socialins', 'tax',
+               'state-council', 'military-courts']
 for _slug in LEGAL_SLUGS:
     PAGES['legal/' + _slug] = 'legal/%s/index.html' % _slug
 
