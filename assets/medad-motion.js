@@ -58,6 +58,15 @@ try{if(window.self!==window.top){try{window.top.location.href=window.self.locati
   w.addEventListener('resize', onScroll, { passive: true });
   setTimeout(sweep, 3000);
 
+  /* شبكة أمان أخيرة: لو المراقب أو السكرول ماشتغلوش لأي سبب، مفيش قسم يفضل مخفي. */
+  function revealAll() {
+    var pend = main.querySelectorAll('[data-mo]:not(.mo-in)');
+    for (var i = 0; i < pend.length; i++) pend[i].classList.add('mo-in');
+  }
+  setTimeout(revealAll, 6000);
+  w.addEventListener('error', revealAll);
+  w.addEventListener('pageshow', function (e) { if (e.persisted) revealAll(); });
+
   /* صور الأقسام اللي تحت الشاشة: fade عند التحميل. اللي فوق الشاشة بيظهر على طول. */
   var imgs = main.querySelectorAll('img');
   var pending = [], i, im;
