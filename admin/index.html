@@ -1416,8 +1416,8 @@ async function admBkNote(id){
   if(!ta)return;
   const val=ta.value.trim();
   try{
-    await sbFetch("/rest/v1/bookings?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({internal_notes:val||null})});
-    const b=(ADM_STATE.bookings||[]).find(x=>x.id===id);if(b)b.internal_notes=val||null;
+    await sbFetch("/rest/v1/bookings?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({internal_notes:val||""})});
+    const b=(ADM_STATE.bookings||[]).find(x=>x.id===id);if(b)b.internal_notes=val||"";
     if(st)st.textContent="اتحفظت "+new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
   }catch(e){if(st)st.textContent="تعذّر الحفظ: "+e.message;}
 }
@@ -1683,7 +1683,7 @@ async function admConStatus(id,st){
 async function admConNotes(id){
   const el=document.querySelector('[data-con-note="'+id+'"]');if(!el)return;
   try{
-    await sbFetch("/rest/v1/consultation_requests?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({notes:el.value||null})});
+    await sbFetch("/rest/v1/consultation_requests?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({notes:el.value||""})});
     const c=(ADM_STATE.consults||[]).find(x=>x.id===id);if(c)c.notes=el.value||null;
     el.blur();alert("تم حفظ الملاحظة");
   }catch(e){alert("تعذّر حفظ الملاحظة: "+((e&&e.message)||e));}
