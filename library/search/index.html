@@ -315,6 +315,8 @@ async function boot(){
     S.outPtr = S.wasm.blood_alloc(S.outCap, 16) >>> 0;
     const sn = S.wasm.ms_stats(S.idxPtr, S.idxLen, S.outPtr, S.outCap);
     S.stats = JSON.parse(dec.decode(new Uint8Array(S.wasm.memory.buffer, S.outPtr, sn)));
+    const boot0 = callQuery('');
+    if (boot0 && boot0.laws){ S.laws = boot0.laws; renderLawChips(); fillSources(boot0.laws); }
     el('foot').insertAdjacentHTML('afterbegin',
       `<div>الفهرس: <b>${arDigits(S.stats.articles)}</b> مادة · <b>${arDigits(S.stats.tokens.toLocaleString('en-US'))}</b> كلمة مفهرسة · <b>${arDigits(Math.round(S.stats.bytes/1024))}</b> كيلوبايت — المحرك Blood 0.0.30 (wasm).</div>`);
     readUrl();
@@ -553,9 +555,14 @@ async function copyText(text, msg){
 }
 
 /* ===== الفلاتر ===== */
+function fillSources(laws){
+  const box = el('srcnote');
+  if (!box || !laws || !laws.length) return;
+  box.innerHTML = 'النصوص المفهرسة: ' + laws.map(l => `<b>${esc(l.name)}</b> (${arDigits(l.count)} مادة)`).join(' · ') + '.';
+}
+
 function renderLawChips(){
-  const laws = (S.stats && S.stats.laws) ? null : null;
-  const j = S.last && S.last.laws ? S.last.laws : null;
+  const j = S.laws && S.laws.length ? S.laws : (S.last && S.last.laws ? S.last.laws : null);
   const list = j || [];
   const box = el('lawchips');
   if (list.length <= 1){
