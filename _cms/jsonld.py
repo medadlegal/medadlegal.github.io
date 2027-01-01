@@ -455,7 +455,7 @@ def founder(html):
         "@type": "Person",
         "@id": FOUNDER_ID,
         "name": "محمود هشام",
-        "alternateName": ["محمود هشام عبد الوارث", "Mahmoud Hesham Abdel Wareth",
+        "alternateName": ["محمود هشام محمود أبو الفضل", "Mahmoud Hesham Mahmoud Abou El-Fadl",
                            "Mahmoud Hesham"],
         "jobTitle": "محامٍ مصري ومؤسس مِداد للمحاماة",
         "telephone": "+201035718878",

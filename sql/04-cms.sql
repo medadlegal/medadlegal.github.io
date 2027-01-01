@@ -734,7 +734,7 @@ insert into public.faqs(seed_key,question_ar,answer_ar,sort_order,visible)
 values ($md$faq-3$md$,$md$ما المستندات التي أحتاجها؟$md$,$md$يختلف ذلك بحسب نوع الموقف: العقود والأوراق والمحادثات ذات الصلة. لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على التعامل.$md$,30,true)
 on conflict (seed_key) do nothing;
 insert into public.faqs(seed_key,question_ar,answer_ar,sort_order,visible)
-values ($md$faq-4$md$,$md$كيف تُحدَّد قيمة الاستشارة؟$md$,$md$تُحدّد قيمة الاستشارة بالاتفاق معك على واتساب قبل أي تحويل.$md$,40,true)
+values ($md$faq-4$md$,$md$كيف تُحدَّد قيمة الاستشارة؟$md$,$md$التواصل الأول مجاني. الاستشارة ٢٠٠ جنيه تليفون/واتساب أو ٣٠٠ جنيه في المكتب..$md$,40,true)
 on conflict (seed_key) do nothing;
 insert into public.faqs(seed_key,question_ar,answer_ar,sort_order,visible)
 values ($md$faq-5$md$,$md$هل يمكن تغيير الموعد أو إلغاؤه؟$md$,$md$يمكن طلب تغيير الموعد أو إلغائه عبر واتساب. تُتفق تفاصيل ذلك مع المكتب قبل بدء العمل.$md$,50,true)
