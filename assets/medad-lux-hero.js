@@ -41,6 +41,8 @@
   var panel = null;
   var input = null;
   var list = null;
+  var allLi = null;
+  var allA = null;
   var empty = null;
   var lastFocus = null;
 
@@ -71,6 +73,15 @@
     empty.className = 'lx-search-empty';
     empty.textContent = 'مفيش قسم بالاسم ده. جرّب كلمة تانية.';
 
+    /* صف أول دايمًا: يودّي على محرك البحث الموحّد بنص الكلمة نفسها */
+    allLi = document.createElement('li');
+    allLi.className = 'lx-search-all';
+    allA = document.createElement('a');
+    allA.href = '/library/search/';
+    allA.textContent = 'ابحث في المحتوى';
+    allLi.appendChild(allA);
+    list.appendChild(allLi);
+
     LINKS.forEach(function (it) {
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -88,6 +99,12 @@
     document.body.appendChild(panel);
 
     input.addEventListener('input', filter);
+    input.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var v = input.value.trim();
+      location.href = '/library/search/' + (v ? '?q=' + encodeURIComponent(v) : '');
+    });
     panel.addEventListener('mousedown', function (e) {
       if (e.target === panel) close();
     });
@@ -98,14 +115,26 @@
 
   function filter() {
     var q = norm(input.value);
+    var raw = input.value.trim();
     var shown = 0;
+    if (allLi) {
+      allLi.style.display = raw ? '' : 'none';
+      if (raw) {
+        allA.href = '/library/search/?q=' + encodeURIComponent(raw);
+        allA.textContent = 'ابحث في المحتوى عن «' + raw + '»';
+      }
+    }
     Array.prototype.forEach.call(list.children, function (li) {
+      if (li.className === 'lx-search-all') return;
       var a = li.firstChild;
       var hit = !q || a.getAttribute('data-q').indexOf(q) !== -1;
       li.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
-    empty.setAttribute('data-show', shown ? 'false' : 'true');
+    empty.textContent = q
+      ? 'مفيش قسم بالاسم ده — دوس Enter للبحث في المحتوى كله.'
+      : 'اكتب كلمة، أو اختار قسم من اللي تحت.';
+    empty.setAttribute('data-show', (shown || (q && raw)) ? 'false' : 'true');
   }
 
   function open() {

@@ -372,7 +372,9 @@ function renderKindCounts(){
 
 function readUrl(){
   const p = new URLSearchParams(location.search);
-  const q = p.get('q') || '';
+  let q = p.get('q') || '';
+  const art = p.get('art');
+  if (!q && art) q = 'المادة ' + art;
   S.kind = p.get('kind') !== null ? parseInt(p.get('kind'), 10) : -1;
   S.group = p.get('group') !== null ? parseInt(p.get('group'), 10) : -1;
   if (isNaN(S.kind)) S.kind = -1;

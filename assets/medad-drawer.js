@@ -5,7 +5,7 @@
      The fallback list only applies if a page has no header for some reason. */
   var FALLBACK = [
     ["/", "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"],
-    ["/search/", "\u0628\u062d\u062b"],
+    ["/library/search/", "\u0628\u062d\u062b"],
     ["/legal/", "\u0645\u062c\u0627\u0644\u0627\u062a \u0627\u0644\u0639\u0645\u0644"],
     ["/tools/", "\u0627\u0644\u0623\u062f\u0648\u0627\u062a"],
     ["/situations/", "\u0627\u0639\u0631\u0641 \u0645\u0648\u0642\u0641\u0643"],
@@ -129,7 +129,7 @@
   /* search icon in the mobile header (hidden on desktop, the top menu has its own links) */
   var headSearch = document.createElement("a");
   headSearch.className = "md-searchhead";
-  headSearch.setAttribute("href", "/search/");
+  headSearch.setAttribute("href", "/library/search/");
   headSearch.setAttribute("aria-label", "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639");
   headSearch.innerHTML = '<svg class="lu" aria-hidden="true"><use href="/assets/lucide-sprite.svg#search"/></svg>';
   if (bar && headTheme.parentNode === bar) {
