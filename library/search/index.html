@@ -330,11 +330,13 @@ function applyTheme(t){
   let t = 'dark';
   const p = new URLSearchParams(location.search).get('theme');
   if (p === 'light' || p === 'dark') t = p;
-  else { try { const saved = localStorage.getItem('medad-search-theme'); if (saved) t = saved; } catch(e){} }
+  else { try { const saved = localStorage.getItem('medad-search-theme') || localStorage.getItem('medad-theme'); if (saved) t = saved; } catch(e){} }
   applyTheme(t);
 })();
 el('theme').addEventListener('click', () => {
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('medad-theme', next); } catch(e){}
 });
 
 async function boot(){

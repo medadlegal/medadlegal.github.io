@@ -35,10 +35,10 @@ html[data-theme="dark"] .ak-ic{background:rgba(255,255,255,.10)}
 
 /* حركة الكروت: دخول متتالي مرة واحدة + رفع خفيف عند الهوفر */
 @media (prefers-reduced-motion:no-preference){
-  .ak-card{opacity:0;transform:translateY(14px)}
-  .ak-card.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,border-color .28s ease}
+  html.js-reveal .ak-card{opacity:0;transform:translateY(14px)}
+  html.js-reveal .ak-card.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,border-color .28s ease}
   @media (hover:hover) and (pointer:fine){
-    .ak-card.is-in:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.26);border-color:color-mix(in srgb,var(--gold,#d8b26a) 55%,var(--line,#e3d8c9))}
+    html.js-reveal .ak-card.is-in:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.26);border-color:color-mix(in srgb,var(--gold,#d8b26a) 55%,var(--line,#e3d8c9))}
   }
 }
 @media (prefers-reduced-motion:reduce){
