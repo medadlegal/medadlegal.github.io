@@ -9,7 +9,7 @@
   var CONS = 'استشارة قانونية';
   /* مدة الاستشارة بالدقايق — القيمة الوحيدة اللي تتغير في مكان واحد. null = السطر مخفي */
   var DURATION_MIN = null;
-  var TYPES = { phone: { label: 'بالتليفون أو واتساب', price: 200 }, office: { label: 'في المكتب', price: 300 } };
+  var TYPES = { phone: { label: 'بالتليفون أو واتساب', price: null }, office: { label: 'في المكتب', price: null } };
   /* المواعيد وأنواع الاستشارات بقت من لوحة التحكم؛ دي قيم احتياطية لو الداتابيز مش متاحة */
   var HOURS = null, BLOCKED = {};
   function loadSchedule() {
@@ -36,8 +36,9 @@
   var cw = $('bk-cw'), cEl = $('bk-c'), priceEl = $('bk-price');
   /* السعر في اسم الاختيار وفي السطر اللي تحته بياخدوا من نفس القيمة (TYPES[x].price) */
   function fmtPrice(n) {
+    if (n === null || n === undefined || n === '') return '';
     var v = Number(n);
-    if (!isFinite(v)) return '';
+    if (!isFinite(v) || v === 0) return '';
     return (Math.round(v * 100) / 100).toString().replace(/\.00$/, '') + ' جنيه';
   }
   function typeText(t) {
@@ -54,7 +55,7 @@
     var isCons = f.s.value === CONS;
     cw.hidden = !isCons;
     var txt = '';
-    if (isCons && TYPES[cEl.value]) txt = 'سعر الاستشارة ' + TYPES[cEl.value].label + ': ' + fmtPrice(TYPES[cEl.value].price);
+    if (isCons && TYPES[cEl.value]) { var pp = fmtPrice(TYPES[cEl.value].price); txt = pp ? ('سعر الاستشارة ' + TYPES[cEl.value].label + ': ' + pp) : ''; }
     else if (f.s.value && !isCons) txt = 'الأتعاب حسب الحالة';
     priceEl.textContent = txt; priceEl.hidden = !txt;
   }
@@ -127,7 +128,7 @@
   };
   function waLink(v, svc) {
     var t = 'السلام عليكم، أرغب في حجز استشارة عبر مِداد للمحاماة:\n' +
-      'الاسم: ' + v.n + '\nالموبايل: ' + v.p + '\nالخدمة: ' + svc + (TYPES[f.c.value] && v.s === CONS ? ' (' + TYPES[f.c.value].price + ' جنيهًا)' : '') + '\nاليوم: ' + v.d + '\nالساعة: ' + label(v.t) +
+      'الاسم: ' + v.n + '\nالموبايل: ' + v.p + '\nالخدمة: ' + svc + (TYPES[f.c.value] && v.s === CONS && fmtPrice(TYPES[f.c.value].price) ? ' (' + fmtPrice(TYPES[f.c.value].price) + ')' : '') + '\nاليوم: ' + v.d + '\nالساعة: ' + label(v.t) +
       (v.m ? '\nملاحظات: ' + v.m : '');
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
@@ -211,7 +212,7 @@
       var line = 'استشارة قانونية — ' + t.label;
       $('bk-conf-kind').textContent = line;
       $('bk-conf-type').textContent = line;
-      $('bk-conf-total').textContent = fmtPrice(t.price);
+      $('bk-conf-total').textContent = fmtPrice(t.price) || '';
       var dur = $('bk-conf-dur'), durRow = $('bk-conf-dur-row');
       if (dur && durRow) {
         if (DURATION_MIN) { dur.textContent = DURATION_MIN + ' دقيقة'; durRow.hidden = false; }

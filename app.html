@@ -821,7 +821,7 @@ async function admSaveConsult(ev,id){
   try{
     await sbFetch("/rest/v1/consult_types?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({
       label_ar:f.label_ar.value.trim(),
-      price_egp:Number(f.price_egp.value),
+      price_egp:(f.price_egp.value.trim()===""?null:Number(f.price_egp.value)),
       note_ar:f.note_ar.value.trim(),
       sort_order:Number(f.sort_order.value||0),
       visible:!!f.visible.checked,
