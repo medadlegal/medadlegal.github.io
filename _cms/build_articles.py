@@ -160,7 +160,8 @@ CATEGORY_BY_SLUG = {
     "bounced-cheque-egypt": "commercial",
     "deadlines": "procedure",
     "blank-signature-egypt": "procedure",
-    "wakala-aam-khas": "procedure"
+    "wakala-aam-khas": "procedure",
+    "end-of-service-award-egypt": "labour"
 }
 
 
