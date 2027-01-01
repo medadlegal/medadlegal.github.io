@@ -33,6 +33,26 @@
     if (n && n.parentNode) n.parentNode.removeChild(n);
   });
 
+  /* الشعار ثابت: مفيش حركة على الختم (لا دوران ولا انتقال عند الهوفر أو السكرول)،
+     ومقاسه مضبوط عشان يبان حاد ومقروء على الموبايل والديسكتوب. */
+  if (!document.getElementById("md-seal-static")) {
+    var sealCss =
+      "html.lx-home[data-theme] body header .container.nav .brand .brand-seal," +
+      "html.hd-luxe[data-theme] body header .container.nav .brand .brand-seal," +
+      "html body header .container.nav .brand .brand-seal," +
+      "html body header .brand-seal{width:38px!important;height:38px!important;min-width:38px!important;max-width:none!important;transition:none!important;animation:none!important;transform:none!important}" +
+      "@media(min-width:900px){html.lx-home[data-theme] body header .container.nav .brand .brand-seal," +
+      "html.hd-luxe[data-theme] body header .container.nav .brand .brand-seal," +
+      "html body header .container.nav .brand .brand-seal," +
+      "html body header .brand-seal{width:46px!important;height:46px!important;min-width:46px!important}}" +
+      "html body footer .brand img,html body .md-brand img,html body .hero-seal{transition:none!important;animation:none!important;transform:none!important}" +
+      "html body::before{animation:none!important;transform:none!important}";
+    var st = document.createElement("style");
+    st.id = "md-seal-static";
+    st.appendChild(document.createTextNode(sealCss));
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   var isCurrent = function (href) {
     var p = location.pathname;
     if (href === "/") return p === "/" || p === "/index.html";
