@@ -13,23 +13,38 @@
 @media (min-width:820px){.ak-grid{grid-template-columns:1fr 1fr}}
 
 .ak-card{
-  display:flex;flex-direction:column;gap:10px;
+  display:flex;flex-direction:column;gap:12px;
   border:1px solid var(--line,#e3d8c9);border-radius:16px;
-  padding:20px 20px 18px;background:var(--surface,#fff);
+  padding:22px 20px 18px;background:var(--surface,#fff);
   box-shadow:0 1px 0 rgba(0,0,0,.02);
+  position:relative;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 .ak-card h3{font-size:1.08rem;margin:0;line-height:1.5}
-.ak-card p{font-size:.93rem;line-height:1.85;color:var(--ink-soft,#6b5b4d);margin:0}
-.ak-card ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px}
-.ak-card li{position:relative;padding-inline-start:20px;font-size:.89rem;line-height:1.75}
-.ak-card li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--gold,#b98e3f);font-weight:700}
+.ak-card p{font-size:.93rem;line-height:1.9;color:var(--ink-soft,#6b5b4d);margin:0}
 .ak-ic{
-  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--gold,#d8b26a) 16%,transparent);
-  color:var(--gold,#b98e3f);flex:none;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.10);
+  color:var(--gold,#d8b26a);flex:none;
 }
+html[data-theme="light"] .ak-ic{background:#F4EBDD;color:#8A6A2F}
+html[data-theme="dark"] .ak-ic{background:rgba(255,255,255,.10)}
 .ak-ic svg{width:21px;height:21px}
-.ak-more{margin-top:8px;color:var(--gold,#b98e3f);font-weight:600;font-size:.9rem}
+.ak-more{margin-top:auto;padding-top:6px;color:var(--gold,#b98e3f);font-weight:600;font-size:.84rem;opacity:.9;text-decoration:none}
+.ak-more:hover{opacity:1;text-decoration:underline}
+
+/* حركة الكروت: دخول متتالي مرة واحدة + رفع خفيف عند الهوفر */
+@media (prefers-reduced-motion:no-preference){
+  .ak-card{opacity:0;transform:translateY(14px)}
+  .ak-card.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,border-color .28s ease}
+  @media (hover:hover) and (pointer:fine){
+    .ak-card.is-in:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.26);border-color:color-mix(in srgb,var(--gold,#d8b26a) 55%,var(--line,#e3d8c9))}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .ak-card{opacity:1!important;transform:none!important;transition:none!important}
+  .ak-card:hover{transform:none!important;box-shadow:none!important}
+}
 
 /* ---------- بلوك CTA ---------- */
 .ak-cta{
