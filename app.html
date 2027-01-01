@@ -716,6 +716,13 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
+async function sbCount(path){
+  const t=await sbToken();if(!t)throw new Error("no session");
+  const r=await fetch(SB.url+path,{method:"HEAD",headers:{apikey:SB.key,Authorization:"Bearer "+t,Prefer:"count=exact",Range:"0-0"}});
+  const cr=r.headers.get("content-range")||"";
+  const n=Number((cr.split("/")[1]||"").trim());
+  return isFinite(n)?n:null;
+}
 let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null,tab:"main",bookings:null,consults:null,storageUsage:null,retention:null,signins:null,topics:null,jobs:null,autoJob:null,autoAssets:null,autoReview:null,blocks:null,contentPage:null,videos:null,seo:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
@@ -735,7 +742,7 @@ async function adminLoad(){
     ADM_STATE.storageUsage=await sbFetch("/rest/v1/rpc/consult_storage_usage",{method:"POST",body:"{}"}).catch(()=>null);
     ADM_STATE.retention=await sbFetch("/rest/v1/rpc/consult_retention_preview",{method:"POST",body:"{}"}).catch(()=>null);
     ADM_STATE.signins=await sbFetch("/rest/v1/admin_signins?order=at.desc&limit=20&select=id,at,device,method").catch(()=>null);
-    ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
+    ADM_STATE.visitTotal=await sbCount("/rest/v1/visit_events?select=id").catch(()=>null);
     ADM_STATE.summary=await sbFetch("/rest/v1/rpc/admin_visits_summary_v2",{method:"POST",body:"{}"}).catch(()=>null);
     ADM_STATE.topics=await sbFetch("/rest/v1/auto_topics?order=created_at.desc&limit=200&select=*").catch(e=>{ADM_STATE.autoErr=String((e&&e.message)||e);return null;});
     ADM_STATE.jobs=await sbFetch("/rest/v1/auto_jobs?order=created_at.desc&limit=200&select=*").catch(e=>{ADM_STATE.autoErr=String((e&&e.message)||e);return null;});
