@@ -149,7 +149,8 @@
   /* search icon in the mobile header (hidden on desktop, the top menu has its own links) */
   var headSearch = document.createElement("a");
   headSearch.className = "md-searchhead";
-  headSearch.setAttribute("href", "/library/search/");
+  headSearch.setAttribute("href", "/search/");
+  headSearch.setAttribute("title", "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639");
   headSearch.setAttribute("aria-label", "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639");
   headSearch.innerHTML = '<svg class="lu" aria-hidden="true"><use href="/assets/lucide-sprite.svg#search"/></svg>';
   if (bar && headTheme.parentNode === bar) {

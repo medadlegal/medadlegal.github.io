@@ -1,0 +1,52 @@
+/* إصلاح الهيدر: أيقونة بحث باينة على كل العروض + بار مرتاح في وضع الديسكتوب على العروض الضيقة (700–1024).
+   الملف ده بيتحمّل آخر واحد في كل صفحة عشان يغلب أي قاعدة أقدم. */
+
+/* ١) أيقونة البحث: ظاهرة دايمًا، بشكل واضح، وبتوصل لصفحة البحث */
+html.force-desktop.hd-luxe[data-theme] body header .container.nav .md-searchhead,
+html.hd-luxe[data-theme] body header .container.nav .md-searchhead,
+html.lx-home[data-theme] body header .container.nav .md-searchhead,
+html body header .container.nav .md-searchhead,
+html body header .mh-bar .md-searchhead{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;
+  flex:none!important;border-radius:11px!important;padding:0!important;
+  color:#E3C68F!important;background:rgba(177,138,85,.14)!important;
+  border:1px solid rgba(177,138,85,.5)!important;box-shadow:none!important;
+  position:static!important;transform:none!important;text-decoration:none!important;
+  visibility:visible!important;opacity:1!important;
+}
+html body header .container.nav .md-searchhead svg,
+html body header .mh-bar .md-searchhead svg{width:19px!important;height:19px!important;transform:none!important}
+html body header .container.nav .md-searchhead:hover,
+html body header .container.nav .md-searchhead:focus-visible{
+  border-color:#B18A55!important;background:rgba(177,138,85,.26)!important;color:#F6E3BC!important;
+}
+
+/* ٢) وضع الديسكتوب: الموبايل بيتشال من البار، والبار يتنفس */
+html.force-desktop.hd-luxe body header .container.nav .md-burger,
+html.force-desktop.hd-luxe body header .container.nav .md-themehead,
+html.force-desktop.hd-luxe body header .container.nav .mh-navtoggle{
+  display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;
+  height:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;
+  border:0!important;overflow:hidden!important;
+}
+@media (max-width:960px){
+  html.force-desktop.hd-luxe body header .container.nav{
+    flex-wrap:wrap!important;height:auto!important;min-height:64px!important;
+    padding-top:9px!important;padding-bottom:9px!important;row-gap:7px!important;column-gap:10px!important;
+  }
+  html.force-desktop.hd-luxe body header .container.nav .brand{order:1!important;flex:0 1 auto!important;min-width:0!important}
+  html.force-desktop.hd-luxe body header .container.nav .md-ctahead{order:2!important;margin-inline-start:auto!important;flex:none!important}
+  html.force-desktop.hd-luxe body header .container.nav .md-searchhead{order:3!important;margin:0!important}
+  html.force-desktop.hd-luxe body header .container.nav .nav-links,
+  html.force-desktop.hd-luxe body header .container.nav #navLinks{
+    order:4!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;
+    justify-content:center!important;flex-wrap:wrap!important;gap:6px 12px!important;
+  }
+  html.force-desktop.hd-luxe body header .container.nav .nav-links a{font-size:.76rem!important;padding:7px 9px!important}
+}
+@media (min-width:961px) and (max-width:1024px){
+  html.force-desktop.hd-luxe body header .container.nav .nav-links,
+  html.force-desktop.hd-luxe body header .container.nav #navLinks{gap:4px 8px!important}
+  html.force-desktop.hd-luxe body header .container.nav .nav-links a{font-size:.72rem!important;padding:8px 7px!important}
+}

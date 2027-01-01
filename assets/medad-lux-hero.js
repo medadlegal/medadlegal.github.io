@@ -155,14 +155,7 @@
     else if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  /* the search icon in the header: open the panel instead of navigating */
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('.md-searchhead') : null;
-    if (!t) return;
-    e.preventDefault();
-    searchBtn = t;
-    open();
-  }, true);
+  /* the header search icon is a plain link to /search/ now (was opening this panel) */
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && panel && panel.getAttribute('data-open') === 'true') close();

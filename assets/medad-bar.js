@@ -28,10 +28,17 @@
     }
     /* على الموبايل: أيقونة البحث بتتشال من الهيدر (البحث موجود في القائمة) عشان الزرار الذهبي والاسم ياخدوا مساحتهم */
     var sIcon = bar.querySelector(".md-searchhead");
+    var tIcon = bar.querySelector(".md-themehead");
+    /* أيقونة البحث باينة على الموبايل كمان (المستشار طلبها)؛ عند العرض الضيق بنشيل أيقونة الثيم بدلها
+       والثيم لسه متاح من القائمة الجانبية. */
     function fitHeader() {
-      if (!sIcon) return;
-      if (window.innerWidth <= 600) sIcon.style.setProperty("display", "none", "important");
-      else sIcon.style.removeProperty("display");
+      if (window.innerWidth <= 600) {
+        if (sIcon) sIcon.style.removeProperty("display");
+        if (tIcon) tIcon.style.setProperty("display", "none", "important");
+      } else {
+        if (sIcon) sIcon.style.removeProperty("display");
+        if (tIcon) tIcon.style.removeProperty("display");
+      }
     }
     fitHeader();
     window.addEventListener("resize", fitHeader);
