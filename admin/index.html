@@ -412,7 +412,6 @@ if (!location.hash || location.hash === "#" || location.hash === "#/") {
 <link rel="apple-touch-icon" href="/admin/icon-192.png">
 <link rel="stylesheet" href="/admin/admin-mobile.css">
 <!-- admin-pwa:head:end -->
-<link rel="stylesheet" href="/assets/medad-wa-topic.css?v=1"/>
 </head>
 <body><style id="a11y-css">.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:#B18A55;color:#2A1B12;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;font-weight:700}.skip-link:focus{inset-inline-start:0}</style><a class="skip-link" href="#app">تخطّي إلى المحتوى</a>
 <header>
@@ -2869,7 +2868,7 @@ function cmsPreview(){
   var body=(f.body_ar&&f.body_ar.value||"");
   var w=window.open("","_blank");
   if(!w){alert("المتصفح منع فتح نافذة المعاينة");return;}
-  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(title||"معاينة")+'</title><style>body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;background:#F2EBDF;color:#171719}h1{font-size:1.6rem;line-height:1.5}img{max-width:100%;height:auto}</style></head><body><div style="font-size:.8rem;opacity:.6;margin-bottom:12px">معاينة — لا تُنشر تلقائيًا</div><h1>'+(title||"")+'</h1>'+body+'<style id="brand-lockup-css">.lk-l{display:none}html[data-theme="light"] .lk-d{display:none}html[data-theme="light"] .lk-l{display:inline-block}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.foot .brand .lk{height:44px;width:auto;border-radius:8px}</style><script defer src="/assets/medad-lux-hero.js?v=3"><\/script><script src="/assets/medad-wa-topic.js?v=1" defer></script>
+  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(title||"معاينة")+'</title><style>body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.9;max-width:760px;margin:0 auto;padding:24px;background:#F2EBDF;color:#171719}h1{font-size:1.6rem;line-height:1.5}img{max-width:100%;height:auto}</style></head><body><div style="font-size:.8rem;opacity:.6;margin-bottom:12px">معاينة — لا تُنشر تلقائيًا</div><h1>'+(title||"")+'</h1>'+body+'<style id="brand-lockup-css">.lk-l{display:none}html[data-theme="light"] .lk-d{display:none}html[data-theme="light"] .lk-l{display:inline-block}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.foot .brand .lk{height:44px;width:auto;border-radius:8px}</style><script defer src="/assets/medad-lux-hero.js?v=3"><\/script>
 </body></html>');
   w.document.close();
 }
