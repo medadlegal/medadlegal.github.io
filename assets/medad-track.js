@@ -51,5 +51,17 @@
     var body = JSON.stringify({ country: country, city: city, tz: tz, device: device, browser: browser, page: key, referrer: ref });
     var opts = { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: body, keepalive: true };
     fetch(URL_BASE + "/functions/v1/record-visit", opts).catch(function () {});
+
+    /* عدّاد ضغطات واتساب: كل ضغطة على أي لينك واتساب بتتسجل كزيارة للصفحة نفسها + "/واتساب" */
+    var waSent = false;
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+      if (!a || waSent) return;
+      waSent = true;
+      try {
+        var wbody = JSON.stringify({ country: country, city: city, tz: tz, device: device, browser: browser, page: (key + " / واتساب").slice(0, 80), referrer: ref });
+        fetch(URL_BASE + "/functions/v1/record-visit", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: wbody, keepalive: true }).catch(function () {});
+      } catch (e2) {}
+    }, true);
   } catch (e) {}
 })();
