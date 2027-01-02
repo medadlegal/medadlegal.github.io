@@ -247,7 +247,78 @@ footer b{color:var(--ink);font-weight:600}
 .meta-kinds{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
 
 </style>
-<link rel="stylesheet" href="/assets/medad-header-fix.css?v=1"/></head>
+<link rel="stylesheet" href="/assets/medad-header-fix.css?v=1"/>
+<style id="search-polish">
+/* ===== صفحة البحث: تنسيق أهدى وأوضح — نفس هوية الموقع ===== */
+.searchbar{padding:14px 16px 12px!important}
+#q{font-size:17.5px!important;padding:15px 12px!important}
+.go{padding:0 22px!important;font-size:15px!important}
+.field{border-radius:14px!important}
+.field:focus-within{border-color:var(--gold)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 16%,transparent)!important}
+
+#results{display:flex;flex-direction:column;gap:14px}
+#results .card{
+  border:1px solid color-mix(in srgb,var(--gold) 16%,var(--line))!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 97%,transparent),var(--surface))!important;
+  border-radius:16px!important;padding:20px 22px!important;box-shadow:none!important;
+  transition:border-color .18s ease,transform .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  #results .card:hover{border-color:color-mix(in srgb,var(--gold) 44%,var(--line))!important;transform:translateY(-1px)}
+}
+#results .card-head{gap:10px!important;margin-bottom:10px!important;align-items:center!important}
+#results .card-head .t,#results a.t{font-size:1.06rem!important;font-weight:600!important;line-height:1.6!important;color:var(--ink)!important;text-decoration:none!important}
+#results a.t:hover{color:var(--gold-text)!important;text-decoration:underline!important;text-underline-offset:4px}
+#results .badge{
+  font-size:11.5px!important;padding:3px 10px!important;border-radius:999px!important;
+  border:1px solid color-mix(in srgb,var(--gold) 32%,var(--line))!important;
+  color:var(--gold-text)!important;background:color-mix(in srgb,var(--gold) 9%,transparent)!important;
+  font-weight:600!important;line-height:1.7!important;
+}
+#results .card-head .law{font-size:12.5px!important;color:var(--ink-soft)!important;opacity:.85;margin:0!important;flex:1 1 100%!important;order:2!important}
+#results .snippet{
+  font-size:15px!important;line-height:1.95!important;
+  color:color-mix(in srgb,var(--ink) 86%,transparent)!important;
+  margin:0 0 12px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+#results .actions{
+  gap:8px!important;border-top:1px solid color-mix(in srgb,var(--gold) 12%,transparent)!important;
+  padding-top:12px!important;margin-top:2px!important;
+}
+#results .act{
+  font-size:12.8px!important;padding:7px 12px!important;border-radius:9px!important;
+  border:1px solid color-mix(in srgb,var(--gold) 20%,var(--line))!important;
+  background:transparent!important;color:var(--ink-soft)!important;min-height:36px;
+  transition:border-color .15s,color .15s;
+}
+#results .act:hover{border-color:var(--gold)!important;color:var(--gold-text)!important}
+#results .act.primary{
+  background:color-mix(in srgb,var(--gold) 16%,transparent)!important;
+  color:var(--gold-text)!important;border-color:color-mix(in srgb,var(--gold) 42%,transparent)!important;font-weight:600!important;
+}
+/* الزراير الثانوية تهدى لحد ما تقف على البطاقة (على الشاشات الكبيرة بس) */
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  #results .act:not(.primary):not(.btn-copy):not(.btn-save){opacity:.55;transition:opacity .15s,border-color .15s,color .15s}
+  #results .card:hover .act,#results .card:focus-within .act{opacity:1}
+}
+
+/* حالة «مفيش نتايج» */
+#results .empty{
+  border:1px solid color-mix(in srgb,var(--gold) 18%,var(--line))!important;
+  border-radius:16px!important;background:color-mix(in srgb,var(--surface) 96%,transparent)!important;
+  padding:34px 24px!important;text-align:center!important;box-shadow:none!important;
+}
+#results .empty h2{font-size:19px!important;margin:0 0 10px!important;color:var(--gold-text)!important}
+#results .empty p{font-size:14.5px!important;line-height:1.9!important;color:var(--ink-soft)!important;max-width:52ch;margin:0 auto 10px!important}
+#results .empty ul{text-align:start;max-width:44ch;margin:12px auto 0!important;font-size:14px!important;line-height:2!important;color:var(--ink-soft)!important}
+@media (max-width:520px){
+  #results .card{padding:16px 16px!important;border-radius:14px!important}
+  #results .card-head .t{font-size:1rem!important}
+  #results .snippet{font-size:14.5px!important}
+  #results .empty{padding:26px 18px!important}
+}
+</style>
+</head>
 <body>
 
 <header class="topbar">
@@ -307,7 +378,7 @@ footer b{color:var(--ink);font-weight:600}
 
 <footer id="foot">
   <div id="srcnote">جارٍ تحميل الفهرس…</div>
-  <div style="margin-top:6px">المحرك بلغة <b>Blood</b> ويتحوّل إلى <b>WebAssembly</b>، والفهرس بيتبني مرة واحدة. مفيش سيرفر ومفيش إرسال لكلمتك لأي مكان.</div>
+  <div style="margin-top:6px">البحث بيشتغل جوه المتصفح، والفهرس بيتبني مرة واحدة. مفيش سيرفر ومفيش إرسال لكلمتك لأي مكان.</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

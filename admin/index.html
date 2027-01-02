@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="مِداد للمحاماة">
 <meta name="twitter:description" content="مِداد للمحاماة بقيادة المحامي المصري محمود هشام: التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات القانونية في جميع فروع القانون المصري. اطلب استشارة عبر واتساب.">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=2">
-<link rel="preload" as="font" type="font/woff2" crossorigin="" href="/assets/fonts/cairo-arabic.woff2"/><link rel="stylesheet" href="/assets/medad-chrome.css?v=6"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-600.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="/assets/fonts/cairo-arabic.woff2"/><link rel="stylesheet" href="/assets/medad-chrome.css?v=6"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plex-ar-600.woff2" crossorigin>
 <style>
 :root{
   --burgundy:#241019; --burgundy-deep:#1E0F16; --charcoal:#241019;
@@ -412,33 +412,21 @@ if (!location.hash || location.hash === "#" || location.hash === "#/") {
 <link rel="apple-touch-icon" href="/admin/icon-192.png">
 <link rel="stylesheet" href="/admin/admin-mobile.css">
 <!-- admin-pwa:head:end -->
+<style id="adm-perf">
+/* اللوحة عربية: من غير Inter (٩٤ كيلوبايت مش محتاجينها) — اللاتيني يقع على خط النظام */
+html:not([data-typo="legacy"]) body,
+html:not([data-typo="legacy"]) h1,html:not([data-typo="legacy"]) h2,html:not([data-typo="legacy"]) h3,
+html:not([data-typo="legacy"]) h4,html:not([data-typo="legacy"]) h5,html:not([data-typo="legacy"]) h6,
+html:not([data-typo="legacy"]) .brand-l1,html:not([data-typo="legacy"]) .brand-en{
+  font-family:"IBM Plex Sans Arabic","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+</style>
 </head>
 <body><style id="a11y-css">.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:#B18A55;color:#2A1B12;padding:10px 16px;z-index:999;border-radius:0 0 8px 0;font-weight:700}.skip-link:focus{inset-inline-start:0}</style><a class="skip-link" href="#app">تخطّي إلى المحتوى</a>
-<header>
-  <div class="container nav">
-    <a class="brand" href="#/" aria-label="محمود هشام، مؤسس مِداد للمحاماة">
-      <img class="lg" src="/assets/logo.svg?v=2" alt="MEDAD" width="38" height="38">
-      <span><span data-i18n="brand">مِداد</span><br><small>MEDAD</small></span>
-    </a>
-    <nav class="nav-links" id="navLinks"><a href="/">الرئيسية</a><a href="/legal/">مجالات العمل</a><a href="/tools/">الأدوات</a><a href="/articles/">المقالات</a><a href="/videos/">الفيديوهات</a><a href="/about/">عن مِداد</a><a href="/founder/">المؤسس</a><a href="/contact/">تواصل</a></nav>
-    <a class="wa-btn wa-head" href="/book/">احجز استشارة</a>
-  </div>
-</header>
+
 <main id="app" data-pagefind-body></main>
 <a class="wa-btn wa-float" aria-label="احجز استشارة" href="/book/">احجز استشارة</a>
-<footer>
-  <div class="container">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#/"><img alt="" class="lk" height="44" src="/assets/logo.svg?v=2" width="44"/><span class="sr-only" data-i18n="brand">محمود هشام — مِداد للمحاماة</span></a>
-        <small data-i18n="footTag">مِداد القانون.</small>
-      </div>
-      <div class="foot-links" id="footLinks"><a href="/sitemap/">خريطة الموقع</a></div>
-    </div>
-    <div class="foot-wa">للاستشارات القانونية: <a data-wa="generic" id="footWaNum" target="_blank" rel="noopener" dir="ltr">01035718878</a><a href="/search/">بحث</a></div>
-    <div class="credit" data-i18n="credit"></div>
-  </div>
-</footer>
+
 <script>
 /* storage guard: in-app browsers / private modes can block localStorage */
 (function(){function ok(s){try{s.setItem("__t","1");s.removeItem("__t");return true}catch(e){return false}}
@@ -658,7 +646,7 @@ async function adminLogin(ev){
   render();
 }
 let ADM_RECOVERY=null;
-function adminLogo(){const i=document.querySelector(".brand img");return i?i.src:"";}
+function adminLogo(){const i=document.querySelector(".brand img");return (i&&i.src)?i.src:"/assets/seal-44.png";}
 function admShowForgot(ev){ev.preventDefault();const f=document.getElementById("forgotForm");if(f)f.style.display=f.style.display==="grid"?"none":"grid";}
 function b64url(a){return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function pkceVerifier(){const a=new Uint8Array(32);crypto.getRandomValues(a);return b64url(a);}
@@ -2597,8 +2585,8 @@ function route(){
   return V.notfound();
 }
 function render(keepFocus){
-  document.getElementById("navLinks").innerHTML=navHTML();
-  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["members","members"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/mahmoud-hesham">${lang==="ar"?"الملف المهني":"Professional profile"}</a>`+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a>${contactLinksFooter()}<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a><a href="#/admin" style="opacity:.5">${lang==="ar"?"دخول":"Sign in"}</a>`;
+  {const nl=document.getElementById("navLinks");if(nl)nl.innerHTML=navHTML();}
+  var _fl=document.getElementById("footLinks");if(_fl)_fl.innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["members","members"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/mahmoud-hesham">${lang==="ar"?"الملف المهني":"Professional profile"}</a>`+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a>${contactLinksFooter()}<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a><a href="#/admin" style="opacity:.5">${lang==="ar"?"دخول":"Sign in"}</a>`;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
   document.getElementById("app").innerHTML=route();seo();
   {const rm=document.querySelector('meta[name="robots"]');if(rm)rm.content=(location.hash||"").replace(/^#\/?/,"").split("/")[0]==="admin"?"noindex,nofollow":"index,follow";}
